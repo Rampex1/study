@@ -19,7 +19,7 @@ The slides list five intentional elements (p.35):
 - **Softgoal:** a quality or concern whose achievement is qualifiable but not measurable. It is satisficed (satisfied well enough) rather than fully achieved.
 - **Goal:** an objective whose achievement is quantifiable.
 - **Task:** a proposed solution that achieves a goal or satisfices a softgoal. Tasks are the alternatives you choose between.
-- **Resource:** the fourth element type in the list, drawn as a plain rectangle (p.109).
+- **Resource:** one of the five intentional elements, drawn as a plain rectangle (pp.35, 109).
 - **Belief:** captures rationale.
 
 An **actor** (stakeholder) is the holder of intentions and is drawn as a boundary around the elements it owns (pp.31, 35). The commuting example has Commuter, City and Colleague actors. A recurring pattern (p.32): the system has functional goals with alternative tasks, several stakeholders hold their own, often non-functional, concerns as softgoals, and the options have side effects on those concerns.
@@ -169,7 +169,7 @@ The traversal mechanism starts at the chosen start points and follows paths, app
 - At a static stub, go into its plug-in map and come out through the bound out-path. At a dynamic stub, go into the plug-in whose selection condition holds.
 - At a waiting place, continue only after the trigger, for example the start point "elevator arrived" feeding the timer.
 
-The scenario **passes** if traversal reaches all expected end points and fails otherwise. The slides give the failure causes: the traversal reaches a different end point than the one expected, or it gets **stuck**, for example at an OR-fork where none of the conditions is true under the initial values or the needed variable was never set, or at an AND-join that is never fed by all branches (Lecture Exercises results pp.10-12).
+The scenario **passes** if traversal reaches all expected end points and fails otherwise. In the exercises a scenario fails in two ways: the traversal reaches a different end point than the one expected (results p.10), or it gets **stuck**, as at the OR-fork in Regular Bus where no branch condition holds (results p.12).
 
 ### Worked traversal
 
@@ -208,7 +208,7 @@ URN links connect the two languages for traceability, completeness, alignment, c
   {"type": "tf", "q": "In GRL, a softgoal's achievement is qualifiable but not measurable, while a goal's is quantifiable.", "answer": true, "why": "The notation slide states exactly this distinction (08 URN p.35)."},
   {"type": "mcq", "q": "A goal receives contributions of 50 from a task at 80 and -20 from a task at 100. What is its satisfaction value?", "options": ["40", "60", "30", "20"], "answer": 3, "why": "Weighted sum: (50 x 80 + -20 x 100) / 100 = 20 (08 URN p.52)."},
   {"type": "open", "q": "A Main Goal receives 50 from Subgoal X and 50 from Subgoal Y. Subgoal X is an OR of Task P and Task Q, each contributing 100 to X. Subgoal Y is an AND of Task R and Task S, each contributing 100 to Y. Evaluate the strategy P = 100, Q = 0, R = 100, S = 50.", "model": "X = max(100, 0) = 100 and Y = min(100, 50) = 50. Contributions give Main Goal = (50 x 100 + 50 x 50) / 100 = 75 (08 Lecture Exercises results p.8 method; 08 URN pp.51-52)."},
-  {"type": "mcq", "q": "Which UCM element lets a path select one of several plug-in maps according to conditions?", "options": ["A dynamic stub, drawn as a dashed diamond", "A static stub, drawn as a solid diamond", "An AND-fork, drawn as a thick bar", "A waiting place, drawn as a filled circle"], "answer": 0, "why": "A dynamic stub holds several plug-in maps with selection conditions; a static stub has a single plug-in (08 URN pp.6, 19)."},
+  {"type": "mcq", "q": "Which UCM element lets a path select one of several plug-in maps according to conditions?", "options": ["A dynamic stub", "A static stub", "An AND-fork", "A waiting place"], "answer": 0, "why": "A dynamic stub holds several plug-in maps with selection conditions; a static stub has a single plug-in (08 URN pp.6, 19)."},
   {"type": "mcq", "q": "What does a UCM AND-join do when only one of its incoming paths has arrived?", "options": ["It continues along the outgoing path at once", "It aborts every other path in its scope", "It waits until all incoming paths have arrived", "It picks one incoming path by its condition"], "answer": 2, "why": "An AND-join is a synchronization point that waits for all incoming paths, unlike an OR-join, which continues immediately (08 URN p.18)."},
   {"type": "tf", "q": "If no condition at an OR-fork holds under the scenario's initial values, the traversal falls through to the first branch.", "answer": false, "why": "The traversal gets stuck at the OR-fork and does not reach the expected end points, as in the Regular Bus case (08 Lecture Exercises results p.12)."},
   {"type": "mcq", "q": "Which three parts make up a UCM scenario definition?", "options": ["Actors, goals and contribution values", "Components, stubs and plug-in bindings", "Preconditions, responsibilities and failure points", "Start points, initial variable values and end points"], "answer": 3, "why": "Each scenario definition lists start points, initializations and expected end points (08 URN pp.39-41)."},

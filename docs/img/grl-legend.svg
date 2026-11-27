@@ -37,7 +37,7 @@
 <text x="230" y="70">Quality, satisfied "well enough" (satisficed), not measurable</text>
 <text x="230" y="130">Functional objective, measurable</text>
 <text x="230" y="194">A proposed solution that achieves a goal</text>
-<text x="230" y="262">Intentional element, as listed on the course slides</text>
+<text x="230" y="262">One of the five intentional elements (URN p.35)</text>
 <text x="230" y="326">Rationale for a choice</text>
 <text x="230" y="397">Holder of intentions; its elements sit inside</text>
 <text x="230" y="466">Desired impact of the source on the target</text>
@@ -47,6 +47,6 @@
 <text x="230" y="716">Make, Help, Some+, Unknown, Some-, Hurt, Break; or -100 to 100</text>
 <text x="110" y="440" text-anchor="middle">Help</text>
 <text x="110" y="690" text-anchor="middle">40</text>
-<text x="400" y="770" text-anchor="middle">Satisfaction levels run from -100 to 100 (GRL legend, URN p.109).</text>
+<text x="400" y="770" text-anchor="middle">Quantitative satisfaction levels run from -100 to 100 (URN p.58).</text>
 </g>
 </svg>
