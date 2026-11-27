@@ -1,0 +1,137 @@
+# 6. Existing systems, prototyping and usage data
+
+*Lecture 04 — Elicitation Techniques (Part 3)*
+
+## Analysis of existing systems
+
+Studying an existing system is useful when the project is a new, improved version of it. The analyst wants to know what is used, unused or missing, what works well and what does not, and how the system is really used (how often, how important) compared with how it was meant to be used and how people would like to use it (04 Elicitation Techniques Part 3 p.9).
+
+Reasons to do this:
+
+- Users may be disappointed by a replacement that is too different or does not do what they want, so there is a risk of nostalgia for the old system.
+- Real usage patterns, human issues, common activities and the relative importance of tasks and features are taken into account.
+- Obvious improvements show up, such as missing features or ones that work badly.
+- It reveals which legacy features can be dropped and which cannot (p.10).
+
+### Reviewing documentation
+
+Start by reading what exists: user manuals and guides, development documents, bug reports and change histories, requirements documents, internal memos, usage statistics and marketing data, organization charts, business plans and financial reports, textbooks, surveys, standards and regulations. These are often out of date, badly written or wrong, but they are still a good starting point, and should be complemented with observation, apprenticeship, questionnaires and interviews (p.11).
+
+### Observation, apprenticeship and ethnography
+
+- **Observation:** watch specialists or important potential users do their work, either silently or while they explain what they do, sometimes with session videotaping (p.12).
+- **Apprenticeship:** learn the job from a master by watching, asking questions and doing part of the work under supervision (p.13).
+- **Ethnography:** an observer enters the work environment for an extended period and records daily routines, physical layouts, interruptions, tool use and social interactions. It focuses on existing solutions, picks up subtle nuances, can clarify disagreements between stakeholders, and may take months (p.13).
+
+Ethnography comes from anthropology (literally "writing the culture"). It explores human factors and the social organization of work. Work is often richer and more complex than the simple models that interviews produce. Workers are not asked to explain; the observer collects what is ordinary, makes the implicit explicit, and asks only about puzzling phenomena (p.14).
+
+| Technique | Advantages | Disadvantages |
+|---|---|---|
+| Studying documentation | A good first step, done before the other techniques; draws on many kinds of source (manuals, bug reports, regulations, business data) | Often out of date, poorly written or wrong, so it must be complemented with observation, interviews and similar techniques (p.11) |
+| Observation | Captures complex tasks with subtle facets and skilled work that users perform without thinking about each step and so cannot articulate: watch and learn (p.12) | Observed people notice the observer and change their behaviour (Hawthorne effect) (p.12); ethnography in particular can take months (p.13) |
+
+!!! exam "On the exam"
+    "What are an advantage and a disadvantage of observations, and of studying documentation?" is a Review study question (Review p.14). Observation: it reveals complex, tacit work that users cannot describe, but people behave differently when watched (the Hawthorne effect). Documentation: it is a good, low-cost starting point, but it is frequently outdated, poorly written or incorrect (04 Elicitation Techniques Part 3 pp.11-12).
+
+## Prototyping
+
+A prototype sketches the essence of a solution and uses it to draw out new requirement details from stakeholders. The slides quote Marty Cagan: customers do not know what they want, and it is very hard to envision a solution without seeing it. A requirements prototype is a mock-up or partial implementation. It helps stakeholders understand requirements, answers the "I'll know it when I see it" attitude early, and helps find new functionality, discuss usability and set priorities. It is most effective for resolving uncertainty early, so development effort should go into the uncertain parts, which also encourages user participation and mutual understanding (p.16).
+
+### Evolutive versus throw-away
+
+| | Evolutive | Throw-away |
+|---|---|---|
+| Fate | Turned into the product incrementally | Discarded after use |
+| Precision | Built properly, since it becomes the system | Less precise |
+| Focus | Requirements that are already better understood | Less well-understood aspects of the system |
+| Benefit | Users get a working system sooner | Designed to elicit or validate requirements |
+
+All of this is from p.17.
+
+```mermaid
+flowchart TD
+    Q{"Are the requirements for this part well understood?"} -->|Yes| E["Evolutive prototype: grow it into the product"]
+    Q -->|No| T["Throw-away prototype: probe the unclear aspects, then discard"]
+    T --> F{"Fidelity"}
+    F --> L["Low: paper or screen mock-up, quick and cheap"]
+    F --> H["High: working, reactive application"]
+```
+
+### Realizations
+
+Prototypes take many forms: paper prototypes, screen mock-ups, interactive prototypes made with animation tools (PowerPoint with hyperlinks, Moqups, Figma and similar) and pilot systems (p.18).
+
+### Fidelity
+
+Fidelity is how real, and especially how reactive, the prototype is. It can vary for throw-away prototypes (p.19).
+
+| | High fidelity | Low fidelity |
+|---|---|---|
+| What it is | An application that works: press a button and something happens, usually involving programming or executable models | Static, not operated |
+| Advantages | Shows functionality, reduces design risk, gives more precise verdicts on requirements | Quick and cheap to build, excellent for interfaces, engages users before coding starts, encourages creativity |
+| Disadvantages | Slow and costly to build, sometimes hard to change, a false sense of security, attention drifts to details instead of goals and key issues | May not cover all aspects of an interface, not interactive, may look unprofessional to some stakeholders |
+
+Table content is from pp.19-20.
+
+The slides add a further argument for modest polish: some specialists say users should feel sorry for the prototype so they are more willing to help, whereas a polished prototype can stop users from telling the truth for fear of hurting the author's feelings (p.20).
+
+!!! exam "On the exam"
+    "What is the difference between an evolutive and a throw-away prototype?" is a Review study question (Review p.15). An evolutive prototype is grown incrementally into the real product and starts from better-understood requirements; a throw-away prototype is less precise, aimed at poorly understood aspects, built to elicit or validate requirements and then discarded (04 Elicitation Techniques Part 3 p.17).
+
+!!! exam "On the exam"
+    "Is a very realistic (high-fidelity) prototype a good idea?" is a Review study question (Review p.15). Not always. It shows functionality and reduces design risk, but costs time and money, is harder to change, can give a false sense of security and pulls attention toward details. Users may also be reluctant to criticize something that looks finished, so a rougher prototype often yields more honest feedback (04 Elicitation Techniques Part 3 pp.19-20).
+
+## Usage data analysis
+
+The lecture's theme is data and continuous delivery instead of opinions. It frames R&D as an experiment system: the company that runs the most experiments with customers at the lowest cost per experiment wins, and the goal is to raise the number of experiments by an order of magnitude. Short R&D iterations (2 to 4 weeks) deliver three kinds of functionality (customer-requested, strategy-driven and experiments) to the installed base, and usage and other data flow back to decide the next hypotheses. Decisions should rest on data, not opinions (p.22).
+
+### Kinds of data
+
+A figure from Bosch-Sijtsema and Bosch places data-gathering methods along three axes: innovation phase (pre-development, during development, post-deployment), type of data (qualitative to quantitative) and amount of data (small and rich to large). Early on there is rich qualitative data from dialogues, ethnographic study and user stories; later, quantitative and large-scale sources such as surveys, logs, A/B tests and crowdsourcing, ending with A/B tests and ads in existing products online. The customer moves from conscious to uninformed along the same diagonal (p.23).
+
+### The HYPEX model
+
+```mermaid
+flowchart TD
+    G["Strategic product goal"] -->|generate| B["Feature backlog"]
+    B -->|select| F["Feature with expected behavior"]
+    F -->|"implement minimum viable feature"| P["Product"]
+    P -->|actual behavior| GA{"Gap analysis: actual vs expected"}
+    F -->|expected behavior| GA
+    GA -->|"no gap"| G
+    GA -->|"relevant gap"| H["Develop hypotheses"]
+    H -->|"implement alternative feature"| P
+    H -->|"extend feature"| P
+    H -->|abandon| X["Drop the feature"]
+```
+
+A feature selected from the backlog has an expected behavior. A minimum viable feature is implemented in the product, and the actual behavior observed is compared with the expected one. If there is no gap, work returns to the strategic goal. If there is a relevant gap, hypotheses are developed and lead to an alternative minimum viable feature, an extension of the current one, or abandoning the feature. The experimentation loop is the product, gap analysis and hypotheses (p.24).
+
+### Implications for requirements engineering
+
+1. Elicit as few requirements as possible before building the Minimally Viable Product (MVP).
+2. Instrument the application, then collect and analyze data to keep validating priorities.
+3. Model the expected value instead of just stating the requirement.
+4. Minimize the R&D investment between data-driven proofpoints.
+
+The approach is hard to apply with few customers, with systems that involve much more than software, or with limited control over deployment (p.25).
+
+!!! exam "On the exam"
+    "What is the key idea of data-based requirements elicitation?" is a Review study question (Review p.15). Let measured data from the running product, gathered through frequent experiments and short iterations, decide which requirements and features matter, instead of relying on opinions. Build a minimal product, instrument it, compare actual with expected behavior and iterate (04 Elicitation Techniques Part 3 pp.22, 24-25).
+
+## Quiz
+
+<script type="application/json" class="quiz">
+[
+  {"type": "mcq", "q": "Which phenomenon describes observed people changing their behaviour because an observer is present?", "options": ["Groupthink", "Hawthorne effect", "Nostalgia risk", "Scope creep"], "answer": 1, "why": "The Hawthorne effect is the stated challenge of observation (04 Elicitation Techniques Part 3 p.12)."},
+  {"type": "mcq", "q": "Which is a typical weakness of existing documentation as a source?", "options": ["It is often outdated or wrong", "It always needs a programmer to read", "It cannot cover regulations", "It requires months of fieldwork"], "answer": 0, "why": "Documents are often out of date, poorly written or wrong, yet still a good starting point (04 Elicitation Techniques Part 3 p.11)."},
+  {"type": "tf", "q": "Ethnography relies mainly on asking workers to explain what they do.", "answer": false, "why": "Discoveries come from observation and analysis; workers are not asked to explain, and questions are kept for puzzling phenomena (04 Elicitation Techniques Part 3 p.14)."},
+  {"type": "mcq", "q": "Which prototype is built to be discarded after eliciting or validating requirements?", "options": ["Evolutive", "Pilot", "High-fidelity", "Throw-away"], "answer": 3, "why": "Throw-away prototypes target poorly understood aspects and are thrown away (04 Elicitation Techniques Part 3 p.17)."},
+  {"type": "tf", "q": "A high-fidelity prototype can give a false sense of security.", "answer": true, "why": "It is listed among the disadvantages of high fidelity, with cost and difficulty of change (04 Elicitation Techniques Part 3 p.19)."},
+  {"type": "mcq", "q": "Why might a deliberately rough prototype get more honest feedback?", "options": ["It is cheaper to print", "It runs faster on any device", "Users hesitate to criticize a polished one", "It hides unfinished features"], "answer": 2, "why": "A polished prototype may keep users from telling the truth to avoid hurting feelings (04 Elicitation Techniques Part 3 p.20)."},
+  {"type": "mcq", "q": "In the HYPEX model, what happens after a relevant gap between actual and expected behavior is found?", "options": ["Hypotheses are developed", "The backlog is deleted", "The product is released", "Requirements are frozen"], "answer": 0, "why": "A relevant gap leads to developing hypotheses, then an alternative or extended feature or abandonment (04 Elicitation Techniques Part 3 p.24)."},
+  {"type": "tf", "q": "Data-based elicitation recommends specifying as many requirements as possible before building the MVP.", "answer": false, "why": "The first implication is to elicit as few requirements as you can before the MVP (04 Elicitation Techniques Part 3 p.25)."},
+  {"type": "open", "q": "Give one advantage and one disadvantage each of observation and of studying documentation.", "model": "Observation: reveals complex or tacit work users cannot articulate; but people may change behaviour when watched (Hawthorne effect). Documentation: a good starting point; but often out of date, poorly written or wrong (04 Elicitation Techniques Part 3 pp.11-12)."},
+  {"type": "open", "q": "Compare evolutive and throw-away prototypes and say whether a very high-fidelity prototype is a good idea.", "model": "Evolutive grows into the product from understood requirements; throw-away probes unclear aspects and is discarded. High fidelity gives precise feedback but is costly, hard to change, gives false security and may inhibit honest criticism (04 Elicitation Techniques Part 3 pp.17, 19-20)."}
+]
+</script>
