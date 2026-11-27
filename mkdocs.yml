@@ -20,7 +20,10 @@ theme:
 
 nav:
   - Home: index.md
-  - Quiz demo: quiz-demo.md
+  - Sections:
+    - 1. Fundamentals: s01-fundamentals.md
+    - 2. Inception: s02-inception.md
+    - 3. Elicitation basics: s03-elicitation.md
 
 extra_css: [css/quiz.css]
 extra_javascript: [js/quiz.js]
