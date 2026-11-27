@@ -1,0 +1,69 @@
+import re
+import unittest
+import xml.etree.ElementTree as ET
+
+from test_content import DOCS, REPO, questions
+
+IMG = DOCS / "img"
+SVGS = sorted(IMG.glob("*.svg")) if IMG.is_dir() else []
+REF = re.compile(r"!\[[^\]]*\]\(img/([^)\s]+\.svg)\)")
+SVG_NS = "{http://www.w3.org/2000/svg}"
+MKDOCS = (REPO / "mkdocs.yml").read_text(encoding="utf-8")
+
+
+def referenced():
+    return {m for md in DOCS.glob("*.md") for m in REF.findall(md.read_text(encoding="utf-8"))}
+
+
+class TestSvg(unittest.TestCase):
+    def test_references_resolve(self):
+        for name in sorted(referenced()):
+            with self.subTest(svg=name):
+                self.assertTrue((IMG / name).is_file())
+
+    def test_no_orphans(self):
+        refs = referenced()
+        for f in SVGS:
+            with self.subTest(svg=f.name):
+                self.assertIn(f.name, refs)
+
+    def test_svg_wellformed(self):
+        for f in SVGS:
+            with self.subTest(svg=f.name):
+                root = ET.parse(f).getroot()
+                self.assertIn("viewBox", root.attrib)
+                self.assertIsNotNone(root.find(f".//{SVG_NS}title"), "no <title>")
+                for el in root.iter():
+                    for k, v in el.attrib.items():
+                        self.assertFalse(v.startswith(("http://", "https://")), f"{k}={v}")
+
+
+class TestFinalExam(unittest.TestCase):
+    def test_final_exam(self):
+        if not (DOCS / "final-exam.md").exists():
+            self.skipTest("no final-exam.md")
+        qs = questions("final-exam.md")  # asserts exactly one quiz block
+        by = {t: [q for q in qs if q["type"] == t] for t in ("mcq", "tf", "open")}
+        self.assertEqual({t: len(v) for t, v in by.items()}, {"mcq": 20, "tf": 10, "open": 5})
+        self.assertEqual(sum(len(v) for v in by.values()), len(qs))
+        for q in qs:
+            self.assertIn("marks", q, q["q"])
+        for t, m in (("mcq", 1), ("tf", 0.5), ("open", 15)):
+            for q in by[t]:
+                self.assertEqual(q["marks"], m, q["q"])
+        self.assertEqual(sum(q["marks"] for q in by["mcq"] + by["tf"]), 25)
+        self.assertEqual(sum(q["marks"] for q in by["open"]), 75)
+        self.assertIn("final-exam.md", MKDOCS)
+
+
+class TestNavOrder(unittest.TestCase):
+    def test_sections_increasing_and_exam_last(self):
+        nums = [int(m) for m in re.findall(r"s(\d\d)-[\w-]+\.md", MKDOCS)]
+        self.assertEqual(nums, sorted(set(nums)), "nav not strictly increasing")
+        if "final-exam.md" in MKDOCS:
+            last = max(m.end() for m in re.finditer(r"s\d\d-[\w-]+\.md", MKDOCS))
+            self.assertGreater(MKDOCS.index("final-exam.md"), last)
+
+
+if __name__ == "__main__":
+    unittest.main()

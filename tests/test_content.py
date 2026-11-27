@@ -9,7 +9,8 @@ sys.path.insert(0, str(REPO / "scripts"))
 from check_quizzes import BLOCK  # noqa: E402
 
 DOCS = REPO / "docs"
-PAGES = ["s01-fundamentals.md", "s02-inception.md", "s03-elicitation.md", "s04-elicitation-techniques.md", "s06-existing-systems-prototyping.md"]
+PAGES = ["s01-fundamentals.md", "s02-inception.md", "s03-elicitation.md", "s04-elicitation-techniques.md", "s05-use-cases.md", "s06-existing-systems-prototyping.md"]
+LIGHT_PAGES = {"s15-guest-talks.md"}
 CITE = re.compile(r"p\.\s?\d+")
 
 
@@ -24,8 +25,10 @@ def questions(page):
 
 
 class TestPages(unittest.TestCase):
-    def each(self, fn):
+    def each(self, fn, skip=()):
         for page in PAGES:
+            if page in skip:
+                continue
             with self.subTest(page=page):
                 fn(page)
 
@@ -56,7 +59,7 @@ class TestPages(unittest.TestCase):
             lines = text(p).splitlines()
             self.assertTrue(any(l.startswith("```mermaid") for l in lines), "no mermaid")
             self.assertTrue(any(l.startswith("!!! exam") for l in lines), "no !!! exam")
-        self.each(check)
+        self.each(check, skip=LIGHT_PAGES)
 
     def test_first_line_is_h1(self):
         self.each(lambda p: self.assertTrue(text(p).split("\n", 1)[0].startswith("# ")))
