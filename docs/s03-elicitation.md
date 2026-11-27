@@ -119,12 +119,12 @@ A **persona** is a fictitious but probable user of an important user class. It i
 
 | Letter | Meaning (p.28) |
 |---|---|
-| V | Vivid: readers feel they have met the person |
-| A | Actionable: details trace to a product decision |
-| R | Real: based on real data or observation, not invented at a desk |
-| I | Identifiable: you can find and target these people |
-| E | Exact: distinct from other personas; "everyone" is not the customer |
-| D | Detailed: people are complicated, so good personas are substantial |
+| V | Vivid: reads like someone you could meet |
+| A | Actionable: each detail informs some product decision |
+| R | Real: grounded in observation or data, not invented |
+| I | Identifiable: you can actually find and reach these people |
+| E | Exact: clearly distinct; no catch-all "everyone" persona |
+| D | Detailed: rich enough to reflect real complexity |
 
 ### Worked example
 
@@ -144,7 +144,7 @@ The frequent traveler persona (p.11) was marked for improvement because activiti
 ## Elicitation tasks and plan
 
 ```mermaid
-flowchart LR
+flowchart TD
     PL["Plan: why, who, when, how, risks"] --> DU["During: viability, empathy, essence, models, invent, brainstorm"]
     DU --> AF["After: analyse, negotiate and prioritize, record in specification"]
     AF -->|"repeat as needed"| PL
@@ -161,10 +161,10 @@ An **elicitation plan** (p.39) states the objectives (for example validate marke
 
 <script type="application/json" class="quiz">
 [
-  {"type": "mcq", "q": "Which person is typically the 'ultimate stakeholder' who has the last say on what the product does?", "options": ["The owner/client", "The domain expert", "The inspector", "The software engineer"], "answer": 0, "why": "The owner/client pays for the software and almost always has the last say (03 Elicitation p.14)."},
-  {"type": "mcq", "q": "Which is NOT one of the Schwartz top-level value categories shown in the lecture?", "options": ["Security", "Benevolence", "Scalability", "Achievement"], "answer": 2, "why": "The Schwartz map lists categories such as security, benevolence and achievement; scalability is not a human value (03 Elicitation p.22)."},
+  {"type": "mcq", "q": "Which person is typically the 'ultimate stakeholder' who has the last say on what the product does?", "options": ["The owner/client", "The domain expert", "The inspector", "The software engineer"], "answer": 0, "why": "The owner or client funds the work and, in nearly every case, makes the final call on what the product does (03 Elicitation p.14)."},
+  {"type": "mcq", "q": "Which is NOT one of the Schwartz top-level value categories shown in the lecture?", "options": ["Security", "Benevolence", "Scalability", "Achievement"], "answer": 2, "why": "The Schwartz map lists categories such as security, benevolence and achievement; scalability is not a human value (figure on 03 Elicitation p.22)."},
   {"type": "mcq", "q": "In the VARIED persona characteristics, what does the letter A stand for?", "options": ["Accurate", "Actionable", "Authentic", "Active"], "answer": 1, "why": "A is Actionable: persona details should trace to a product decision (03 Elicitation p.28)."},
-  {"type": "mcq", "q": "Which statement about a negative stakeholder is correct?", "options": ["They can be ignored", "They are the client", "It is best to understand why they do not want the project to succeed", "They are always regulators"], "answer": 2, "why": "A negative stakeholder may simply hold competing requirements worth considering (03 Elicitation p.19)."},
+  {"type": "mcq", "q": "Which statement about a negative stakeholder is correct?", "options": ["Their concerns should be removed from the requirements", "They should be kept out of elicitation sessions", "It is worth understanding why they oppose the project, since they may hold competing requirements", "They should be treated like any other end user"], "answer": 2, "why": "A negative stakeholder may simply hold competing requirements worth considering (03 Elicitation p.19)."},
   {"type": "tf", "q": "The first document produced by elicitation is expected to be complete, organized and consistent.", "answer": false, "why": "It is potentially incomplete, disorganized and inconsistent, but a start is needed (03 Elicitation p.5)."},
   {"type": "tf", "q": "A persona should represent an outlier or unlikely case so that edge cases are covered.", "answer": false, "why": "A persona is a probable user and not an outlier or unlikely case (03 Elicitation p.25)."},
   {"type": "tf", "q": "Competing systems and legislation are valid sources of requirements.", "answer": true, "why": "Sources include competing systems, standards, policies and legislation (03 Elicitation p.11)."},

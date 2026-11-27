@@ -14,7 +14,7 @@ Inception is the early investigation of a problem before development starts. The
 The results are a **product vision** and a **project scope**.
 
 ```mermaid
-flowchart LR
+flowchart TD
     BR["Business requirements"] --> RC["Root causes"]
     RC --> PS["Problem statement"]
     PS --> V["Product vision"]
@@ -198,7 +198,7 @@ The document gathers (02 Inception p.29):
   {"type": "mcq", "q": "In the problem statement template, which slot comes right after 'affects'?", "options": ["The impact of which is", "A successful solution would be", "Unlike", "The root cause is"], "answer": 0, "why": "The template runs: the problem of, affects, the impact of which is, a successful solution would be (02 Inception p.9)."},
   {"type": "mcq", "q": "Which statement best describes a context diagram?", "options": ["The classes and methods inside the system", "The boundary between the work and external entities plus the information flows between them", "A list of all functional requirements", "A schedule of releases"], "answer": 1, "why": "It shows the work, external entities (users or interacting systems) and the information flows across the boundary (02 Inception p.26)."},
   {"type": "mcq", "q": "A Pareto chart is used in root-cause analysis to do what?", "options": ["Schedule the project", "Estimate the relative impact of root causes", "Draw the system boundary", "Compute payback period"], "answer": 1, "why": "It estimates relative impact, following the idea that about 20% of causes produce 80% of problems (02 Inception p.8)."},
-  {"type": "mcq", "q": "How does the product vision differ from the project scope?", "options": ["The vision is more dynamic than the scope", "The scope covers many projects while the vision covers one", "The vision evolves slowly and may apply to many projects, while the scope focuses on one project and is more dynamic", "They are the same thing"], "answer": 2, "why": "Vision evolves slowly over years and may span projects; scope is project specific and more dynamic (02 Inception p.16)."},
+  {"type": "mcq", "q": "How does the product vision differ from the project scope?", "options": ["The vision changes often and covers one project; the scope is stable and spans many projects", "The vision is set per release; the scope is fixed once for the whole product", "The vision evolves slowly and can span many projects; the scope is tied to one project and changes more often", "The vision lists the features; the scope lists the business objectives"], "answer": 2, "why": "Vision evolves slowly over years and may span projects; scope is project specific and more dynamic (02 Inception p.16)."},
   {"type": "tf", "q": "In a context diagram, the work may include hardware and human components as well as software.", "answer": true, "why": "The work is some combination of software, hardware and human components (02 Inception p.26)."},
   {"type": "tf", "q": "Requirements that do not help achieve the business objectives should still be included for completeness.", "answer": false, "why": "Requirements that do not help achieve business objectives should not be included (02 Inception p.6)."},
   {"type": "tf", "q": "A product business model describes how the product creates value for the user, how the value is delivered, and how the provider captures value.", "answer": true, "why": "These are the three parts of the business model, and product requirements must align with it (02 Inception p.18)."},

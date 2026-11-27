@@ -13,7 +13,10 @@ A requirement states a need together with the constraints and conditions attache
 
 Requirements capture stakeholder needs and serve as an agreement among stakeholders. They do not describe how the solution works, and they do not capture the cost of the system (Exercise #2, results deck).
 
-**Requirements engineering (RE)** is a set of activities for eliciting, analyzing and communicating the purpose of a system and the contexts it will be used in. It is explicitly not a phase or stage. It bridges stakeholder needs in the real world and what technology makes possible (01-Fundamentals p.11). Stakeholders are not only customers and users, so all of them need to be identified (p.11).
+**Requirements engineering (RE)** is a set of activities for eliciting, analyzing and communicating the purpose of a system and the contexts it will be used in. It is explicitly not a phase or stage. It bridges stakeholder needs in the real world and what technology makes possible (01-Fundamentals p.11). A **stakeholder** is anyone who is affected by the system-to-be or has a stake in its development (p.11; 03 Elicitation p.4). That includes customers and users, but also owners, domain experts, developers, regulators and others, and all of them need to be identified. Section 3 lists the typical roles.
+
+!!! exam "On the exam"
+    "What is a stakeholder?" Anyone affected by the system-to-be or with a stake in its development, not just customers and users.
 
 ## Why requirements matter
 
@@ -169,7 +172,7 @@ This follows the slide's grouping (p.50). In the exercise answer the list is: in
 | Management | Copes with change (business process, technology, better understanding); traceability is key |
 
 !!! exam "On the exam"
-    "What are the main activities for RE?" Inception, elicitation, analysis, specification, verification and validation, management. "What is the purpose of requirements specification?" To produce a precise document of the system's behavior and its essential requirements (functions, performance, design constraints, quality attributes, external interfaces), each verifiable by a prescribed method (p.58).
+    "What are the main activities for RE?" Inception, elicitation, analysis, specification, verification and validation, management. "What is the purpose of requirements specification?" To write down, precisely, how the system must behave: its functions, performance, design constraints, quality attributes and external interfaces, with each requirement checkable by a stated method (p.58).
 
 Validation and verification techniques used in RE (p.59): simple checks, formal reviews, logical analysis, prototypes and enactments, design of functional tests.
 
@@ -199,11 +202,11 @@ Use these checks, all drawn from the slides:
   {"type": "mcq", "q": "Which are the three main categories of non-functional requirements in the Kotonya and Sommerville taxonomy?", "options": ["Performance, design, commercial", "Product, organizational, external", "Usability, reliability, portability", "Business, user, system"], "answer": 1, "why": "The taxonomy splits NFRs into product, organizational and external requirements. Option A is the other grouping (01-Fundamentals p.39)."},
   {"type": "mcq", "q": "Which statement about goals and NFRs is correct?", "options": ["A goal is verifiable and an NFR is not", "Both are verifiable", "An NFR can be derived from a goal", "An NFR is more abstract than a goal"], "answer": 2, "why": "A goal is not yet verifiable; verifiable functional and NFRs are derived from it (01-Fundamentals p.33)."},
   {"type": "mcq", "q": "Which requirement level states the primary benefit the sponsoring organization expects?", "options": ["System", "Software", "User", "Business"], "answer": 3, "why": "Business requirements identify the primary benefits for sponsors, buyers and users, as in cutting counter staff costs by 25% (01-Fundamentals p.24)."},
-  {"type": "tf", "q": "Agile development removes the need for requirements.", "answer": false, "why": "This is a myth; agile projects capture requirements through user stories, acceptance tests and wireframes Requirements still must be verifiable and captured somehow (01-Fundamentals p.33)."},
+  {"type": "tf", "q": "Agile development removes the need for requirements.", "answer": false, "why": "It is a myth. Agile teams still capture requirements, just in other forms such as user stories, acceptance tests and wireframes (01 Lecture Exercises p.6)."},
   {"type": "tf", "q": "Requirements engineering is a single phase that happens at the start of a project.", "answer": false, "why": "RE is a set of activities and explicitly not a phase or stage (01-Fundamentals p.11)."},
   {"type": "tf", "q": "Emergent properties such as reliability can be satisfied by a single component in isolation.", "answer": false, "why": "They depend on how all components interoperate and appear only after integration (01-Fundamentals p.42)."},
   {"type": "tf", "q": "Validation checks that the product is built right, while verification checks that the right product is built.", "answer": false, "why": "It is the reverse: validation checks the right product, verification checks it is built right (01-Fundamentals p.59)."},
-  {"type": "open", "q": "Explain the difference between requirements levels and requirements types, and why the same requirement has both.", "model": "Levels (business, user, system, software) describe how general a requirement is and who it addresses; each level refines the previous one. Types (functional, non-functional, plus goals and domain requirements) describe the kind of requirement. A requirement therefore has a level and a type, and each level contains both functional and non-functional requirements (01-Fundamentals p.25)."},
+  {"type": "open", "q": "Explain the difference between requirements levels and requirements types, and why the same requirement has both.", "model": "Levels (business, user, system, software) describe how general a requirement is and who it addresses; each level refines the previous one. Types (functional, non-functional, plus goals and domain requirements) describe the kind of requirement. A requirement therefore has a level and a type, and each level contains both functional and non-functional requirements (01-Fundamentals p.25; 01 Lecture Exercises p.9)."},
   {"type": "open", "q": "A goal says the control system should be fast for operators. Write one verifiable non-functional requirement derived from it and name the measure used.", "model": "The system shall respond to 95 percent of operator commands within 2 seconds under normal load. The measure is user/event response time (the Speed property), and the numeric threshold makes it verifiable by test, unlike the goal (01-Fundamentals p.41)."}
 ]
 </script>
