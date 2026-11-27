@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 790" width="800" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<title>Feature model notation</title>
+<rect width="100%" height="100%" fill="#fff"/>
+<defs><marker id="vee" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M2,2 L13,7 L2,12" fill="none" stroke="#222" stroke-width="1.5" stroke-linejoin="round"/></marker></defs>
+<rect x="100" y="40" width="150" height="34" fill="#fff" stroke="#222" stroke-width="1.5"/><text x="175.0" y="62.0" font-size="14" text-anchor="middle" fill="#222">Feature</text>
+<text x="330" y="50" font-size="15" text-anchor="start" fill="#222" font-weight="bold">Feature (rectangle)</text>
+<text x="330" y="72" font-size="14" text-anchor="start" fill="#222">A named feature; the root is the product line itself</text>
+<text x="330" y="160" font-size="15" text-anchor="start" fill="#222" font-weight="bold">Mandatory child (filled circle)</text>
+<text x="330" y="182" font-size="14" text-anchor="start" fill="#222">Child is in every product that includes the parent</text>
+<rect x="80" y="130" width="60" height="30" fill="#fff" stroke="#222" stroke-width="1.5"/><text x="110.0" y="150.0" font-size="14" text-anchor="middle" fill="#222">P</text>
+<rect x="80" y="200" width="60" height="30" fill="#fff" stroke="#222" stroke-width="1.5"/><text x="110.0" y="220.0" font-size="14" text-anchor="middle" fill="#222">C</text>
+<line x1="110" y1="160" x2="110" y2="200" stroke="#222" stroke-width="1.5"/><circle cx="110" cy="200" r="5.5" fill="#222" stroke="#222" stroke-width="1.5"/>
+<text x="330" y="270" font-size="15" text-anchor="start" fill="#222" font-weight="bold">Optional child (hollow circle)</text>
+<text x="330" y="292" font-size="14" text-anchor="start" fill="#222">Child may be left out of a product</text>
+<rect x="80" y="240" width="60" height="30" fill="#fff" stroke="#222" stroke-width="1.5"/><text x="110.0" y="260.0" font-size="14" text-anchor="middle" fill="#222">P</text>
+<rect x="80" y="310" width="60" height="30" fill="#fff" stroke="#222" stroke-width="1.5"/><text x="110.0" y="330.0" font-size="14" text-anchor="middle" fill="#222">C</text>
+<line x1="110" y1="270" x2="110" y2="310" stroke="#222" stroke-width="1.5"/><circle cx="110" cy="310" r="5.5" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<text x="330" y="380" font-size="15" text-anchor="start" fill="#222" font-weight="bold">XOR / alternative group (hollow arc)</text>
+<text x="330" y="402" font-size="14" text-anchor="start" fill="#222">Exactly one child is chosen</text>
+<rect x="120" y="350" width="60" height="30" fill="#fff" stroke="#222" stroke-width="1.5"/><text x="150.0" y="370.0" font-size="14" text-anchor="middle" fill="#222">P</text>
+<rect x="60" y="420" width="60" height="30" fill="#fff" stroke="#222" stroke-width="1.5"/><text x="90.0" y="440.0" font-size="14" text-anchor="middle" fill="#222">C1</text>
+<rect x="180" y="420" width="60" height="30" fill="#fff" stroke="#222" stroke-width="1.5"/><text x="210.0" y="440.0" font-size="14" text-anchor="middle" fill="#222">C2</text>
+<line x1="150" y1="380" x2="90" y2="420" stroke="#222" stroke-width="1.5"/><line x1="150" y1="380" x2="210" y2="420" stroke="#222" stroke-width="1.5"/>
+<path d="M126,398 Q150,414 174,398" fill="none" stroke="#222" stroke-width="1.5"/>
+<text x="330" y="490" font-size="15" text-anchor="start" fill="#222" font-weight="bold">OR / inclusive-or group (filled arc)</text>
+<text x="330" y="512" font-size="14" text-anchor="start" fill="#222">One or more children are chosen</text>
+<rect x="120" y="460" width="60" height="30" fill="#fff" stroke="#222" stroke-width="1.5"/><text x="150.0" y="480.0" font-size="14" text-anchor="middle" fill="#222">P</text>
+<rect x="60" y="530" width="60" height="30" fill="#fff" stroke="#222" stroke-width="1.5"/><text x="90.0" y="550.0" font-size="14" text-anchor="middle" fill="#222">C1</text>
+<rect x="180" y="530" width="60" height="30" fill="#fff" stroke="#222" stroke-width="1.5"/><text x="210.0" y="550.0" font-size="14" text-anchor="middle" fill="#222">C2</text>
+<line x1="150" y1="490" x2="90" y2="530" stroke="#222" stroke-width="1.5"/><line x1="150" y1="490" x2="210" y2="530" stroke="#222" stroke-width="1.5"/>
+<path d="M126,508 Q150,524 174,508 L150,490 Z" fill="#222" stroke="#222" stroke-width="1.5"/>
+<text x="330" y="600" font-size="15" text-anchor="start" fill="#222" font-weight="bold">Cross-tree constraint: implies</text>
+<text x="330" y="622" font-size="14" text-anchor="start" fill="#222">Selecting A forces B (also written requires)</text>
+<rect x="40" y="580" width="70" height="30" fill="#fff" stroke="#222" stroke-width="1.5"/><text x="75.0" y="600.0" font-size="14" text-anchor="middle" fill="#222">A</text>
+<rect x="250" y="580" width="70" height="30" fill="#fff" stroke="#222" stroke-width="1.5"/><text x="285.0" y="600.0" font-size="14" text-anchor="middle" fill="#222">B</text>
+<line x1="110" y1="595" x2="250" y2="595" stroke="#222" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#vee)"/>
+<text x="180" y="636" font-size="14" text-anchor="middle" fill="#222">&#171;implies&#187;</text>
+<text x="330" y="710" font-size="15" text-anchor="start" fill="#222" font-weight="bold">Cross-tree constraint: excludes</text>
+<text x="330" y="732" font-size="14" text-anchor="start" fill="#222">A and B can never both be selected</text>
+<rect x="40" y="690" width="70" height="30" fill="#fff" stroke="#222" stroke-width="1.5"/><text x="75.0" y="710.0" font-size="14" text-anchor="middle" fill="#222">A</text>
+<rect x="250" y="690" width="70" height="30" fill="#fff" stroke="#222" stroke-width="1.5"/><text x="285.0" y="710.0" font-size="14" text-anchor="middle" fill="#222">B</text>
+<line x1="110" y1="705" x2="250" y2="705" stroke="#222" stroke-width="1.5" stroke-dasharray="6 4" marker-start="url(#vee)" marker-end="url(#vee)"/>
+<text x="180" y="746" font-size="14" text-anchor="middle" fill="#222">&#171;excludes&#187;</text>
+</svg>

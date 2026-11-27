@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" width="900" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<title>Order processing feature model</title>
+<rect width="100%" height="100%" fill="#fff"/>
+<defs><marker id="vee" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M2,2 L13,7 L2,12" fill="none" stroke="#222" stroke-width="1.5" stroke-linejoin="round"/></marker></defs>
+<line x1="450" y1="50" x2="380" y2="100" stroke="#222" stroke-width="1.5"/>
+<line x1="450" y1="50" x2="520" y2="100" stroke="#222" stroke-width="1.5"/>
+<line x1="450" y1="50" x2="610" y2="100" stroke="#222" stroke-width="1.5"/>
+<line x1="450" y1="50" x2="725" y2="100" stroke="#222" stroke-width="1.5"/>
+<line x1="380" y1="130" x2="226" y2="190" stroke="#222" stroke-width="1.5"/>
+<line x1="380" y1="130" x2="300" y2="190" stroke="#222" stroke-width="1.5"/>
+<line x1="380" y1="130" x2="390" y2="190" stroke="#222" stroke-width="1.5"/>
+<line x1="380" y1="130" x2="530" y2="190" stroke="#222" stroke-width="1.5"/>
+<line x1="226" y1="220" x2="52" y2="420" stroke="#222" stroke-width="1.5"/>
+<line x1="226" y1="220" x2="161" y2="420" stroke="#222" stroke-width="1.5"/>
+<line x1="226" y1="220" x2="273" y2="420" stroke="#222" stroke-width="1.5"/>
+<line x1="226" y1="220" x2="385" y2="420" stroke="#222" stroke-width="1.5"/>
+<line x1="530" y1="220" x2="491" y2="330" stroke="#222" stroke-width="1.5"/>
+<line x1="530" y1="220" x2="566" y2="330" stroke="#222" stroke-width="1.5"/>
+<line x1="725" y1="130" x2="660" y2="190" stroke="#222" stroke-width="1.5"/>
+<line x1="725" y1="130" x2="790" y2="190" stroke="#222" stroke-width="1.5"/>
+<line x1="660" y1="220" x2="606" y2="420" stroke="#222" stroke-width="1.5"/>
+<line x1="660" y1="220" x2="733" y2="420" stroke="#222" stroke-width="1.5"/>
+<path d="M182.5,270 Q226,286 265.8,270 L226,220 Z" fill="#222" stroke="#222" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M515.8,260 Q530,276 543.1,260" fill="none" stroke="#222" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M692.5,160 Q725,176 757.5,160" fill="none" stroke="#222" stroke-width="1.5" stroke-linejoin="round"/>
+<rect x="384.0" y="20" width="132" height="30" fill="#fff" stroke="#222" stroke-width="1.5"/><text x="450" y="40" font-size="14" text-anchor="middle" fill="#222">OrderProcessing</text>
+<rect x="329.0" y="100" width="102" height="30" fill="#fff" stroke="#222" stroke-width="1.5"/><text x="380" y="120" font-size="14" text-anchor="middle" fill="#222">Transaction</text>
+<rect x="480.5" y="100" width="79" height="30" fill="#fff" stroke="#222" stroke-width="1.5"/><text x="520" y="120" font-size="14" text-anchor="middle" fill="#222">Approval</text>
+<rect x="578.0" y="100" width="64" height="30" fill="#fff" stroke="#222" stroke-width="1.5"/><text x="610" y="120" font-size="14" text-anchor="middle" fill="#222">Basket</text>
+<rect x="674.0" y="100" width="102" height="30" fill="#fff" stroke="#222" stroke-width="1.5"/><text x="725" y="120" font-size="14" text-anchor="middle" fill="#222">Fulfillment</text>
+<rect x="190.5" y="190" width="71" height="30" fill="#fff" stroke="#222" stroke-width="1.5"/><text x="226" y="210" font-size="14" text-anchor="middle" fill="#222">Payment</text>
+<rect x="279.5" y="190" width="41" height="30" fill="#fff" stroke="#222" stroke-width="1.5"/><text x="300" y="210" font-size="14" text-anchor="middle" fill="#222">Tax</text>
+<rect x="335.5" y="190" width="109" height="30" fill="#fff" stroke="#222" stroke-width="1.5"/><text x="390" y="210" font-size="14" text-anchor="middle" fill="#222">ShipmentCost</text>
+<rect x="494.5" y="190" width="71" height="30" fill="#fff" stroke="#222" stroke-width="1.5"/><text x="530" y="210" font-size="14" text-anchor="middle" fill="#222">Invoice</text>
+<rect x="620.5" y="190" width="79" height="30" fill="#fff" stroke="#222" stroke-width="1.5"/><text x="660" y="210" font-size="14" text-anchor="middle" fill="#222">Shipping</text>
+<rect x="712.5" y="190" width="155" height="30" fill="#fff" stroke="#222" stroke-width="1.5"/><text x="790" y="210" font-size="14" text-anchor="middle" fill="#222">ElectronicDelivery</text>
+<rect x="9.0" y="420" width="86" height="30" fill="#fff" stroke="#222" stroke-width="1.5"/><text x="52" y="440" font-size="14" text-anchor="middle" fill="#222">PayByBill</text>
+<rect x="102.5" y="420" width="117" height="30" fill="#fff" stroke="#222" stroke-width="1.5"/><text x="161" y="440" font-size="14" text-anchor="middle" fill="#222">PayOnDelivery</text>
+<rect x="226.0" y="420" width="94" height="30" fill="#fff" stroke="#222" stroke-width="1.5"/><text x="273" y="440" font-size="14" text-anchor="middle" fill="#222">CreditCard</text>
+<rect x="326.5" y="420" width="117" height="30" fill="#fff" stroke="#222" stroke-width="1.5"/><text x="385" y="440" font-size="14" text-anchor="middle" fill="#222">FrequentFlyer</text>
+<rect x="532.5" y="420" width="147" height="30" fill="#fff" stroke="#222" stroke-width="1.5"/><text x="606" y="440" font-size="14" text-anchor="middle" fill="#222">PackageTrackingNo</text>
+<rect x="682.0" y="420" width="102" height="30" fill="#fff" stroke="#222" stroke-width="1.5"/><text x="733" y="440" font-size="14" text-anchor="middle" fill="#222">PackageSlip</text>
+<rect x="459.0" y="330" width="64" height="30" fill="#fff" stroke="#222" stroke-width="1.5"/><text x="491" y="350" font-size="14" text-anchor="middle" fill="#222">Online</text>
+<rect x="530.5" y="330" width="71" height="30" fill="#fff" stroke="#222" stroke-width="1.5"/><text x="566" y="350" font-size="14" text-anchor="middle" fill="#222">Printed</text>
+<circle cx="380" cy="100" r="5.5" fill="#222" stroke="#222" stroke-width="1.5"/>
+<circle cx="520" cy="100" r="5.5" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<circle cx="610" cy="100" r="5.5" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<circle cx="725" cy="100" r="5.5" fill="#222" stroke="#222" stroke-width="1.5"/>
+<circle cx="226" cy="190" r="5.5" fill="#222" stroke="#222" stroke-width="1.5"/>
+<circle cx="300" cy="190" r="5.5" fill="#222" stroke="#222" stroke-width="1.5"/>
+<circle cx="390" cy="190" r="5.5" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<circle cx="530" cy="190" r="5.5" fill="#222" stroke="#222" stroke-width="1.5"/>
+<circle cx="606" cy="420" r="5.5" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<circle cx="733" cy="420" r="5.5" fill="#222" stroke="#222" stroke-width="1.5"/>
+<path d="M867.5,205 L885,205 L885,375 L390,375 L390,221" stroke="#222" stroke-width="1.5" stroke-dasharray="6 4" fill="none" marker-start="url(#vee)" marker-end="url(#vee)"/><path d="M867.5,205 L873.5,205" stroke="none"/>
+<path d="M815,221 L815,480 L491,480 L491,361" stroke="#222" stroke-width="1.5" stroke-dasharray="6 4" fill="none" marker-end="url(#vee)"/>
+<text x="830" y="396" font-size="14" text-anchor="middle" fill="#222">&#171;excludes&#187;</text>
+<text x="650" y="502" font-size="14" text-anchor="middle" fill="#222">&#171;implies&#187;</text>
+</svg>
