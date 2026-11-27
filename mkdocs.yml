@@ -27,6 +27,8 @@ nav:
     - 4. Elicitation techniques: s04-elicitation-techniques.md
     - 5. Use cases, user stories, misuse cases: s05-use-cases.md
     - 6. Existing systems, prototyping, usage data: s06-existing-systems-prototyping.md
+    - 7. Specification: s07-specification.md
+    - 8. URN overview and feature models: s08-urn-feature-models.md
 
 extra_css: [css/quiz.css]
 extra_javascript: [js/quiz.js]

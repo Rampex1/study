@@ -12,8 +12,8 @@ This guide covers ECSE 326 Software Requirements Engineering for someone who mis
 4. [Elicitation techniques: brainstorming, interviews, questionnaires](s04-elicitation-techniques.md)
 5. [Use cases, user stories and misuse cases](s05-use-cases.md)
 6. [Existing systems, prototyping and usage data](s06-existing-systems-prototyping.md)
-7. Specification
-8. URN overview and feature models
+7. [Specification](s07-specification.md)
+8. [URN overview and feature models](s08-urn-feature-models.md)
 9. GRL and UCM
 10. UML for requirements
 11. Non-functional requirements and quality measures
