@@ -1,0 +1,126 @@
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[1]
+SCRIPT = REPO / "scripts" / "check_quizzes.py"
+
+MCQ = {"q": "Pick", "type": "mcq", "options": ["a", "b"], "answer": 1, "why": "because"}
+TF = {"q": "True?", "type": "tf", "answer": True, "why": "because"}
+OPEN = {"q": "Explain", "type": "open", "model": "an answer", "marks": 2}
+
+
+def block(data):
+    raw = data if isinstance(data, str) else json.dumps(data)
+    return '<script type="application/json" class="quiz">' + raw + "</script>\n"
+
+
+def run(files, name="a.md"):
+    """files: {relative name: content}; returns (code, stdout+stderr)."""
+    with tempfile.TemporaryDirectory() as d:
+        for n, c in files.items():
+            p = Path(d) / n
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text(c)
+        r = subprocess.run([sys.executable, str(SCRIPT), d], capture_output=True, text=True)
+        return r.returncode, r.stdout + r.stderr
+
+
+def run_one(content, name="a.md"):
+    return run({name: content})
+
+
+def q(**over):
+    d = dict(MCQ)
+    d.update(over)
+    return d
+
+
+class CheckQuizzesTest(unittest.TestCase):
+    def ok(self, content, name="a.md"):
+        code, out = run_one(content, name)
+        self.assertEqual(code, 0, out)
+        return out
+
+    def bad(self, content, name="a.md"):
+        code, out = run_one(content, name)
+        self.assertEqual(code, 1, out)
+        return out
+
+    def test_valid_md_all_types(self):
+        out = self.ok(block([MCQ, TF, OPEN]))
+        self.assertIn("1 quizzes, 3 questions OK", out)
+
+    def test_md_without_quiz(self):
+        self.ok("# Just notes\n\nNo quiz here.\n")
+
+    def test_invalid_json_reports_file_and_line(self):
+        out = self.bad("# t\n\ntext\n" + block("{not json"))
+        self.assertIn("a.md:4:", out)
+
+    def test_unknown_type(self):
+        self.bad(block([q(type="essay")]))
+
+    def test_mcq_answer_out_of_range(self):
+        self.bad(block([q(answer=2)]))
+
+    def test_mcq_answer_string(self):
+        self.bad(block([q(answer="1")]))
+
+    def test_tf_answer_string(self):
+        self.bad(block([dict(TF, answer="true")]))
+
+    def test_mcq_missing_why(self):
+        m = dict(MCQ)
+        del m["why"]
+        self.bad(block([m]))
+
+    def test_tf_missing_why(self):
+        t = dict(TF)
+        del t["why"]
+        self.bad(block([t]))
+
+    def test_open_missing_model(self):
+        self.bad(block([{"q": "Explain", "type": "open"}]))
+
+    def test_md_blank_line_inside_block(self):
+        self.bad('<script type="application/json" class="quiz">[\n\n'
+                 + json.dumps(MCQ) + "]</script>\n")
+
+    def test_md_raw_lt_inside_block(self):
+        self.bad(block([q(q="a < b")]))
+
+    def test_md_escaped_lt_ok(self):
+        # JSON escape < is fine
+        self.ok(block('[{"q": "a \\u003c b", "type": "tf", "answer": true, "why": "w"}]'))
+
+    def test_md_raw_ampersand_inside_block(self):
+        self.bad(block([q(q="a & b")]))
+
+    def test_marks_zero(self):
+        self.bad(block([q(marks=0)]))
+
+    def test_marks_negative(self):
+        self.bad(block([q(marks=-2)]))
+
+    def test_empty_list(self):
+        self.bad(block([]))
+
+    def test_valid_html(self):
+        self.ok("<html><body>\n" + block([MCQ]) + "</body></html>\n", "a.html")
+
+    def test_html_escaped_json_rejected(self):
+        self.bad(block('[{&quot;type&quot;:&quot;tf&quot;}]'), "a.html")
+
+    def test_dir_reports_only_bad_file(self):
+        code, out = run({"good.md": block([MCQ]), "sub/bad.md": block([])})
+        self.assertEqual(code, 1, out)
+        self.assertIn("bad.md", out)
+        self.assertNotIn("good.md", out)
+
+
+if __name__ == "__main__":
+    unittest.main()
