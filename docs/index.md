@@ -10,7 +10,7 @@ This guide covers ECSE 326 Software Requirements Engineering for someone who mis
 2. [Inception](s02-inception.md)
 3. [Elicitation basics](s03-elicitation.md)
 4. [Elicitation techniques: brainstorming, interviews, questionnaires](s04-elicitation-techniques.md)
-5. Use cases, user stories and misuse cases
+5. [Use cases, user stories and misuse cases](s05-use-cases.md)
 6. [Existing systems, prototyping and usage data](s06-existing-systems-prototyping.md)
 7. Specification
 8. URN overview and feature models
