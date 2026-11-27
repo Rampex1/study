@@ -8,34 +8,34 @@ The User Requirements Notation (URN) is a graphical, semi-formal and lightweight
 
 URN has two sub-languages. The Goal-oriented Requirement Language (GRL) covers goals, stakeholders and alternatives. Use Case Maps (UCM) cover scenarios and causal workflows. Section 9 covers GRL and UCM in detail. Feature models are the third kind of URN model and the subject of the second half of this page.
 
-## The four model types and how they relate
+## Model types and how they relate
 
-The overview lecture walks one commuting example through four kinds of model (06 pp.10-14):
+The overview deck groups URN models into three kinds on its "Types of Models in URN" slide: structural and behavioral models (illustrated with a Use Case Map), intentional models (a goal model) and configuration models (a feature model) (06 URN Overview p.6). The commuting example then walks through goal models (stakeholder dependencies on p.10, impacts and indicators on p.11), a feature model (p.12), a workflow model (p.13) and an overview of how they link (p.14).
 
 | Model | Main question | What it shows | Where it comes from |
 |---|---|---|---|
-| Context diagram | Who and what is outside, and what flows across the boundary? | The work, its external entities and information flows | Inception ([Section 2](s02-inception.md)) |
+| Context diagram | Who and what is outside, and what flows across the boundary? | The work, its external entities and information flows | Inception ([Section 2](s02-inception.md)); listed in Review p.18 |
 | Feature model | Which variants can the product line offer? | Commonalities, variabilities and constraints among features | Feature modeling (this section) |
 | Goal model | Why do stakeholders want it, and which alternative is best? | Stakeholders, goals, solutions, impacts, indicators | GRL |
 | Workflow / scenario model | When and in what order does it happen? | Causal paths, responsibilities, components | UCM |
 
-The slides frame the four models with the "W5H" questions: where, what, who, when, why and how much. GRL answers why (goals), what (tasks), who (stakeholders) and how much (indicators). UCM answers what (responsibilities), who and where (components) and when (causal scenarios). The feature model answers what configuration (p.23).
+The slides frame the models with the "W5H" questions: where, what, who, when, why and how much. GRL answers why (goals), what (tasks), who (stakeholders) and how much (indicators). UCM answers what (responsibilities), who and where (components) and when (causal scenarios). The feature model answers what configuration (p.23).
 
-The models also feed each other. A feature model is described as a special case of a goal model, and a goal model can evaluate features against stakeholder goals (pp.5, 12). In the integrated view, the leaf features of the commuting feature model are linked both to GRL elements and to the UCM scenarios that realize them: each commuting option such as Regular Bus or Hitch a Ride is a feature in the feature model and a path in the workflow model, while the root goal links to the whole workflow (p.20). Analysis flows back the other way. Selecting features in a configuration sets values in the goal model, and a scenario definition drives a UCM traversal (pp.16-18, 22).
+!!! exam "On the exam"
+    The deck's typology (p.6): structural and behavioral models (UCM), intentional models (goal models) and configuration models (feature models).
+
+The deck states these relationships. A feature model is described as a special case of a goal model (p.12). Feature model analysis selects a configuration such as "Regular Bus" and an evaluation mechanism propagates it up the feature tree (p.16). The integrated view links the feature model, the goal model and the workflow model of the commuting example through URN links, with GRL variables connecting to the workflow (pp.14, 20).
 
 ```mermaid
 flowchart TD
-    CD["Context diagram<br/>(work boundary and external entities)"] -->|"scopes"| GM["Goal model (GRL)<br/>why: goals, stakeholders, indicators"]
-    GM -->|"alternatives become"| FM["Feature model<br/>what: variants and constraints"]
-    FM -->|"each feature realized by"| WM["Workflow model (UCM)<br/>when: causal scenarios"]
-    WM -->|"scenario results feed"| GM
-    FM -->|"configuration evaluated in"| GM
+    FM["Feature model<br/>(configuration)"] -->|"special case of"| GM["Goal model (GRL)"]
+    FM -->|"URN links (integrated view)"| WM["Workflow model (UCM)"]
+    GM -->|"URN links (integrated view)"| WM
+    FM -->|"configuration evaluated by"| EV["Feature model analysis"]
 ```
 
-The context diagram (from [Section 2](s02-inception.md)) sets the boundary and the external entities that the other models then work within. The deck itself states the other relationships: the feature model is a special case of the goal model (p.12) and features are tied to scenarios in the integrated view (p.20). Both the goal model and the workflow model are analyzed by evaluation or traversal (pp.5, 16-18).
-
 !!! exam "On the exam"
-    "How do context diagrams, feature models, goal models, and workflow/scenario models relate to each other?" is a Review study question (Review p.18). Say that the context diagram shows the boundary and external entities. The goal model explains why stakeholders want things and compares alternatives. The feature model captures the variability in what is offered, as a special case of a goal model. The workflow/scenario model gives the causal behaviour that realizes each feature. They are linked: features map to goal-model elements and to UCM scenarios, and a strategy or scenario definition evaluates them (06 URN Overview pp.5, 12, 20). The Review also lists "differences between these models" and "their relationships" as key topics (Review p.4); the table above is the difference, the diagram the relationship.
+    "How do context diagrams, feature models, goal models, and workflow/scenario models relate to each other?" is a Review study question (Review p.18). The context diagram sets the system boundary ([Section 2](s02-inception.md)). A feature model is a special case of a goal model (06 URN Overview p.12), and the integrated view links feature, goal and workflow models (pp.14, 20). The Review also lists "differences between these models" and "their relationships" as key topics (Review p.4); the table above is the difference, the diagram the relationship.
 
 ## Software product lines
 
@@ -80,7 +80,7 @@ The lecture's running example is an order processing product line (p.20).
 
 OrderProcessing has two mandatory children, Transaction and Fulfillment, and two optional ones, Approval and Basket. Transaction has mandatory Payment, Tax and Invoice, and optional ShipmentCost. Payment is an OR group of PayByBill, PayOnDelivery, CreditCard and FrequentFlyer. Invoice is an XOR group of Online and Printed. Fulfillment is an XOR group of Shipping and ElectronicDelivery. Shipping has optional PackageTrackingNo and mandatory PackageSlip. Two constraints apply: ElectronicDelivery excludes ShipmentCost, and ElectronicDelivery implies Online.
 
-A second example, from Exercise 07, is a personal flotation device. A device has mandatory Buoyancy Device and Instructions and optional Foldable, Strap, Inflation System and Alert Mechanism. Material (Air Filled or Foam) and Capacity (Adult or Child) are XOR groups. Inflation System (Inflator Tube, Inflator Cord) and Alert Mechanism (Light, Whistle) are OR groups. The constraints are: Air Filled requires Inflation System, Foam excludes Inflation System, and Wearable requires Strap (07 Lecture Exercises results p.3). A second version of the model describes functionality (Float, Tighten Strap, Deflate, Inflate) instead of hardware, and a combined version adds grouping features (Emergency, Rescue, Setup and Demonstration) (pp.4-5).
+A second example, from Exercise 07, is a personal flotation device (PFD). The PFD root has Foldable, Buoyancy Device, Strap, Inflation System, Alert Mechanism and Instructions. Buoyancy Device has Material (Air Filled or Foam, XOR), Wearable and Capacity (Adult or Child, XOR). Inflation System (Inflator Tube, Inflator Cord) and Alert Mechanism (Light, Whistle) are OR groups. The constraints are: Air Filled requires Inflation System, Foam excludes Inflation System, and Wearable requires Strap (07 Lecture Exercises results p.3). A second version describes functionality instead of hardware: Demo PFD, Float with PFD, Deflate PFD, Tighten Strap, Inflation System (Inflate with Tube, Pull Inflator Cord), Alert Mechanism (Flash Light, Blow Whistle) and Lift with PFD, with the added constraint that Deflate PFD requires Inflation System (p.4). A combined version groups features under Setup & Demonstration, Emergency and Rescue, and keeps all four constraints (p.5).
 
 ## Configurations
 
@@ -115,7 +115,7 @@ A quick method for any exam question: list each mandatory child, then each group
   {"type": "tf", "q": "A configuration that selects both Online and Printed in the Invoice XOR group can still be complete.", "answer": true, "why": "It is invalid because the XOR is broken, but complete because every feature has been decided (07 Feature Modeling p.24)."},
   {"type": "tf", "q": "In the order processing model, selecting ElectronicDelivery together with ShipmentCost gives a valid configuration.", "answer": false, "why": "ElectronicDelivery excludes ShipmentCost (07 Feature Modeling pp.20, 23)."},
   {"type": "mcq", "q": "Which question does a UCM workflow model mainly answer, as opposed to a goal model?", "options": ["Why stakeholders want the system", "When things happen in causal sequence", "Which features exist", "Who the external entities are"], "answer": 1, "why": "UCM covers responsibilities, components and causal scenarios (when), while GRL answers why (06 URN Overview p.23)."},
-  {"type": "tf", "q": "The overview lecture describes a feature model as a special case of a goal model.", "answer": true, "why": "The Feature Model slide notes it as a special case of a goal model (06 URN Overview p.12)."},
-  {"type": "open", "q": "A small product line for a coffee machine has a mandatory Brew function, a mandatory Size choice (Small or Large, only one), optional Milk, and a Drink group where Espresso, Americano and Latte may be combined. Latte requires Milk. Sketch the feature model, then say whether the selection Brew, Large, Espresso, Latte is valid and complete.", "model": "Root CoffeeMachine with mandatory Brew and mandatory Size (XOR: Small, Large), optional Milk, and mandatory Drink (OR: Espresso, Americano, Latte); cross-tree constraint Latte requires Milk. The selection is complete if every other feature is decided as absent, but it is invalid: Latte is chosen without Milk, which breaks the requires constraint (07 Feature Modeling pp.19-24)."}
+  {"type": "mcq", "q": "In the PFD functionality model, which constraint is added to the three hardware-model constraints?", "options": ["Deflate PFD requires Inflation System", "Lift with PFD excludes Inflation System", "Tighten Strap requires Wearable", "Float with PFD excludes Deflate PFD"], "answer": 0, "why": "The functionality model adds that Deflate PFD requires Inflation System (07 Lecture Exercises results pp.4-5)."},
+  {"type": "open", "q": "A small product line for a coffee machine has a mandatory Brew function, a mandatory Size choice (Small or Large, only one), optional Milk, and a mandatory Drink group where Espresso, Americano and Latte may be combined. Latte requires Milk. Sketch the feature model, then say whether the selection CoffeeMachine, Brew, Size, Large, Drink, Espresso, Latte is valid and complete, assuming every feature not listed is decided as absent.", "model": "Root CoffeeMachine with mandatory Brew and mandatory Size (XOR: Small, Large), optional Milk, and mandatory Drink (OR: Espresso, Americano, Latte); cross-tree constraint Latte requires Milk. The selection is complete, since every unlisted feature is decided as absent, but it is invalid: Latte is chosen without Milk, which breaks the requires constraint (07 Feature Modeling pp.19-24)."}
 ]
 </script>

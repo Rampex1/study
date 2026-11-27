@@ -48,7 +48,7 @@ At a high level an SRS has an introduction, a general description of the product
 
 ## IEEE 830 and ISO/IEC 12207
 
-ISO/IEC 12207 (the same as IEEE/EIA 12207) is a common framework for software life cycle processes. IEEE 830 and IEEE/EIA 12207.1 both impose requirements on documents that describe software requirements. An annex of 830 maps one onto the other, for organizations that must comply with both, which a customer may demand in a call for tenders (p.15). The mapping shows, clause by clause, where an 830-compliant SRS already satisfies 12207 content and what must be added, such as the issue date, the issuing organization and a change history (p.16).
+ISO/IEC 12207 (the same as IEEE/EIA 12207) is a common framework for software life cycle processes. IEEE 830 and IEEE/EIA 12207.1 both impose requirements on documents that describe software requirements. An annex of 830 maps one onto the other, for organizations that must comply with both, which a customer may demand in a call for tenders (p.15). The mapping shows, clause by clause, where an 830-compliant SRS already satisfies 12207 content and what must be added, such as the date of issue and status, the issuing organization and a change history (p.16).
 
 ```mermaid
 flowchart LR
@@ -71,15 +71,15 @@ Those items are four specifications, each with an example outline in the lecture
 | BRS (business) | The organization and its needs | Business purpose, scope, management and operational requirements, preliminary operational concept, project constraints (p.18) |
 | StRS (stakeholder) | What stakeholders need from the system | Stakeholders, business management and system operational requirements, user requirements, detailed life-cycle concepts, project constraints (p.19) |
 | SyRS (system) | The whole system | System requirements split into functional, usability, performance, interface, security, environmental and other types, plus a verification section parallel to them (p.20) |
-| SRS (software) | The software element | A similar layout with its own verification section (p.21) |
-
-They nest from broad to narrow, which echoes the levels of requirements in [Section 1](s01-fundamentals.md): business needs lead to stakeholder needs, then to system requirements, then to software requirements.
+| SRS (software) | The software element | Introduction, references, requirements (functions, performance, usability, interface, logical database, design constraints), plus a verification section parallel to the requirements (p.21) |
 
 ```mermaid
 flowchart TD
-    BRS["BRS<br/>(business requirements)"] --> StRS["StRS<br/>(stakeholder requirements)"]
-    StRS --> SyRS["SyRS<br/>(system requirements)"]
-    SyRS --> SRS["SRS<br/>(software requirements)"]
+    S830["IEEE 830-1998"] -->|"harmonized into"| S29148["ISO/IEC/IEEE 29148:2018"]
+    S29148 --> BRS["BRS outline (p.18)"]
+    S29148 --> StRS["StRS outline (p.19)"]
+    S29148 --> SyRS["SyRS outline (p.20)"]
+    S29148 --> SRS["SRS outline (p.21)"]
 ```
 
 !!! exam "On the exam"
@@ -89,13 +89,13 @@ flowchart TD
 
 <script type="application/json" class="quiz">
 [
-  {"type": "mcq", "q": "Which standard provides templates for business, stakeholder, system and software requirements specifications?", "options": ["IEEE 830-1998", "ISO/IEC/IEEE 29148:2018", "IEEE/EIA 12207.1", "SWEBOK"], "answer": 1, "why": "29148 gives outlines for BRS, StRS, SyRS and SRS, whereas 830 covers only the software SRS (05 Specification pp.17, 22)."},
-  {"type": "mcq", "q": "What is ISO/IEC 12207 mainly a framework for?", "options": ["Software life cycle processes", "Requirements elicitation interviews", "User interface evaluation", "Project cost estimation"], "answer": 0, "why": "It is a common framework for software life cycle processes and is the same as IEEE/EIA 12207 (05 Specification p.15)."},
+  {"type": "mcq", "q": "Which standard gives example outlines for business, stakeholder, system and software requirements specifications?", "options": ["IEEE 830-1998", "ISO/IEC/IEEE 29148:2018", "IEEE/EIA 12207.1", "SWEBOK"], "answer": 1, "why": "29148 gives outlines for BRS, StRS, SyRS and SRS, whereas 830 covers only the software SRS (05 Specification pp.17, 22)."},
+  {"type": "mcq", "q": "ISO/IEC 12207 is best described as a common framework for which of these?", "options": ["Software life cycle processes", "Requirements elicitation interviews", "User interface evaluation", "Project cost estimation"], "answer": 0, "why": "It is a common framework for software life cycle processes and is the same as IEEE/EIA 12207 (05 Specification p.15)."},
   {"type": "tf", "q": "IEEE 830 recommends that the SRS also contain the design and the production process of the product.", "answer": false, "why": "The SRS should focus on external behaviour; design and production process belong in separate documents (05 Specification p.8)."},
-  {"type": "mcq", "q": "Which group is NOT listed as an audience of requirements specifications?", "options": ["Quality assurance personnel", "Project managers", "Marketing competitors", "Systems analysts"], "answer": 2, "why": "Audiences are customers and users, analysts, developers, QA personnel and project managers (05 Specification p.4)."},
+  {"type": "mcq", "q": "Which group is NOT listed as an audience of requirements specifications?", "options": ["Quality assurance personnel", "Project managers", "Regulatory auditors", "Systems analysts"], "answer": 2, "why": "Audiences are customers and users, analysts, developers, QA personnel and project managers (05 Specification p.4)."},
   {"type": "tf", "q": "An annex of IEEE 830 explains how to comply with both 830 and 12207.1 at once.", "answer": true, "why": "It maps the two sets of document requirements, useful when customers demand both (05 Specification p.15)."},
-  {"type": "mcq", "q": "Which is a stated benefit of using an SRS standard?", "options": ["It removes the need for elicitation", "It guarantees an unchanging product", "It supports realistic cost and schedule estimates", "It replaces validation and verification"], "answer": 2, "why": "Estimates, a basis for agreement, less rework and a basis for validation are listed benefits (05 Specification p.7)."},
-  {"type": "tf", "q": "The second edition of 29148 appeared in 2018, following a first edition in 2011.", "answer": true, "why": "The slide states the first edition was 2011 and the second 2018 (05 Specification p.17)."},
+  {"type": "mcq", "q": "Which is a stated benefit of using an SRS standard?", "options": ["It guarantees fewer requirements", "It removes the need for customer review", "It supports realistic cost and schedule estimates", "It makes the product cheaper to run"], "answer": 2, "why": "Estimates, a basis for agreement, less rework and a basis for validation are listed benefits (05 Specification p.7)."},
+  {"type": "mcq", "q": "Which change must be added to an 830-compliant SRS to satisfy the 12207.1 generic content, according to the mapping table?", "options": ["Change history", "Glossary", "References", "Summary"], "answer": 0, "why": "The table lists date of issue and status, issuing organization and change history as additions to 830 (05 Specification p.16)."},
   {"type": "open", "q": "What is the main difference between IEEE 830-1998 and ISO/IEC/IEEE 29148:2018?", "model": "830 is a recommended practice for a single document, the software requirements specification. 29148 harmonizes 830 and other standards, covers requirements engineering processes and good-requirement characteristics, and provides outlines for business, stakeholder, system and software specifications (05 Specification pp.5, 17, 22)."},
   {"type": "open", "q": "Name three benefits of using a requirements specification standard.", "model": "Any three of: a basis for agreement between customer and supplier; less redesign, recoding and retesting; realistic cost and schedule estimates; a basis for validation and verification; easier transfer to new users or machines; a basis for enhancement requests (05 Specification pp.7, 22)."}
 ]
