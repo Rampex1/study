@@ -9,7 +9,7 @@ sys.path.insert(0, str(REPO / "scripts"))
 from check_quizzes import BLOCK  # noqa: E402
 
 DOCS = REPO / "docs"
-PAGES = ["s01-fundamentals.md", "s02-inception.md", "s03-elicitation.md"]
+PAGES = ["s01-fundamentals.md", "s02-inception.md", "s03-elicitation.md", "s04-elicitation-techniques.md", "s06-existing-systems-prototyping.md"]
 CITE = re.compile(r"p\.\s?\d+")
 
 
