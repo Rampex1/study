@@ -4,14 +4,14 @@
 
 ## Why management is hard and change is inevitable
 
-Requirements management is a systematic approach to eliciting, organizing and documenting requirements, plus a process that keeps the customer and the project team in agreement as the requirements change (11 Management and Traceability p.7). It builds on the requirements documents from [Section 1](s01-fundamentals.md) and the quality measures in [Section 11](s11-nfr-measures.md).
+Requirements management covers a systematic way to elicit, organize and document requirements, together with a process for keeping the customer and the project team in agreement while the requirements evolve (11 Management and Traceability p.7). It builds on the requirements documents from [Section 1](s01-fundamentals.md) and the quality measures in [Section 11](s11-nfr-measures.md).
 
 Four things make it challenging (p.4):
 
-- **Scalability.** Large systems have hundreds or thousands of requirements, and managing their links, statuses and versions by hand overwhelms a team.
-- **Volatility.** Requirements change throughout the project, and one change can silently invalidate many others (a ripple effect).
-- **Traceability.** Links between requirements and other artifacts are often implicit, and they break silently when artifacts change.
-- **Tools.** No single tool suits every context.
+- **Scalability.** With hundreds or thousands of requirements, handling links, statuses and versions manually quickly becomes too much.
+- **Volatility.** Requirements keep changing during the project, and updating one can silently invalidate many others (ripple effects).
+- **Traceability.** Links between requirements and other artifacts are implicit, take time to keep accurate, and break silently when artifacts change.
+- **Tool.** No single tool fits every context.
 
 Change is inevitable because of six pressures (p.5): technical (new technologies, platform shifts), business (evolving priorities and market conditions), regulatory (new laws, standards, compliance mandates), stakeholder (changing needs, new users), dependencies (collaborating systems and APIs evolve) and errors (conflicts, inconsistencies, misunderstood requirements).
 
@@ -91,7 +91,7 @@ The cost is scale. Requirements and trace counts grow quickly as a project progr
 
 ## Traceability matrix and list
 
-A traceability matrix visualizes the links between pairs of elements, such as requirement to requirement, use case to requirement or requirement to test case. There is one matrix per relationship, such as depends on, refines, prevents, implements or tests (p.24). The lecture's small example is a requirement-by-requirement "depends on" grid of R1 to R6 with a mark in each linked cell, and its larger sample (p.25) is a very big grid of services with a mark at each link, mostly empty. The matrix below applies the same idea to requirements against design, code and tests (× means linked, × means no link).
+A traceability matrix visualizes the links between pairs of elements, such as requirement to requirement, use case to requirement or requirement to test case. There is one matrix per relationship, such as depends on, refines, prevents, implements or tests (p.24). The lecture's small example is a requirement-by-requirement "depends on" grid of R1 to R6 with a mark in each linked cell, and its larger sample (p.25) is a very big grid of services with a mark at each link, mostly empty. The matrix below applies the same idea to requirements against design, code and tests.
 
 In the example below, an × marks a link, as on the slides (p.24); a blank cell means no link.
 
@@ -138,9 +138,9 @@ Link maintenance is hard: traceability is enforced to support change, yet mainta
 
 ## Baselines
 
-A **baseline** is a read-only snapshot of a document at a moment in time, a save point (p.35). It can span several documents and supports comparison. It comes with a change history (objects, attributes and links created, deleted or edited since the baseline, and often user sessions) and needs access control. A newly imported document should get a baseline so that no change is lost.
+A **baseline** is a non-modifiable version of a document that captures one moment, like a save point (p.35). It may cover several documents at once and makes comparison and management possible. Its change history records which objects, attributes and links were created, deleted or edited since the baseline, often with user sessions, and access to it must be controlled. Setting a baseline for a newly imported document avoids losing any change.
 
-A **requirements baseline** is the set of functional and non-functional requirements the team has committed to implement in a given release (p.36). Requirements are reviewed and approved by stakeholders before entering it, and once inside, every change follows the defined change control process. Baselines can be created, deleted, compared (to see changes since a given time), copied and signed for authorization or contract purposes (p.37).
+A **requirements baseline** holds the functional and non-functional requirements the development team has committed to implement in a specific release (p.36). Stakeholders review and approve requirements before they go in, and afterwards all changes should go through the defined change control process. Baselines can be created, deleted, compared (to see changes since a given time), copied and signed for authorization or contract purposes (p.37).
 
 !!! exam "On the exam"
     "What is a baseline?" (Review p.21; key topic Review p.7). A non-modifiable snapshot of requirements at a point in time, committed for a release, changed only through change control (11 Management and Traceability pp.35-37).
@@ -173,7 +173,7 @@ flowchart TD
 <script type="application/json" class="quiz">
 [
   {"type": "mcq", "q": "Which is one of the challenges of requirements management named in the lecture?", "options": ["Too few stakeholders to interview", "Scalability to thousands of requirements and links", "Requirements that never change", "Standards that forbid tracing"], "answer": 1, "why": "Scalability, volatility, traceability and tooling are the four challenges; large systems overwhelm manual handling of links, statuses and versions (11 Management and Traceability p.4)."},
-  {"type": "mcq", "q": "How does the lecture define requirements volatility?", "options": ["The number of requirement changes in a given time interval", "The share of requirements with low confidence", "The number of stakeholders who disagree", "The count of requirements in a baseline"], "answer": 0, "why": "Volatility counts additions, deletions and modifications in a specified interval (11 Management and Traceability p.6)."},
+  {"type": "mcq", "q": "Which statement matches the lecture's definition of requirements volatility?", "options": ["The number of requirement changes in a given time interval", "The share of requirements with low confidence", "The number of stakeholders who disagree", "The count of requirements in a baseline"], "answer": 0, "why": "Volatility counts additions, deletions and modifications in a specified interval (11 Management and Traceability p.6)."},
   {"type": "tf", "q": "In a traceability matrix, an empty row for a requirement suggests it has no design, code or test linked to it.", "answer": true, "why": "A row with no marks means a requirement that is not traced forward, so it is unimplemented or unverified (11 Management and Traceability pp.24-25)."},
   {"type": "mcq", "q": "In the lecture's TIM example, which link type connects Code to Software Requirement?", "options": ["Tests", "Derived from", "Complies to", "Implements"], "answer": 3, "why": "Code implements a software requirement, while unit tests test the code (11 Management and Traceability p.20)."},
   {"type": "mcq", "q": "Which describes a baseline?", "options": ["An editable draft shared with stakeholders", "A read-only snapshot of the committed requirements at a point in time", "A list of rejected change requests", "A tool that creates trace links automatically"], "answer": 1, "why": "A baseline is a non-modifiable snapshot; the requirements baseline is the set committed for a release (11 Management and Traceability pp.35-36)."},
