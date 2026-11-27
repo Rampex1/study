@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="900" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<title>Commuting UCM scenario model</title>
+<rect width="100%" height="100%" fill="#fff"/>
+<g fill="#222">
+<text x="20" y="34" text-anchor="start" font-size="16" font-weight="bold">Root map: Commuting</text>
+<rect x="150" y="55" width="140" height="145" stroke="#222" stroke-width="2" fill="#fff"/>
+<text x="156" y="72" text-anchor="start" font-size="14" font-weight="bold">home</text>
+<rect x="330" y="55" width="140" height="145" stroke="#222" stroke-width="2" fill="#fff"/>
+<text x="336" y="72" text-anchor="start" font-size="14" font-weight="bold">transport</text>
+<rect x="510" y="55" width="140" height="145" stroke="#222" stroke-width="2" fill="#fff"/>
+<text x="516" y="72" text-anchor="start" font-size="14" font-weight="bold">elevator</text>
+<path d="M40,125 L198,125 M242,125 L378,125 M422,125 L558,125 M602,125 L720,125" stroke="#222" stroke-width="3" fill="none"/>
+<path d="M220,147 L220,165 Q220,175 210,175 L170,175" stroke="#222" stroke-width="3" fill="none"/>
+<path d="M160,163 L160,187" stroke="#222" stroke-width="5" fill="none"/>
+<path d="M160,175 L170,175" stroke="#222" stroke-width="3" fill="none"/>
+<path d="M720,107 L720,143" stroke="#222" stroke-width="5" fill="none"/>
+<circle cx="40" cy="125" r="9" fill="#222"/>
+<polygon points="220,103 242,125 220,147 198,125" stroke="#222" stroke-width="2.5" fill="#fff"/>
+<polygon points="400,103 422,125 400,147 378,125" stroke="#222" stroke-width="2.5" fill="#fff" stroke-dasharray="6 4"/>
+<polygon points="580,103 602,125 580,147 558,125" stroke="#222" stroke-width="2.5" fill="#fff"/>
+<text x="10" y="88" text-anchor="start" font-size="14">ready to</text>
+<text x="10" y="104" text-anchor="start" font-size="14">leave home</text>
+<text x="735" y="130" text-anchor="start" font-size="14">in cubicle</text>
+<text x="142" y="205" text-anchor="end" font-size="14">stay home</text>
+<text x="220" y="94" text-anchor="middle" font-size="14">secure home</text>
+<text x="400" y="94" text-anchor="middle" font-size="14">commute</text>
+<text x="580" y="94" text-anchor="middle" font-size="14">take elevator</text>
+<text x="20" y="238" text-anchor="start" font-size="16" font-weight="bold">Secure Home (plug-in)</text>
+<rect x="20" y="245" width="430" height="150" stroke="#222" stroke-width="2" fill="#fff"/>
+<text x="28" y="262" text-anchor="start" font-size="14" font-weight="bold">home</text>
+<path d="M45,300 L88,300 M132,300 L410,300" stroke="#222" stroke-width="3" fill="none"/>
+<polygon points="110,278 132,300 110,322 88,300" stroke="#222" stroke-width="2.5" fill="#fff"/>
+<circle cx="45" cy="300" r="9" fill="#222"/>
+<path d="M410,282 L410,318" stroke="#222" stroke-width="5" fill="none"/>
+<path d="M110,322 L110,345 L290,345 C310,345 305,300 325,300" stroke="#222" stroke-width="3" fill="none"/>
+<path d="M150,345 L150,362" stroke="#222" stroke-width="3" fill="none"/>
+<path d="M135,365 L165,365" stroke="#222" stroke-width="5" fill="none"/>
+<path d="M362,292 L378,308 M362,308 L378,292" stroke="#222" stroke-width="2.5" fill="none"/>
+<text x="370" y="286" text-anchor="middle" font-size="14">lock door</text>
+<path d="M217,337 L233,353 M217,353 L233,337" stroke="#222" stroke-width="2.5" fill="none"/>
+<text x="275" y="372" text-anchor="middle" font-size="14">use alternative alarm system</text>
+<text x="60" y="292" text-anchor="middle" font-size="14">in</text>
+<text x="150" y="292" text-anchor="middle" font-size="14">out1</text>
+<text x="116" y="338" text-anchor="start" font-size="14">out2</text>
+<text x="128" y="370" text-anchor="end" font-size="14">stay home</text>
+<text x="470" y="238" text-anchor="start" font-size="16" font-weight="bold">Arm System (plug-in)</text>
+<rect x="470" y="245" width="410" height="150" stroke="#222" stroke-width="2" fill="#fff"/>
+<text x="478" y="262" text-anchor="start" font-size="14" font-weight="bold">home</text>
+<rect x="560" y="280" width="190" height="70" stroke="#222" stroke-width="2" fill="#fff"/>
+<text x="566" y="297" text-anchor="start" font-size="14">alarm system</text>
+<text x="598" y="320" text-anchor="middle" font-size="14">accept code</text>
+<text x="706" y="320" text-anchor="middle" font-size="14">check code</text>
+<path d="M490,338 L750,338 M750,338 L850,338 M535,338 L535,262 M765,338 L765,375 L520,375 L520,338" stroke="#222" stroke-width="3" fill="none"/>
+<path d="M528,262 L558,262" stroke="#222" stroke-width="5" fill="none"/>
+<path d="M850,320 L850,356" stroke="#222" stroke-width="5" fill="none"/>
+<circle cx="490" cy="338" r="9" fill="#222"/>
+<path d="M590,330 L606,346 M590,346 L606,330" stroke="#222" stroke-width="2.5" fill="none"/>
+<path d="M698,330 L714,346 M698,346 L714,330" stroke="#222" stroke-width="2.5" fill="none"/>
+<text x="528" y="305" text-anchor="end" font-size="14">[quit]</text>
+<text x="564" y="267" text-anchor="start" font-size="14">not armed</text>
+<text x="770" y="330" text-anchor="start" font-size="14">[matched]</text>
+<text x="850" y="374" text-anchor="middle" font-size="14">armed</text>
+<text x="600" y="368" text-anchor="start" font-size="14">[not matched]</text>
+<text x="20" y="425" text-anchor="start" font-size="16" font-weight="bold">Take Elevator (plug-in)</text>
+<rect x="20" y="432" width="430" height="143" stroke="#222" stroke-width="2" fill="#fff"/>
+<text x="28" y="452" text-anchor="start" font-size="14" font-weight="bold">elevator</text>
+<path d="M45,500 L157,500 M183,500 L400,500" stroke="#222" stroke-width="3" fill="none"/>
+<circle cx="45" cy="500" r="9" fill="#222"/>
+<path d="M82,492 L98,508 M82,508 L98,492" stroke="#222" stroke-width="2.5" fill="none"/>
+<text x="90" y="484" text-anchor="middle" font-size="14">call elevator</text>
+<path d="M312,492 L328,508 M312,508 L328,492" stroke="#222" stroke-width="2.5" fill="none"/>
+<text x="320" y="484" text-anchor="middle" font-size="14">select floor</text>
+<path d="M410,482 L410,518" stroke="#222" stroke-width="5" fill="none"/>
+<circle cx="170" cy="500" r="13" stroke="#222" stroke-width="2.5" fill="#fff"/>
+<path d="M170,492 L170,500 L177,500" stroke="#222" stroke-width="2" fill="none"/>
+<path d="M170,516 L170,556" stroke="#222" stroke-width="2" fill="none"/>
+<path d="M155,516 L185,516" stroke="#222" stroke-width="5" fill="none"/>
+<circle cx="170" cy="556" r="8" fill="#222"/>
+<text x="184" y="561" text-anchor="start" font-size="14">elevator arrived</text>
+<path d="M183,506 L215,520 L205,527 L240,540 L340,540 C380,540 370,500 400,500" stroke="#222" stroke-width="3" fill="none"/>
+<path d="M282,532 L298,548 M282,548 L298,532" stroke="#222" stroke-width="2.5" fill="none"/>
+<text x="290" y="528" text-anchor="middle" font-size="14">take stairs</text>
+<text x="470" y="425" text-anchor="start" font-size="16" font-weight="bold">Express Bus (plug-in)</text>
+<rect x="470" y="432" width="410" height="143" stroke="#222" stroke-width="2" fill="#fff"/>
+<text x="478" y="452" text-anchor="start" font-size="14" font-weight="bold">transport</text>
+<rect x="590" y="436" width="180" height="64" stroke="#222" stroke-width="2" fill="#fff"/>
+<text x="596" y="452" text-anchor="start" font-size="14">commuter</text>
+<text x="596" y="468" text-anchor="start" font-size="14">deal with work email</text>
+<path d="M495,535 L850,535" stroke="#222" stroke-width="3" fill="none"/>
+<path d="M530,535 C560,535 560,485 600,485 L720,485 C760,485 750,535 780,535" stroke="#222" stroke-width="3" fill="none"/>
+<path d="M530,517 L530,553" stroke="#222" stroke-width="5" fill="none"/>
+<path d="M780,517 L780,553" stroke="#222" stroke-width="5" fill="none"/>
+<path d="M850,517 L850,553" stroke="#222" stroke-width="5" fill="none"/>
+<circle cx="495" cy="535" r="9" fill="#222"/>
+<path d="M672,477 L688,493 M672,493 L688,477" stroke="#222" stroke-width="2.5" fill="none"/>
+<path d="M642,527 L658,543 M642,543 L658,527" stroke="#222" stroke-width="2.5" fill="none"/>
+<text x="650" y="522" text-anchor="middle" font-size="14">take #100</text>
+</g>
+</svg>

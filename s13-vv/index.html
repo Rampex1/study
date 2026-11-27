@@ -1,0 +1,1401 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Software Requirements Engineering, from zero to the final exam.">
+      
+      
+      
+        <link rel="canonical" href="https://rampex1.github.io/study/s13-vv/">
+      
+      
+        <link rel="prev" href="../s12-traceability/">
+      
+      
+        <link rel="next" href="../s14-negotiation/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>13. Verification and validation - ECSE 326 Study Guide</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../css/quiz.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#13-verification-and-validation" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="ECSE 326 Study Guide" class="md-header__button md-logo" aria-label="ECSE 326 Study Guide" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            ECSE 326 Study Guide
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              13. Verification and validation
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="ECSE 326 Study Guide" class="md-nav__button md-logo" aria-label="ECSE 326 Study Guide" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    ECSE 326 Study Guide
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sections
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Sections
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s01-fundamentals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Fundamentals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s02-inception/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Inception
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s03-elicitation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Elicitation basics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s04-elicitation-techniques/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Elicitation techniques
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s05-use-cases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Use cases, user stories, misuse cases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s06-existing-systems-prototyping/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Existing systems, prototyping, usage data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s07-specification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Specification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s08-urn-feature-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. URN overview and feature models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s09-grl-ucm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. GRL and UCM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s10-uml/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. UML for requirements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s11-nfr-measures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. NFRs and quality measures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s12-traceability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Management and traceability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Verification and validation
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Verification and validation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#verification-versus-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verification versus validation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-four-techniques" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The four techniques
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The four techniques">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#simple-checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Simple checks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#prototyping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prototyping
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#functional-test-design" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Functional test design
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reviews-and-inspections" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reviews and inspections
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#types-of-reviews" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Types of reviews
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-fagan-inspection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Fagan inspection
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The Fagan inspection">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#problem-categories" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Problem categories
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#review-checklists" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Review checklists
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#strengths-and-risks-of-reviews" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Strengths and risks of reviews
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quiz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quiz
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s14-negotiation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Negotiation and prioritization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s15-guest-talks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Guest talks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../final-exam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Final exam
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#verification-versus-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Verification versus validation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-four-techniques" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The four techniques
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The four techniques">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#simple-checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Simple checks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#prototyping" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prototyping
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#functional-test-design" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Functional test design
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reviews-and-inspections" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reviews and inspections
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#types-of-reviews" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Types of reviews
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-fagan-inspection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Fagan inspection
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The Fagan inspection">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#problem-categories" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Problem categories
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#review-checklists" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Review checklists
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#strengths-and-risks-of-reviews" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Strengths and risks of reviews
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quiz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quiz
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="13-verification-and-validation">13. Verification and validation</h1>
+<p><em>Lecture 12 — Requirements Verification and Validation</em></p>
+<h2 id="verification-versus-validation">Verification versus validation</h2>
+<p>Once requirements are written down, they must be checked before design builds on them. The lecture splits that checking into two questions (12 V and V pp.3-4).</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Verification</th>
+<th>Validation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Question</td>
+<td>"Are we building the product right?"</td>
+<td>"Are we building the right product?"</td>
+</tr>
+<tr>
+<td>Checks that</td>
+<td>The specification is internally consistent, complete, unambiguous and correctly documented</td>
+<td>The requirements reflect the true needs of the stakeholders and the real-world problem</td>
+</tr>
+<tr>
+<td>Focus</td>
+<td>Process and document quality</td>
+<td>Stakeholder intent and real-world fit</td>
+</tr>
+<tr>
+<td>Example</td>
+<td>"Does this requirement contradict another one?"</td>
+<td>"Does this requirement actually solve what the customer needs?"</td>
+</tr>
+</tbody>
+</table>
+<p>A requirement can pass verification (consistent, well written) and still fail validation (the customer never needed it).</p>
+<div class="admonition exam">
+<p class="admonition-title">On the exam</p>
+<p>"What is the difference between verification and validation?" (Review p.22). Verification asks whether the product is built right: the specification is consistent, complete, unambiguous and correctly documented, which is about document and process quality. Validation asks whether the right product is being built: the requirements match what stakeholders really need (12 V and V pp.3-4).</p>
+</div>
+<h2 id="the-four-techniques">The four techniques</h2>
+<p>The lecture lists four general V&amp;V techniques (p.5): simple checks, prototyping, functional test design, and reviews and inspections.</p>
+<div class="admonition exam">
+<p class="admonition-title">On the exam</p>
+<p>"List different requirements V&amp;V techniques" (Review p.22) and the handout question "Name four general requirements V&amp;V techniques" (handout p.2). Simple checks, prototyping, functional test design, and reviews and inspections (12 V and V p.5).</p>
+</div>
+<h3 id="simple-checks">Simple checks</h3>
+<p>These use traceability techniques (p.6). Typical checks: confirm that all elicitation notes are covered by the requirements document, trace between levels (goals against tasks, features and requirements), check completeness and consistency, and build a traceability matrix. The requirements are also checked against the writing-quality criteria seen earlier. The links and matrices are the ones described in <a href="../s12-traceability/">Section 12</a>.</p>
+<h3 id="prototyping">Prototyping</h3>
+<p>Prototypes are excellent for validation by users and customers (p.7). They are more accessible than a specification, they demonstrate the requirements, and they help stakeholders discover problems. They range from a paper prototype of a computerized system to formal executable models. The scenarios or use cases shown in a session must be chosen for good coverage, not just "playing around". See <a href="../s06-existing-systems-prototyping/">Section 6</a> for prototyping itself.</p>
+<h3 id="functional-test-design">Functional test design</h3>
+<p>System-level functional tests must be written sooner or later, and they can and should be derived from the requirements specification (p.8). Designing them can reveal specification errors before anything is built: missing or ambiguous information makes it hard to formulate a test. Some processes, such as agile methods with test-driven development (TDD), start with tests before programming.</p>
+<h3 id="reviews-and-inspections">Reviews and inspections</h3>
+<p>A group of people, often semi-outsiders, reads and analyzes the requirements, looks for potential problems, meets to discuss them, and agrees on action items (p.9). It is a widely used validation technique but can be expensive: it needs careful planning and preparation, pre-review checking, and appropriate checklists that must be developed and maintained.</p>
+<h2 id="types-of-reviews">Types of reviews</h2>
+<p>Reviews vary in formality (p.10):</p>
+<ul>
+<li><strong>Reading and approval (sign-off).</strong> Readers sign, which makes them more careful and responsible.</li>
+<li><strong>Walkthroughs.</strong> The author or an expert leads and educates others; the audience reviews based on the presentation.</li>
+<li><strong>Active reviews.</strong> The author asks reviewers questions that can only be answered with the document, for example asking the testing team to design tests from the specification or a technical writer to draft a user's guide.</li>
+<li><strong>Formal inspections.</strong> Structured and detailed, with defined roles and preparation; the Fagan inspection is the example.</li>
+</ul>
+<h2 id="the-fagan-inspection">The Fagan inspection</h2>
+<p>A Fagan inspection is a formal, structured process (pp.11-13). The rules:</p>
+<ul>
+<li>Sessions are capped at 2 hours so participants stay focused.</li>
+<li>The team has 3 to 5 reviewers.</li>
+<li>The author presents the document.</li>
+<li>The moderator starts the inspection, runs the meeting and ensures the issues found are fixed.</li>
+<li>Each reviewer prepares beforehand with a checklist.</li>
+<li>Issues go onto dedicated forms.</li>
+<li>The meeting is run like a brainstorm to surface potential problems.</li>
+<li>The boss does not take part.</li>
+</ul>
+<pre class="mermaid"><code>flowchart TD
+    S(["SRS complete"]) --&gt; O["Overview (walkthrough)"]
+    O --&gt; G["Reviewers are given the SRS and a checklist"]
+    G --&gt; R{"Reviewers ready?"}
+    R --&gt;|no| G
+    R --&gt;|yes| I["Inspection, 2 hours per session (about 70% of errors found here)"]
+    I --&gt; E["Moderator produces error report"]
+    E --&gt;|within 24 hours| W["Rework by the author"]
+    E --&gt; A["Analysis of error report"]
+    W --&gt;|"more than 5% of the material reworked"| G
+    W --&gt;|"less than 5% reworked"| M["Moderator reviews rework"]
+    M --&gt;|not correct| W
+    M --&gt;|OK| D(["Done"])</code></pre>
+<p>The slide's diagram says about 70% of errors are found during the inspection itself, and the moderator's error report goes to rework within 24 hours. The error report is also analyzed. If more than 5% of the material was reworked, the document goes back to the reviewers for a new inspection; if less, the moderator decides whether to re-inspect or just reviews the rework himself or herself (the slide labels this "moderator's discretion").</p>
+<div class="admonition exam">
+<p class="admonition-title">On the exam</p>
+<p>Handout: "When do we redo an inspection according to Fagan, and why?" (handout p.2). When more than 5% of the document has changed, because correcting earlier errors easily introduces new ones. Some variants tolerate even less change (12 V and V p.13).</p>
+</div>
+<h3 id="problem-categories">Problem categories</h3>
+<p>Typical problems found in a review fall into four groups (p.14):</p>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Meaning</th>
+<th>Resolution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Requirements clarification</td>
+<td>Badly expressed, or omits information gathered during elicitation</td>
+<td>Reword using the elicited information</td>
+</tr>
+<tr>
+<td>Missing information</td>
+<td>Something is absent from the document</td>
+<td>Add it</td>
+</tr>
+<tr>
+<td>Requirements conflict</td>
+<td>A significant conflict between requirements</td>
+<td>The stakeholders involved negotiate</td>
+</tr>
+<tr>
+<td>Unrealistic requirement</td>
+<td>Not implementable with available technology or given other constraints</td>
+<td>Consult stakeholders to make it more realistic</td>
+</tr>
+</tbody>
+</table>
+<h2 id="review-checklists">Review checklists</h2>
+<p>A checklist is an essential tool for an effective review: it lists common problem areas and guides reviewers (p.15). Questions cover comprehensibility, redundancy, completeness, ambiguity, consistency, organization, standards compliance and traceability. There are general checklists and ones for specific modeling and specification languages. Checklists have to be developed and maintained, so they evolve as a team learns which problems actually occur and as languages, domains and standards change.</p>
+<div class="admonition exam">
+<p class="admonition-title">On the exam</p>
+<p>Handout: "Why are checklists evolving?" (handout p.2). They are meant to be developed and maintained (12 V and V p.15), so the problem areas they list are updated for the document type, language and experience of the organization.</p>
+</div>
+<p>NASA requires peer reviews and inspections on requirements, designs, code and test plans for several classes of software, from human-rated space systems to safety-critical research software (p.16). Formal inspections are recommended for the most critical products and should happen early, on models, requirements and preliminary design, to give the greatest return (p.19, see below). NASA's own checklists are much longer (pp.17-18): they cover allocation of functions, interfaces, quantifiable attributes, verifiability, traceability from mission needs and safety analyses, complete specification of functions, inputs and outputs, states and modes, timing, error handling, and safety requirements.</p>
+<p>Example checklist questions (categories drawn from the Wiegers checklist and NASA examples, pp.16-18):</p>
+<ul>
+<li>Can each requirement be read in only one way, and is it stated briefly?</li>
+<li>Could a tester write a pass or fail test for each requirement?</li>
+<li>Does any pair of requirements contradict, or does a requirement dictate a design?</li>
+<li>Does the document say how the system behaves on errors and what speed or timing it must meet?</li>
+<li>Are the assumptions and external dependencies listed?</li>
+<li>Does every requirement link back to a need and forward to design and tests?</li>
+</ul>
+<h2 id="strengths-and-risks-of-reviews">Strengths and risks of reviews</h2>
+<p>Advantages (p.19): effective even after counting cost; they find sources of errors, not only symptoms; authors are more attentive when they know the work will be examined and conform to standards; and they familiarize large groups with the requirements, building buy-in. Risks: they can be dull and draining, are time consuming and expensive (though usually cheaper than the alternative), and bring personality problems and office politics.</p>
+<h2 id="quiz">Quiz</h2>
+<script type="application/json" class="quiz">
+[
+  {"type": "mcq", "q": "Which question best describes requirements validation?", "options": ["Are we building the product right?", "Is the document free of typing errors?", "Are we building the right product?", "Is the specification formatted to the standard?"], "answer": 2, "why": "Validation checks that requirements reflect real stakeholder needs; verification asks whether the product is built right (12 V and V pp.3-4)."},
+  {"type": "mcq", "q": "Which check is an example of verification rather than validation?", "options": ["Asking whether the customer really needs a feature", "Asking whether two requirements contradict each other", "Showing users a prototype to see their reaction", "Asking whether the system fits the real-world problem"], "answer": 1, "why": "Contradiction is a consistency problem within the document, which is verification; the others concern stakeholder needs (12 V and V p.4)."},
+  {"type": "mcq", "q": "Designing system-level tests from the specification can reveal which kind of defect early?", "options": ["Memory leaks in the implementation", "Slow response times in the code", "Bugs in the user interface layout", "Missing or ambiguous information"], "answer": 3, "why": "Missing or ambiguous information makes tests hard to formulate, exposing specification errors before the system is built (12 V and V p.8)."},
+  {"type": "tf", "q": "In a Fagan inspection, the author acts as the moderator who leads the meeting.", "answer": false, "why": "The author is the presenter; the moderator initiates and leads the inspection and ensures fixes (12 V and V p.12)."},
+  {"type": "mcq", "q": "According to Fagan, when should an inspection be redone?", "options": ["When fewer than 5% of the document has changed", "When more than 5% of the document has changed", "Whenever any reviewer disagrees with the author", "Whenever the manager requests a second opinion"], "answer": 1, "why": "Re-inspection is needed above 5% change because fixing errors easily introduces new ones; the boss is not involved (12 V and V pp.11, 13)."},
+  {"type": "tf", "q": "A walkthrough is a review led by the author or an expert to educate others, with the audience reviewing from the presentation.", "answer": true, "why": "That is the lecture's description of walkthroughs, one of the review types with differing formality (12 V and V p.10)."},
+  {"type": "mcq", "q": "A review finds two requirements that significantly conflict. What does the lecture say should happen?", "options": ["The moderator picks one requirement to keep", "The author deletes the later requirement", "The stakeholders involved negotiate a resolution", "The conflict is deferred to the testing phase"], "answer": 2, "why": "Requirements conflicts are resolved by negotiation among the stakeholders involved (12 V and V p.14)."},
+  {"type": "open", "q": "Three requirements: (a) 'The system shall be user friendly.' (b) A requirement that appears in the elicitation notes but not in the SRS. (c) A requirement a customer may not actually want. Which V and V technique would you apply to each, and what defect would it catch?", "model": "(a) Functional test design: trying to write a test for 'user friendly' exposes that it is ambiguous and untestable (12 V and V p.8). (b) Simple checks with traceability from elicitation notes to the SRS: reveals the uncovered note, a completeness gap (p.6). (c) Prototyping: showing users a prototype lets them discover that the requirement does not match their needs, a validation problem (p.7). A review with a checklist could also catch all three (p.15)."}
+]
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../s12-traceability/" class="md-footer__link md-footer__link--prev" aria-label="Previous: 12. Management and traceability">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                12. Management and traceability
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../s14-negotiation/" class="md-footer__link md-footer__link--next" aria-label="Next: 14. Negotiation and prioritization">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                14. Negotiation and prioritization
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.footer", "search.highlight"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../js/quiz.js"></script>
+      
+    
+  </body>
+</html>

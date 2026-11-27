@@ -1,0 +1,1293 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Software Requirements Engineering, from zero to the final exam.">
+      
+      
+      
+        <link rel="canonical" href="https://rampex1.github.io/study/s08-urn-feature-models/">
+      
+      
+        <link rel="prev" href="../s07-specification/">
+      
+      
+        <link rel="next" href="../s09-grl-ucm/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>8. URN overview and feature models - ECSE 326 Study Guide</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../css/quiz.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#8-urn-overview-and-feature-models" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="ECSE 326 Study Guide" class="md-header__button md-logo" aria-label="ECSE 326 Study Guide" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            ECSE 326 Study Guide
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              8. URN overview and feature models
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="ECSE 326 Study Guide" class="md-nav__button md-logo" aria-label="ECSE 326 Study Guide" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    ECSE 326 Study Guide
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sections
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Sections
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s01-fundamentals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Fundamentals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s02-inception/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Inception
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s03-elicitation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Elicitation basics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s04-elicitation-techniques/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Elicitation techniques
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s05-use-cases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Use cases, user stories, misuse cases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s06-existing-systems-prototyping/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Existing systems, prototyping, usage data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s07-specification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Specification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. URN overview and feature models
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. URN overview and feature models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-urn-is-for" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What URN is for
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#model-types-and-how-they-relate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Model types and how they relate
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#software-product-lines" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Software product lines
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#feature-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Feature models
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Feature models">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-course-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The course example
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#configurations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configurations
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Configurations">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#worked-checks-against-the-order-processing-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Worked checks against the order processing model
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quiz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quiz
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s09-grl-ucm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. GRL and UCM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s10-uml/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. UML for requirements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s11-nfr-measures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. NFRs and quality measures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s12-traceability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Management and traceability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s13-vv/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Verification and validation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s14-negotiation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Negotiation and prioritization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s15-guest-talks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Guest talks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../final-exam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Final exam
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-urn-is-for" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What URN is for
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#model-types-and-how-they-relate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Model types and how they relate
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#software-product-lines" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Software product lines
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#feature-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Feature models
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Feature models">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-course-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The course example
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#configurations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configurations
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Configurations">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#worked-checks-against-the-order-processing-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Worked checks against the order processing model
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quiz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quiz
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="8-urn-overview-and-feature-models">8. URN overview and feature models</h1>
+<p><em>Lectures 06 (URN Overview) and 07 (Feature Modeling)</em></p>
+<h2 id="what-urn-is-for">What URN is for</h2>
+<p>The User Requirements Notation (URN) is a graphical, semi-formal and lightweight language for modeling and analyzing requirements. It can be used during elicitation, analysis, specification and validation (06 URN Overview p.4). A URN model is meant to show business objectives and constraints, plus high-level functional requirements, to every stakeholder in one picture (p.5). URN is an ITU standard (the Z.15x series) with Canadian roots, and its place in model-driven engineering is the early phases: requirements elicitation, specification and analysis, and architecture design (pp.7-8).</p>
+<p>URN has two sub-languages. The Goal-oriented Requirement Language (GRL) covers goals, stakeholders and alternatives. Use Case Maps (UCM) cover scenarios and causal workflows. <a href="../s09-grl-ucm/">Section 9</a> covers GRL and UCM in detail. Feature models are the third kind of URN model and the subject of the second half of this page.</p>
+<h2 id="model-types-and-how-they-relate">Model types and how they relate</h2>
+<p>The overview deck groups URN models into three kinds on its "Types of Models in URN" slide: structural and behavioral models (illustrated with a Use Case Map), intentional models (a goal model) and configuration models (a feature model) (06 URN Overview p.6). The commuting example then walks through goal models (stakeholder dependencies on p.10, impacts and indicators on p.11), a feature model (p.12), a workflow model (p.13) and an overview of how they link (p.14).</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Main question</th>
+<th>What it shows</th>
+<th>Where it comes from</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Context diagram</td>
+<td>Who and what is outside, and what flows across the boundary?</td>
+<td>The work, its external entities and information flows</td>
+<td>Inception (<a href="../s02-inception/">Section 2</a>); listed in Review p.18</td>
+</tr>
+<tr>
+<td>Feature model</td>
+<td>Which variants can the product line offer?</td>
+<td>Commonalities, variabilities and constraints among features</td>
+<td>Feature modeling (this section)</td>
+</tr>
+<tr>
+<td>Goal model</td>
+<td>Why do stakeholders want it, and which alternative is best?</td>
+<td>Stakeholders, goals, solutions, impacts, indicators</td>
+<td>GRL</td>
+</tr>
+<tr>
+<td>Workflow / scenario model</td>
+<td>When and in what order does it happen?</td>
+<td>Causal paths, responsibilities, components</td>
+<td>UCM</td>
+</tr>
+</tbody>
+</table>
+<p>The slides frame the models with the "W5H" questions: where, what, who, when, why and how much. GRL answers why (goals), what (tasks), who (stakeholders) and how much (indicators). UCM answers what (responsibilities), who and where (components) and when (causal scenarios). The feature model answers what configuration (p.23).</p>
+<div class="admonition exam">
+<p class="admonition-title">On the exam</p>
+<p>The deck's typology (p.6): structural and behavioral models (UCM), intentional models (goal models) and configuration models (feature models).</p>
+</div>
+<p>The deck states these relationships. A feature model is described as a special case of a goal model (p.12). Feature model analysis selects a configuration such as "Regular Bus" and an evaluation mechanism propagates it up the feature tree (p.16). The integrated view links the feature model, the goal model and the workflow model of the commuting example through URN links, with GRL variables connecting to the workflow (pp.14, 20).</p>
+<pre class="mermaid"><code>flowchart TD
+    FM["Feature model&lt;br/&gt;(configuration)"] --&gt;|"special case of"| GM["Goal model (GRL)"]
+    FM --&gt;|"URN links (integrated view)"| WM["Workflow model (UCM)"]
+    GM --&gt;|"URN links (integrated view)"| WM
+    FM --&gt;|"configuration evaluated by"| EV["Feature model analysis"]</code></pre>
+<div class="admonition exam">
+<p class="admonition-title">On the exam</p>
+<p>"How do context diagrams, feature models, goal models, and workflow/scenario models relate to each other?" is a Review study question (Review p.18). The context diagram sets the system boundary (<a href="../s02-inception/">Section 2</a>). A feature model is a special case of a goal model (06 URN Overview p.12), and the integrated view links feature, goal and workflow models (pp.14, 20). The Review also lists "differences between these models" and "their relationships" as key topics (Review p.4); the table above is the difference, the diagram the relationship.</p>
+</div>
+<h2 id="software-product-lines">Software product lines</h2>
+<p>Parnas argued that a set of programs forms a family when it pays to study the common properties first and then the special properties of each member (07 Feature Modeling p.4). Many software-intensive systems come in variants, which is the problem of variability. Software product line engineering factors out the commonalities for reuse and manages the variabilities so products can be mass-customized (p.8). Variability is the ability of a system to be efficiently extended, changed, customized or configured for a particular context.</p>
+<p>Benefits listed in the lecture are better product reliability, usability and consistency across products, lower production and certification costs, and shorter time to market (p.9). The printer firmware example reports 75% lower production cost, 33% shorter development time and 96% fewer reported defects.</p>
+<p>The main challenge is that variability is complexity: developing a family is much harder than developing one system (p.11). Scale explodes quickly. With enough optional, independent features, there can be a distinct variant for every person on Earth, and then more variants than atoms in the universe (pp.12-13). A product line also needs up-front investment. In the cost curve, the family approach is more expensive at first and breaks even at roughly three systems, after which each extra system is cheaper (p.15). Time to market behaves the same way: time is spent building common artefacts first, and later products ship faster because of reuse (p.16). Reuse in the large works best in families of related systems, so it is domain dependent (p.18).</p>
+<div class="admonition exam">
+<p class="admonition-title">On the exam</p>
+<p>"Explain what a software product line is" (Review p.17): a family of related software products that share common features and differ in managed variations, built by reusing common artefacts (07 Feature Modeling pp.4, 8). "When does it make sense to build a software product line?" (Review p.17): when you expect several related systems, since the up-front investment breaks even at about three systems, after which cost per system and time to market both drop (pp.15-16). It is a poor fit for a one-off system, because the benefits come only from reuse across variants.</p>
+</div>
+<h2 id="feature-models">Feature models</h2>
+<p>A feature model records the problem-space view of a product line. During domain requirements engineering you elicit requirements, scope the product line and decide the commonalities and variabilities, usually as features. Feature models are the de facto standard for this kind of variability modeling (07 p.18). The root is the product line, the tree below it breaks the product into features, and extra constraints cut across the tree.</p>
+<p><img alt="Feature model notation" src="../img/feature-legend.svg" /></p>
+<p><em>The course's feature model notation: mandatory and optional children, XOR and OR groups, and the two cross-tree constraints (Feature Modeling pp.19-20).</em></p>
+<p>The key elements (07 pp.19-20):</p>
+<ul>
+<li><strong>Feature:</strong> a named rectangle; the tree is rooted at the product line.</li>
+<li><strong>Mandatory feature:</strong> a filled circle at the child. It is selected whenever its parent is.</li>
+<li><strong>Optional feature:</strong> a hollow circle at the child. It may be left out.</li>
+<li><strong>XOR group (alternative):</strong> a hollow arc across the child edges. Exactly one child is chosen.</li>
+<li><strong>OR group (inclusive-or, IOR):</strong> a filled arc across the child edges. At least one child is chosen, and several are allowed.</li>
+<li><strong>Cross-tree constraints:</strong> dashed arrows between features that are far apart in the tree. "Implies" (also written requires) means selecting one forces the other. "Excludes" means they can never be selected together.</li>
+</ul>
+<p>Two extensions exist beyond the basic notation. Cardinality-based models attach a multiplicity [n,m] to a parent, limiting how many sub-features a product may include (lower bound n, upper bound m). Feature attributes attach extra information such as cost or memory use, usually tied to non-functional requirements (p.27). The slides give no drawing notation for either.</p>
+<div class="admonition exam">
+<p class="admonition-title">On the exam</p>
+<p>"What are the key concepts of feature models?" and "What are the key elements in feature models?" are Review study questions (Review p.17). Name features arranged in a tree under a root, mandatory and optional relationships, XOR and OR groups, and cross-tree constraints (requires/implies and excludes). Cardinalities and attributes are extensions (07 Feature Modeling pp.19-20, 27).</p>
+</div>
+<h3 id="the-course-example">The course example</h3>
+<p>The lecture's running example is an order processing product line (p.20).</p>
+<p><img alt="Order processing feature model" src="../img/feature-example.svg" /></p>
+<p><em>The OrderProcessing feature model with its two cross-tree constraints, redrawn from Feature Modeling p.20.</em></p>
+<p>OrderProcessing has two mandatory children, Transaction and Fulfillment, and two optional ones, Approval and Basket. Transaction has mandatory Payment, Tax and Invoice, and optional ShipmentCost. Payment is an OR group of PayByBill, PayOnDelivery, CreditCard and FrequentFlyer. Invoice is an XOR group of Online and Printed. Fulfillment is an XOR group of Shipping and ElectronicDelivery. Shipping has optional PackageTrackingNo and mandatory PackageSlip. Two constraints apply: ElectronicDelivery excludes ShipmentCost, and ElectronicDelivery implies Online.</p>
+<p>A second example, from Exercise 07, is a personal flotation device (PFD). The PFD root has Foldable, Buoyancy Device, Strap, Inflation System, Alert Mechanism and Instructions. Buoyancy Device has Material (Air Filled or Foam, XOR), Wearable and Capacity (Adult or Child, XOR). Inflation System (Inflator Tube, Inflator Cord) and Alert Mechanism (Light, Whistle) are OR groups. The constraints are: Air Filled requires Inflation System, Foam excludes Inflation System, and Wearable requires Strap (07 Lecture Exercises results p.3). A second version describes functionality instead of hardware: Demo PFD, Float with PFD, Deflate PFD, Tighten Strap, Inflation System (Inflate with Tube, Pull Inflator Cord), Alert Mechanism (Flash Light, Blow Whistle) and Lift with PFD, with the added constraint that Deflate PFD requires Inflation System (p.4). A combined version groups features under Setup &amp; Demonstration, Emergency and Rescue, and keeps all four constraints (p.5).</p>
+<h2 id="configurations">Configurations</h2>
+<p>A configuration is a feature selection. It specifies one member of the product line by selecting or deselecting features, usually top down, while obeying the model's constraints (07 p.21). Two separate properties are checked:</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Valid</td>
+<td>No rule of the model is broken: mandatory children come with their parent, XOR groups have at most one selection, OR groups have at least one if the parent is chosen, and requires/excludes constraints hold</td>
+</tr>
+<tr>
+<td>Complete</td>
+<td>Every decision has been made, so no feature is left undecided</td>
+</tr>
+</tbody>
+</table>
+<p>The two are independent, and all four combinations occur (pp.21-24). Selection does not have to start at the root. If you pick a child first, its parent must also be selected, which in turn forces the parent's mandatory children and so on (p.25). The lecture also notes that a feature model can be translated into a propositional formula and checked with a SAT solver. Examples are "Fulfillment implies Shipping or ElectronicDelivery", "ShipmentCost implies not ElectronicDelivery" and "ElectronicDelivery implies not ShipmentCost" (p.26).</p>
+<h3 id="worked-checks-against-the-order-processing-model">Worked checks against the order processing model</h3>
+<ol>
+<li><strong>Valid and complete (p.22).</strong> OrderProcessing, Transaction, Payment, PayByBill, PayOnDelivery, Tax, Invoice, Online, Fulfillment and ElectronicDelivery. Mandatory features are present, the OR group Payment has two members, the Invoice XOR has exactly one (Online), the Fulfillment XOR has exactly one (ElectronicDelivery), ShipmentCost is not selected so the excludes holds, and Online is selected so the implies holds. Optional features not chosen are decided as absent.</li>
+<li><strong>Valid but incomplete (p.21).</strong> Select only the root, Transaction, Payment, Tax, Invoice and Fulfillment, leaving the groups undecided. Nothing is broken yet, but Payment, Invoice and Fulfillment still need a member.</li>
+<li><strong>Invalid and incomplete (p.23).</strong> The same selection with ShipmentCost and ElectronicDelivery both chosen breaks the excludes constraint. Without Online it also breaks the implies constraint. Invoice still has no member.</li>
+<li><strong>Invalid but complete (p.24).</strong> Every decision is made, but both Online and Printed are chosen, which breaks the XOR group.</li>
+</ol>
+<p>A quick method for any exam question: list each mandatory child, then each group (XOR needs exactly one, OR needs at least one), then each cross-tree constraint, and finally check that no feature is unresolved.</p>
+<div class="admonition exam">
+<p class="admonition-title">On the exam</p>
+<p>"What is a configuration?", "What is a valid configuration?" and "What is a complete configuration?" are Review study questions (Review p.17). A configuration is a selection of features for one product. It is valid if it respects every constraint of the feature model, and complete if every feature has been decided (07 Feature Modeling pp.21-24). A configuration can be valid but incomplete, valid and complete, invalid and incomplete, or invalid but complete.</p>
+</div>
+<h2 id="quiz">Quiz</h2>
+<script type="application/json" class="quiz">
+[
+  {"type": "mcq", "q": "In the course notation, what marks an optional child feature?", "options": ["A filled circle at the child", "A hollow circle at the child", "A filled arc across the edges", "A dashed arrow to the parent"], "answer": 1, "why": "A hollow circle means optional; a filled circle means mandatory (07 Feature Modeling pp.19-20)."},
+  {"type": "mcq", "q": "A parent has children drawn with a filled arc across their edges. Which selections are allowed?", "options": ["No children at all", "All children, never fewer", "Exactly one child", "Any non-empty subset of the children"], "answer": 3, "why": "A filled arc is an OR (inclusive-or) group, so at least one child is chosen and several may be (07 Feature Modeling p.20)."},
+  {"type": "mcq", "q": "Roughly how many systems does the lecture cite as the break-even point for a software product line?", "options": ["One hundred", "One", "Three", "Ten"], "answer": 2, "why": "Up-front investment pays off at approximately three systems (07 Feature Modeling p.15)."},
+  {"type": "tf", "q": "A configuration that selects both Online and Printed in the Invoice XOR group can still be complete.", "answer": true, "why": "It is invalid because the XOR is broken, but complete because every feature has been decided (07 Feature Modeling p.24)."},
+  {"type": "tf", "q": "In the order processing model, selecting ElectronicDelivery together with ShipmentCost gives a valid configuration.", "answer": false, "why": "ElectronicDelivery excludes ShipmentCost (07 Feature Modeling pp.20, 23)."},
+  {"type": "mcq", "q": "Which question does a UCM workflow model mainly answer, as opposed to a goal model?", "options": ["Why stakeholders want the system", "When things happen in causal sequence", "Which features exist", "Who the external entities are"], "answer": 1, "why": "UCM covers responsibilities, components and causal scenarios (when), while GRL answers why (06 URN Overview p.23)."},
+  {"type": "mcq", "q": "In the PFD functionality model, which constraint is added to the three hardware-model constraints?", "options": ["Deflate PFD requires Inflation System", "Lift with PFD excludes Inflation System", "Tighten Strap requires Wearable", "Float with PFD excludes Deflate PFD"], "answer": 0, "why": "The functionality model adds that Deflate PFD requires Inflation System (07 Lecture Exercises results pp.4-5)."},
+  {"type": "open", "q": "A small product line for a coffee machine has a mandatory Brew function, a mandatory Size choice (Small or Large, only one), optional Milk, and a mandatory Drink group where Espresso, Americano and Latte may be combined. Latte requires Milk. Sketch the feature model, then say whether the selection CoffeeMachine, Brew, Size, Large, Drink, Espresso, Latte is valid and complete, assuming every feature not listed is decided as absent.", "model": "Root CoffeeMachine with mandatory Brew and mandatory Size (XOR: Small, Large), optional Milk, and mandatory Drink (OR: Espresso, Americano, Latte); cross-tree constraint Latte requires Milk. The selection is complete, since every unlisted feature is decided as absent, but it is invalid: Latte is chosen without Milk, which breaks the requires constraint (07 Feature Modeling pp.19-24)."}
+]
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../s07-specification/" class="md-footer__link md-footer__link--prev" aria-label="Previous: 7. Specification">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                7. Specification
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../s09-grl-ucm/" class="md-footer__link md-footer__link--next" aria-label="Next: 9. GRL and UCM">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                9. GRL and UCM
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.footer", "search.highlight"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../js/quiz.js"></script>
+      
+    
+  </body>
+</html>

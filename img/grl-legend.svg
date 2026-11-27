@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<title>GRL notation legend</title>
+<rect width="100%" height="100%" fill="#fff"/>
+<defs>
+<marker id="vee" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M2,2 L13,7 L2,12" fill="none" stroke="#222" stroke-width="1.5" stroke-linejoin="round"/></marker>
+</defs>
+<g stroke="#222" stroke-width="1.5" fill="#fff">
+<path d="M60,58 C38,58 34,38 54,34 C52,18 82,14 92,26 C102,14 130,16 132,32 C154,30 160,56 142,58 Z"/>
+<rect x="45" y="85" width="130" height="42" rx="21"/>
+<polygon points="60,170 80,148 140,148 160,170 140,192 80,192"/>
+<rect x="45" y="218" width="130" height="42"/>
+<ellipse cx="110" cy="303" rx="65" ry="22"/>
+<ellipse cx="110" cy="375" rx="70" ry="38" stroke-dasharray="6 4"/>
+<line x1="45" y1="450" x2="175" y2="450" marker-end="url(#vee)"/>
+<line x1="45" y1="510" x2="175" y2="510" stroke-dasharray="6 4" marker-end="url(#vee)"/>
+<line x1="45" y1="570" x2="175" y2="570"/>
+<line x1="70" y1="558" x2="70" y2="582"/>
+<line x1="45" y1="640" x2="175" y2="640"/>
+<path d="M95,626 L105,626 A14,14 0 0 1 105,654 L95,654 Z"/>
+<line x1="45" y1="700" x2="175" y2="700" marker-end="url(#vee)"/>
+</g>
+<g stroke="#222" stroke-width="1.5" fill="#fff"><circle cx="110" cy="353" r="5"/><path d="M110,358 L110,372 M102,364 L118,364 M110,372 L103,382 M110,372 L117,382" fill="none"/></g>
+<g font-size="16" fill="#222" font-weight="bold">
+<text x="230" y="52">Softgoal (cloud)</text>
+<text x="230" y="112">Goal (rounded rectangle)</text>
+<text x="230" y="176">Task (hexagon)</text>
+<text x="230" y="244">Resource (rectangle)</text>
+<text x="230" y="308">Belief (ellipse)</text>
+<text x="230" y="378">Actor with boundary (dashed circle)</text>
+<text x="230" y="446">Contribution (solid arrow)</text>
+<text x="230" y="506">Correlation (dashed arrow)</text>
+<text x="230" y="566">Decomposition (bar on the line)</text>
+<text x="230" y="636">Dependency (D marker on the line)</text>
+<text x="230" y="696">Contribution value (label on the arrow)</text>
+</g>
+<g font-size="14" fill="#222">
+<text x="230" y="70">Quality, satisfied "well enough" (satisficed), not measurable</text>
+<text x="230" y="130">Functional objective, measurable</text>
+<text x="230" y="194">A proposed solution that achieves a goal</text>
+<text x="230" y="262">One of the five intentional elements (URN p.35)</text>
+<text x="230" y="326">Rationale for a choice</text>
+<text x="230" y="397">Holder of intentions; its elements sit inside</text>
+<text x="230" y="466">Desired impact of the source on the target</text>
+<text x="230" y="526">Side effect rather than desired impact</text>
+<text x="230" y="586">Labelled AND, OR or XOR; bar sits at the child end</text>
+<text x="230" y="656">Depender to dependee; the D marks the dependum</text>
+<text x="230" y="716">Make, Help, Some+, Unknown, Some-, Hurt, Break; or -100 to 100</text>
+<text x="110" y="440" text-anchor="middle">Help</text>
+<text x="110" y="690" text-anchor="middle">40</text>
+<text x="400" y="770" text-anchor="middle">Quantitative satisfaction levels run from -100 to 100 (URN p.58).</text>
+</g>
+</svg>

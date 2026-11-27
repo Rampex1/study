@@ -1,0 +1,1001 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Software Requirements Engineering, from zero to the final exam.">
+      
+      
+      
+        <link rel="canonical" href="https://rampex1.github.io/study/final-exam/">
+      
+      
+        <link rel="prev" href="../s15-guest-talks/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Final exam - ECSE 326 Study Guide</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../css/quiz.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#final-exam" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="ECSE 326 Study Guide" class="md-header__button md-logo" aria-label="ECSE 326 Study Guide" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            ECSE 326 Study Guide
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Final exam
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="ECSE 326 Study Guide" class="md-nav__button md-logo" aria-label="ECSE 326 Study Guide" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    ECSE 326 Study Guide
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sections
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Sections
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s01-fundamentals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Fundamentals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s02-inception/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Inception
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s03-elicitation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Elicitation basics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s04-elicitation-techniques/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Elicitation techniques
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s05-use-cases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Use cases, user stories, misuse cases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s06-existing-systems-prototyping/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Existing systems, prototyping, usage data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s07-specification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Specification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s08-urn-feature-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. URN overview and feature models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s09-grl-ucm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. GRL and UCM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s10-uml/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. UML for requirements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s11-nfr-measures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. NFRs and quality measures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s12-traceability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Management and traceability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s13-vv/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Verification and validation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s14-negotiation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Negotiation and prioritization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s15-guest-talks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Guest talks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Final exam
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Final exam
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#questions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Questions
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#questions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Questions
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="final-exam">Final exam</h1>
+<p>This practice exam mirrors the weighting of the real final: 20% multiple choice, 5% true/false and 75% open-ended. It covers Sections 1 to 13. The 20 multiple-choice and 10 true/false questions (25 marks) are graded automatically when you submit. The 5 open questions (75 marks) show a model answer after you reveal it, so you grade them yourself against the listed marks. Try the open questions on paper first, then compare.</p>
+<h2 id="questions">Questions</h2>
+<script type="application/json" class="quiz">
+[
+  {"type": "mcq", "q": "Which statement about requirements engineering matches the lecture?", "options": ["A phase that ends once the specification is signed off by all stakeholders", "A set of activities bridging stakeholder needs and technology", "A set of activities describing how the solution works internally and what it costs", "An activity that translates the customer's problem into a test plan"], "answer": 1, "marks": 1, "why": "RE is a set of activities for eliciting, analyzing and communicating the purpose of a system. It is explicitly not a phase or stage, it bridges stakeholder needs and what technology makes possible, and requirements do not describe how the solution works or capture its cost (Section 1; 01-Fundamentals p.11)."},
+  {"type": "mcq", "q": "In a UML activity diagram, a decision node has two outgoing guards and both are true at run time. What does the course say happens?", "options": ["Both branches run in parallel, as with a fork node", "The activity stops and raises an exception", "One branch is chosen nondeterministically", "The branch drawn first always wins"], "answer": 2, "marks": 1, "why": "A decision picks exactly one outgoing branch by its guard, and if several guards are true the choice is nondeterministic. Only a fork starts all outgoing flows concurrently (Section 10; 09 UML pp.25-26)."},
+  {"type": "mcq", "q": "In the Robertson stakeholder model, where do regulators, negative stakeholders and interfacing technology sit?", "options": ["The intended product at the very centre", "The operational work area", "The containing business", "The outer ring, the outside world"], "answer": 3, "marks": 1, "why": "The rings run from the intended product at the centre through the operational work area and the containing business to the outside world, which holds regulators, negative stakeholders and interfacing technology (Section 3; 03 Elicitation p.13)."},
+  {"type": "mcq", "q": "Which VARIED persona characteristic says the persona is grounded in observation or data rather than invented?", "options": ["R (Real)", "V (Vivid)", "E (Exact)", "D (Detailed)"], "answer": 0, "marks": 1, "why": "R is Real: grounded in observation or data, not invented. Vivid, Exact and Detailed describe other qualities (Section 3; 03 Elicitation p.28)."},
+  {"type": "mcq", "q": "In brainstorming, which voting method lets each person vote up to j times, keeps ideas with at least one vote, and has a voter defend each idea for the next round?", "options": ["Threshold voting", "Campaign speeches", "Dutch auction", "Blending of similar ideas"], "answer": 1, "marks": 1, "why": "That is the campaign speeches method; threshold voting keeps ideas with more than m votes and repeats with smaller n and m (Section 4; 04 Elicitation Techniques Part 1 p.18)."},
+  {"type": "mcq", "q": "Which survey question is double-barreled?", "options": ["Do you always check your email before breakfast?", "Where do you like to drink your morning coffee?", "How happy are you with parking and security?", "Why is our app the best one on the market?"], "answer": 2, "marks": 1, "why": "It asks about two things at once and should be split into two questions. The others are absolute, loaded and leading questions (Section 4; 04 Lecture Exercises Part 1 pp.2-5)."},
+  {"type": "mcq", "q": "In the University Registration example, how does Perform Security Check relate to Enroll in University?", "options": ["Include, because every enrollment needs the check", "Generalization, because it specializes enrollment", "Association with the Registrar actor only", "Extend at the extension point XPCheck"], "answer": 3, "marks": 1, "why": "Perform Security Check extends Enroll in University at the extension point XPCheck and involves the RCMP Security System. The base case can run without it (Section 5; 04 Elicitation Techniques Part 2 pp.30, 40-42)."},
+  {"type": "mcq", "q": "What does the I in the INVEST mnemonic for good user stories require?", "options": ["Stories can be reordered by priority", "Stories are understood well enough to be estimated", "Stories matter to the end user who reads them", "Stories are small, a few person-days at most"], "answer": 0, "marks": 1, "why": "I is Independent: stories can be reordered by priority. Estimable, Valuable and Small are the other letters with the meanings described by the other options (Section 5; 04 Elicitation Techniques Part 2 p.56)."},
+  {"type": "mcq", "q": "Which is a stated advantage of a low-fidelity prototype?", "options": ["It lowers design risk by showing real behaviour", "It allows more precise judgments about requirements", "It lets users get involved before any coding", "It draws attention to details over goals"], "answer": 2, "marks": 1, "why": "Low fidelity is easy, quick and cheaper to build and lets users get involved before coding. Lowering design risk and allowing precise judgments are high-fidelity advantages, and drawing focus to details is a high-fidelity disadvantage (Section 6; 04 Elicitation Techniques Part 3 pp.19-20)."},
+  {"type": "mcq", "q": "In ISO/IEC/IEEE 29148, which specification concerns the organization and its needs?", "options": ["BRS (business)", "StRS (stakeholder)", "SyRS (system)", "SRS (software)"], "answer": 0, "marks": 1, "why": "The BRS covers the organization and its needs, with business purpose, scope and management requirements. The StRS covers what stakeholders need from the system (Section 7; 05 Specification pp.18-19)."},
+  {"type": "mcq", "q": "In the course feature model notation, what does a hollow arc across the edges to a parent's children mean?", "options": ["At least one child is chosen", "Exactly one child is chosen", "Every child is chosen", "At most two children are chosen"], "answer": 1, "marks": 1, "why": "A hollow arc marks an XOR (alternative) group where exactly one child is chosen; a filled arc marks an OR group (Section 8; 07 Feature Modeling p.20)."},
+  {"type": "mcq", "q": "Which kind of URN model does the overview deck describe as a special case of a goal model?", "options": ["A context diagram", "A Use Case Map", "A workflow model", "A feature model"], "answer": 3, "marks": 1, "why": "The deck states that a feature model is a special case of a goal model. UCMs are the workflow models (Section 8; 06 URN Overview p.12)."},
+  {"type": "mcq", "q": "Goal G is an AND decomposition of Task A, valued 70, and Subgoal S. S is an OR decomposition of Task B, valued 20, and Task C, valued 55. What is G's value?", "options": ["55", "20", "70", "62.5"], "answer": 0, "marks": 1, "why": "OR takes the maximum, so S = max(20, 55) = 55. AND takes the minimum, so G = min(70, 55) = 55 (Section 9; 08 URN pp.51-52)."},
+  {"type": "mcq", "q": "Which statement about a UCM static stub is correct?", "options": ["It holds several plug-in maps, selected by their conditions", "It pauses a path until a condition holds and a trigger arrives", "It has one plug-in map that traversal enters and leaves", "It raises a failure variable that aborts the other paths in scope"], "answer": 2, "marks": 1, "why": "A static stub has a single plug-in map: traversal enters it, runs it and exits when it finishes. A dynamic stub holds several plug-ins with selection conditions (Section 9; 08 URN p.19)."},
+  {"type": "mcq", "q": "Which UML diagram does the course recommend for the lifecycle of documents and other artefacts in requirements work?", "options": ["Class diagram", "Sequence diagram", "Use case diagram", "State machine"], "answer": 3, "marks": 1, "why": "State machines are popular in RE for lifecycles of documents and artefacts, using a simpler subset with states, transitions and few actions (Section 10; 09 UML p.20)."},
+  {"type": "mcq", "q": "In an activity diagram, an action has two incoming edges and no explicit join node. What happens?", "options": ["It starts as soon as either incoming flow arrives", "It waits for both incoming flows", "It picks one incoming flow by its guard", "The diagram is invalid without a join node"], "answer": 1, "marks": 1, "why": "An action with several incoming edges waits for all of them (an implicit join), and several outgoing edges start in parallel (an implicit fork) (Section 10; 09 UML p.27)."},
+  {"type": "mcq", "q": "According to the lecture's downtime table, which availability allows about 8.76 hours of downtime per year?", "options": ["99%", "99.99%", "99.9%", "90%"], "answer": 2, "marks": 1, "why": "The slide's table lists 99% as 3.65 days, 99.9% as 8.76 hours and 99.99% as 52 minutes per year (Section 11; 10 NFRs p.22)."},
+  {"type": "mcq", "q": "Which link-creation approach forces links to exist as artifacts are created, for example by linking a commit to a ticket?", "options": ["Process generated", "Project exhaust inference", "Just-in-time retrieval", "Manual drag and drop"], "answer": 0, "marks": 1, "why": "Process generated linking is enforced by the process when artifacts are created. Project exhaust infers links from tagged commits and monitored activity (Section 12; 11 Management and Traceability pp.31-32)."},
+  {"type": "mcq", "q": "In a UML activity diagram, one of two parallel flows reaches a flow final node. What happens?", "options": ["The whole activity terminates and control returns to the parent activity", "Only that flow ends; the other flow carries on", "The flow waits at the node until the other flow arrives", "The node raises an exception handled by another activity"], "answer": 1, "marks": 1, "why": "A flow final node terminates only its own flow and the activity continues if parallel flows are unfinished; an activity final node terminates the entire activity (Section 10; 09 UML p.28)."},
+  {"type": "mcq", "q": "Which set of rules describes a Fagan inspection?", "options": ["3 to 5 reviewers, 2-hour cap, the author moderates", "3 to 5 reviewers, 4-hour cap, the boss attends", "6 to 8 reviewers, 2-hour cap, no checklists", "3 to 5 reviewers, 2-hour cap, no boss"], "answer": 3, "marks": 1, "why": "A Fagan inspection has 3 to 5 reviewers, sessions capped at 2 hours, a moderator who is not the author (the author presents), checklists and dedicated forms, and the boss does not take part (Section 13; 12 V and V pp.11-13)."},
+  {"type": "tf", "q": "A requirement such as 'the airline wants to cut counter staff costs by 25%' is a system-level requirement.", "answer": false, "marks": 0.5, "why": "It is a business requirement, the primary benefit the organization expects. A system requirement applies to the system to be built, such as the kiosk printing boarding passes (Section 1; 01-Fundamentals p.24)."},
+  {"type": "tf", "q": "If stakeholders assume different system boundaries, they end up talking about different systems.", "answer": true, "marks": 0.5, "why": "Defining the boundary clearly is extremely important: moving it changes what must be built (Section 2; 02 Inception p.26)."},
+  {"type": "tf", "q": "In the calm phase of brainstorming, the consensus method used to label ideas 'maybe' or 'no' is fixed beforehand.", "answer": true, "marks": 0.5, "why": "The group labels ideas with a consensus method fixed beforehand, such as informal consensus, a majority rule, a veto holder or a Dutch auction (Section 4; 04 Elicitation Techniques Part 1 p.16)."},
+  {"type": "tf", "q": "The user story 'As a team member, I can view iteration status' is criticised in the lecture as too detailed.", "answer": false, "marks": 0.5, "why": "It is too broad. A story that names a table with ranks, sizes and a red expand button is the one that is too detailed (Section 5; 04 Elicitation Techniques Part 2 p.57)."},
+  {"type": "tf", "q": "A valid configuration of a feature model must also be complete.", "answer": false, "marks": 0.5, "why": "Validity and completeness are independent, and all four combinations occur, for example invalid but complete when both XOR children are chosen (Section 8; 07 Feature Modeling pp.21-24)."},
+  {"type": "tf", "q": "In a GRL evaluation, a source element can end up more satisfied than the element it depends on.", "answer": false, "marks": 0.5, "why": "The dependee's value is a ceiling, so a source can never be more satisfied than the element it depends on (Section 9; 08 URN pp.51-52)."},
+  {"type": "tf", "q": "Tangling is when one requirement's elements are spread over many classes.", "answer": false, "marks": 0.5, "why": "That is scattering. Tangling is one class holding elements for many requirements (Section 10; 09 UML p.12)."},
+  {"type": "tf", "q": "Recall is the number of true positives divided by all condition positives.", "answer": true, "marks": 0.5, "why": "Recall = TP / (TP + FN), the share of real positives that were found. Precision divides by all positive test outcomes (Section 11; 10 NFRs p.14)."},
+  {"type": "tf", "q": "In a traceability matrix, an empty column for a piece of code means that no requirement justifies it.", "answer": true, "marks": 0.5, "why": "An empty column is code, design or a test that traces back to no requirement; an empty row is a requirement with nothing linked forward (Section 12; 11 Management and Traceability pp.24-25)."},
+  {"type": "tf", "q": "In an active review, the author asks reviewers questions that can only be answered by using the document.", "answer": true, "marks": 0.5, "why": "For example, asking the testing team to design tests from the specification or a technical writer to draft a user's guide (Section 13; 12 V and V p.10)."},
+  {"type": "open", "q": "Context diagram and feature model (Sections 2 and 8). A university parking permit application lets students request and pay for a monthly or annual permit online. Parking officers check a vehicle's permit by sending the plate number to the application and getting back whether the permit is valid. Payments are processed by an external Payment System, and the application asks the external Student Information System whether the student is currently enrolled. (a) Draw the context diagram. (8 marks) (b) The university plans a product line of this application. Every variant has a Permit Type, either Monthly or Annual (exactly one), and a Payment feature that offers Card, Bank Transfer or both. An Enrollment Check and a Notification feature are optional; Notification offers Email, SMS or both. Monthly requires Enrollment Check, and Bank Transfer excludes Monthly. Draw the feature model, then say whether the selection ParkingPermitApp, Permit Type, Monthly, Payment, Card, Notification, Email is valid and complete, assuming every feature not listed is decided as absent. (7 marks)", "marks": 15, "model": "(a) Context diagram, 8 marks. One central node for the Parking Permit Application showing no internals, with the four external entities Student, Parking Officer, Payment System and Student Information System around it (2 marks). Labelled, directed flows naming data and not actions; any six correct labelled flows, 1 mark each (6 marks), from this list of eight: Student to application 'Permit request'; application to Student 'Permit confirmation and receipt'; application to Payment System 'Payment request'; Payment System to application 'Payment status'; application to Student Information System 'Enrollment query'; Student Information System to application 'Enrollment status'; Parking Officer to application 'Plate number'; application to Parking Officer 'Permit validity'. Accept equivalent names, but each arrow needs a direction and a data label, and two-way exchanges need two named arrows. Payment processing and student records are outside the work and only interacted with, so they appear as external entities. Deduct for showing internal modules or labelling arrows with technology (Section 2; 02 Inception pp.26-27). (b) Feature model, 7 marks. Root ParkingPermitApp with mandatory children Permit Type and Payment (filled circles) and optional children Enrollment Check and Notification (hollow circles). Permit Type is an XOR group of Monthly and Annual (hollow arc); Payment is an OR group of Card and Bank Transfer (filled arc); Notification is an OR group of Email and SMS (filled arc). Marks: mandatory and optional features drawn correctly (2); XOR and OR groups with the correct arcs (2); the two cross-tree constraints as dashed arrows, Monthly requires Enrollment Check and Bank Transfer excludes Monthly (1). Configuration check (2): the selection is complete, because every feature not listed is decided as absent, but it is invalid, because Monthly is selected without Enrollment Check, which breaks the requires constraint. The mandatory features, the XOR group (exactly one of Monthly and Annual) and the OR groups (at least one member each) are satisfied, and Bank Transfer is absent so the excludes holds. Adding Enrollment Check would make it valid and complete (Section 8; 07 Feature Modeling pp.19-24)."},
+  {"type": "open", "q": "Use cases (Section 5). A pizza ordering system lets a Customer order a pizza. Ordering always requires paying through an external Payment Service. A Customer may optionally apply a discount code while ordering. A Loyalty Member is a kind of Customer who can additionally redeem loyalty points. (a) Draw the use case diagram, using include, extend and generalization where they fit. (b) Write the main scenario of Order Pizza, with its preconditions, postconditions and one alternative.", "marks": 15, "model": "(a) Diagram, 9 marks. Boundary and actors (3): a system boundary rectangle named for the pizza system; Customer, Loyalty Member and Payment Service outside it; a generalization (solid line, hollow triangle at the general element) from Loyalty Member to Customer, so Loyalty Member inherits Customer's use cases. Use cases and associations (2): Order Pizza, Pay for Order, Apply Discount Code, Redeem Points as ellipses inside the boundary; Customer associated with Order Pizza, Loyalty Member with Redeem Points, Payment Service with Pay for Order. Include (2): Order Pizza includes Pay for Order because the payment always happens, and the arrow points to the included use case Pay for Order. Extend (2): Apply Discount Code extends Order Pizza because it is optional; the arrow points to the base use case Order Pizza, ideally with an extension point and a condition such as the customer has a code. (b) Main scenario, 6 marks. Preconditions and postconditions, for example the Customer is logged in, and an order is placed and paid (1 mark). At least five numbered steps, 3 marks, one per criterion: each step names the System or an actor as subject, alternating between them (1); the interactions alternate between input and output (1); one step refers to the included use case Pay for Order (1). Example: 1. The Customer selects a pizza and a size (input). 2. The System shows the order total (output). 3. The Customer confirms the order (input). 4. The System performs Pay for Order (reference to the included use case). 5. The System confirms the order and shows the delivery time (output). One alternative numbered after the step where the condition is checked, saying where the case continues or whether it ends in failure (2 marks), for example 4a. Payment is declined: the System shows an error and the Customer retries at step 4, or the case ends in failure. Steps should be in domain vocabulary and describe no user interface (Section 5; 04 Elicitation Techniques Part 2 pp.21-22, 24, 27-31, 39)."},
+  {"type": "open", "q": "GRL evaluation (Section 9). A goal model for an online shop has a Main Goal, Customer Satisfaction, that receives contributions of 60 from Fast Delivery and 40 from Low Prices. Delivery Plan is an OR decomposition of the tasks Courier and Own Fleet. Delivery Plan contributes +80 to Fast Delivery and -50 to Low Prices. Supplier Deal is an AND decomposition of the tasks Bulk Order and Local Sourcing. Supplier Deal contributes +20 to Fast Delivery and +90 to Low Prices. Strategy 1 sets Courier = 100, Own Fleet = 0, Bulk Order = 100 and Local Sourcing = 50. Strategy 2 sets Courier = 0, Own Fleet = 80, Bulk Order = 100 and Local Sourcing = 100. Evaluate both strategies bottom-up, state each strategy's Customer Satisfaction value, and say which alternative is better and why.", "marks": 15, "model": "Rules: AND takes the minimum of the children, OR takes the maximum, a contribution is source value x contribution / 100 and the contributions are summed, and values are limited to the range -100 to 100 (Section 9; 08 URN pp.51-52). Strategy 1: Delivery Plan = max(100, 0) = 100; Supplier Deal = min(100, 50) = 50. Fast Delivery = (80 x 100 + 20 x 50) / 100 = 90; Low Prices = (-50 x 100 + 90 x 50) / 100 = (-5000 + 4500) / 100 = -5; Customer Satisfaction = (60 x 90 + 40 x -5) / 100 = (5400 - 200) / 100 = 52. Strategy 2: Delivery Plan = max(0, 80) = 80; Supplier Deal = min(100, 100) = 100. Fast Delivery = (80 x 80 + 20 x 100) / 100 = 84; Low Prices = (-50 x 80 + 90 x 100) / 100 = (-4000 + 9000) / 100 = 50; Customer Satisfaction = (60 x 84 + 40 x 50) / 100 = (5040 + 2000) / 100 = 70.4. No value leaves the range, so no capping is needed. Marking, 15 marks: 4 for propagation, the four decomposition values (Delivery Plan and Supplier Deal in each strategy, 1 each); 3 for Strategy 1 (Fast Delivery 1, Low Prices 1, Customer Satisfaction 1); 3 for Strategy 2 (same split); 5 for the conclusion, awarded for the reasoning. Conclusion: Strategy 2 is better, 70.4 against 52 (1). The main reason is Local Sourcing at 100: under the AND decomposition Supplier Deal is the minimum of its children, so raising Local Sourcing from 50 to 100 lifts Supplier Deal from 50 to 100 (2), which raises Low Prices from -5 to 50 (1). Switching from Courier to Own Fleet is a minor trade-off (1): Delivery Plan falls from 100 to 80, so the Fast Delivery contribution drops from 80 to 64 and the damage to Low Prices shrinks from -50 to -40, which is why Fast Delivery only falls from 90 to 84. The ranking is the useful output, not the exact numbers. Evaluating top-down, or using min for OR, loses the method marks (Section 9; 08 URN pp.51-52, 56-57; 08 Lecture Exercises results p.8)."},
+  {"type": "open", "q": "Measurable NFRs (Section 11). (a) Rewrite 'The system shall be fast.' as a measurable requirement, naming the measure, a threshold and the condition. (b) Do the same for 'The system shall be secure.' (c) Do the same for 'The system shall be available almost all the time.' Then, for (c), the operations team measured an average of 360 hours between failures and 4 hours to resume operation after a failure. Compute the availability and say whether it meets a target of 99.5%. (d) Explain why the vague originals cannot be verified and how the thresholds should be chosen.", "marks": 15, "model": "Each rewrite in (a) to (c) earns 3 marks: 1 for a named measure, 1 for a numeric threshold, 1 for a condition or context (9 marks in total). Example (a) Performance: with 500 concurrent users, the search page shall return results within 2 seconds for at least 90% of queries; the measure is response time (10 NFRs p.16). Example (b) Security: the system shall detect at least 95% of simulated credential-stuffing attacks within 60 seconds; the threshold is your own choice, and the lecture only names the measure type, detection probability and time (10 NFRs p.23). Example (c) Availability: the system shall be up at least 99.5% of the time in each calendar month, and shall resume operation within 5 minutes in at least 90% of failures (10 NFRs pp.21-22). Accept other sensible values; reject subjective words such as good or fast without a number, and values with no condition. Availability calculation, 4 marks: availability = MTBF / (MTBF + MTTR) (1 mark); substitution 360 / (360 + 4) = 360 / 364 (1 mark); result about 0.989, or 98.9% (1 mark); this is below 99.5%, so the target is not met (1 mark). Using the formula with MTTR in the numerator or giving 99.9% earns no result mark. (d) Explanation, 2 marks: vague words cannot be tested, so a fit criterion states how far a quality must be met (1); a threshold needs a rationale and is negotiated as the process proceeds, and exact numbers are rarely known at the start (1) (10 NFRs pp.11-12). Raising MTBF with redundant components or lowering MTTR with more modifiable components would improve the availability figure (10 NFRs p.21; Section 11)."},
+  {"type": "open", "q": "Traceability and baselines (Section 12). A photo-sharing app has requirements R1 (upload a photo), R2 (tag a photo), R3 (share an album) and R4 (delete a photo). The code has modules M1 (storage) and M2 (sharing). The tests are T1 (upload test) and T2 (share test). R1 is implemented by M1 and tested by T1. R2 is implemented by M1 and has no test. R3 is implemented by M2 and tested by T2. R4 has no module and no test. (a) Build the traceability matrix. (b) Use it to identify two gaps and say what each means, and say which requirements a change to M1 would affect. (c) Explain what a baseline is and what a change request is, and how they work together once a requirement in the baseline needs to change.", "marks": 15, "model": "(a) Matrix, 4 marks: rows R1 to R4 and columns M1, M2, T1, T2, with marks in R1 under M1 and T1, in R2 under M1 only, in R3 under M2 and T2, and none in R4. A mark means a link, and there is one matrix per link type, here requirement to code and requirement to test (11 Management and Traceability p.24). Award 1 mark for correct structure and 1 mark each for the correct rows R1 and R2 together, R3, and R4 (the empty row). (b) Gaps, 3 marks: R4 has an empty row, so it is neither implemented nor tested (1 mark); R2 is implemented but has no test, so it is unverified (1 mark); reading down column M1 shows R1 and R2, so a change to M1 affects both, which is the backward trace used for impact analysis (1 mark) (pp.24-25). (c) Baseline, 3 marks: a non-modifiable snapshot of the requirements at one moment, like a save point; the requirements baseline holds the functional and non-functional requirements committed for a release, reviewed and approved by stakeholders beforehand, and later changes go through change control (pp.35-37). Change request, 3 marks: a recorded proposal to change an agreed requirement, written on a form with the date, requester, product and version, a description with rationale, fields for the analysis, signatures and a status such as proposed, rejected, accepted or included (pp.39-40). Working together, 2 marks: the request is analysed for impact and cost using trace links, a formal change body decides, accepted changes update the affected artifacts and version identifiers, and a new baseline is created (pp.36, 39-41). Section 12."}
+]
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../s15-guest-talks/" class="md-footer__link md-footer__link--prev" aria-label="Previous: 15. Guest talks">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                15. Guest talks
+              </div>
+            </div>
+          </a>
+        
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.footer", "search.highlight"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../js/quiz.js"></script>
+      
+    
+  </body>
+</html>
