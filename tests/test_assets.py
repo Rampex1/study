@@ -36,6 +36,26 @@ class TestSvg(unittest.TestCase):
                 for el in root.iter():
                     for k, v in el.attrib.items():
                         self.assertFalse(v.startswith(("http://", "https://")), f"{k}={v}")
+                        if k.endswith("href"):
+                            self.assertTrue(v.startswith("#"), f"external ref {k}={v}")
+
+    # Added in M4 review: enforce the plan's SVG rules (white background, readable text).
+    def test_svgs_present(self):
+        self.assertTrue(SVGS, "docs/img has no SVGs")
+
+    def test_svg_white_background(self):
+        for f in SVGS:
+            with self.subTest(svg=f.name):
+                rect = ET.parse(f).getroot().find(f"{SVG_NS}rect")
+                self.assertIsNotNone(rect, "no top-level background rect")
+                self.assertIn(rect.get("fill", "").lower(), {"#fff", "#ffffff", "white"})
+
+    def test_svg_text_at_least_14px(self):
+        size = re.compile(r"font-size\s*[:=]\s*\"?(\d+(?:\.\d+)?)")
+        for f in SVGS:
+            with self.subTest(svg=f.name):
+                for m in size.finditer(f.read_text(encoding="utf-8")):
+                    self.assertGreaterEqual(float(m.group(1)), 14, m.group(0))
 
 
 class TestFinalExam(unittest.TestCase):

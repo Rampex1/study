@@ -32,12 +32,11 @@ A use case model is a set of use cases plus an optional diagram showing how they
 
 ```mermaid
 flowchart TD
-    US["User story (card)"] -->|"conversations"| RS["Refined user stories"]
+    UCN["Use case name"] -->|"conversations"| UCS["Use case specification"]
+    US["User story"] -->|"conversations"| RS["Refined user stories"]
     RS -->|"conversations"| AT["Acceptance tests"]
-    RS -->|"refine"| UCS["Use case specification"]
-    AT -->|"feed"| UCS
-    UCD["Use case diagram (table of contents)"] -->|"one per use case"| UCS
-    UCS -->|"describes"| SC["Scenarios (main, alternative, exceptional)"]
+    RS -.->|"more details needed"| UCS
+    AT -.->|"more details needed"| UCS
     UCS -->|"analysis"| FR["Functional requirements"]
     UCS -->|"analysis"| TS["Tests"]
 ```
@@ -51,7 +50,7 @@ A use case describes a sequence of interactions between the system and external 
 
 ### System interactions and the use case
 
-The description is textual and structured, in the vocabulary of the application domain. It covers how the case starts and ends, its context, the actors, every circumstance in which the primary actor's goal is or is not reached, and what information is exchanged (p.16). It is a black-box view: it records the actor's interaction with the system, not the computations inside. The typical pattern is an actor sending a request and data, the system validating them, possibly changing internal state, and replying with a result (p.17). So a use case is the story of the system interactions that give an actor an observable result of value; the interactions are its content, and the use case is their goal-oriented package. In the Deposit Money example, the interactions answer who takes part and why they happen, and the steps of the success scenario answer when something happens (p.14).
+The description is textual and structured, in the vocabulary of the application domain. It covers how the case starts and ends, its context, the actors, every circumstance in which the primary actor's goal is or is not reached, and what information is exchanged (p.16). It is a black-box view, though the slides note that not everyone agrees: it records the actor's interaction with the system, not the computations inside. The typical pattern is an actor sending a request and data, the system validating them, possibly changing internal state, and replying with a result (p.17). So a use case is the story of the system interactions that give an actor an observable result of value; the interactions are its content, and the use case is their goal-oriented package. In the Deposit Money example, the interactions answer who takes part and why they happen, and the steps of the success scenario answer when something happens (p.14).
 
 Each step is one of three things (p.21):
 
@@ -66,7 +65,7 @@ A step must mention System and/or an actor. Numbers give the order; "3.1" is a s
 
 ### Actors
 
-An actor is any agent that interacts with the system to achieve a useful goal. It can be a person, another software system, a timer or hardware. It is a role that an external entity plays, and it is a subset of the stakeholders (p.18). Names should describe roles, not people: "Pension Clerk" rather than "Data Entry Clerk #165" (p.46). An actor may reach the system through another actor, as the Client does through the Teller in Deposit Money (pp.14, 40).
+An actor is any agent that interacts with the system to achieve a useful goal. It can be a person, another software system, a timer or hardware. It is a role that an external entity plays, and it is a subset of the stakeholders (p.18). Names should describe roles, not people: "Pension Clerk" rather than "Clerk", or "Product accountant" rather than "Data Entry Clerk #165" (p.46). An actor may interact indirectly with the system through another actor, as the Client does through the Teller in Deposit Money (pp.14, 40).
 
 !!! exam "On the exam"
     "What can be an actor in a use case?" is a Review study question (Review p.15). A person, another software system, a timer or a hardware device, in each case playing a role external to the system (04 Elicitation Techniques Part 2 p.18).
@@ -90,14 +89,14 @@ Templates differ but draw on a common set of items (pp.32-33):
 
 The last item can take three formats, shown with an ATM card-entry example (pp.34-36):
 
-| Template | Form | Best for |
-|---|---|---|
-| Narrative | A paragraph telling the primary scenario and a few others | First meetings with stakeholders |
-| Simple column | Numbered linear steps, main sequence then lettered alternatives | The general-purpose form used in this course |
-| Multiple column | One column per actor, for instance user actions beside system responses, cross-referencing alternatives | A more detailed view of who does what |
+| Template | Form |
+|---|---|
+| Narrative | A paragraph focusing on the primary scenario and some secondary ones; very useful when the stakeholders first meet |
+| Simple column | Linear sequences (main and alternatives), as numbered steps followed by lettered alternatives |
+| Multiple column | One column per actor, for instance user actions beside system responses; allows a more detailed view |
 
 !!! exam "On the exam"
-    "What are the key parts of a use case description?" and "Briefly describe three different use case templates" are Review study questions (Review p.15). Key parts: identifier, title, intention, preconditions, actors, main scenario, alternatives/exceptions and postconditions. Templates: narrative (a paragraph), simple column (numbered steps with alternatives) and multiple column (one column per actor) (04 Elicitation Techniques Part 2 pp.32-36).
+    "What are the key parts of a use case description?" and "Briefly describe three different use case templates" are Review study questions (Review p.15). Key parts: identifier, name, authors, intention, preconditions, postconditions, primary actor, participants (secondary actors), related requirements, related use cases and description of events (pp.32-33). Templates: narrative (a paragraph), simple column (numbered steps with alternatives) and multiple column (one column per actor) (04 Elicitation Techniques Part 2 pp.33-36).
 
 ### Worked example: elevator
 
@@ -246,10 +245,10 @@ Benefits are eliciting security and safety requirements, finding threats, mitiga
 <script type="application/json" class="quiz">
 [
   {"type": "mcq", "q": "In a UML use case diagram, an include arrow points from the base use case to which element?", "options": ["The included use case", "The primary actor", "The extension point", "The system boundary"], "answer": 0, "why": "The base use case references the included one, so the arrow points at the included use case; in the registration example Enroll in University points to Enroll in Course (04 Elicitation Techniques Part 2 pp.24, 29, 39)."},
-  {"type": "mcq", "q": "Which statement about the extend relationship is correct?", "options": ["The base use case cannot run without the extension", "The arrow points to the base use case", "The arrow points to the extension use case", "It expresses an is-a relationship"], "answer": 1, "why": "The extension adds optional steps at an extension point and its arrow points at the base use case, which can still run alone (04 Elicitation Techniques Part 2 pp.24, 30)."},
-  {"type": "mcq", "q": "Which of these cannot be an actor in a use case?", "options": ["A hardware device", "Another software system", "A timer", "An internal calculation of the system"], "answer": 3, "why": "Actors are external agents such as people, other systems, timers or hardware; internal computation is not an actor and is not shown in a use case (04 Elicitation Techniques Part 2 pp.17-18)."},
+  {"type": "mcq", "q": "Which statement about the extend relationship is correct?", "options": ["The base use case cannot run without the extension", "The arrow points to the base use case", "The arrow points to the extension use case", "The extension always runs before the base"], "answer": 1, "why": "The extension adds optional steps at an extension point and its arrow points at the base use case, which can still run alone (04 Elicitation Techniques Part 2 pp.24, 30)."},
+  {"type": "mcq", "q": "Which of these cannot be an actor in a use case?", "options": ["A hardware sensor", "Another software system", "A scheduled timer", "A module inside the system"], "answer": 3, "why": "Actors are external agents such as people, other systems, timers or hardware; internal computation is not an actor and is not shown in a use case (04 Elicitation Techniques Part 2 pp.17-18)."},
   {"type": "mcq", "q": "In INVEST, what does the E stand for?", "options": ["Efficient", "Elicited", "Estimable", "Essential"], "answer": 2, "why": "A story must be estimable, which depends on it being understood, small and on team experience (04 Elicitation Techniques Part 2 p.56)."},
-  {"type": "mcq", "q": "Which template is a one-paragraph narrative useful when stakeholders first meet?", "options": ["Multiple column form", "Simple column form", "Misuse form", "Narrative form"], "answer": 3, "why": "The narrative form is a paragraph on the primary scenario and some secondary ones (04 Elicitation Techniques Part 2 p.34)."},
+  {"type": "mcq", "q": "Which use case template is written as a single paragraph on the primary scenario and some secondary ones?", "options": ["Multiple column form", "Simple column form", "Misuse form", "Narrative form"], "answer": 3, "why": "The narrative form is a paragraph on the primary scenario and some secondary ones (04 Elicitation Techniques Part 2 p.34)."},
   {"type": "mcq", "q": "Which kinds of requirements are misuse cases mainly used to analyze?", "options": ["Security and safety", "Usability and aesthetics", "Portability", "Legal and licensing"], "answer": 0, "why": "Misuse cases elicit security and safety requirements by modelling hostile misactors that threaten the system (04 Elicitation Techniques Part 2 pp.75, 80)."},
   {"type": "tf", "q": "A scenario, in UML usage, is one specific path through a use case, so a single use case can yield many scenarios.", "answer": true, "why": "A scenario is an instance of a use case for a specific actor, time and data (04 Elicitation Techniques Part 2 p.19)."},
   {"type": "tf", "q": "In a misuse case diagram, a use case mitigates a misuse case and a misuse case threatens a use case.", "answer": true, "why": "Threatens goes from misuse case to use case and mitigates goes from use case to misuse case (04 Elicitation Techniques Part 2 p.76)."},
