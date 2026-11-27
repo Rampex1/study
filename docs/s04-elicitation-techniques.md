@@ -13,12 +13,8 @@ flowchart TD
     T --> M["Model-based"]
     T --> C["Creativity-based"]
     T --> D["Data-based"]
-    A --> A1["Document studies, similar companies, domain analysis, requirements taxonomies"]
-    S --> S1["Stakeholder analysis, questionnaires and interviews, observation, task demo, ask suppliers, domain workshop, personas"]
-    M --> M1["Modeling, scenarios and stories, analysis patterns, mockups and prototyping, pilot experiments"]
-    C --> C1["Brainstorming, design thinking, creativity workshop, constraint relaxation"]
-    D --> D1["Usage data analysis"]
 ```
+
 
 | Group | Central idea | Examples |
 |---|---|---|
@@ -56,7 +52,7 @@ The goal is quantity, not quality. Participants look to combine or vary ideas al
 
 ### The calm
 
-The list is reviewed and each idea explained more clearly. Ideas are sorted into "maybe" and "no" using a consensus method agreed in advance: informal consensus, 50% plus one versus a clear majority, possibly a veto for someone, or a Dutch auction. Meetings that are creative or technical lose focus after about 90 to 120 minutes, so take breaks or reconvene, and take care not to offend anyone. The group then consolidates, combines, clarifies and improves ideas, ranks the list and chooses the winner or winners (p.16).
+The group walks through the list, clarifying each idea, then labels ideas "maybe" or "no" with a consensus method fixed beforehand (informal consensus, 50% plus one versus a clear majority, a possible veto holder, or a Dutch auction). Watch the clock and the people: creative or technical meetings tend to lose focus after 90 to 120 minutes, so break or reconvene later, and avoid offending participants. The surviving ideas are consolidated, combined, clarified and improved, ranked by priority, and the winner or winners chosen (p.16).
 
 !!! exam "On the exam"
     "What are the characteristics of the two main parts of a brainstorming session?" is a Review study question (Review p.14). The storm is the divergent phase: maximize the number of ideas, wild is good, no criticism or debate, everything written down visibly. The calm is the convergent phase: explain, filter, combine, clarify, prioritize and vote to keep the best idea or ideas, mindful of time and of offending people (04 Elicitation Techniques Part 1 pp.11, 15-16).
@@ -114,9 +110,9 @@ Unanswerable questions, such as how you tie your shoelaces, should be watched fo
 
 ## Questionnaires
 
-Questionnaires reach many people, possibly anonymously, and are cheap, asynchronous, distributed and quick to answer. The costs are preparation time, choosing open questions (for suggestions) or closed ones (for opinions), choosing scales (nominal, interval, Likert) while avoiding central and left-choice tendencies, and keeping questions concrete enough to gather data rather than insight. Also to handle are statistical significance, validity (bias, ambiguity), question order and repetition, choosing invitees without bias or fraud, and getting people to finish (p.52).
+Benefits: a questionnaire can be cheap, asynchronous and distributed, reach a large number of people (possibly anonymously), and be quick to answer. Challenges: preparation time; open questions (suggestions) versus closed ones (opinions); answer choices and scales (nominal, interval, Likert) without central or left-choice tendencies; questions concrete enough to yield data but not insights; statistical significance in analysis; validity (bias, ambiguity); repetition and order of questions; inviting suitable participants despite risks of bias and fraud; and keeping people answering to the end (p.52).
 
-Question types (p.53): demographic questions for classification, with a re-identification risk if the survey is meant to be anonymous; attitudinal questions on an agree-disagree scale, with 4-6 points and no centre or 5-7 with a neutral point; supplementary open questions; optional questions by population; and redundant questions for robustness. Decide the analysis in advance, including whether the survey will be repeated for before/after comparison, and run a pilot study on a small group (p.54).
+Question types to consider (p.53): demography questions, which classify respondents but risk re-identification in a supposedly anonymous survey; attitudinal questions ("Do you agree with...?"), using a scale of 4-6 values without a centre or 5-7 with a neutral value; supplementary open questions, instructive but qualitative; optional or alternative questions per population; and redundant questions to add robustness. Decide the analysis in advance, including whether the survey will be repeated for before/after comparison, and run a pilot study on a small group (p.54).
 
 ### Interview versus questionnaire
 
@@ -133,8 +129,8 @@ Question types (p.53): demographic questions for classification, with a re-ident
 |---|---|---|
 | Questionnaire | Reaches many people cheaply, possibly anonymously (p.52) | Questions must be concrete, so it yields data but not insights; bias and ambiguity threaten validity (p.52) |
 | Interview | Rich information, can probe in depth, follow up and read nonverbal clues (p.48) | Qualitative answers are hard to analyze and compare; depends on a skilled interviewer (p.48) |
-| Observation | Covered in [Section 6](s06-existing-systems-prototyping.md) | Covered in [Section 6](s06-existing-systems-prototyping.md) |
-| Studying documentation | Artifact-based: learn before using stakeholders' time (p.5); details in [Section 6](s06-existing-systems-prototyping.md) | See [Section 6](s06-existing-systems-prototyping.md) |
+| Observation | Reveals work people cannot articulate; details in [Section 6](s06-existing-systems-prototyping.md) | People may act differently when watched; see [Section 6](s06-existing-systems-prototyping.md) |
+| Studying documentation | Artifact-based: learn before using stakeholders' time (p.5); a good starting point; details in [Section 6](s06-existing-systems-prototyping.md) | Often outdated, poorly written or wrong; see [Section 6](s06-existing-systems-prototyping.md) |
 
 Observation and ethnography, and analysis of existing documentation, are taught in Part 3 and treated in [Section 6](s06-existing-systems-prototyping.md).
 
@@ -151,7 +147,7 @@ Exercise #2 gave bad questions and asked which mistake each makes (04 Lecture Ex
 | Loaded | Where do you like to drink beer? | Assumes the respondent drinks beer. Add a screening question and skip logic (p.3) |
 | Double-barreled | How happy are you with tuition fees and with your curriculum? | Asks about two things at once. Split into two questions (p.4) |
 | Absolute | Do you always shower before bed? | Corners the respondent, who can always answer no. Ask how many nights a week (p.5) |
-| Overlapping answers | Options 1-3 days and 3-4 days, 0-1 days and 1-3 days | Choices must be mutually exclusive, for example 0-1, 2-3, 4-5, 6-7 days, plus "prefer not to answer" for sensitive topics. People tend to pick the left option, more so when it is positive, so put the most negative one on the left (p.6) |
+| Overlapping answers | How many nights a week do you shower before bed: Every day, 5-6 days, 3-4 days, 1-3 days, 0-1 days? | The ranges 1-3 and 0-1 share 1, and "Every day" overlaps "5-6 days", so a respondent can fit two options. Choices must be mutually exclusive, for example 0-1, 2-3, 4-5, 6-7 days, plus "prefer not to answer" for sensitive topics. People tend to pick the left option, more so when it is positive, so put the most negative one on the left (p.6) |
 | Unbalanced scale | Fair, Good, Very Good, Excellent | No negative option. Use Poor, Mediocre, Good, Excellent (p.7) |
 | Incomplete scale | Van, Sedan or SUV | Omits other options and non-owners. Add "Other" and a screening question (p.8) |
 
@@ -164,9 +160,9 @@ Exercise #2 gave bad questions and asked which mistake each makes (04 Lecture Ex
 [
   {"type": "mcq", "q": "Which group of elicitation techniques aims to invent undreamed-of requirements that give competitive advantage?", "options": ["Creativity-based", "Model-based", "Artifact-based", "Stakeholder-based"], "answer": 0, "why": "Creativity-based elicitation targets innovative requirements and includes brainstorming and design thinking (04 Elicitation Techniques Part 1 p.8)."},
   {"type": "mcq", "q": "Which technique belongs to the data-based group?", "options": ["Personas", "Usage data analysis", "Domain analysis", "Mockups and prototyping"], "answer": 1, "why": "Usage data analysis is the one technique highlighted as data-based (04 Elicitation Techniques Part 1 p.9)."},
-  {"type": "mcq", "q": "In the storm phase of brainstorming, what is the goal?", "options": ["Rank ideas by priority", "Eliminate impractical ideas", "Generate as many ideas as possible without criticism", "Reach a consensus on the winning idea"], "answer": 2, "why": "The storm values quantity over quality and forbids criticism or debate (04 Elicitation Techniques Part 1 p.15)."},
+  {"type": "mcq", "q": "In the storm phase of brainstorming, what is the goal?", "options": ["Rank ideas by priority", "Eliminate impractical ideas", "Produce many ideas without criticism", "Reach consensus on the winner"], "answer": 2, "why": "The storm values quantity over quality and forbids criticism or debate (04 Elicitation Techniques Part 1 p.15)."},
   {"type": "mcq", "q": "Which brainstorming moderator style comes prepared with wild ideas to throw out when discussion saturates?", "options": ["Scribe", "Traffic cop", "Participant", "Agent provocateur"], "answer": 3, "why": "The agent provocateur is a traffic cop who also leads and injects wild ideas (04 Elicitation Techniques Part 1 p.13)."},
-  {"type": "mcq", "q": "Which is an advantage of interviews over questionnaires?", "options": ["They are easier to scale", "They suit in-depth discussion", "They are easier to analyze", "They need no skilled interviewer"], "answer": 1, "why": "Interviews suit in-depth discussion but are hard to scale (04 Elicitation Techniques Part 1 p.55)."},
+  {"type": "mcq", "q": "Which is an advantage of interviews over questionnaires?", "options": ["They are easier to scale", "They suit in-depth discussion", "They are easier to analyze", "They are cheaper to distribute"], "answer": 1, "why": "Interviews suit in-depth discussion but are hard to scale (04 Elicitation Techniques Part 1 p.55)."},
   {"type": "tf", "q": "In the storm phase, participants should avoid wild ideas until their practicality is checked.", "answer": false, "why": "Wild is good in the storm; participants should not censor themselves (04 Elicitation Techniques Part 1 p.15)."},
   {"type": "tf", "q": "Interviewing stakeholders in small groups can produce synergy and recall more requirements than one-at-a-time interviews.", "answer": true, "why": "Group interviews let people recall needs when they hear others, though one person must not dominate (04 Elicitation Techniques Part 1 p.31)."},
   {"type": "tf", "q": "The question 'Do you always shower before bed?' is an example of an absolute question.", "answer": true, "why": "It corners the respondent, who can always answer no; better to ask how many nights a week (04 Lecture Exercises Part 1 p.5)."},
