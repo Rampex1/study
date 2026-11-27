@@ -10,6 +10,8 @@ import sys
 from pathlib import Path
 
 BLOCK = re.compile(r'<script type="application/json" class="quiz">(.*?)</script>', re.S)
+# Any script tag with class quiz; each must also match BLOCK exactly, or it would be skipped silently.
+LOOSE = re.compile(r"""<script\b[^>]*\bclass=["']?quiz\b[^>]*>""")
 
 
 def is_text(v):
@@ -52,8 +54,16 @@ def question_errors(q):
 
 def check_file(path):
     """Return (errors, quiz_count, question_count) for one file."""
-    text = path.read_text(encoding="utf-8")
+    try:
+        text = path.read_text(encoding="utf-8")
+    except (OSError, ValueError) as e:
+        return [f"{path}: cannot read: {e}"], 0, 0
     errors, quizzes, questions = [], 0, 0
+    strict_starts = {m.start() for m in BLOCK.finditer(text)}
+    for m in LOOSE.finditer(text):
+        if m.start() not in strict_starts:
+            line = text.count("\n", 0, m.start()) + 1
+            errors.append(f'{path}:{line}: quiz tag must be exactly <script type="application/json" class="quiz">')
     for m in BLOCK.finditer(text):
         line = text.count("\n", 0, m.start()) + 1
         body = m.group(1)
@@ -81,6 +91,9 @@ def check_file(path):
 def main(paths):
     files = []
     for p in map(Path, paths):
+        if not p.exists():
+            print(f"{p}: no such file or directory")
+            return 2
         files += sorted(f for ext in ("*.md", "*.html") for f in p.rglob(ext)) if p.is_dir() else [p]
     errors, quizzes, questions = [], 0, 0
     for f in files:

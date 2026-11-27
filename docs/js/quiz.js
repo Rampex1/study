@@ -1,6 +1,7 @@
 // Renders every <script type="application/json" class="quiz"> as an interactive quiz.
 // Question types: mcq {options, answer: index, why}, tf {answer: bool, why}, open {model}.
-// Optional "marks" per question (default 1). Nothing is saved.
+// Optional "marks" per question (default 1, shown only when set: used on the final exam).
+// All text is plain (textContent): no Markdown or HTML inside quiz JSON. Nothing is saved.
 document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll("script.quiz").forEach((src, qi) => {
     const form = document.createElement("form");
@@ -12,7 +13,7 @@ document.addEventListener("DOMContentLoaded", () => {
       qs = JSON.parse(src.textContent);
       if (!Array.isArray(qs) || qs.length === 0) throw new Error("empty");
     } catch (e) {
-      form.append(el("p", "quiz-error", "Quiz failed to load."));
+      form.append(el("p", "quiz-error", `Quiz failed to load: ${e.message}`));
       return;
     }
 
@@ -20,7 +21,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const box = el("div", "quiz-q");
       const marks = q.marks ?? 1;
       const head = el("p", "quiz-prompt", `${i + 1}. ${q.q}`);
-      if (q.marks) head.append(el("span", "quiz-marks", ` (${marks} marks)`));
+      if (q.marks) head.append(el("span", "quiz-marks", ` (${marks} mark${marks === 1 ? "" : "s"})`));
       box.append(head);
 
       const name = `quiz${qi}-q${i}`;

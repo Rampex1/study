@@ -1,13 +1,12 @@
 .quiz { margin: 1.5em 0; }
 .quiz-q {
   border: 1px solid var(--md-default-fg-color--lightest);
-  border-left-width: 4px;
   border-radius: 4px;
-  padding: 0.6em 1em;
+  padding: 0.75em 1em;
   margin: 0 0 1em;
 }
-.quiz-q.is-right { border-left-color: #2e7d32; }
-.quiz-q.is-wrong { border-left-color: #c62828; }
+.quiz-q.is-right { border-color: #2e7d32; }
+.quiz-q.is-wrong { border-color: #c62828; }
 .quiz-prompt { font-weight: 600; margin: 0.2em 0 0.6em; }
 .quiz-marks { font-weight: 400; color: var(--md-default-fg-color--light); }
 .quiz-opt { display: block; margin: 0.25em 0; cursor: pointer; }

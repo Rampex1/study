@@ -121,6 +121,18 @@ class CheckQuizzesTest(unittest.TestCase):
         self.assertIn("bad.md", out)
         self.assertNotIn("good.md", out)
 
+    # Added after review: malformed tags must not be skipped silently.
+    def test_reordered_quiz_tag_rejected(self):
+        code, out = run_one('<script class="quiz" type="application/json">[]</script>\n')
+        self.assertEqual(code, 1, out)
+        self.assertIn("quiz tag must be exactly", out)
+
+    def test_missing_path_clean_error(self):
+        r = subprocess.run([sys.executable, str(SCRIPT), "/nonexistent/quiz-path"],
+                           capture_output=True, text=True)
+        self.assertEqual(r.returncode, 2)
+        self.assertNotIn("Traceback", r.stdout + r.stderr)
+
 
 if __name__ == "__main__":
     unittest.main()
