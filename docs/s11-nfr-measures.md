@@ -126,16 +126,18 @@ Redundant components raise MTBF, and modifiable components lower MTTR. Self-diag
 
 ## Writing measurable requirements
 
-Each requirement below names the measure, the target value and the condition. They follow the slides' patterns (pp.16, 24, 26, 28, 29).
+Each requirement below names the measure, the target value and the condition. They follow the slides' patterns (pp.16, 24, 26-30, 32).
 
 | Attribute | Requirement |
 |---|---|
-| Usability | At least 80% of novice users shall complete the booking task within 5 minutes after a 2-hour introduction. |
-| Security | The system shall detect at least 99% of intrusions within 10 seconds. |
-| Maintainability | No method in any class shall exceed 200 lines of code, and at least 70% of modules assessed by the agreed procedure shall rate "highly maintainable", with none rated "poor". |
-| Availability | The system shall be up at least 999 hours in every 1000 hours of operation, and shall restart within 20 seconds after a failure in 95% of cases. |
-| Testability | The delivered unit tests shall reach 95% branch coverage, and the full regression suite shall run in under 12 hours. |
-| Performance | In standard workload, producing a simple report shall take under 20 seconds for 95% of requests. |
+| Usability | At least 90% of first-time users shall complete a ticket purchase within 3 minutes after a 30-minute introduction. |
+| Security | The system shall detect at least 97% of simulated credential-stuffing attacks within 30 seconds. |
+| Maintainability | No function shall have a cyclomatic complexity above 15, and a developer new to the code shall fix a typical defect in under 4 hours on average. |
+| Availability | The system shall be up at least 99.5% of the time in each calendar month. After a failure, it shall resume operation within 5 minutes in at least 90% of cases. |
+| Testability | The automated tests shall cover at least 85% of statements, and setting up the test environment from scratch shall take under 30 minutes. |
+| Performance | With 500 concurrent users, the search page shall return results within 2 seconds for at least 90% of queries. |
+| Portability | No more than 12% of the source files shall contain code specific to one operating system, and porting to a new operating system shall take under 3 person-weeks on average. |
+| Robustness | The service shall reject at least 99.5% of malformed requests with an error response and no crash, and keep checkout running at up to three times the normal peak load. |
 
 Each one is verifiable: someone can run a test, a user study or a code analysis tool and say pass or fail.
 
@@ -150,7 +152,7 @@ Some criteria cannot be checked before the product is delivered, such as no more
 
 detected seeded / seeded ≈ detected total / total bugs.
 
-For example, 20 errors are seeded. Testers find 15 of them and 60 errors in all, so the estimate is 60 × 20 / 15 = 80 bugs in the program.
+For example, 20 errors are seeded. Testers find 15 of the seeded ones and detect 60 errors in total, including those 15 seeded ones, so the estimate is 60 × 20 / 15 = 80 bugs in the program.
 
 ## Conflicts and other quality attributes
 
@@ -166,10 +168,10 @@ The existing attribute lists are not complete. Qualities like fun, cool, beautif
   {"type": "mcq", "q": "A test flags 50 items, 40 of which are truly positive, and 60 items are truly positive in total. What are its precision and recall?", "options": ["Precision 0.67, recall 0.80", "Precision 0.80, recall 0.67", "Precision 0.80, recall 0.80", "Precision 0.67, recall 0.67"], "answer": 1, "why": "Precision = TP / test-positive = 40/50 = 0.80. Recall = TP / condition-positive = 40/60 = 0.67 (10 NFRs p.14)."},
   {"type": "mcq", "q": "A system has an MTBF of 99 hours and an MTTR of 1 hour. What is its availability?", "options": ["90%", "98%", "99%", "99.9%"], "answer": 2, "why": "Availability = MTBF / (MTBF + MTTR) = 99 / 100 = 99% (10 NFRs p.21)."},
   {"type": "tf", "q": "Accuracy is defined as true positives divided by the number of condition positives.", "answer": false, "why": "That is recall. Accuracy is (true positives + true negatives) divided by the total population (10 NFRs p.14)."},
-  {"type": "mcq", "q": "Which statement correctly separates a metric from a measure?", "options": ["A metric is a specific observation, such as 23 days between failures", "A metric is a target and a measure is a tool", "A metric is MTBF, a measure is an observed value", "A metric applies to usability and a measure to reliability"], "answer": 2, "why": "The slides give MTBF as the metric and 23 days between failures as the measure, a specific observation (10 NFRs p.13)."},
-  {"type": "tf", "q": "In Monte Carlo bug estimation, errors are planted in the program and the testers are not told about them.", "answer": true, "why": "The ratio of detected seeded errors to seeded errors is used to estimate the total number of bugs (10 NFRs p.36)."},
+  {"type": "mcq", "q": "Which statement correctly separates a metric from a measure?", "options": ["A metric is a specific observation, such as 23 days between failures", "Metric and measure are two words for the numeric threshold in a fit criterion", "A metric is MTBF, a measure is an observed value", "A metric applies to usability and a measure to reliability"], "answer": 2, "why": "The slides give MTBF as the metric and 23 days between failures as the measure, a specific observation (10 NFRs p.13)."},
+  {"type": "mcq", "q": "40 errors are seeded into a program. Testers find 16 of the seeded errors and detect 50 errors in total, including the seeded ones. What is the Monte Carlo estimate of the total number of bugs?", "options": ["20", "125", "13", "200"], "answer": 1, "why": "detected seeded / seeded = detected total / total bugs, so total = 50 x 40 / 16 = 125 (10 NFRs p.36)."},
   {"type": "mcq", "q": "Which is a security measure named in the lecture?", "options": ["Percentage of successful attacks", "Cyclomatic complexity", "Mean time to port", "Number of mouse clicks to a function"], "answer": 0, "why": "Percentage of successful attacks is listed with other security measures; the others belong to maintainability, portability and usability (10 NFRs pp.23, 25, 27, 30)."},
   {"type": "tf", "q": "Redundant components improve availability by lowering the MTTR.", "answer": false, "why": "Redundant components improve MTBF; modifiability of components is what improves MTTR (10 NFRs p.21)."},
-  {"type": "open", "q": "Rewrite the vague requirement \"the system shall be fast and user friendly\" as measurable requirements.", "model": "Performance: in standard workload, producing a simple report shall take under 20 seconds for 95% of requests (p.16), stating load, platform and scope (p.19). Usability: at least 80% of novice users shall book a guest within 5 minutes after a 2-hour introduction, and 75% shall judge the system as usable as the existing one (p.26). Each has a measure, a threshold and a condition, so it can be tested, and the values should be negotiated with a rationale (pp.11-12)."}
+  {"type": "open", "q": "Rewrite the vague requirement \"the system shall be fast and user friendly\" as measurable requirements.", "model": "Performance: with 500 concurrent users, the search page shall return results within 2 seconds for at least 90% of queries (p.16), stating load, platform and scope (p.19). Usability: at least 90% of first-time users shall complete a ticket purchase within 3 minutes after a 30-minute introduction (p.26). Each has a measure, a threshold and a condition, so it can be tested, and the values should be negotiated with a rationale (pp.11-12)."}
 ]
 </script>

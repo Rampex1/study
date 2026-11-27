@@ -1,6 +1,6 @@
 # 10. UML for requirements
 
-*Lecture 09 — Requirements Modeling with UML (09 UML pp.3-34; Lecture Exercises handout pp.5-9)*
+*Lecture 09 — Requirements Modeling with UML (09 UML pp.3-34; Lecture Exercises handout PDF pp.2-6)*
 
 [Section 9](s09-grl-ucm.md) covered URN, which is built for requirements. UML was not, so this lecture is about using a restricted, simplified subset of it to model requirements: a domain model, message exchanges, lifecycles and workflows. The last third compares UML activity diagrams with Use Case Maps.
 
@@ -82,13 +82,13 @@ sequenceDiagram
 
 *The slides' example of a requirements-level sequence diagram, with an alt fragment for the two outcomes (p.18).*
 
-The handout's exercise applies this to a hurricane tracking system: a user selects a hurricane from a list, the system holds names, wind speeds, locations and trajectories in its database, a simulation module computes wind speed probabilities and arrival times per request, and a visualization module turns that output into an image for the user (Handout p.6). Handout p.5 also asks whether the class-diagram modularity problems exist for sequence diagrams.
+The handout's exercise applies this to a hurricane tracking system: a user selects a hurricane from a list, the system holds names, wind speeds, locations and trajectories in its database, a simulation module computes wind speed probabilities and arrival times per request, and a visualization module turns that output into an image for the user (Handout PDF p.3). Handout PDF p.2 also asks whether the class-diagram modularity problems exist for sequence diagrams.
 
 ## State machines for lifecycles
 
 In RE, state machines are popular for the lifecycle of documents and other artefacts, using a simpler subset (p.20): states and transitions with events and optional conditions, few actions (like having no operations in class diagrams), and hierarchical states or orthogonal regions only if they simplify the model.
 
-The handout asks for the lifecycle of a software bug in a tracker such as Bugzilla or Jira, and of a personal flotation device (Handout p.7). One reasonable bug lifecycle, offered as an example solution rather than an official one:
+The handout asks for the lifecycle of a software bug in a tracker such as Bugzilla or Jira, and of a personal flotation device (Handout PDF p.4). An example bug lifecycle:
 
 ```mermaid
 stateDiagram-v2
@@ -126,15 +126,15 @@ Activity diagrams model both control flow and data flow. An action starts becaus
 
 ### Worked example: the Amazon order
 
-Handout Exercise 6 describes an order received at an Amazon warehouse (Handout p.8). It is accepted or rejected; a rejected order is closed at once. An accepted order is filled, then shipped, and an invoice is sent. The customer pays the invoice, Amazon accepts the payment, and once the payment is accepted and the order shipped, the order is closed. The task: find which actions run in parallel and show the object flow of the order and the invoice.
+Handout Exercise 6 describes an order received at an Amazon warehouse (Handout PDF p.5). It is accepted or rejected; a rejected order is closed at once. An accepted order is filled, then shipped, and an invoice is sent. The customer pays the invoice, Amazon accepts the payment, and once the payment is accepted and the order shipped, the order is closed. The task: find which actions run in parallel and show the object flow of the order and the invoice.
 
 ![Activity diagram of the Amazon order](img/activity-example.svg)
 
-*Example solution consistent with the lecture's rules (no official answer is published); partitions are added for clarity (Handout p.8; notation 09 UML pp.24-33).*
+*Example solution for Exercise 6 using the lecture's notation; partitions are added for clarity (Handout PDF p.5; notation 09 UML pp.24-33).*
 
-Reading it: the decision after Receive Order splits rejected from accepted. A fork after Fill Order starts shipping and invoicing in parallel. Send Invoice produces an Invoice object, which Make Payment (customer lane) consumes, and Accept Payment follows. A join waits for both shipping and payment. A merge then lets the rejected branch and the join output share one Close Order and one activity final.
+Reading it: the decision after Receive Order splits rejected from accepted. A fork after Fill Order starts shipping and invoicing in parallel. The order's object flow runs through Order [Requested] after Receive Order, Order [Filled] after Fill Order, Order [Shipped] after Ship Order and Order [Closed] after Close Order. Send Invoice produces an Invoice object, which Make Payment (customer lane) consumes, and Accept Payment follows. A join waits for both shipping and payment. A merge then lets the rejected branch and the join output share one Close Order and one activity final.
 
-Handout Exercise 8 adds an interruption (Handout p.9): on a cancel request, an order may be cancelled until its shipment has been received, and a cancelled order need not be closed. The matching tool is the exception or interruption notation above, with the cancel request interrupting the region and leading to its own end without Close Order.
+Handout Exercise 8 adds a region interruption (Handout PDF p.6): on a cancel request, an order may be cancelled until its shipment has been received, and a cancelled order need not be closed. Using the exception notation from p.33, the cancel can be modelled as an exception leaving the order-handling actions to a cancel handler, which ends without Close Order.
 
 ## Activity diagrams versus UCMs
 
@@ -151,7 +151,7 @@ The slides present activity diagrams as closely related to UCMs (pp.9, 23). Shar
     Both share action/responsibility, start and end points, alternatives and concurrency.
 
 !!! exam "On the exam"
-    "Activity diagram" is a key topic, and so are the differences and relationships between the models (Review p.4). Know the notation on pp.24-33 and be able to draw a process with decisions, forks, joins, finals, object flow and partitions (09 UML pp.24-33; Handout pp.8-9).
+    "Activity diagram" is a key topic, and so are the differences and relationships between the models (Review p.4). Know the notation on pp.24-33 and be able to draw a process with decisions, forks, joins, finals, object flow and partitions (09 UML pp.24-33; Handout PDF pp.5-6).
 
 ## Quiz
 
@@ -159,7 +159,7 @@ The slides present activity diagrams as closely related to UCMs (pp.9, 23). Shar
 [
   {"type": "mcq", "q": "In a UML activity diagram, what does a join node do?", "options": ["Starts its outgoing action once all incoming actions have completed", "Starts its outgoing action once any one incoming action completes", "Chooses one incoming flow according to a guard", "Ends the whole activity when the first flow arrives"], "answer": 0, "why": "A join synchronizes: the next action starts after all incoming actions complete; a merge needs only one (09 UML pp.25-26)."},
   {"type": "mcq", "q": "What is the difference between an activity final node and a flow final node?", "options": ["Activity final only ends a single flow, flow final ends everything", "Activity final ends the entire activity, flow final ends only its flow", "Activity final is for decisions, flow final is for forks", "They are the same symbol with different guards"], "answer": 1, "why": "The activity continues after a flow final if parallel flows are unfinished (09 UML p.28)."},
-  {"type": "tf", "q": "In a decision node, if two guards are true at once, both branches are followed.", "answer": false, "why": "Exactly one branch occurs, and the choice is nondeterministic when several guards hold (09 UML p.26)."},
+  {"type": "mcq", "q": "Two flows started by a fork are brought back together with a merge node instead of a join. What is the effect?", "options": ["The next action starts as soon as either flow arrives, without synchronization", "The next action still waits for both flows", "Only the first flow continues and the second is terminated by the merge", "The merge picks one flow according to its guards"], "answer": 0, "why": "A fork starts all outgoing flows concurrently and a join waits for all incoming ones, while a merge continues after any one incoming flow with no synchronization (09 UML pp.25-26)."},
   {"type": "mcq", "q": "Which of these is a restriction the course puts on class diagrams used as domain models?", "options": ["Every class must list its operations", "Attributes of class type are written as attributes", "Associations carry precise multiplicities", "Multiplicities are left out to stay abstract"], "answer": 2, "why": "The precise subset has no operations, typed attributes, associations for class types and precise multiplicities (09 UML p.11)."},
   {"type": "tf", "q": "A requirements-level sequence diagram should show detailed system-internal objects.", "answer": false, "why": "Participants are limited to actors and major system components, to avoid restricting the design space (09 UML p.18)."},
   {"type": "mcq", "q": "Which capability is unique to UML activity diagrams rather than UCMs?", "options": ["Dynamic stubs with several plug-ins", "Scenario definitions for testing", "Links to GRL goal models", "Data flow modeling with rich data"], "answer": 3, "why": "Activity diagrams offer rich data flow and integration with other UML models; the others are UCM strengths (09 UML p.23)."},
