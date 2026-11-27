@@ -24,6 +24,8 @@ nav:
     - 1. Fundamentals: s01-fundamentals.md
     - 2. Inception: s02-inception.md
     - 3. Elicitation basics: s03-elicitation.md
+    - 4. Elicitation techniques: s04-elicitation-techniques.md
+    - 6. Existing systems, prototyping, usage data: s06-existing-systems-prototyping.md
 
 extra_css: [css/quiz.css]
 extra_javascript: [js/quiz.js]
