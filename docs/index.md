@@ -15,8 +15,8 @@ This guide covers ECSE 326 Software Requirements Engineering for someone who mis
 7. [Specification](s07-specification.md)
 8. [URN overview and feature models](s08-urn-feature-models.md)
 9. [GRL and UCM](s09-grl-ucm.md)
-10. UML for requirements
-11. Non-functional requirements and quality measures
+10. [UML for requirements](s10-uml.md)
+11. [Non-functional requirements and quality measures](s11-nfr-measures.md)
 12. Requirements management and traceability
 13. Verification and validation
 14. Negotiation and prioritization (not on the review list)

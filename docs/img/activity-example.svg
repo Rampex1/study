@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 960" width="780" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<title>Order handling activity diagram example</title>
+<rect width="100%" height="100%" fill="#fff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#222"/></marker></defs>
+<g stroke="#222" stroke-width="2" fill="none">
+<rect x="10" y="20" width="560" height="930"/><rect x="570" y="20" width="200" height="930"/>
+<line x1="10" y1="52" x2="770" y2="52"/>
+<g marker-end="url(#a)">
+<line x1="300" y1="105" x2="300" y2="120"/>
+<line x1="300" y1="160" x2="300" y2="190"/>
+<line x1="300" y1="234" x2="300" y2="255"/>
+<line x1="280" y1="275" x2="162" y2="275"/>
+<line x1="300" y1="295" x2="300" y2="325"/>
+<line x1="300" y1="365" x2="300" y2="395"/>
+<line x1="300" y1="435" x2="300" y2="467"/>
+<path d="M190,473 L190,500"/><path d="M410,473 L410,500"/>
+<line x1="410" y1="540" x2="410" y2="570"/>
+<line x1="460" y1="592" x2="610" y2="592"/>
+<path d="M670,612 L670,670 L472,670"/>
+<path d="M190,540 L190,730"/>
+<path d="M410,690 L410,730"/>
+<line x1="300" y1="738" x2="300" y2="778"/>
+<path d="M100,295 L100,800 L278,800"/>
+<line x1="300" y1="820" x2="300" y2="840"/>
+<line x1="300" y1="880" x2="300" y2="910"/>
+</g>
+<rect x="240" y="120" width="120" height="40" rx="14"/>
+<rect x="250" y="190" width="100" height="44"/>
+<polygon points="280,275 300,255 320,275 300,295"/>
+<rect x="40" y="255" width="120" height="40" rx="14"/>
+<rect x="240" y="325" width="120" height="40" rx="14"/>
+<rect x="240" y="395" width="120" height="40" rx="14"/>
+<rect x="130" y="500" width="120" height="40" rx="14"/>
+<rect x="350" y="500" width="120" height="40" rx="14"/>
+<rect x="360" y="570" width="100" height="44"/>
+<rect x="610" y="572" width="120" height="40" rx="14"/>
+<rect x="350" y="650" width="120" height="40" rx="14"/>
+<polygon points="280,800 300,780 320,800 300,820"/>
+<rect x="240" y="840" width="120" height="40" rx="14"/>
+<circle cx="300" cy="925" r="15"/><circle cx="300" cy="925" r="8" fill="#222"/>
+</g>
+<g fill="#222" stroke="none"><circle cx="300" cy="95" r="10"/><rect x="160" y="467" width="280" height="6"/><rect x="160" y="732" width="280" height="6"/></g>
+<g font-size="15" fill="#222" text-anchor="middle">
+<text x="390" y="40" font-weight="600">Amazon</text><text x="670" y="40" font-weight="600">Customer</text>
+<text x="300" y="145">Receive Order</text>
+<text x="300" y="209">Order</text><text x="300" y="227">[Requested]</text>
+<text x="100" y="280">Reject Order</text>
+<text x="300" y="350">Accept Order</text><text x="300" y="420">Fill Order</text>
+<text x="190" y="525">Ship Order</text><text x="410" y="525">Send Invoice</text>
+<text x="410" y="597">Invoice</text><text x="670" y="597">Make Payment</text>
+<text x="410" y="675">Accept Payment</text><text x="300" y="865">Close Order</text>
+<text x="170" y="266" text-anchor="start" font-size="14" transform="translate(-6,-4)">[rejected]</text>
+<text x="308" y="316" text-anchor="start" font-size="14">[accepted]</text>
+</g>
+</svg>
