@@ -17,8 +17,8 @@ This guide covers ECSE 326 Software Requirements Engineering for someone who mis
 9. [GRL and UCM](s09-grl-ucm.md)
 10. [UML for requirements](s10-uml.md)
 11. [Non-functional requirements and quality measures](s11-nfr-measures.md)
-12. Requirements management and traceability
-13. Verification and validation
-14. Negotiation and prioritization (not on the review list)
-15. Guest talks
+12. [Requirements management and traceability](s12-traceability.md)
+13. [Verification and validation](s13-vv.md)
+14. [Negotiation and prioritization](s14-negotiation.md) (not on the review list)
+15. [Guest talks](s15-guest-talks.md)
 16. Final exam
