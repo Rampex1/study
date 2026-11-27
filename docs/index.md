@@ -14,7 +14,7 @@ This guide covers ECSE 326 Software Requirements Engineering for someone who mis
 6. [Existing systems, prototyping and usage data](s06-existing-systems-prototyping.md)
 7. [Specification](s07-specification.md)
 8. [URN overview and feature models](s08-urn-feature-models.md)
-9. GRL and UCM
+9. [GRL and UCM](s09-grl-ucm.md)
 10. UML for requirements
 11. Non-functional requirements and quality measures
 12. Requirements management and traceability

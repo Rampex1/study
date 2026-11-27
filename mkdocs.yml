@@ -29,6 +29,7 @@ nav:
     - 6. Existing systems, prototyping, usage data: s06-existing-systems-prototyping.md
     - 7. Specification: s07-specification.md
     - 8. URN overview and feature models: s08-urn-feature-models.md
+    - 9. GRL and UCM: s09-grl-ucm.md
 
 extra_css: [css/quiz.css]
 extra_javascript: [js/quiz.js]

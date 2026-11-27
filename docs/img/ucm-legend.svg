@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 660" width="900" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<title>UCM notation legend</title>
+<rect width="100%" height="100%" fill="#fff"/>
+<g stroke="#222" stroke-width="3" fill="none">
+<line x1="40" y1="60" x2="170" y2="60"/>
+<line x1="170" y1="42" x2="170" y2="78" stroke-width="5"/>
+<line x1="30" y1="140" x2="180" y2="140"/>
+<line x1="30" y1="230" x2="90" y2="230"/>
+<path d="M90,230 C115,230 120,200 150,200 L180,200 M90,230 C115,230 120,260 150,260 L180,260"/>
+<line x1="30" y1="330" x2="100" y2="330"/>
+<line x1="100" y1="300" x2="100" y2="360" stroke-width="5"/>
+<line x1="100" y1="310" x2="180" y2="310"/><line x1="100" y1="350" x2="180" y2="350"/>
+<line x1="30" y1="440" x2="180" y2="440"/>
+<line x1="105" y1="448" x2="105" y2="482"/>
+<path d="M460,40 L490,40 C520,40 520,60 550,60 M460,80 L490,80 C520,80 520,60 550,60 L610,60"/>
+<line x1="460" y1="130" x2="520" y2="130"/><line x1="460" y1="170" x2="520" y2="170"/>
+<line x1="520" y1="120" x2="520" y2="180" stroke-width="5"/>
+<line x1="520" y1="150" x2="610" y2="150"/>
+<line x1="460" y1="240" x2="610" y2="240"/>
+<line x1="460" y1="330" x2="610" y2="330"/>
+<line x1="460" y1="430" x2="610" y2="430"/>
+<line x1="520" y1="454" x2="550" y2="454" stroke-width="5"/>
+</g>
+<g stroke="#222" stroke-width="2.5" fill="none">
+<line x1="97" y1="132" x2="113" y2="148"/><line x1="97" y1="148" x2="113" y2="132"/>
+<polygon points="535,218 557,240 535,262 513,240" fill="#fff"/>
+<polygon points="535,308 557,330 535,352 513,330" fill="#fff" stroke-dasharray="6 4"/>
+<circle cx="535" cy="430" r="14" fill="#fff"/>
+<path d="M535,421 L535,430 L542,430"/>
+<path d="M550,424 L575,408 L565,400 L590,386"/>
+</g>
+<g fill="#222"><circle cx="40" cy="60" r="9"/><circle cx="105" cy="440" r="8"/></g>
+<g stroke="#222" stroke-width="2" fill="#fff">
+<rect x="40" y="540" width="120" height="56"/>
+<polygon points="215,596 230,540 345,540 330,596"/>
+<rect x="400" y="540" width="120" height="56" rx="28"/>
+<rect x="580" y="540" width="120" height="56" stroke-width="4"/>
+<rect x="750" y="540" width="120" height="56"/>
+<circle cx="762" cy="550" r="3"/><path d="M762,553 L762,562 M757,556 L767,556 M762,562 L758,568 M762,562 L766,568" fill="none"/>
+</g>
+<g font-size="15" fill="#222">
+<text x="200" y="65">Start point (circle) and end point (bar)</text>
+<text x="200" y="145">Responsibility (cross)</text>
+<text x="200" y="224">OR-fork with conditions</text>
+<text x="200" y="334">AND-fork (bar)</text>
+<text x="200" y="445">Waiting place (trigger below)</text>
+<text x="640" y="65">OR-join (merge)</text>
+<text x="640" y="155">AND-join (bar, synchronizes)</text>
+<text x="640" y="245">Static stub (diamond)</text>
+<text x="640" y="335">Dynamic stub (dashed diamond)</text>
+<text x="640" y="435">Timer (clock, timeout path)</text>
+<text x="140" y="190">[C1]</text><text x="140" y="282">[C2]</text>
+<text x="488" y="232">IN1</text><text x="568" y="232">OUT1</text>
+<text x="488" y="322">IN1</text><text x="568" y="322">OUT1</text>
+<text x="112" y="476">[CW]</text>
+<text x="40" y="520" font-weight="bold">Components</text>
+<g text-anchor="middle">
+<text x="100" y="624">Team</text><text x="280" y="624">Process</text><text x="460" y="624">Object</text><text x="640" y="624">Agent</text><text x="810" y="624">Actor</text>
+</g>
+</g>
+</svg>

@@ -6,7 +6,7 @@
 
 The User Requirements Notation (URN) is a graphical, semi-formal and lightweight language for modeling and analyzing requirements. It can be used during elicitation, analysis, specification and validation (06 URN Overview p.4). A URN model is meant to show business objectives and constraints, plus high-level functional requirements, to every stakeholder in one picture (p.5). URN is an ITU standard (the Z.15x series) with Canadian roots, and its place in model-driven engineering is the early phases: requirements elicitation, specification and analysis, and architecture design (pp.7-8).
 
-URN has two sub-languages. The Goal-oriented Requirement Language (GRL) covers goals, stakeholders and alternatives. Use Case Maps (UCM) cover scenarios and causal workflows. Section 9 covers GRL and UCM in detail. Feature models are the third kind of URN model and the subject of the second half of this page.
+URN has two sub-languages. The Goal-oriented Requirement Language (GRL) covers goals, stakeholders and alternatives. Use Case Maps (UCM) cover scenarios and causal workflows. [Section 9](s09-grl-ucm.md) covers GRL and UCM in detail. Feature models are the third kind of URN model and the subject of the second half of this page.
 
 ## Model types and how they relate
 
