@@ -1,0 +1,175 @@
+# 3. Elicitation basics
+
+*Lecture 03 — Elicitation*
+
+## What elicitation is
+
+Requirements elicitation is the process of discovering what a system must do by communicating with customers, users and anyone else with a stake in its development. The word itself means to bring out or call forth, and the slides add that it can even require provoking people. It is a human activity between very different kinds of people (03 Elicitation p.4).
+
+The goals are to (p.5):
+
+- Decide which sources of information and which techniques to use.
+- Collect information about the domain, the problem and the constraints.
+- Produce a first document, mostly user requirements plus elicitation notes. It may be incomplete, disorganized and inconsistent, but a start has to be made.
+
+!!! exam "On the exam"
+    The Review deck lists "What is requirements elicitation?" among the key topics (Review p.5). Give the definition above and the goals.
+
+## Risks and challenges
+
+| Kind | Typical problem (03 Elicitation pp.6-7) |
+|---|---|
+| Scope | Boundaries defined badly or too early; needless technical detail |
+| Understanding | Stakeholders unsure what they need, unable to express it, unaware of what computers can do, or short on domain knowledge; stakeholders contradict each other, which is hard to detect, negotiate and prioritize |
+| Volatility | Stakeholders will not commit to written requirements |
+| Other | Experts rarely available; people lack motivation or resist change; hard to find the right level of detail; requirements mixed with design; no shared vocabulary |
+
+Requirements do not simply appear. Some are hidden, others so obvious that nobody mentions them, and innovative requirements need creative thinking (p.7). Exercise #3 asked for three important challenges, and the model answer was scope, stakeholder understanding and changing requirements (03 Lecture Exercises p.15).
+
+## Sources of requirements
+
+Stakeholders are only one source. The slides show requirements fed by (p.10):
+
+- Stakeholders.
+- The environment the software will run in.
+- The current situation and its problems.
+- Existing documents.
+- Similar systems.
+- Previous systems (a reuse library).
+- Requirements checklists, namely the PIECES framework.
+
+A second list (p.11) names pre-existing systems (not necessarily software), pre-existing documentation, competing systems, documentation of interfacing systems, and standards, policies, collective agreements and legislation. Stakeholders include clients, customers, past and future users, buyers, managers, domain experts, developers, marketing and QA staff, lawyers, people on related systems, and anyone who can add value.
+
+**TELIS** is a taxonomy of elicitation information sources from a 2016 paper by Burnay (p.12). Its top level has five branches: People, Environment, Vision, Infrastructure and Activities. People covers stakeholders, behaviour and experience. Environment covers interactions, market and community. Vision covers corporate life style and the value proposition. Infrastructure covers business artifacts and IT artifacts. Activities covers processes and finance.
+
+!!! exam "On the exam"
+    "Name typical sources of requirements" is a Review study question (Review p.13). A safe answer lists stakeholders, existing documentation, existing and competing systems, interfacing systems, and standards, policies and legislation (03 Elicitation p.11).
+
+## Stakeholders
+
+The Robertson model (p.13) draws stakeholders as rings: the intended product at the centre, then the operational work area, the containing business, and the outside world. Regulators, negative stakeholders and interfacing technology sit in the outer ring.
+
+```mermaid
+flowchart TD
+    S["Stakeholders"] --> CORE["Core team"]
+    S --> BUS["Containing business"]
+    S --> OUT["Outside world"]
+    CORE --> C1["Project manager / leader"]
+    CORE --> C2["Business analysts, designers, programmers, testers"]
+    BUS --> B1["Client / sponsor, customer"]
+    BUS --> B2["Users: normal operators, operational support"]
+    BUS --> B3["Internal consultants (lawyers, marketing, support, ...)"]
+    OUT --> O1["Regulators"]
+    OUT --> O2["Interfacing technology"]
+    OUT --> O3["Negative stakeholders"]
+```
+
+### The main roles
+
+| Role | Description (03 Elicitation pp.14-19, 21) |
+|---|---|
+| Owner / client / champion | Pays for the software and usually has the last word. For custom work it is whoever holds the budget, for mass-market software it may be the company or its marketing department, for in-house software it is probably the users' manager |
+| Customer / buyer | Buys the product once built. May be the client, the user, or an office manager buying for staff. Must take part actively or through a representative, such as a marketing person |
+| Domain expert | Knows the problem domain, typical users, the environment and relevant standards (for example a meteorologist for weather forecasting) |
+| Software engineer | Knows technology and process, represents the development team, judges technical and economic feasibility, estimates cost and time, and advises on new technology |
+| Inspector | Expert in government and safety regulations (auditors, certification inspectors) |
+| Market research specialist | Knows market trends and needs; can stand in for the customer in mass-market products |
+| Lawyer | Knows the relevant laws |
+| Expert of interacting systems | Knows the interfaces and special demands of systems that connect to yours |
+| Negative stakeholder | Does not want the project to succeed; understand why, since they may hold competing requirements worth considering |
+| User | Of the current and future system; knows what to keep or improve; includes expert users and users with disabilities |
+
+Stakeholders are busy and see elicitation as an extra task, so you need their managers' commitment and must avoid appearing to threaten jobs, autonomy or recognition (p.20). Users should be chosen with care, with different seniority, and should speak with authority and be motivated (p.21).
+
+### Ten typical stakeholders
+
+Exercise #3 asked for ten stakeholder types for Pokemon Go. The results slide (03 Lecture Exercises p.16) shows nine:
+
+1. Player.
+2. Developer (Niantic).
+3. Shareholder (Nintendo holds 32%).
+4. Smartphone operating system provider (Google, Apple).
+5. Smartphone AR kit developer.
+6. Usability expert.
+7. Privacy and security consultant.
+8. App store (Google Play, Apple App Store).
+9. Restaurant owner who adds a PokeStop.
+
+A generic ten from the lecture roles: client, customer, user, domain expert, software engineer, inspector, market research specialist, lawyer, expert of an interacting system, negative stakeholder.
+
+!!! exam "On the exam"
+    "Name ten typical stakeholders" is a Review study question (Review p.13), and the Review deck also asks for the definition of a stakeholder under Fundamentals.
+
+## Human values
+
+The slides present Schwartz's theory of basic human values as a circular map (03 Elicitation p.22). The ten top-level categories are self-direction, stimulation, hedonism, achievement, power, security, conformity, tradition, benevolence and universalism, each with specific values such as freedom, wealth, family security or social justice.
+
+Exercise #1 used personal flotation devices. Students listed stakeholders (industrial designer, traveler, cabin crew, maintenance crew, rescuer, transportation agency, physicist, airline, manufacturer, distributor, saboteur) and picked three top-level value categories for each (03 Lecture Exercises p.2). For the traveler the answer was that almost anything is possible, from stimulation and hedonism to benevolence and tradition, so the group is too broad and users must be split into finer categories (p.7). That motivates user classes and personas.
+
+## User classes and personas
+
+Users can be classified by (03 Elicitation p.24): access privilege, tasks performed, features used, frequency of use, domain and computer expertise, platform, language or culture, direct versus indirect interaction, disfavored users who must be denied access for legal, security or safety reasons, and software agents or bots.
+
+A **persona** is a fictitious but probable user of an important user class. It is useful when real users are unavailable or too many to interview. It should be detailed enough to feel real, and it should not be an outlier (p.25). Ideally it is built from real data, encounters or observation, and a name and photo create focus and empathy. It cannot interact, however. It describes behaviour patterns, objectives, problems, abilities, attitudes, environment, culture and demographics (p.26).
+
+!!! exam "On the exam"
+    "Why are personas used to describe users of a system?" is a Review study question (Review p.13). Answer: they partly make up for absent users, stand in for user groups too large to interview, and give the team a concrete person to focus on and empathize with (03 Elicitation pp.25-26).
+
+### VARIED characteristics
+
+| Letter | Meaning (p.28) |
+|---|---|
+| V | Vivid: readers feel they have met the person |
+| A | Actionable: details trace to a product decision |
+| R | Real: based on real data or observation, not invented at a desk |
+| I | Identifiable: you can find and target these people |
+| E | Exact: distinct from other personas; "everyone" is not the customer |
+| D | Detailed: people are complicated, so good personas are substantial |
+
+### Worked example
+
+The exercise results build personas for flotation devices (03 Lecture Exercises pp.10-14). Each has a name, tagline, short biography, ratings out of 10 (for example safety knowledge or mobility), typical activities, drivers, goals and pain points. The feedback was that typical activities, drivers and goals should relate to the system, here the flotation device.
+
+| Field | Cabin crew example (p.10) |
+|---|---|
+| Name / role | Cab, flight attendant ("Safety comes first!") |
+| Background | Moved from Slovakia, works for Air Canada, trained with life vests as a lifeguard |
+| Ratings | Safety knowledge 10/10, leadership 8/10, work experience 7/10 |
+| Activities | Demonstrates safety procedures, attends airline workshops, helps attach life vests |
+| Goals | Make all passengers familiar with safety procedures; help those in need in an emergency |
+| Pain points | Unclear life vest instructions; life vest not reliable |
+
+The frequent traveler persona (p.11) was marked for improvement because activities such as overdrinking tequila are not related to the device, while goals such as maximizing profit are too distant from it. Other personas were the traveler with small children, the traveler with disabilities and the traveler who cannot swim (pp.12-14).
+
+## Elicitation tasks and plan
+
+```mermaid
+flowchart LR
+    PL["Plan: why, who, when, how, risks"] --> DU["During: viability, empathy, essence, models, invent, brainstorm"]
+    DU --> AF["After: analyse, negotiate and prioritize, record in specification"]
+    AF -->|"repeat as needed"| PL
+```
+
+- **Planning** answers why, who, when, how and what risks (03 Elicitation p.36).
+- **During** the work you confirm the project is worth doing, understand each stakeholder's view with empathy, extract the essence of requirements and interpret descriptions. You may build models, and gaps in a model point to unknown or ambiguous situations that stakeholders, especially users, should resolve (p.36). You also invent better ways of working, ask why requirements are wanted since views are limited by past experience, and brainstorm for requirements stakeholders have not thought of (p.37).
+- **Following** it you analyse the results, negotiate a coherent set acceptable to all stakeholders with priorities, and record it in the requirements specification (p.37).
+- The cycle is incremental and driven by what you learn. Elicitation, analysis, specification and verification happen together (p.38).
+
+An **elicitation plan** (p.39) states the objectives (for example validate market data, explore usage scenarios or develop a set of requirements), the strategies and processes (often a mix of surveys, workshops and interviews, depending on stakeholder types and numbers), and the resulting products (rough requirements and written, audio or video notes, generally unorganized, redundant and incomplete).
+
+## Quiz
+
+<script type="application/json" class="quiz">
+[
+  {"type": "mcq", "q": "Which person is typically the 'ultimate stakeholder' who has the last say on what the product does?", "options": ["The owner/client", "The domain expert", "The inspector", "The software engineer"], "answer": 0, "why": "The owner/client pays for the software and almost always has the last say (03 Elicitation p.14)."},
+  {"type": "mcq", "q": "Which is NOT one of the Schwartz top-level value categories shown in the lecture?", "options": ["Security", "Benevolence", "Scalability", "Achievement"], "answer": 2, "why": "The Schwartz map lists categories such as security, benevolence and achievement; scalability is not a human value (03 Elicitation p.22)."},
+  {"type": "mcq", "q": "In the VARIED persona characteristics, what does the letter A stand for?", "options": ["Accurate", "Actionable", "Authentic", "Active"], "answer": 1, "why": "A is Actionable: persona details should trace to a product decision (03 Elicitation p.28)."},
+  {"type": "mcq", "q": "Which statement about a negative stakeholder is correct?", "options": ["They can be ignored", "They are the client", "It is best to understand why they do not want the project to succeed", "They are always regulators"], "answer": 2, "why": "A negative stakeholder may simply hold competing requirements worth considering (03 Elicitation p.19)."},
+  {"type": "tf", "q": "The first document produced by elicitation is expected to be complete, organized and consistent.", "answer": false, "why": "It is potentially incomplete, disorganized and inconsistent, but a start is needed (03 Elicitation p.5)."},
+  {"type": "tf", "q": "A persona should represent an outlier or unlikely case so that edge cases are covered.", "answer": false, "why": "A persona is a probable user and not an outlier or unlikely case (03 Elicitation p.25)."},
+  {"type": "tf", "q": "Competing systems and legislation are valid sources of requirements.", "answer": true, "why": "Sources include competing systems, standards, policies and legislation (03 Elicitation p.11)."},
+  {"type": "tf", "q": "Elicitation is done once, before analysis and specification begin, and is never repeated.", "answer": false, "why": "It is incremental and repeated; elicitation, analysis, specification and verification happen together (03 Elicitation p.38)."},
+  {"type": "open", "q": "Name ten typical stakeholders for a system and say what one of them contributes.", "model": "Examples: client, customer/buyer, user, domain expert, software engineer, inspector, market research specialist, lawyer, expert of an interacting system, negative stakeholder. A domain expert knows the problem domain, typical users, the environment and relevant standards (03 Elicitation pp.14-19)."},
+  {"type": "open", "q": "Why are personas used to describe users of a system?", "model": "They are useful when real users are unavailable or too numerous to interview, they partly compensate for the absence of users, and a named, detailed fictitious user gives the team focus and empathy (03 Elicitation pp.25-26)."}
+]
+</script>
