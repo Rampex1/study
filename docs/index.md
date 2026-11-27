@@ -21,4 +21,4 @@ This guide covers ECSE 326 Software Requirements Engineering for someone who mis
 13. [Verification and validation](s13-vv.md)
 14. [Negotiation and prioritization](s14-negotiation.md) (not on the review list)
 15. [Guest talks](s15-guest-talks.md)
-16. Final exam
+16. [Final exam](final-exam.md)

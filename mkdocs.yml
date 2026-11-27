@@ -36,6 +36,7 @@ nav:
     - 13. Verification and validation: s13-vv.md
     - 14. Negotiation and prioritization: s14-negotiation.md
     - 15. Guest talks: s15-guest-talks.md
+  - Final exam: final-exam.md
 
 extra_css: [css/quiz.css]
 extra_javascript: [js/quiz.js]
