@@ -1,0 +1,40 @@
+.quiz { margin: 1.5em 0; }
+.quiz-q {
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-left-width: 4px;
+  border-radius: 4px;
+  padding: 0.6em 1em;
+  margin: 0 0 1em;
+}
+.quiz-q.is-right { border-left-color: #2e7d32; }
+.quiz-q.is-wrong { border-left-color: #c62828; }
+.quiz-prompt { font-weight: 600; margin: 0.2em 0 0.6em; }
+.quiz-marks { font-weight: 400; color: var(--md-default-fg-color--light); }
+.quiz-opt { display: block; margin: 0.25em 0; cursor: pointer; }
+.quiz textarea {
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  background: var(--md-code-bg-color);
+  border: 1px solid var(--md-default-fg-color--lighter);
+  border-radius: 4px;
+  padding: 0.5em;
+}
+.quiz-feedback {
+  margin-top: 0.6em;
+  padding: 0.5em 0.8em;
+  background: var(--md-code-bg-color);
+  border-radius: 4px;
+}
+.quiz-score { font-weight: 600; margin-top: 0.8em; }
+.quiz-error { color: #c62828; font-weight: 600; }
+
+/* "!!! exam" admonition: items named in the course review deck */
+:root { --md-admonition-icon--exam: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2 1 21h22L12 2zm1 16h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>'); }
+.md-typeset .admonition.exam, .md-typeset details.exam { border-color: #ef6c00; }
+.md-typeset .exam > .admonition-title, .md-typeset .exam > summary { background-color: rgba(239, 108, 0, 0.1); }
+.md-typeset .exam > .admonition-title::before, .md-typeset .exam > summary::before {
+  background-color: #ef6c00;
+  -webkit-mask-image: var(--md-admonition-icon--exam);
+  mask-image: var(--md-admonition-icon--exam);
+}

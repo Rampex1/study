@@ -1,0 +1,24 @@
+# ECSE 326 Study Guide
+
+This guide covers ECSE 326 Software Requirements Engineering for someone who missed every lecture. Each section gives you the content that matters for the final, with diagrams for the notations you must be able to draw, and ends with a short quiz. A full practice exam is at the end.
+
+**Final exam format:** 20% multiple choice, 5% true/false, 75% open-ended.
+
+## Sections
+
+1. Fundamentals
+2. Inception
+3. Elicitation basics
+4. Elicitation techniques: brainstorming, interviews, questionnaires
+5. Use cases, user stories and misuse cases
+6. Existing systems, prototyping and usage data
+7. Specification
+8. URN overview and feature models
+9. GRL and UCM
+10. UML for requirements
+11. Non-functional requirements and quality measures
+12. Requirements management and traceability
+13. Verification and validation
+14. Negotiation and prioritization (not on the review list)
+15. Guest talks
+16. Final exam
