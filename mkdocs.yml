@@ -1,4 +1,5 @@
 site_name: ECSE 326 Study Guide
+site_url: https://rampex1.github.io/study/
 site_description: Software Requirements Engineering, from zero to the final exam.
 
 # Do not enable navigation.instant: quiz.js renders quizzes on DOMContentLoaded.
