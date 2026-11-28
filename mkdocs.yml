@@ -46,6 +46,7 @@ nav:
     - Signals:
       - S1. Signals, energy and power: ecse316/s01-signals.md
       - S2. Operations, steps and the impulse: ecse316/s02-operations-impulse.md
+      - S3. Convolution: ecse316/s03-convolution.md
 
 extra_css:
   - css/quiz.css

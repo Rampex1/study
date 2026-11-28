@@ -190,6 +190,7 @@ def s02_impulse():
     ax.set_ylim(0, 2.9)
     ax.set_xlabel("t")
     ax.set_title("Unit-area pulses")
+    ax.set_xlim(-1.6, 3.6)
     ax.legend(loc="upper right", frameon=False)
     ax = axs[1]
     _impulse(ax, 0, 1, label="1")
@@ -206,7 +207,7 @@ def s02_impulse():
     _impulse(ax, 0, 1, label="1")
     _impulse(ax, 1.5, -1, color=ORANGE, label="−1")
     ax.set_xlim(-3, 3)
-    ax.set_ylim(-1.5, 3)
+    ax.set_ylim(-1.2, 3)
     ax.set_xticks([-2, 0, 1.5])
     ax.set_xticklabels(["−2", "0", "1.5"])
     ax.set_yticks([])
@@ -219,12 +220,135 @@ def s02_impulse():
     return fig
 
 
+# ---------- S3 ----------
+
+def _rect(t, a, b, A):
+    return np.where((t >= a) & (t < b), A, 0.0)
+
+
+def s03_flip_shift():
+    """Reverse and shift h, then overlap with x: x = 3 on [1, 3], h = e^{-2t}u(t), shown at t = 2 (S3 Example 2)."""
+    tau = np.linspace(-4, 5, 1801)
+    x = _rect(tau, 1, 3, 3)
+    hh = lambda s: np.where(s >= 0, np.exp(-2 * s), 0.0)  # noqa: E731
+    t0 = 2
+    fig, axs = plt.subplots(3, 1, figsize=(9, 8.5), sharex=True)
+    axs[0].plot(tau, x, color=BLUE, label="x(τ)")
+    axs[0].plot(tau, hh(tau), color=ORANGE, label="h(τ)")
+    axs[0].set_title("1. Same waveforms, axis renamed to τ")
+    axs[1].plot(tau, hh(-tau), color=ORANGE, label="h(−τ)")
+    axs[1].set_title("2. Reverse about τ = 0")
+    axs[2].plot(tau, x, color=BLUE, label="x(τ)")
+    axs[2].plot(tau, hh(t0 - tau), color=ORANGE, linestyle="--", label="h(2 − τ)")
+    axs[2].fill_between(tau, x * hh(t0 - tau), color=BLUE, alpha=0.25, label="x(τ)h(2 − τ)")
+    axs[2].set_title("3. Shift right by t = 2, multiply, integrate")
+    for ax in axs:
+        ax.axhline(0, color=GREY, linewidth=1)
+        ax.axvline(0, color=GREY, linewidth=1)
+        ax.set_yticks([0, 1, 3])
+        ax.set_ylim(-0.2, 3.6)
+        ax.legend(loc="upper left", frameon=False)
+    axs[2].set_xticks([0, 1, 2, 3])
+    axs[2].set_xlabel("τ")
+    fig.tight_layout()
+    return fig
+
+
+def s03_rect_cases():
+    """x = 2 on [-1, 2], h = 3 on [1, 3]: five overlap cases and the trapezoid output (S3 Example 1)."""
+    tau = np.linspace(-6, 6, 2401)
+    x = _rect(tau, -1, 2, 2)
+    cases = [(-0.5, "t ≤ 0"), (1, "0 < t < 2"), (2.5, "2 ≤ t ≤ 3"), (4, "3 < t < 5"), (5.5, "t ≥ 5")]
+    fig, axs = plt.subplots(3, 2, figsize=(11, 9.5))
+    for ax, (t, label) in zip(axs.flat, cases):
+        hs = _rect(tau, t - 3, t - 1, 3)
+        ax.plot(tau, x, color=BLUE)
+        ax.plot(tau, hs, color=ORANGE, linestyle="--")
+        ax.fill_between(tau, np.minimum(x, hs) * (x > 0) * (hs > 0), color=BLUE, alpha=0.25)
+        ax.axhline(0, color=GREY, linewidth=1)
+        ax.set_xlim(-5, 5)
+        ax.set_ylim(-0.2, 3.8)
+        ax.set_xticks([-1, 2])
+        ax.set_xticklabels(["−1", "2"])
+        ax.set_yticks([0, 2, 3])
+        ax.set_title(f"{label}  (t = {t:g})".replace("-", "−"))
+    ax = axs[2, 1]
+    t = np.linspace(-1.5, 6.5, 801)
+    y = np.interp(t, [0, 2, 3, 5], [0, 12, 12, 0], left=0, right=0)
+    ax.plot(t, y, color=BLUE)
+    ax.plot([0, 2, 3, 5], [0, 12, 12, 0], "o", color=ORANGE, markersize=7)
+    ax.axhline(0, color=GREY, linewidth=1)
+    ax.set_xticks([0, 2, 3, 5])
+    ax.set_yticks([0, 6, 12])
+    ax.set_ylim(-0.6, 14)
+    ax.set_title("Output y(t)")
+    for ax in axs[2]:
+        ax.set_xlabel("τ" if ax is axs[2, 0] else "t")
+    fig.tight_layout()
+    return fig
+
+
+def s03_pulse_exp():
+    """Output of x = 3[u(t-1) - u(t-3)] convolved with e^{-2t}u(t) (S3 Example 2)."""
+    t = np.linspace(-0.5, 6, 1301)
+    y = np.where(t < 1, 0, np.where(t <= 3, 1.5 * (1 - np.exp(-2 * (t - 1))),
+                                    1.5 * (np.exp(-2 * (t - 3)) - np.exp(-2 * (t - 1)))))
+    fig, ax = plt.subplots(figsize=(9, 3.6))
+    ax.plot(t, y, color=BLUE)
+    ax.axhline(1.5, color=GREY, linestyle=":", linewidth=1.5)
+    y3 = 1.5 * (1 - np.exp(-4))
+    ax.plot([3], [y3], "o", color=ORANGE, markersize=7)
+    ax.text(3.15, y3 + 0.05, "y(3) ≈ 1.473", color=ORANGE)
+    ax.axhline(0, color=GREY, linewidth=1)
+    ax.set_xticks([0, 1, 2, 3, 4, 5, 6])
+    ax.set_yticks([0, 1.5])
+    ax.set_ylim(-0.05, 1.9)
+    ax.set_xlabel("t (s)")
+    ax.set_ylabel("y(t)")
+    fig.tight_layout()
+    return fig
+
+
+def s03_periodic():
+    """Triangle (height 2, half-width 1) convolved with impulse trains, T0 = 3 and T0 = 1.5 (S3 periodic extension)."""
+    t = np.linspace(-5, 5, 2001)
+    tri = lambda s: np.clip(2 * (1 - np.abs(s)), 0, None)  # noqa: E731
+    fig, axs = plt.subplots(3, 1, figsize=(9, 8.5), sharex=True)
+    ax = axs[0]
+    ax.plot(t, tri(t), color=BLUE, label="x(t)")
+    for k in range(-1, 2):
+        _impulse(ax, 3 * k, 1, color=ORANGE, label="1")
+    ax.set_title("Pulse x(t) and impulse train with T₀ = 3")
+    ax = axs[1]
+    ax.plot(t, sum(tri(t - 3 * k) for k in range(-3, 4)), color=BLUE)
+    ax.set_title("T₀ = 3: copies do not overlap")
+    ax = axs[2]
+    for k in range(-4, 5):
+        ax.plot(t, tri(t - 1.5 * k), color=GREY, linestyle="--", linewidth=1.5)
+    ax.plot(t, sum(tri(t - 1.5 * k) for k in range(-5, 6)), color=BLUE)
+    ax.set_title("T₀ = 1.5: overlapping copies add")
+    for ax in axs:
+        ax.axhline(0, color=GREY, linewidth=1)
+        ax.set_yticks([0, 1, 2])
+        ax.set_ylim(-0.1, 2.6)
+        ax.set_xlim(-4.7, 4.7)
+    axs[2].set_xticks([-3, -1.5, 0, 1.5, 3])
+    axs[2].set_xticklabels(["−3", "−1.5", "0", "1.5", "3"])
+    axs[2].set_xlabel("t")
+    fig.tight_layout()
+    return fig
+
+
 FIGURES = {
     "s01-ct-dt-grid": s01_ct_dt_grid,
     "s01-pulse-train": s01_pulse_train,
     "s02-landmarks": s02_landmarks,
     "s02-steps": s02_steps,
     "s02-impulse": s02_impulse,
+    "s03-flip-shift": s03_flip_shift,
+    "s03-rect-cases": s03_rect_cases,
+    "s03-pulse-exp": s03_pulse_exp,
+    "s03-periodic": s03_periodic,
 }
 
 

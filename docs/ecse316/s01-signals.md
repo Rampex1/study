@@ -38,7 +38,7 @@ $$
 
 If $T$ is a period, so are $2T, 3T, \dots$ The **fundamental period** $T_0$ is the smallest positive period, when one exists. A signal with no such $T$ is **aperiodic**.
 
-- $A\cos(\omega_0 t + \theta)$ with $\omega_0 > 0$ has $T_0 = 2\pi/\omega_0$. The amplitude and the phase do not change $T_0$.
+- $A\cos(\omega_0 t + \theta)$ with $A \ne 0$ and $\omega_0 > 0$ has $T_0 = 2\pi/\omega_0$. The amplitude and the phase do not change $T_0$.
 - A constant is periodic with every $T > 0$, so it has no smallest period and no fundamental period.
 - A one-sided signal such as $\cos(t)\,u(t)$ is not periodic: the condition must hold for all $t$, including $t < 0$.
 
@@ -93,7 +93,7 @@ $$
 | $A$ for $0 \le t < D$, else 0 | $\lvert A\rvert^2 D$ | 0 | energy |
 | $e^{-at}$ for $t \ge 0$, else 0 ($a > 0$) | $\dfrac{1}{2a}$ | 0 | energy |
 | constant $C \ne 0$ for all $t$ | $\infty$ | $\lvert C\rvert^2$ | power |
-| $A\cos(\omega_0 t + \theta)$, $\omega_0 > 0$ | $\infty$ | $\dfrac{A^2}{2}$ | power |
+| $A\cos(\omega_0 t + \theta)$, $A \ne 0$, $\omega_0 > 0$ | $\infty$ | $\dfrac{A^2}{2}$ | power |
 | $t$ | $\infty$ | $\infty$ | neither |
 | $1/\sqrt{1 + \lvert t\rvert}$ | $\infty$ | 0 | neither |
 
@@ -195,7 +195,7 @@ Notes on the table (L3 pp.2–3):
 [
   {"type":"mcq","q":"A digital audio recorder stores a 16-bit number 48,000 times per second. How is the stored signal classified?","options":["Continuous time, analog amplitude","Continuous time, digital amplitude","Discrete time, analog amplitude","Discrete time, digital amplitude"],"answer":3,"why":"Values exist only at sample instants (discrete time), and 16 bits allow only a finite set of levels (digital amplitude). The two classifications are independent (L3 p.1)."},
   {"type":"tf","q":"A signal whose value is only ever 0 or 1 must be a discrete-time signal. Decide, and write a one-sentence justification or counterexample before checking.","answer":false,"why":"Counterexample: a switch state defined at every instant t is continuous time with digital amplitude; time and amplitude are separate classifications (L3 p.1)."},
-  {"type":"num","q":"Find the fundamental period of \\(x(t) = 3\\cos(8t - 1)\\).","answer":0.7853981633974483,"unit":"s","why":"\\(T_0 = 2\\pi/\\omega_0 = 2\\pi/8 = \\pi/4 \\approx 0.785\\) s; amplitude and phase do not affect it (L3 p.1)."},
+  {"type":"num","q":"Find the fundamental period of \\(x(t) = 3\\cos(8t - 1)\\).","answer":0.7853981633974483,"unit":"s","why":"\\(T_0 = 2\\pi/\\omega_0 = 2\\pi/8 = \\pi/4 \\approx 0.785\\) s; amplitude and phase do not affect it (L3 p.1; L5 p.4)."},
   {"type":"tf","q":"The constant signal \\(x(t) = 5\\) has a fundamental period. Decide, and write a one-sentence justification or counterexample before checking.","answer":false,"why":"Every \\(T > 0\\) is a period of a constant, so there is no smallest positive period; the fundamental period is defined only when one exists (L3 p.1)."},
   {"type":"num","q":"A signal equals \\(-4\\) for \\(1 \\le t \\lt 2.5\\) and 0 elsewhere. Find its energy \\(E_x\\).","answer":24,"why":"\\(E_x = |A|^2 D = 16 \\times 1.5 = 24\\); the sign of the amplitude does not matter (L3 p.2)."},
   {"type":"num","q":"Find the average power \\(P_x\\) of \\(x(t) = 6\\cos(5t + 0.3)\\).","answer":18,"why":"\\(P_x = A^2/2 = 36/2 = 18\\); frequency and phase do not change the power of a sinusoid (L3 p.3)."},

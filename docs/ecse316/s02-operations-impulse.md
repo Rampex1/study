@@ -42,8 +42,8 @@ The new duration is the old one divided by $|a|$. A useful way to see the order 
 
 To get a formula rather than a sketch, substitute: replace every $s$ in the piecewise definition of $x(s)$ by $at + b$, and solve each interval condition for $t$.
 
-!!! exam "On the exam"
-    The midterms have not yet asked a landmark-mapping question, so it is a strong candidate for the final. Expect "map the landmarks, state the nonzero interval, sketch, and check the peak by substitution", which is how the lecture's practice set phrases it (L3 p.11).
+!!! tip "Practice"
+    The lecture's practice set phrases these as: map the landmarks, state the nonzero interval, sketch, and check the peak by substitution (L3 p.11).
 
 We use one trapezoid throughout this page:
 
@@ -83,7 +83,7 @@ with landmarks $(-1, 0)$, $(0, 3)$, $(1, 3)$, $(3, 0)$. It is asymmetric (a stee
     Sorted by time: $(-4, 0)$, $(0, -3)$, $(2, -3)$, $(4, 0)$. The order reversed because $a < 0$. Nonzero on $-4 < t < 4$, duration $4/(1/2) = 8$. The gentle side of $g$ is now on the left. Check: at $t = 2$ the argument is $-1 + 1 = 0$, and $-g(0) = -3$. ✓
 
     ![Three stacked plots: the trapezoid g(t) with landmarks at -1, 0, 1, 3; 3g(2t+1), compressed to the interval -1 to 1 with height 9; and -g(-t/2+1), stretched to -4 to 4, flipped in time and negated to depth -3](img/s02-landmarks.svg)
-    *Landmarks (orange) move by $t = (s - b)/a$. Middle: compressed by 2 and tripled. Bottom: stretched by 2, time-reversed and negated.*
+    *Landmarks (orange) move by $t = (s - b)/a$. Middle: compressed by 2, advanced by ½ and tripled. Bottom: stretched by 2, time-reversed, delayed by 2 and negated.*
 
     (c) Replace $s$ by $2t + 1$ in each piece of $g$ and multiply by 3:
 
@@ -125,7 +125,7 @@ $$
 Multiplying $f(t)$ by the gate keeps $f$ only on $[a, b)$ (L3 p.8). Two ways to write a piecewise signal:
 
 - **Gate each piece and add:** $x(t) = \sum_i f_i(t)\,[u(t - a_i) - u(t - a_{i+1})]$.
-- **Add the changes:** at each breakpoint, add a step for each jump in level, and a ramp $(t - a)u(t - a)$ times the change in slope. This gives a shorter expression.
+- **Add the changes:** at each breakpoint, add a step for each jump in level, and a ramp $(t - a)u(t - a)$ times the change in slope. This gives a shorter expression. Equivalently, at each breakpoint $a$, add (new expression − old expression)$\cdot u(t - a)$.
 
 Check either form interval by interval: on each interval, only the steps whose switch time has passed are 1.
 
@@ -280,13 +280,13 @@ The product is a signal (an impulse of weight $f(t_0)$); its integral is a numbe
 
     **Check.** In (c), the dropped impulse at $-3$ would have added $-2(9 + 1) = -20$; leaving it in is the usual finite-interval error.
 
-**Example 4.** A pulse $q_\varepsilon(t)$ has height $h$ on $1 - \varepsilon/2 < t < 1 + \varepsilon/2$, is zero elsewhere, and has area 3 for every $\varepsilon > 0$.
+**Example 4.** A pulse $v_\varepsilon(t)$ has height $h$ on $1 - \varepsilon/2 < t < 1 + \varepsilon/2$, is zero elsewhere, and has area 3 for every $\varepsilon > 0$.
 
-(a) Find $h$ and the energy of $q_\varepsilon$ as functions of $\varepsilon$, and evaluate both at $\varepsilon = 0.2$ and $\varepsilon = 0.1$.
+(a) Find $h$ and the energy of $v_\varepsilon$ as functions of $\varepsilon$, and evaluate both at $\varepsilon = 0.2$ and $\varepsilon = 0.1$.
 
-(b) What does $q_\varepsilon$ approach as $\varepsilon \to 0^+$? State its location and weight, and what the arrow label means.
+(b) What does $v_\varepsilon$ approach as $\varepsilon \to 0^+$? State its location and weight, and what the arrow label means.
 
-(c) Evaluate $\int_{-\infty}^{\infty} (t^2 + 1)\,q_\varepsilon(t)\,dt$ exactly for $\varepsilon = 0.2$, and compare it with the sifting result for the limit.
+(c) Evaluate $\int_{-\infty}^{\infty} (t^2 + 1)\,v_\varepsilon(t)\,dt$ exactly for $\varepsilon = 0.2$, and compare it with the sifting result for the limit.
 
 ??? success "Solution"
     (a) Area $= h\varepsilon = 3$, so $h = 3/\varepsilon$. Energy $= h^2\varepsilon = 9/\varepsilon$.
@@ -296,7 +296,7 @@ The product is a signal (an impulse of weight $f(t_0)$); its integral is a numbe
 
     The height and energy grow without bound; the area stays 3.
 
-    (b) $q_\varepsilon(t) \to 3\delta(t - 1)$: location $t = 1$, weight 3. The label 3 is the area under the impulse, not a height.
+    (b) $v_\varepsilon(t) \to 3\delta(t - 1)$: location $t = 1$, weight 3. The label 3 is the area under the impulse, not a height.
 
     (c)
 
@@ -318,7 +318,7 @@ The product is a signal (an impulse of weight $f(t_0)$); its integral is a numbe
   {"type":"mcq","q":"Using the course convention \\(u(0) = 1\\), for which \\(t\\) does \\(u(2 - t) = 1\\)?","options":["\\(t \\lt 2\\)","\\(t \\ge 2\\)","\\(t \\le 2\\)","\\(t \\ge -2\\)"],"answer":2,"why":"A step equals 1 where its argument is nonnegative: \\(2 - t \\ge 0\\) gives \\(t \\le 2\\), and the endpoint is included because \\(u(0) = 1\\) (L3 p.7)."},
   {"type":"num","q":"A centred rectangular pulse has width 0.1 and area 2. Find its energy.","answer":40,"why":"Height \\(= 2/0.1 = 20\\), so energy \\(= 20^2 \\times 0.1 = 40\\). Area stays fixed as the width shrinks, but energy grows like \\(1/\\varepsilon\\) (L3 p.9)."},
   {"type":"tf","q":"\\((t^2 + 1)\\,\\delta(t - 2)\\) and \\(5\\,\\delta(t - 2)\\) are the same signal. Decide, and write a one-sentence justification or counterexample before checking.","answer":true,"why":"Multiplying by an impulse keeps the impulse and replaces the multiplier by its value at the location: \\(f(t)\\delta(t - 2) = f(2)\\delta(t - 2) = 5\\delta(t - 2)\\) (L3 p.10)."},
-  {"type":"open","q":"A signal is 0 for \\(t \\lt -1\\), equals 2 on \\([-1, 1)\\), equals \\(t\\) on \\([1, 3)\\), and is 0 from \\(t = 3\\) on. Write it with unit steps, once by gating each piece and once by adding the changes, and check your second form at \\(t = 2\\).","model":"Gated: \\(x(t) = 2[u(t+1) - u(t-1)] + t[u(t-1) - u(t-3)]\\). Changes: \\(x(t) = 2u(t+1) + (t - 2)u(t-1) - t\\,u(t-3)\\), since at \\(t = 1\\) the signal switches from 2 to \\(t\\) (add \\(t - 2\\)) and at \\(t = 3\\) it switches from \\(t\\) to 0 (subtract \\(t\\)). Check at \\(t = 2\\): \\(2 + 0 = 2 = t\\); for \\(t \\ge 3\\): \\(2 + t - 2 - t = 0\\) (L3 p.8)."},
+  {"type":"open","q":"A signal is 0 for \\(t \\lt -1\\), equals 2 on \\([-1, 1)\\), equals \\(t\\) on \\([1, 3)\\), and is 0 from \\(t = 3\\) on. Write it with unit steps, once by gating each piece and once by adding the changes, and check your second form at \\(t = 2.5\\).","model":"Gated: \\(x(t) = 2[u(t+1) - u(t-1)] + t[u(t-1) - u(t-3)]\\). Changes: \\(x(t) = 2u(t+1) + (t - 2)u(t-1) - t\\,u(t-3)\\), since at \\(t = 1\\) the signal switches from 2 to \\(t\\) (add \\(t - 2\\)) and at \\(t = 3\\) it switches from \\(t\\) to 0 (subtract \\(t\\)). Check at \\(t = 2.5\\): \\(2 + 0.5 = 2.5 = t\\); for \\(t \\ge 3\\): \\(2 + t - 2 - t = 0\\) (L3 p.8)."},
   {"type":"open","q":"Explain the difference between \\((t^3 + 2)\\,\\delta(t + 1)\\) and \\(\\int_{-\\infty}^{\\infty} (t^3 + 2)\\,\\delta(t + 1)\\,dt\\), and give each one.","model":"The first is a signal: an impulse at \\(t = -1\\) with weight \\(f(-1) = -1 + 2 = 1\\), so it equals \\(\\delta(t + 1)\\). The second is a number, the sifting result \\(f(-1) = 1\\). Multiplying keeps an impulse; integrating turns it into a scalar (L3 p.10)."}
 ]
 </script>
