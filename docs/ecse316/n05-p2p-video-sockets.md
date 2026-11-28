@@ -18,16 +18,16 @@ How long does it take to get a file of $F$ bits from one server to $N$ peers, so
 
 ```mermaid
 flowchart LR
-    S["server<br/>file of F bits<br/>upload u_s"] -->|"u_s"| NET(("network core<br/>abundant bandwidth"))
-    NET <-->|"u_1 up, d_1 down"| P1["peer 1"]
-    NET <-->|"u_2 up, d_2 down"| P2["peer 2"]
-    NET <-->|"u_i up, d_i down"| PI["peer i"]
-    NET <-->|"u_N up, d_N down"| PN["peer N"]
+    S["server<br/>file of F bits<br/>upload us"] -->|"rate us"| NET(("network core<br/>abundant bandwidth"))
+    NET <-->|"up u1, down d1"| P1["peer 1"]
+    NET <-->|"up u2, down d2"| P2["peer 2"]
+    NET <-->|"up ui, down di"| PI["peer i"]
+    NET <-->|"up uN, down dN"| PN["peer N"]
 ```
 
 *The server-plus-$N$-peers model, redrawn after L02 p.75. Every rate is an access-link capacity in bits/s; nothing inside the cloud is a bottleneck.*
 
-Each bound below is a **lower bound**: some resource must move a certain number of bits at a certain rate, and the distribution cannot finish faster than (bits)/(rate). The minimum distribution time is the **largest** of these bounds; the bound that is largest is the one that **binds**. Write $d_{\min} = \min_i d_i$, the slowest peer's download rate.
+Each bound below is a **lower bound**: some resource must move a certain number of bits at a certain rate, and the distribution cannot finish faster than (bits)/(rate). In this ideal model the **largest** bound is taken as the minimum distribution time (derived; Midterm 1 uses the same convention), and the largest bound is the one that **binds**. Write $d_{\min} = \min_i d_i$, the slowest peer's download rate.
 
 ### Client-server
 
@@ -64,7 +64,7 @@ $$
 
 because the data doubles but the total upload rate grows too. For client-server, the same doubling exactly doubles $NF/u_s$.
 
-**Which term binds** (derived). For client-server, $NF/u_s \ge F/d_{\min}$ exactly when $N \ge u_s/d_{\min}$: few clients means the download rate binds, and many clients means the server binds. For P2P with identical peers, the aggregate term exceeds $F/d_{\min}$ when $N(d_{\min} - u) \ge u_s$. The server term $F/u_s$ binds only for a slow server: it needs $u_s \le d_{\min}$ and $u_s \le Nu/(N-1)$, so the server uploads no faster than about one peer.
+**Which term binds** (derived). For client-server, $NF/u_s \ge F/d_{\min}$ exactly when $N \ge u_s/d_{\min}$: few clients means the download rate binds, and many clients means the server binds. For P2P with identical peers, the aggregate term is at least $F/d_{\min}$ when $N(d_{\min} - u) \ge u_s$ (requires $d_{\min} > u$). The server term $F/u_s$ binds only for a slow server: it needs $u_s \le d_{\min}$ and $u_s \le Nu/(N-1)$, so the server uploads no faster than about one peer.
 
 L02 p.78 plots both bounds against $N$ for one set of rates: the client-server bound is a straight line, and the P2P curve bends over and flattens. The plot below shows the same shapes for the rates of Example 1.
 
@@ -72,7 +72,7 @@ L02 p.78 plots both bounds against $N$ for one set of rates: the client-server b
 *Minimum distribution time against $N$ for $F = 900$ Mbit, $u_s = 30$ Mb/s, $d_{\min} = 12$ Mb/s, $u = 2.5$ Mb/s. For $N \le 2$ both bounds equal $F/d_{\min} = 75$ s. From $N = 3$ the client-server bound grows by $F/u_s = 30$ s per peer; the P2P bound stays at 75 s up to $N = 3$ and then levels off toward $F/u = 360$ s.*
 
 !!! exam "On the exam"
-    Midterm 1, Question 3, gave a file size, a server upload rate and one download rate and one upload rate shared by all peers. It asked for the two client-server bounds and the minimum time they imply, then for the three P2P bounds, the largest one and the resource it comes from. A last part doubled the peer count, asked for the new P2P bound and its ratio to the old one, and asked why that ratio stays under 2, by comparing the total upload rate before and after. Write each bound as (bits to move)/(rate) before you evaluate it.
+    Midterm 1 Q3 gave a file size, a server upload rate, and one download rate and one upload rate shared by all peers. Q3(a) asked for the two client-server bounds, the minimum time they give and which constraint sets it. Q3(b) asked for the three P2P bounds, each written as data over rate, then the largest one and the constraint behind it. Q3(c) doubled the peer count and asked to recompute all three P2P bounds and their maximum, then for the ratio of the new bound to the old one and why it is below 2, using the total upload rate before and after. Write each bound as (bits to move)/(rate) before you evaluate it.
 
 **Example 1.** A server holds a 900 Mbit file to be distributed to $N$ peers. The server uploads at 30 Mb/s. Every peer downloads at 12 Mb/s and uploads at 2.5 Mb/s (1 Mb/s $= 10^6$ b/s). The network core has no bottleneck, peers stay connected and can upload while they download, and protocol overhead and propagation delay are ignored. Give times in seconds.
 
@@ -80,14 +80,14 @@ L02 p.78 plots both bounds against $N$ for one set of rates: the client-server b
 
 (b) Still with $N = 6$, peers now also upload what they have received. Find the three P2P bounds, the minimum distribution time, and which constraint sets it.
 
-(c) Six more identical peers join, so $N = 12$. Recompute both minimum times. By what factor did the P2P bound grow compared with (b), and by what factor did the client-server bound grow, and explain the difference.
+(c) Six more identical peers join, so $N = 12$. Recompute both minimum times. By what factor did the P2P bound grow compared with (b), and by what factor did the client-server bound grow? Explain the difference.
 
 (d) For which $N$ does the server's upload set the client-server bound? For which $N$ does the aggregate upload term set the P2P bound? What sets the P2P bound when $N = 3$?
 
 (e) What does the P2P bound approach as $N$ grows without limit? What happens to the client-server bound?
 
 ??? success "Solution"
-    (a) Server: $NF/u_s = 6 \times 900 / 30 = 180$ s. Download: $F/d_{\min} = 900/12 = 75$ s. So $D_{\text{c-s}} = 180$ s, set by the **server's upload rate** (L02 p.76).
+    (a) Server: $NF/u_s = 6 \times 900 / 30 = 180$ s. Download: $F/d_{\min} = 900/12 = 75$ s. The larger bound is the minimum time in this ideal model: $D_{\text{c-s}} = 180$ s, set by the **server's upload rate** (L02 p.76).
 
     (b) The three bounds (L02 p.77):
 
@@ -97,7 +97,7 @@ L02 p.78 plots both bounds against $N$ for one set of rates: the client-server b
     \frac{NF}{u_s + Nu} = \frac{6 \times 900}{30 + 6 \times 2.5} = \frac{5400}{45} = 120 \text{ s}.
     $$
 
-    $D_{\text{P2P}} \ge 120$ s, set by the **aggregate upload rate** of the server and the peers.
+    The largest bound is the minimum time in this ideal model: $D_{\text{P2P}} = 120$ s, set by the **aggregate upload rate** of the server and the peers.
 
     (c) Client-server: $12 \times 900/30 = 360$ s, still the server's upload (the download bound is still 75 s). P2P:
 
@@ -141,7 +141,7 @@ L02 p.86 draws three cumulative-data staircases against time:
 
 At any time, the **buffered video** is the vertical gap between the reception and playout curves: chunks received minus chunks played out. (The slide's example: at $t_0$, 6 chunks have arrived and 2 have been played, so 4 are in the buffer.) The playout delay and the buffer compensate for the network-added delay and its jitter.
 
-![Three cumulative staircases against time: chunks sent at 0 to 5 s, received with variable delay between 1.2 and 6.4 s, and played from 2 s at one per second; at 4.5 s the gap between received (5) and played (3) is 2 chunks](img/n05-playout-buffer.svg)
+![Three cumulative staircases against time: chunks sent at 0 to 5 s, received between 1.2 and 6.4 s, and played from 2 s at one per second; at 4.5 s the gap between received (5) and played (3) is 2 chunks](img/n05-playout-buffer.svg)
 *Playout buffering with new numbers, redrawn after L02 p.86. Six one-second chunks are sent at $t = 0, 1, \dots, 5$ s and arrive at 1.2, 1.9, 3.6, 4.0, 4.3 and 6.4 s. Playout starts at 2.0 s. At $t = 4.5$ s, 5 chunks have arrived and 3 have started playing, so 2 are buffered.*
 
 **When does playout stall?** (derived). Number the chunks $k = 0, 1, 2, \dots$, let chunk $k$ arrive at $a_k$, and let the client play one chunk every $\Delta$ seconds, starting at $t_p$. Chunk $k$ is due at $t_p + k\Delta$. It is on time if $a_k \le t_p + k\Delta$, so playout never stalls exactly when
@@ -158,7 +158,7 @@ The chunk with the largest lateness relative to the schedule sets the start time
 
 (b) What is the earliest playout start time with no stall? What playout delay is that, measured from the first chunk's arrival?
 
-(c) With that start time, how many chunks are in the buffer at $t = 4.5$ s?
+(c) With that start time, how many chunks are in the buffer at $t = 5.5$ s?
 
 (d) A more impatient client starts playout 1.0 s after the first chunk arrives. Which chunk is late, and by how much?
 
@@ -167,7 +167,7 @@ The chunk with the largest lateness relative to the schedule sets the start time
 
     (b) With $\Delta = 1$ s, $t_p \ge \max_k (a_k - k) = 1.9$ s, set by chunk 5. The first chunk arrived at 0.8 s, so the playout delay is $1.9 - 0.8 = 1.1$ s.
 
-    (c) By 4.5 s, the chunks that arrived at 0.8, 1.6, 3.5, 4.1 and 4.4 s are in: 5 received. Playout started at 1.9, 2.9 and 3.9 s: 3 played. The buffer holds $5 - 3 = 2$ chunks (the counting of L02 p.86).
+    (c) By 5.5 s, the chunks that arrived at 0.8, 1.6, 3.5, 4.1 and 4.4 s are in: 5 received (chunk 5 arrives at 6.9 s). Playout started at 1.9, 2.9, 3.9 and 4.9 s: 4 played. The buffer holds $5 - 4 = 1$ chunk (the counting of L02 p.86).
 
     (d) The start time is $0.8 + 1.0 = 1.8$ s, so chunk $k$ is due at $1.8 + k$. Chunk 5 is due at 6.8 s but arrives at 6.9 s: it is **0.1 s late**, so playout freezes ("buffering") for 0.1 s. Every other chunk is on time, since all the others have $a_k - k \le 1.5$ s $\le 1.8$ s.
 
@@ -198,28 +198,7 @@ The "intelligence" is at the **client**, which decides:
 
 The slide sums it up as: streaming video = encoding + DASH + playout buffering.
 
-**Example 3.** A DASH server encodes every 4-second chunk of a video at 0.8, 2, 4 and 7 Mb/s (1 Mb/s $= 10^6$ b/s). Before each request the client estimates the bandwidth, and it picks the highest rate that does not exceed the estimate. Assume each estimate is exact and holds for that chunk's whole download, that the next request goes out as soon as a chunk arrives, and that playout runs throughout without stalling.
-
-(a) For the bandwidth estimates 5.5, 3.1 and 9.0 Mb/s in turn, give the rate chosen, the chunk size in Mbit and the download time.
-
-(b) While a chunk downloads, the player keeps playing from the buffer. When the chunk arrives, 4 s of video is added. By how much does the buffer grow or shrink over each of the three downloads?
-
-(c) Why would requesting the 7 Mb/s encoding at 5.5 Mb/s be a mistake? Quantify it.
-
-??? success "Solution"
-    (a) Highest rate at or below the estimate (L02 p.87); size = rate × 4 s; download time = size / bandwidth:
-
-    | Estimate | Rate chosen | Chunk size | Download time |
-    |---|---|---|---|
-    | 5.5 Mb/s | 4 Mb/s | 16 Mbit | $16/5.5 \approx 2.909$ s |
-    | 3.1 Mb/s | 2 Mb/s | 8 Mbit | $8/3.1 \approx 2.581$ s |
-    | 9.0 Mb/s | 7 Mb/s | 28 Mbit | $28/9 \approx 3.111$ s |
-
-    (b) The change in buffer is the 4 s added minus the playing time used up during the download (derived): $4 - 2.909 = +1.091$ s, $4 - 2.581 = +1.419$ s, $4 - 3.111 = +0.889$ s. The buffer grows each time, because each chosen rate is below the bandwidth.
-
-    (c) A 7 Mb/s chunk is 28 Mbit, which takes $28/5.5 \approx 5.091$ s to download, longer than the 4 s of video it holds. The buffer shrinks by about $1.091$ s per chunk, so playout eventually stalls. That is why the client picks the highest rate it can **sustain** (L02 p.87).
-
-    Check: a chunk keeps the buffer level exactly when its rate equals the bandwidth: $4r/b = 4$ s when $r = b$. Every rate chosen in (a) is below its estimate, so every change in (b) is positive. ✓
+A chunk encoded at rate $r$ holds $\tau$ seconds of video and takes $r\tau/b$ to download at bandwidth $b$, so the buffer grows while $r \lt b$ and drains while $r > b$ (derived). That is why the client asks for the highest rate it can **sustain**, not the highest it can get.
 
 ## Content distribution networks
 
@@ -255,19 +234,19 @@ UDP has **no connection** (L02 p.95):
 
 ```mermaid
 sequenceDiagram
-    participant S as UDP server (on serverIP)
+    participant S as UDP server
     participant C as UDP client
-    Note over S: serverSocket = socket(AF_INET, SOCK_DGRAM)
-    Note over S: serverSocket.bind(('', 12000))
-    Note over C: clientSocket = socket(AF_INET, SOCK_DGRAM)
-    C->>S: clientSocket.sendto(message, (serverName, 12000))
-    Note over S: message, clientAddress = serverSocket.recvfrom(2048)
-    S->>C: serverSocket.sendto(modified, clientAddress)
-    Note over C: modified, serverAddress = clientSocket.recvfrom(2048)
-    Note over C: clientSocket.close()
+    Note over S: socket(AF_INET, SOCK_DGRAM)
+    Note over S: bind(('', 12000))
+    Note over C: socket(AF_INET, SOCK_DGRAM)
+    C->>S: sendto(msg, (serverName, 12000))
+    Note over S: recvfrom(2048): data + client addr
+    S->>C: sendto(modified, clientAddress)
+    Note over C: recvfrom(2048): data + server addr
+    Note over C: close()
 ```
 
-*UDP socket calls, after L02 pp.96–98. Every send names the destination, and every receive returns the sender's address, which is how the server knows where to reply. The server loops forever on recvfrom.*
+*UDP socket calls, after L02 pp.96–98. The server's socket is `serverSocket` and the client's is `clientSocket`; each `recvfrom` returns the data and the sender's address as a pair. Every send names the destination, and every receive returns the sender's address, which is how the server knows where to reply. The server loops forever on recvfrom.*
 
 ### TCP
 
@@ -275,27 +254,28 @@ TCP needs a **connection** first (L02 p.99):
 
 - The server process must already be running, and it must have created a **welcoming socket** for clients to contact.
 - The client contacts the server by creating a TCP socket that names the server's IP address and port. When it does, the client's TCP **establishes a connection** to the server's TCP.
-- When contacted, the server's TCP **creates a new socket** for this client. This lets the server talk to many clients at once; clients are told apart by their source IP addresses and port numbers (more in the transport lecture, L08).
+- When contacted, the server's TCP **creates a new socket** for this client. This lets the server talk to many clients at once; clients are told apart by their source IP addresses and port numbers (more in [N6](n06-transport-udp.md#connection-oriented-demultiplexing-tcp)).
 - To the application, TCP is a reliable, in-order **byte-stream "pipe"** between the two processes.
 
 ```mermaid
 sequenceDiagram
-    participant S as TCP server (on hostid)
+    participant S as TCP server
     participant C as TCP client
-    Note over S: serverSocket = socket(AF_INET, SOCK_STREAM)
-    Note over S: bind(('', 12000)), then listen(1)
-    Note over C: clientSocket = socket(AF_INET, SOCK_STREAM)
-    C->>S: clientSocket.connect((serverName, 12000)) starts TCP connection setup
-    Note over S: connectionSocket, addr = serverSocket.accept() returns a NEW socket
-    C->>S: clientSocket.send(sentence)
-    Note over S: sentence = connectionSocket.recv(1024)
-    S->>C: connectionSocket.send(capitalized)
-    Note over C: modified = clientSocket.recv(1024)
-    Note over S: connectionSocket.close(), the welcoming socket stays open
-    Note over C: clientSocket.close()
+    Note over S: socket(AF_INET, SOCK_STREAM)
+    Note over S: bind(('', 12000)), listen(1)
+    Note over S: accept() waits for a client
+    Note over C: socket(AF_INET, SOCK_STREAM)
+    C->>S: connect((serverName, 12000))
+    Note over S: accept() returns a new socket
+    C->>S: send(sentence)
+    Note over S: recv(1024) on the new socket
+    S->>C: send(capitalized)
+    Note over C: recv(1024)
+    Note over S: close() conn socket only
+    Note over C: close()
 ```
 
-*TCP socket calls, after L02 pp.100–102. After connect and accept, send and recv carry no address: the connection already fixes both ends.*
+*TCP socket calls, after L02 pp.100–102. `connect()` starts TCP connection setup, and the server's waiting `accept()` then returns a new connection socket for this client. The server's `close()` closes only that connection socket; the welcoming socket `serverSocket` stays open for the next client. After connect and accept, send and recv carry no address: the connection already fixes both ends.*
 
 | | UDP | TCP |
 |---|---|---|

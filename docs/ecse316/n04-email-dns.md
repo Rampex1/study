@@ -82,16 +82,16 @@ sequenceDiagram
     participant AS as Alice's mail server
     participant BS as Bob's mail server
     participant B as Bob's user agent
-    Note over A: 1. Alice composes the message to bob@someschool.edu
-    A->>AS: 2. SMTP, message goes into Alice's server's message queue
-    AS->>BS: 3. the SMTP client side opens a TCP connection to Bob's server
-    AS->>BS: 4. SMTP, Alice's message is sent over that connection
-    Note over BS: 5. Bob's server puts the message in Bob's mailbox
-    B->>BS: 6. Bob's user agent asks for his mail (IMAP or HTTP)
-    BS-->>B: the message is delivered from the mailbox
+    Note over A: 1. Alice composes the message
+    A->>AS: 2. SMTP, into the message queue
+    AS->>BS: 3. opens a TCP connection
+    AS->>BS: 4. SMTP, sends the message
+    Note over BS: 5. into Bob's mailbox
+    B->>BS: 6. asks for mail (IMAP or HTTP)
+    BS-->>B: message from the mailbox
 ```
 
-*Alice to Bob, redrawn after L02 p.53. The only arrow Bob's side starts is step 6; everything before it is pushed by Alice's side.*
+*Alice to Bob, redrawn after L02 p.53. In step 3 Alice's server, as the SMTP client, opens the TCP connection to Bob's server. The only arrow Bob's side starts is step 6; everything before it is pushed by Alice's side.*
 
 **Retrieving mail.** SMTP only delivers and stores the message on the **receiver's server**. Bob's user agent gets it from there with a **mail access protocol** (L02 p.56):
 
@@ -147,7 +147,7 @@ Hosts and routers are addressed by 32-bit **IP addresses**, but people use **nam
 - **mail server aliasing**;
 - **load distribution**: a replicated web server has many IP addresses for one name.
 
-**Why not one central DNS server?** (L02 p.59). It would be a single point of failure. It would have to carry an enormous traffic volume: the slide quotes 600 billion queries per day for Comcast's DNS servers alone. It would be far from most clients, and maintaining it would be hard. In short, **it doesn't scale**. DNS handles many trillions of queries a day, with far more reads than writes, and almost every Internet transaction uses it, so milliseconds count. It is run by millions of organisations, each responsible for its own records, and it must be "bulletproof" (L02 p.60).
+**Why not one central DNS server?** (L02 p.59). It would be a single point of failure. It would have to carry an enormous traffic volume: the slide quotes 600 billion queries per day for Comcast's DNS servers alone. It would be far from most clients and hard to maintain. It **doesn't scale**. DNS handles many trillions of queries a day, with far more reads than writes, and almost every Internet transaction uses it, so milliseconds count. It is run by millions of organisations, each responsible for its own records, and it must be "bulletproof" (L02 p.60).
 
 ## The DNS hierarchy
 
@@ -174,22 +174,22 @@ flowchart TB
 
 ## Iterated and recursive queries
 
-In both examples on the slides, a host at `engineering.nyu.edu` wants the address of `gaia.cs.umass.edu`. Below, the same patterns use new names: host `pc7.eng.maple.ca`, local server `dns.maple.ca`, and the name to look up `files.cs.birch.org`, whose authoritative server is `dns.birch.org`.
+The slides resolve `gaia.cs.umass.edu` for a host at `engineering.nyu.edu`. Below, with new names: host `pc7.eng.maple.ca`, local server `dns.maple.ca`, and the name to look up `files.cs.birch.org`, whose authoritative server is `dns.birch.org`.
 
 **Iterated query** (L02 p.66). Each server contacted replies with the **name of the next server to contact**: "I don't know this name, but ask this server". The local server does all the asking.
 
 ```mermaid
 sequenceDiagram
-    participant H as host pc7.eng.maple.ca
-    participant L as local DNS dns.maple.ca
+    participant H as host pc7
+    participant L as local dns.maple.ca
     participant R as root server
     participant T as .org TLD server
-    participant A as authoritative dns.birch.org
+    participant A as auth. dns.birch.org
     H->>L: 1. query files.cs.birch.org
     L->>R: 2. query
-    R-->>L: 3. referral, ask the .org TLD server
+    R-->>L: 3. referral to .org TLD
     L->>T: 4. query
-    T-->>L: 5. referral, ask dns.birch.org
+    T-->>L: 5. referral to dns.birch.org
     L->>A: 6. query
     A-->>L: 7. answer, the IP address
     L-->>H: 8. answer, the IP address
@@ -201,11 +201,11 @@ sequenceDiagram
 
 ```mermaid
 sequenceDiagram
-    participant H as host pc7.eng.maple.ca
-    participant L as local DNS dns.maple.ca
+    participant H as host pc7
+    participant L as local dns.maple.ca
     participant R as root server
     participant T as .org TLD server
-    participant A as authoritative dns.birch.org
+    participant A as auth. dns.birch.org
     H->>L: 1. query files.cs.birch.org
     L->>R: 2. query
     R->>T: 3. query
@@ -218,7 +218,7 @@ sequenceDiagram
 
 *Recursive resolution, numbered as on L02 p.67: also 8 messages, but the root and TLD servers must each hold the request until the answer returns. Hence the slide's question about heavy load at the upper levels of the hierarchy.*
 
-In the iterated figure, message 1 still asks the local server for a **final** answer, and the local server then iterates on the host's behalf.
+In the iterated figure, message 1 still asks the local server for a **final** answer, and the local server then iterates on the host's behalf (derived).
 
 | | Iterated | Recursive |
 |---|---|---|
@@ -243,7 +243,7 @@ Once **any** name server learns a mapping, it **caches** it and returns it immed
 
 - Caching improves response time.
 - Each cache entry **times out** after its **TTL** (time to live).
-- **TLD servers are typically cached** in local name servers, so the root is rarely contacted.
+- **TLD servers are typically cached** in local name servers, so the root is rarely contacted (derived).
 - Cached entries can be **out of date**. If a host changes its IP address, the change may not be known Internet-wide until every TTL has expired. DNS is **best-effort** name-to-address translation.
 
 What caching saves, in the iterated pattern (derived from L02 pp.66–68):
@@ -328,8 +328,6 @@ The `ttl` field says how long a cache may keep the record.
 
 (c) Someone at `birch.org` mails `ana@lumenlabs.com`. Which record types does Birch's mail server need, and in what order, before it can open its SMTP connection?
 
-(d) The A record for `web1.lumenlabs.com` has a TTL of 3600 s. A local DNS server caches it at 09:20. The company moves the web server to a new IP address at 10:00. Until what time can that local server's clients still be handed the old address?
-
 ??? success "Solution"
     (a) An NS record and the matching A record (the pattern of L02 p.72):
 
@@ -341,9 +339,7 @@ The `ttl` field says how long a cache may keep the record.
 
     (c) First the **MX** record for `lumenlabs.com`, which gives `mx.lumenlabs.com`. Then the **A** record for `mx.lumenlabs.com`, which gives 198.51.100.25. Birch's server then opens a TCP connection to port 25 at that address (L02 pp.52, 69).
 
-    (d) The entry stays in the cache for 3600 s = 60 min after 09:20, so until **10:20**. Between 10:00 and 10:20 its clients get the old, out-of-date address. This is the "best-effort" warning of L02 p.68.
-
-    Check: the change happened 40 min into the 60-min TTL, so the stale window is $60 - 40 = 20$ min. ✓
+    Check: every name that appears as the value of an NS, CNAME or MX record above has an A record, so each lookup ends at an address. ✓
 
 ## DNS messages
 
@@ -362,7 +358,7 @@ Queries and replies have the **same format** (L02 pp.70–71). Each header field
 | authority | variable | records for authoritative servers |
 | additional info | variable | extra "helpful" records the asker may use, e.g. the A record of a server named in an answer |
 
-The fixed header is therefore $6 \times 2 = 12$ bytes (derived). The "recursion desired" flag is how a query asks for the recursive pattern.
+The fixed header is therefore $6 \times 2 = 12$ bytes (derived). The "recursion desired" flag is how a query asks for the recursive pattern (derived).
 
 ## Quiz
 
@@ -372,8 +368,8 @@ The fixed header is therefore $6 \times 2 = 12$ bytes (derived). The "recursion 
   {"type":"tf","q":"Bob's user agent receives his mail from his own mail server by SMTP. Decide, and write a one-sentence justification or counterexample before checking.","answer":false,"why":"SMTP pushes the message only as far as the receiver's mail server; Bob's user agent pulls it from there with a mail access protocol such as IMAP or HTTP (L02 p.56)."},
   {"type":"mcq","q":"A company wants the name shop.example.com to be an alias for its real server name web3.east.example.com. Which record type maps the alias to the real name?","options":["A","NS","CNAME","MX"],"answer":2,"why":"A CNAME record's name is an alias and its value is the canonical name (L02 p.69); an A record would map a hostname to an IP address."},
   {"type":"mcq","q":"A sending mail server needs to find which host accepts mail for the domain example.org. Which record type does it look up first?","options":["NS","MX","A","CNAME"],"answer":1,"why":"An MX record's value is the name of the SMTP mail server for the domain (L02 p.69); an A lookup on that name then gives its address. NS gives the domain's name server, not its mail server."},
-  {"type":"mcq","q":"In an SMTP session, the server has just replied 354 to the client's DATA command. What does the client send next?","options":["RCPT TO with the recipient's address","QUIT","HELO with its own domain","The message lines, ending with a line that holds only a period"],"answer":3,"why":"354 tells the client to send the message and end it with \".\" on a line by itself; the server then replies 250 (L02 pp.54–55)."},
-  {"type":"num","q":"A local DNS server already has the TLD server's address cached but not the answer. A host asks it for a name, and the local server resolves it iteratively. How many DNS messages are sent in total, counting the host's query and the final reply?","answer":6,"rtol":0,"atol":0.5,"why":"The uncached iterated lookup uses 8 messages (L02 p.66); the cached TLD server (L02 p.68) removes the query to the root and its reply, leaving 8 − 2 = 6 (derived)."},
+  {"type":"mcq","q":"In an SMTP session, the server has just replied 354 to the client's DATA command. What does the client send next?","options":["RCPT TO with the recipient's address","QUIT, to close the SMTP session","HELO with its own domain name","The message lines, then a lone period"],"answer":3,"why":"354 tells the client to send the message and end it with \".\" on a line by itself; the server then replies 250 (L02 pp.54–55)."},
+  {"type":"num","q":"A local DNS server already has the TLD server's address cached but not the answer, and nothing else is cached. A host asks it for a name, and the local server resolves it iteratively. How many DNS messages are sent in total, counting the host's query and the final reply?","answer":6,"rtol":0,"atol":0.5,"why":"The uncached iterated lookup uses 8 messages (L02 p.66); the cached TLD server (L02 p.68) removes the query to the root and its reply, leaving 8 − 2 = 6 (derived)."},
   {"type":"num","q":"A host resolves a name recursively (the pattern of L02 p.67), with nothing cached. The RTTs are 2 ms host to local server, 40 ms local server to root, 25 ms root to TLD server and 35 ms TLD server to authoritative server. Ignore processing and transmission times. How long does the lookup take, in ms?","answer":102,"unit":"ms","rtol":0,"atol":0.5,"why":"Each link of the chain host–local–root–TLD–authoritative is crossed once down and once up: 2 + 40 + 25 + 35 = 102 ms (derived from L02 p.67)."},
   {"type":"num","q":"A local DNS server caches an A record whose TTL is 1800 s. Ten minutes later the host named in the record moves to a new IP address. For at most how many more minutes can the local server hand out the old address?","answer":20,"unit":"min","why":"The cached entry lasts its TTL, 1800 s = 30 min, from when it was cached, so it stays for 30 − 10 = 20 more minutes; cached entries may be out of date until their TTL expires (L02 p.68)."},
   {"type":"open","q":"Compare iterated and recursive DNS resolution: who does the work, how many messages are sent when nothing is cached, and why the slides question recursive resolution for the upper levels of the hierarchy.","model":"In iterated resolution, each server contacted replies with the name of the next server to ask, and the local DNS server sends every query itself: host to local, local to root and back, to the TLD server and back, to the authoritative server and back, then local to host, 8 messages (L02 p.66). In recursive resolution, each server contacted takes on the job of resolving the name: the query goes down the chain host, local, root, TLD, authoritative and the answer comes back up, also 8 messages (L02 p.67). The difference is load: with recursion, the root and TLD servers must hold every request until its answer returns, which puts heavy load on the top of the hierarchy, while with iteration they only send a short referral (L02 p.67)."},
