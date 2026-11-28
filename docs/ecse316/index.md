@@ -48,3 +48,5 @@ The course uses these conventions throughout:
 - [N1. Internet overview, edge, core and switching](n01-internet-overview.md): tested on midterm 1
 - [N2. Delay, loss, throughput and layering](n02-delay-throughput.md): tested on midterm 1
 - [N3. Applications, the Web and HTTP](n03-http.md): tested on midterm 1
+- [N4. Email and DNS](n04-email-dns.md): not yet tested
+- [N5. P2P distribution, video streaming and sockets](n05-p2p-video-sockets.md): tested on midterm 1

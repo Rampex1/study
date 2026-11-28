@@ -828,6 +828,56 @@ def n02_traffic_intensity():
     return fig
 
 
+# ---------- N5 ----------
+
+def n05_distribution_time():
+    """Minimum distribution time vs N, client-server vs P2P (L02 pp.76-78), with
+    F = 900 Mbit, u_s = 30 Mb/s, d_min = 12 Mb/s, u = 2.5 Mb/s (page's own example)."""
+    F, us, d, u = 900, 30, 12, 2.5
+    n = np.arange(1, 31)
+    cs = np.maximum(n * F / us, F / d)
+    p2p = np.maximum.reduce([np.full(n.shape, F / us), np.full(n.shape, F / d), n * F / (us + n * u)])
+    fig, ax = plt.subplots(figsize=(8, 4.8))
+    ax.plot(n, cs, "o-", color=ORANGE, markersize=4, label="client-server")
+    ax.plot(n, p2p, "s-", color=BLUE, markersize=4, label="P2P")
+    ax.axhline(F / u, color=GREY, linestyle="--", linewidth=1.5)
+    ax.text(30, F / u + 15, "F/u = 360 s", ha="right", va="bottom", color=GREY)
+    ax.set_xlim(0, 31)
+    ax.set_ylim(0, 950)
+    ax.set_xlabel("number of peers N")
+    ax.set_ylabel("min. distribution time (s)")
+    ax.legend(loc="upper left", frameon=False)
+    fig.tight_layout()
+    return fig
+
+
+def n05_playout_buffer():
+    """Cumulative chunks sent (CBR), received (variable delay) and played out (CBR after a
+    playout delay), redrawn after L02 p.86 with the page's own times."""
+    sent = np.arange(6.0)
+    recv = np.array([1.2, 1.9, 3.6, 4.0, 4.3, 6.4])
+    play = 2.0 + np.arange(6.0)
+
+    def stairs(ax, t, color, label, ls="-"):
+        ax.step(np.r_[t[0], t, t[-1] + 0.8], np.r_[0, np.arange(1, 7), 6], where="post", color=color, label=label, linestyle=ls)
+
+    fig, ax = plt.subplots(figsize=(8, 4.8))
+    stairs(ax, sent, GREY, "sent by server", "--")
+    stairs(ax, recv, ORANGE, "received by client")
+    stairs(ax, play, BLUE, "played out")
+    ax.axvline(4.5, color=GREY, linestyle=":", linewidth=1.5)
+    ax.annotate("", xy=(4.5, 3), xytext=(4.5, 5), arrowprops=dict(arrowstyle="<->", color="black"))
+    ax.text(4.6, 4, "buffer:\n2 chunks", va="center")
+    ax.set_xlim(0, 8.2)
+    ax.set_ylim(0, 6.6)
+    ax.set_yticks(range(7))
+    ax.set_xlabel("time (s)")
+    ax.set_ylabel("cumulative chunks")
+    ax.legend(loc="upper left", frameon=False)
+    fig.tight_layout()
+    return fig
+
+
 FIGURES = {
     "s01-ct-dt-grid": s01_ct_dt_grid,
     "s01-pulse-train": s01_pulse_train,
@@ -855,6 +905,8 @@ FIGURES = {
     "s09-pole-zero": s09_pole_zero,
     "s09-ode-response": s09_ode_response,
     "n02-traffic-intensity": n02_traffic_intensity,
+    "n05-distribution-time": n05_distribution_time,
+    "n05-playout-buffer": n05_playout_buffer,
 }
 
 
