@@ -31,4 +31,7 @@ The course uses these conventions throughout:
 
 ## Sections
 
-Sections are listed here as they are written.
+### Signals
+
+- [S1. Signals, energy and power](s01-signals.md): tested on midterm 1
+- [S2. Operations, steps and the impulse](s02-operations-impulse.md): tested on midterm 1
