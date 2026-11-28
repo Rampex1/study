@@ -1,0 +1,2440 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Study guides for ECSE 326 and ECSE 316.">
+      
+      
+      
+        <link rel="canonical" href="https://rampex1.github.io/study/ecse326/s01-fundamentals/">
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../s02-inception/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>1. Fundamentals - McGill Study Guides</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../css/quiz.css">
+    
+      <link rel="stylesheet" href="https://unpkg.com/katex@0.19.1/dist/katex.min.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#1-fundamentals" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="McGill Study Guides" class="md-header__button md-logo" aria-label="McGill Study Guides" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            McGill Study Guides
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              1. Fundamentals
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+  ECSE 326
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../ecse316/" class="md-tabs__link">
+          
+  
+  
+  ECSE 316
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="McGill Study Guides" class="md-nav__button md-logo" aria-label="McGill Study Guides" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    McGill Study Guides
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ECSE 326
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ECSE 326
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sections
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Sections
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Fundamentals
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Fundamentals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-a-requirement-is" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a requirement is
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#why-requirements-matter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why requirements matter
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Why requirements matter">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#agile-myth" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Agile myth
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#coping-with-change" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Coping with change
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#levels-of-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Levels of requirements
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#types-of-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Types of requirements
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#non-functional-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Non-functional requirements
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#main-re-activities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Main RE activities
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#writing-a-good-requirement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Writing a good requirement
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quiz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quiz
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s02-inception/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Inception
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s03-elicitation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Elicitation basics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s04-elicitation-techniques/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Elicitation techniques
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s05-use-cases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Use cases, user stories, misuse cases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s06-existing-systems-prototyping/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Existing systems, prototyping, usage data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s07-specification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Specification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s08-urn-feature-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. URN overview and feature models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s09-grl-ucm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. GRL and UCM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s10-uml/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. UML for requirements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s11-nfr-measures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. NFRs and quality measures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s12-traceability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Management and traceability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s13-vv/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Verification and validation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s14-negotiation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Negotiation and prioritization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s15-guest-talks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Guest talks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../final-exam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Final exam
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ECSE 316
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ECSE 316
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Signals
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Signals
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/s01-signals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S1. Signals, energy and power
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/s02-operations-impulse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S2. Operations, steps and the impulse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/s03-convolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S3. Convolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/s04-fourier-series/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S4. Fourier series
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/s05-fourier-transform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S5. Fourier transform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/s06-dt-dtft/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S6. Discrete-time signals and the DTFT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/s07-sampling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S7. Sampling, aliasing and reconstruction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/s08-systems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S8. Systems: properties, LTI, filters and interconnection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/s09-laplace/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S9. The Laplace transform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networks
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Networks
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/n01-internet-overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N1. Internet overview, edge, core and switching
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/n02-delay-throughput/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N2. Delay, loss, throughput and layering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/n03-http/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N3. Applications, the Web and HTTP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/n04-email-dns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N4. Email and DNS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/n05-p2p-video-sockets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N5. P2P distribution, video streaming and sockets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/n06-transport-udp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N6. Transport services, multiplexing and UDP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/n07-rdt-gbn-sr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N7. Reliable data transfer: rdt, Go-Back-N and Selective Repeat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/n08-tcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N8. TCP: segments, sequence numbers, timeouts and connections
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/n09-congestion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N9. Congestion control
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/n10-router/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N10. The network layer: data plane and router architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/n11-ip/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N11. IP: datagrams, addressing, DHCP and NAT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/final-exam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practice final
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-a-requirement-is" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a requirement is
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#why-requirements-matter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why requirements matter
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Why requirements matter">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#agile-myth" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Agile myth
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#coping-with-change" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Coping with change
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#levels-of-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Levels of requirements
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#types-of-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Types of requirements
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#non-functional-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Non-functional requirements
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#main-re-activities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Main RE activities
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#writing-a-good-requirement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Writing a good requirement
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quiz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quiz
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="1-fundamentals">1. Fundamentals</h1>
+<p><em>Lecture 01 — Fundamentals</em></p>
+<h2 id="what-a-requirement-is">What a requirement is</h2>
+<p>A requirement states a need together with the constraints and conditions attached to it (the IEEE 29148 wording, 01-Fundamentals p.10). The lecture breaks that down into properties:</p>
+<ul>
+<li>It is short and concise.</li>
+<li>It says something about the system.</li>
+<li>All stakeholders agree it is valid.</li>
+<li>It helps solve the customer's problem.</li>
+</ul>
+<p>Requirements capture stakeholder needs and serve as an agreement among stakeholders. They do not describe how the solution works, and they do not capture the cost of the system (Exercise #2, results deck).</p>
+<p><strong>Requirements engineering (RE)</strong> is a set of activities for eliciting, analyzing and communicating the purpose of a system and the contexts it will be used in. It is explicitly not a phase or stage. It bridges stakeholder needs in the real world and what technology makes possible (01-Fundamentals p.11). A <strong>stakeholder</strong> is anyone who is affected by the system-to-be or has a stake in its development (p.11; 03 Elicitation p.4). That includes customers and users, but also owners, domain experts, developers, regulators and others, and all of them need to be identified. Section 3 lists the typical roles.</p>
+<div class="admonition exam">
+<p class="admonition-title">On the exam</p>
+<p>"What is a stakeholder?" Anyone affected by the system-to-be or with a stake in its development, not just customers and users.</p>
+</div>
+<h2 id="why-requirements-matter">Why requirements matter</h2>
+<ul>
+<li>Failure cases on the slides: Mars Climate Orbiter (metric vs English units between two teams, p.4), Quebec's GIRES (could not cope with changing requirements, cancelled 2003, p.5), the Canadian Gun Registry (over 2000 change requests, p.6), the Phoenix payroll system (p.7).</li>
+<li>Defect data: 56% of defects originate in requirements, and 82% of the effort to fix defects is spent on those introduced there (p.16).</li>
+<li>Defects introduced early and left unrepaired are very costly, and many defects are introduced early (Exercise #2).</li>
+<li>Typical process problems: missing expertise, incomplete or over-optimistic initial ideas, tools whose complexity outweighs their benefit, and change management (p.13).</li>
+<li>The Standish Group Chaos Report (2015) is the source for project-size and agile-vs-waterfall success data (pp.17-19). Slides add that project size matters, and that agility also lets projects fail and restart faster (p.19).</li>
+<li>Success factors named afterward: emotional maturity (soft skills, consensus building) and modest execution (few, automated process parts) (pp.20-21).</li>
+</ul>
+<div class="admonition exam">
+<p class="admonition-title">On the exam</p>
+<p>"Why is it important to focus on requirements?" Answer with the defect data: most defects are introduced during requirements, and those defects cost the most to repair if they are found late (p.16). Good requirements do not remove the need for testing, and RE is not a phase.</p>
+</div>
+<h3 id="agile-myth">Agile myth</h3>
+<p>"Agile development does not need requirements" is a myth. Agile teams capture requirements by other means such as user stories, acceptance tests and wireframes (Exercise #2, results deck).</p>
+<h3 id="coping-with-change">Coping with change</h3>
+<p>Three aids (p.15):</p>
+<ul>
+<li><strong>Requirements baseline:</strong> good enough to start design at acceptable risk, formally reviewed and agreed, with later changes going through change control. Rough guide: under 0.5% change per month (6% per year).</li>
+<li><strong>Business requirements:</strong> state the primary benefits sponsors, buyers and users expect.</li>
+<li><strong>Project scope:</strong> with business requirements, it lets each new request be vetted as in, out, or in the backlog.</li>
+</ul>
+<h2 id="levels-of-requirements">Levels of requirements</h2>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Meaning</th>
+<th>Example (airline kiosk, p.24)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Business</td>
+<td>Primary benefit the organization expects</td>
+<td>Airline wants to cut counter staff costs by 25%</td>
+</tr>
+<tr>
+<td>User</td>
+<td>Goal or function users and stakeholders expect; does not always become a system requirement</td>
+<td>Passengers check in at a kiosk</td>
+</tr>
+<tr>
+<td>System</td>
+<td>Requirement on the whole system to be built (may include hardware and people)</td>
+<td>Kiosk shall print boarding passes after successful check-in</td>
+</tr>
+</tbody>
+</table>
+<p>Further points (pp.25-26):</p>
+<ul>
+<li>An <strong>application-domain requirement</strong> (business rule) comes from business practice in an industry or company, or from regulation or standards. It may lead to functional or non-functional system requirements.</li>
+<li>Software requirements are derived from system requirements. Hardware, and often the OS, sit in the environment of the software.</li>
+<li>Software RE is a special case of RE, and software is only part of systems engineering.</li>
+</ul>
+<p>Exercise #3 gave a worked set for an aircraft flotation device:</p>
+<ul>
+<li>Business: the transport agency wants better survival odds after a water landing.</li>
+<li>User: passengers wear an inflated device when leaving the aircraft.</li>
+<li>System: when inflated, the adult device keeps the head of a 40 to 200 kg person above water.</li>
+</ul>
+<p>Domain requirements (pp.29-32):</p>
+<ul>
+<li>If they are not met, the system may be unworkable.</li>
+<li>Examples: the Z39.50 database standard for a library system, and Ontario's health information privacy act.</li>
+<li>Two problems: they are written in domain language that engineers may not understand, and domain experts leave them implicit as tacit knowledge ("it's obvious").</li>
+</ul>
+<h2 id="types-of-requirements">Types of requirements</h2>
+<pre class="mermaid"><code>flowchart TD
+    G["Goal"] --&gt;|derives| F["Functional req"]
+    G --&gt;|derives| N["Non-functional req"]
+    B["Business"] --&gt;|refined into| U["User"]
+    U --&gt;|refined into| S["System"]
+    S --&gt;|refined into| SW["Software"]
+    S --&gt;|refined into| HW["Hardware"]</code></pre>
+<p>Levels and types are independent. A requirement has a type (functional or non-functional) and sits at a level (business, user, system, software). At every level there are both functional and non-functional requirements, and goals can appear at any level (Exercise #5, results deck).</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Gist</th>
+<th>Verifiable?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Goal</td>
+<td>An intention of one or many stakeholders that guides RE</td>
+<td>No, not yet a requirement</td>
+</tr>
+<tr>
+<td>Functional requirement</td>
+<td>What the system should do: inputs accepted, outputs produced, data stored, computations, order and synchronization (p.35)</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Non-functional requirement (NFR)</td>
+<td>A quality of the system rather than a function</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<p>Goals are used to discover and evaluate verifiable requirements. Every requirement must be verifiable by a test, inspection, audit or similar (p.33).</p>
+<p><strong>Goal-to-NFR example (p.34).</strong> The goal is "easy to use by experienced controllers, with few user errors". Two derived NFRs follow, each with a number:</p>
+<ul>
+<li>Over 90% of functions usable after three hours of training.</li>
+<li>No more than two user errors per day on average.</li>
+<li>Assumption recorded: "experienced" means at least two years on the old system.</li>
+</ul>
+<div class="admonition exam">
+<p class="admonition-title">On the exam</p>
+<p>Goal vs requirement: a goal states an intention and is not verifiable. Requirements, functional and non-functional, are derived from goals and must be verifiable. Levels (business, user, system, software) are how general a requirement is, while types (functional, non-functional) are what kind it is. Both views apply to the same requirement.</p>
+</div>
+<h2 id="non-functional-requirements">Non-functional requirements</h2>
+<ul>
+<li>NFRs matter because if they are not met the system is useless. They are hard to state precisely early, and imprecise ones are hard to verify (p.37).</li>
+<li>Other names: quality requirements, quality of service, extra-functional requirements.</li>
+<li>The lecture's first grouping has three categories (pp.37-38): performance requirements (usability, efficiency, reliability, maintainability, reusability, with security noted too), design constraints (platform, technology), and commercial constraints (process, cost, delivery date).</li>
+<li>The second taxonomy (Kotonya and Sommerville, p.39) is shown below. The slide notes that other ontologies exist.</li>
+</ul>
+<pre class="mermaid"><code>flowchart TD
+    NFR["Non-functional requirements"]
+    NFR --&gt; P["Product"]
+    NFR --&gt; O["Organizational"]
+    NFR --&gt; E["External"]
+    P --&gt; U["Usability"]
+    P --&gt; P1["Efficiency"]
+    P --&gt; P2["Reliability"]
+    P --&gt; P3["Portability"]
+    P1 --&gt; PF["Performance"]
+    P1 --&gt; SP["Space"]
+    O --&gt; O1["Delivery"]
+    O --&gt; O2["Implementation"]
+    O --&gt; O3["Standards"]
+    E --&gt; E1["Interoperability"]
+    E --&gt; E2["Ethical"]
+    E --&gt; E3["Legislative"]
+    E3 --&gt; EP["Privacy"]
+    E3 --&gt; ES["Safety"]</code></pre>
+<p>This taxonomy is from Kotonya and Sommerville (p.39). Other taxonomies also exist.</p>
+<div class="admonition exam">
+<p class="admonition-title">On the exam</p>
+<p>"Name the three main categories of NFRs": product, organizational, external (p.39). Be ready to write an NFR with a meaningful measure, such as response time, mean time to failure or training time (p.41).</p>
+</div>
+<p>Measurable properties (p.41):</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Example measures</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Speed</td>
+<td>Transactions per second, response time, screen refresh time</td>
+</tr>
+<tr>
+<td>Size</td>
+<td>KBytes, number of RAM chips</td>
+</tr>
+<tr>
+<td>Ease of use</td>
+<td>Training time, number of help frames</td>
+</tr>
+<tr>
+<td>Reliability</td>
+<td>Mean time to failure, probability of unavailability, failure rate, availability</td>
+</tr>
+<tr>
+<td>Robustness</td>
+<td>Time to restart after failure, percent of events causing failure, probability of data corruption</td>
+</tr>
+<tr>
+<td>Portability</td>
+<td>Number of target systems</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Emergent properties</strong> (p.42) belong to the system as a whole. No single component can satisfy them, they appear only after subsystems are integrated, and they depend on the architecture. Examples: reliability, maintainability, performance, usability, security, safety.</p>
+<h2 id="main-re-activities">Main RE activities</h2>
+<pre class="mermaid"><code>flowchart TD
+    RE["Requirements engineering"] --&gt; I["Inception"]
+    RE --&gt; D["Development"]
+    RE --&gt; M["Management"]
+    D --&gt; EL["Elicitation"]
+    D --&gt; AN["Analysis"]
+    D --&gt; SP["Specification"]
+    D --&gt; VV["Verification and validation"]</code></pre>
+<p>This follows the slide's grouping (p.50). In the exercise answer the list is: inception, elicitation, specification, analysis, verification/validation, management.</p>
+<table>
+<thead>
+<tr>
+<th>Activity</th>
+<th>What it does (pp.52-60)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inception</td>
+<td>Starts the process from a business need, market opportunity or idea; builds a business case, preliminary feasibility and scope. Stakeholders: business managers, marketing, product managers. Techniques: brainstorming, JAD meetings</td>
+</tr>
+<tr>
+<td>Elicitation</td>
+<td>Gathers information on the problem domain, the problems, and constraints. Sources: stakeholders, existing systems, documentation, domain experts. Techniques: brainstorming, interviews, task observation, questionnaires, use cases and scenarios, prototyping</td>
+</tr>
+<tr>
+<td>Analysis</td>
+<td>Studies stakeholder needs to arrive at a solution; resolves conflicts between requirements (for example by negotiation); finds system boundaries; derives software requirements from system requirements; often linked to modeling</td>
+</tr>
+<tr>
+<td>Specification</td>
+<td>Defines the behavior of the new system in a precise document. Each requirement must be objectively verifiable by inspection, demonstration, analysis or test</td>
+</tr>
+<tr>
+<td>Validation</td>
+<td>Checks the right product is being built, referring back to stakeholders. Main concern in RE</td>
+</tr>
+<tr>
+<td>Verification</td>
+<td>Checks the product is built right. In RE this mostly means checking consistency and detecting conflicts</td>
+</tr>
+<tr>
+<td>Management</td>
+<td>Copes with change (business process, technology, better understanding); traceability is key</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition exam">
+<p class="admonition-title">On the exam</p>
+<p>"What are the main activities for RE?" Inception, elicitation, analysis, specification, verification and validation, management. "What is the purpose of requirements specification?" To write down, precisely, how the system must behave: its functions, performance, design constraints, quality attributes and external interfaces, with each requirement checkable by a stated method (p.58).</p>
+</div>
+<p>Validation and verification techniques used in RE (p.59): simple checks, formal reviews, logical analysis, prototypes and enactments, design of functional tests.</p>
+<p>Other points:</p>
+<ul>
+<li>IEEE 29148 definitions (p.52): validation confirms by examination that the requirements define the right system as the stakeholders intend. Verification confirms that they are well formed.</li>
+<li>Requirements documents range from a few informal paragraphs to thousands of pages (p.62). Types listed (p.61): vision and scope, elicitation notes (raw, often unstructured and inconsistent), business, stakeholder, system and software requirements documents.</li>
+<li>The requirements analyst talks to users in the application domain and to developers in the technical domain. The role needs interviewing, listening, facilitation, writing and modeling skills. RE is a social activity (p.63).</li>
+<li>Modeling helps analyze requirements and move from one level of abstraction to the next (the requirements sandwich, Exercise #6).</li>
+</ul>
+<h2 id="writing-a-good-requirement">Writing a good requirement</h2>
+<p>Use these checks, all drawn from the slides:</p>
+<ul>
+<li>Say something about the system, briefly (p.10).</li>
+<li>Make it verifiable: a test, inspection or audit can confirm it (pp.33, 58).</li>
+<li>State a measure and a threshold for quality attributes, as in the controller example (p.34).</li>
+<li>Name who acts. The slide example "Every order shall be allocated a unique identifier" is flagged as weak because it does not say who does the allocating (p.36).</li>
+<li>Record assumptions explicitly (p.34).</li>
+<li>Make domain knowledge explicit instead of leaving it implicit (p.32).</li>
+</ul>
+<h2 id="quiz">Quiz</h2>
+<script type="application/json" class="quiz">
+[
+  {"type": "mcq", "q": "According to the defect distribution data in the lecture, where do most defects originate?", "options": ["Requirements", "Design", "Code", "Testing"], "answer": 0, "why": "56% of defects originate in requirements, and 82% of defect-fixing effort goes to those (01-Fundamentals p.16)."},
+  {"type": "mcq", "q": "Which are the three main categories of non-functional requirements in the Kotonya and Sommerville taxonomy?", "options": ["Performance, design, commercial", "Product, organizational, external", "Usability, reliability, portability", "Business, user, system"], "answer": 1, "why": "The taxonomy splits NFRs into product, organizational and external requirements. Option A is the other grouping (01-Fundamentals p.39)."},
+  {"type": "mcq", "q": "Which statement about goals and NFRs is correct?", "options": ["A goal is verifiable and an NFR is not", "Both are verifiable", "An NFR can be derived from a goal", "An NFR is more abstract than a goal"], "answer": 2, "why": "A goal is not yet verifiable; verifiable functional and NFRs are derived from it (01-Fundamentals p.33)."},
+  {"type": "mcq", "q": "Which requirement level states the primary benefit the sponsoring organization expects?", "options": ["System", "Software", "User", "Business"], "answer": 3, "why": "Business requirements identify the primary benefits for sponsors, buyers and users, as in cutting counter staff costs by 25% (01-Fundamentals p.24)."},
+  {"type": "tf", "q": "Agile development removes the need for requirements.", "answer": false, "why": "It is a myth. Agile teams still capture requirements, just in other forms such as user stories, acceptance tests and wireframes (01 Lecture Exercises p.6)."},
+  {"type": "tf", "q": "Requirements engineering is a single phase that happens at the start of a project.", "answer": false, "why": "RE is a set of activities and explicitly not a phase or stage (01-Fundamentals p.11)."},
+  {"type": "tf", "q": "Emergent properties such as reliability can be satisfied by a single component in isolation.", "answer": false, "why": "They depend on how all components interoperate and appear only after integration (01-Fundamentals p.42)."},
+  {"type": "tf", "q": "Validation checks that the product is built right, while verification checks that the right product is built.", "answer": false, "why": "It is the reverse: validation checks the right product, verification checks it is built right (01-Fundamentals p.59)."},
+  {"type": "open", "q": "Explain the difference between requirements levels and requirements types, and why the same requirement has both.", "model": "Levels (business, user, system, software) describe how general a requirement is and who it addresses; each level refines the previous one. Types (functional, non-functional, plus goals and domain requirements) describe the kind of requirement. A requirement therefore has a level and a type, and each level contains both functional and non-functional requirements (01-Fundamentals p.25; 01 Lecture Exercises p.9)."},
+  {"type": "open", "q": "A goal says the control system should be fast for operators. Write one verifiable non-functional requirement derived from it and name the measure used.", "model": "The system shall respond to 95 percent of operator commands within 2 seconds under normal load. The measure is user/event response time (the Speed property), and the numeric threshold makes it verifiable by test, unlike the goal (01-Fundamentals p.41)."}
+]
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: Overview">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Overview
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../s02-inception/" class="md-footer__link md-footer__link--next" aria-label="Next: 2. Inception">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                2. Inception
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.footer", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0.19.1/dist/katex.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0.19.1/dist/contrib/auto-render.min.js"></script>
+      
+        <script src="../../js/quiz.js"></script>
+      
+        <script src="../../js/math.js"></script>
+      
+    
+  </body>
+</html>

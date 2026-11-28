@@ -1,0 +1,2701 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Study guides for ECSE 326 and ECSE 316.">
+      
+      
+      
+        <link rel="canonical" href="https://rampex1.github.io/study/ecse316/n07-rdt-gbn-sr/">
+      
+      
+        <link rel="prev" href="../n06-transport-udp/">
+      
+      
+        <link rel="next" href="../n08-tcp/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>N7. Reliable data transfer: rdt, Go-Back-N and Selective Repeat - McGill Study Guides</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../css/quiz.css">
+    
+      <link rel="stylesheet" href="https://unpkg.com/katex@0.19.1/dist/katex.min.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#n7-reliable-data-transfer-rdt-go-back-n-and-selective-repeat" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="McGill Study Guides" class="md-header__button md-logo" aria-label="McGill Study Guides" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            McGill Study Guides
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              N7. Reliable data transfer: rdt, Go-Back-N and Selective Repeat
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../ecse326/" class="md-tabs__link">
+          
+  
+  
+  ECSE 326
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+  ECSE 316
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="McGill Study Guides" class="md-nav__button md-logo" aria-label="McGill Study Guides" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    McGill Study Guides
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ECSE 326
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ECSE 326
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sections
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Sections
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s01-fundamentals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Fundamentals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s02-inception/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Inception
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s03-elicitation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Elicitation basics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s04-elicitation-techniques/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Elicitation techniques
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s05-use-cases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Use cases, user stories, misuse cases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s06-existing-systems-prototyping/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Existing systems, prototyping, usage data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s07-specification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Specification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s08-urn-feature-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. URN overview and feature models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s09-grl-ucm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. GRL and UCM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s10-uml/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. UML for requirements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s11-nfr-measures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. NFRs and quality measures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s12-traceability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Management and traceability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s13-vv/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Verification and validation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s14-negotiation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Negotiation and prioritization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s15-guest-talks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Guest talks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/final-exam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Final exam
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ECSE 316
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ECSE 316
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Signals
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Signals
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s01-signals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S1. Signals, energy and power
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s02-operations-impulse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S2. Operations, steps and the impulse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s03-convolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S3. Convolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s04-fourier-series/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S4. Fourier series
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s05-fourier-transform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S5. Fourier transform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s06-dt-dtft/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S6. Discrete-time signals and the DTFT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s07-sampling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S7. Sampling, aliasing and reconstruction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s08-systems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S8. Systems: properties, LTI, filters and interconnection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s09-laplace/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S9. The Laplace transform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networks
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Networks
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n01-internet-overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N1. Internet overview, edge, core and switching
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n02-delay-throughput/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N2. Delay, loss, throughput and layering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n03-http/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N3. Applications, the Web and HTTP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n04-email-dns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N4. Email and DNS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n05-p2p-video-sockets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N5. P2P distribution, video streaming and sockets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n06-transport-udp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N6. Transport services, multiplexing and UDP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N7. Reliable data transfer: rdt, Go-Back-N and Selective Repeat
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N7. Reliable data transfer: rdt, Go-Back-N and Selective Repeat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-problem-and-the-notation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The problem and the notation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rdt10-a-reliable-channel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        rdt1.0: a reliable channel
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rdt20-bit-errors-acks-and-naks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        rdt2.0: bit errors, ACKs and NAKs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rdt21-sequence-numbers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        rdt2.1: sequence numbers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rdt22-a-nak-free-protocol" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        rdt2.2: a NAK-free protocol
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rdt30-errors-and-loss" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        rdt3.0: errors and loss
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="rdt3.0: errors and loss">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#rdt30-in-action" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        rdt3.0 in action
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#performance-stop-and-wait-against-pipelining" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Performance: stop-and-wait against pipelining
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#go-back-n" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Go-Back-N
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#selective-repeat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Selective Repeat
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#window-size-and-sequence-numbers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Window size and sequence numbers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quiz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quiz
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n08-tcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N8. TCP: segments, sequence numbers, timeouts and connections
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n09-congestion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N9. Congestion control
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n10-router/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N10. The network layer: data plane and router architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n11-ip/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N11. IP: datagrams, addressing, DHCP and NAT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../final-exam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practice final
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-problem-and-the-notation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The problem and the notation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rdt10-a-reliable-channel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        rdt1.0: a reliable channel
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rdt20-bit-errors-acks-and-naks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        rdt2.0: bit errors, ACKs and NAKs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rdt21-sequence-numbers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        rdt2.1: sequence numbers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rdt22-a-nak-free-protocol" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        rdt2.2: a NAK-free protocol
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rdt30-errors-and-loss" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        rdt3.0: errors and loss
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="rdt3.0: errors and loss">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#rdt30-in-action" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        rdt3.0 in action
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#performance-stop-and-wait-against-pipelining" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Performance: stop-and-wait against pipelining
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#go-back-n" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Go-Back-N
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#selective-repeat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Selective Repeat
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#window-size-and-sequence-numbers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Window size and sequence numbers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quiz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quiz
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="n7-reliable-data-transfer-rdt-go-back-n-and-selective-repeat">N7. Reliable data transfer: rdt, Go-Back-N and Selective Repeat</h1>
+<p><em>Lecture 8 (L08), Transport layer, pp. 28–61</em></p>
+<p>This page builds reliable transfer over a channel that corrupts and loses packets, one fault at a time from rdt1.0 to rdt3.0, then measures how slow stop-and-wait is and fixes it with the pipelined protocols Go-Back-N and Selective Repeat. Midterm 2 tested rdt3.0's handling of a duplicate, a full GBN-against-SR comparison, and the SR window-size rule. The transport services and UDP are in <a href="../n06-transport-udp/">N6</a>.</p>
+<h2 id="the-problem-and-the-notation">The problem and the notation</h2>
+<p>The application sees a <strong>reliable channel</strong> (the service abstraction). Underneath, the transport layer implements it over an <strong>unreliable channel</strong>, with a sender side and a receiver side of a reliable data transfer protocol (L08 pp.28–29). Its complexity depends on whether the channel can lose, corrupt or reorder data (L08 p.30).</p>
+<p>The interfaces (L08 p.31):</p>
+<table>
+<thead>
+<tr>
+<th>Call</th>
+<th>Called by</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rdt_send()</code></td>
+<td>the application, above</td>
+<td>pass data to deliver to the receiver's upper layer</td>
+</tr>
+<tr>
+<td><code>udt_send()</code></td>
+<td>rdt, at either side</td>
+<td>send a packet over the unreliable channel</td>
+</tr>
+<tr>
+<td><code>rdt_rcv()</code></td>
+<td>the channel</td>
+<td>a packet has arrived at this side</td>
+</tr>
+<tr>
+<td><code>deliver_data()</code></td>
+<td>rdt, at the receiver</td>
+<td>deliver data to the upper layer</td>
+</tr>
+</tbody>
+</table>
+<p>The slides develop the protocol for <strong>one-way data transfer</strong>, but control information (ACKs, NAKs) flows <strong>both ways</strong> (L08 p.32). Each side is a <strong>finite state machine (FSM)</strong>: the <strong>event</strong> causing a transition is written above a line and the <strong>actions</strong> below it; Λ means no action. The diagrams here write "event / action", with "data" for <code>rdt_send(data)</code>, "send pkt" for <code>udt_send</code> and "deliver" for <code>deliver_data</code>.</p>
+<h2 id="rdt10-a-reliable-channel">rdt1.0: a reliable channel</h2>
+<p>With no bit errors and no loss, the sender just packetises and sends whatever it is given, and the receiver extracts and delivers whatever arrives; each side has one state (L08 p.33).</p>
+<h2 id="rdt20-bit-errors-acks-and-naks">rdt2.0: bit errors, ACKs and NAKs</h2>
+<p>Now the channel may <strong>flip bits</strong> (L08 p.34). The sender adds a <strong>checksum</strong> to detect errors, and the receiver gives feedback:</p>
+<ul>
+<li><strong>ACK</strong> (acknowledgement): the receiver says the packet arrived OK;</li>
+<li><strong>NAK</strong> (negative acknowledgement): the receiver says the packet had errors, and the sender <strong>retransmits</strong> it.</li>
+</ul>
+<p>This is <strong>stop-and-wait</strong>: the sender sends one packet, then waits for the receiver's response.</p>
+<pre class="mermaid"><code>stateDiagram-v2
+    direction LR
+    [*] --&gt; WaitData
+    state "Wait for call from above" as WaitData
+    state "Wait for ACK or NAK" as WaitAck
+    WaitData --&gt; WaitAck : data / make pkt with checksum, send
+    WaitAck --&gt; WaitAck : NAK / resend pkt
+    WaitAck --&gt; WaitData : ACK / Λ</code></pre>
+<pre class="mermaid"><code>stateDiagram-v2
+    direction LR
+    [*] --&gt; WaitBelow
+    state "Wait for call from below" as WaitBelow
+    WaitBelow --&gt; WaitBelow : corrupt pkt / send NAK&lt;br/&gt;good pkt / deliver, send ACK</code></pre>
+<p><em>rdt2.0 sender (top) and receiver (bottom; its one arc carries two self-loops), redrawn after L08 pp.35–36.</em></p>
+<p>The sender cannot know whether its packet arrived correctly unless the receiver tells it, which is why a protocol is needed at all (L08 p.36).</p>
+<p><strong>The fatal flaw</strong> (L08 p.37): if the <strong>ACK or NAK itself is corrupted</strong>, the sender doesn't know what happened. It can't just retransmit: if the garbled response was an ACK, the retransmission is a <strong>duplicate</strong> and the receiver would deliver it twice.</p>
+<h2 id="rdt21-sequence-numbers">rdt2.1: sequence numbers</h2>
+<p>The fix (L08 p.37):</p>
+<ul>
+<li>the sender <strong>retransmits the current packet</strong> if the ACK/NAK is corrupted;</li>
+<li>the sender adds a <strong>sequence number</strong> to each packet;</li>
+<li>the receiver <strong>discards (does not deliver) a duplicate</strong>.</li>
+</ul>
+<pre class="mermaid"><code>stateDiagram-v2
+    direction LR
+    [*] --&gt; W0
+    state "Wait for call 0 from above" as W0
+    state "Wait for ACK or NAK 0" as A0
+    state "Wait for call 1 from above" as W1
+    state "Wait for ACK or NAK 1" as A1
+    W0 --&gt; A0 : data / send pkt0
+    A0 --&gt; A0 : corrupt or NAK / resend pkt0
+    A0 --&gt; W1 : good ACK / Λ
+    W1 --&gt; A1 : data / send pkt1
+    A1 --&gt; A1 : corrupt or NAK / resend pkt1
+    A1 --&gt; W0 : good ACK / Λ</code></pre>
+<p><em>rdt2.1 sender, redrawn after L08 p.38. "Good" means not corrupted.</em></p>
+<pre class="mermaid"><code>stateDiagram-v2
+    direction LR
+    [*] --&gt; R0
+    state "Wait for 0 from below" as R0
+    state "Wait for 1 from below" as R1
+    R0 --&gt; R1 : good pkt0 / deliver, ACK
+    R1 --&gt; R0 : good pkt1 / deliver, ACK
+    note left of R0
+        stays here on:
+        corrupt / send NAK
+        good pkt1 (dup) / send ACK
+    end note
+    note right of R1
+        stays here on:
+        corrupt / send NAK
+        good pkt0 (dup) / send ACK
+    end note</code></pre>
+<p><em>rdt2.1 receiver, redrawn after L08 p.39. The notes list each state's two self-loops: a corrupted packet gets a NAK, and an uncorrupted duplicate gets an ACK but is not delivered.</em></p>
+<p>Points to note (L08 p.40):</p>
+<ul>
+<li><strong>Two sequence numbers (0 and 1) suffice.</strong> Why (derived): a stop-and-wait sender never moves on until the current packet is ACKed, so only the current packet or the previous one can arrive, and one bit tells them apart.</li>
+<li>The sender must check for a corrupted ACK/NAK, and has <strong>twice as many states</strong>: each remembers whether 0 or 1 is expected.</li>
+<li>The receiver must check for a <strong>duplicate</strong>: its state says whether 0 or 1 is expected. It <strong>cannot know</strong> whether its last ACK/NAK arrived intact, so it re-ACKs a duplicate rather than staying silent.</li>
+</ul>
+<h2 id="rdt22-a-nak-free-protocol">rdt2.2: a NAK-free protocol</h2>
+<p>rdt2.2 has the same function as rdt2.1 but uses <strong>ACKs only</strong> (L08 p.41):</p>
+<ul>
+<li>instead of a NAK, the receiver sends an <strong>ACK for the last packet received OK</strong>, so ACKs carry a <strong>sequence number</strong>;</li>
+<li>a <strong>duplicate ACK</strong> at the sender acts as a NAK: retransmit the current packet.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Event (L08 p.42)</th>
+<th>rdt2.1</th>
+<th>rdt2.2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>receiver, waiting for 0, gets a corrupted packet or a duplicate packet 1</td>
+<td>NAK or ACK</td>
+<td>ACK1 in both cases (the last good packet)</td>
+</tr>
+<tr>
+<td>receiver gets the good packet it expects</td>
+<td>deliver, send ACK</td>
+<td>deliver, send ACK with its number</td>
+</tr>
+<tr>
+<td>sender, waiting for the ACK of pkt0, gets a NAK (2.1) or ACK1 (2.2)</td>
+<td>resend pkt0</td>
+<td>resend pkt0</td>
+</tr>
+</tbody>
+</table>
+<p>TCP uses this NAK-free approach (L08 p.41).</p>
+<h2 id="rdt30-errors-and-loss">rdt3.0: errors and loss</h2>
+<p>Now the channel can also <strong>lose</strong> data or ACKs (L08 p.43). Checksums, sequence numbers, ACKs and retransmissions are not enough: after a loss, nothing comes back to react to.</p>
+<p>The approach (L08 p.44): the sender waits a "reasonable" time, set by a <strong>countdown timer</strong>, and <strong>retransmits if no ACK arrives</strong>. If the packet or ACK was only delayed, the retransmission is a duplicate, which the sequence numbers already handle; the receiver must say which packet it is ACKing. Its one-bit sequence number alternates 0, 1, 0, 1, which is why rdt3.0 it is also called alternating-bit stop-and-wait (the name Midterm 2 and KR §3.4.1 use; not on the slides).</p>
+<pre class="mermaid"><code>stateDiagram-v2
+    [*] --&gt; W0
+    state "Wait for call 0 from above" as W0
+    state "Wait for ACK0" as A0
+    state "Wait for call 1 from above" as W1
+    state "Wait for ACK1" as A1
+    W0 --&gt; A0 : data / send pkt0, start timer
+    A0 --&gt; A0 : timeout / resend pkt0, start timer&lt;br/&gt;corrupt or ACK1 / Λ
+    A0 --&gt; W1 : good ACK0 / stop timer
+    W1 --&gt; W1 : any ACK / Λ
+    W1 --&gt; A1 : data / send pkt1, start timer
+    A1 --&gt; A1 : timeout / resend pkt1, start timer&lt;br/&gt;corrupt or ACK0 / Λ
+    A1 --&gt; W0 : good ACK1 / stop timer
+    W0 --&gt; W0 : any ACK / Λ</code></pre>
+<p><em>rdt3.0 sender, redrawn after L08 pp.45–46.</em></p>
+<p>Two differences from rdt2.2 matter (L08 p.46):</p>
+<ul>
+<li><strong>a wrong or corrupted ACK is ignored</strong> (Λ); only the <strong>timeout</strong> triggers a resend;</li>
+<li><strong>an ACK arriving while waiting for data from above</strong> (late or duplicate) is ignored.</li>
+</ul>
+<p>The slides give no rdt3.0 receiver; in the scenarios of L08 p.48 it behaves like rdt2.2's: deliver a new packet and ACK it with its number; on a duplicate, don't deliver, but <strong>send the ACK again</strong>.</p>
+<h3 id="rdt30-in-action">rdt3.0 in action</h3>
+<p>The four scenarios of L08 pp.47–48, redrawn. A cross on an arrow marks a lost message.</p>
+<pre class="mermaid"><code>sequenceDiagram
+    participant S as sender
+    participant R as receiver
+    Note over S,R: (a) no loss
+    S-&gt;&gt;R: pkt0
+    R-&gt;&gt;S: ack0
+    S-&gt;&gt;R: pkt1
+    R-&gt;&gt;S: ack1
+    S-&gt;&gt;R: pkt0
+    R-&gt;&gt;S: ack0</code></pre>
+<pre class="mermaid"><code>sequenceDiagram
+    participant S as sender
+    participant R as receiver
+    Note over S,R: (b) packet loss
+    S-&gt;&gt;R: pkt0
+    R-&gt;&gt;S: ack0
+    S-xR: pkt1 (lost)
+    Note left of S: timeout: resend pkt1
+    S-&gt;&gt;R: pkt1
+    R-&gt;&gt;S: ack1
+    S-&gt;&gt;R: pkt0
+    R-&gt;&gt;S: ack0</code></pre>
+<pre class="mermaid"><code>sequenceDiagram
+    participant S as sender
+    participant R as receiver
+    Note over S,R: (c) ACK loss
+    S-&gt;&gt;R: pkt0
+    R-&gt;&gt;S: ack0
+    S-&gt;&gt;R: pkt1
+    R-xS: ack1 (lost)
+    Note left of S: timeout: resend pkt1
+    S-&gt;&gt;R: pkt1
+    Note right of R: duplicate: no delivery
+    R-&gt;&gt;S: ack1
+    S-&gt;&gt;R: pkt0
+    R-&gt;&gt;S: ack0</code></pre>
+<pre class="mermaid"><code>sequenceDiagram
+    participant S as sender
+    participant R as receiver
+    Note over S,R: (d) premature timeout
+    S-&gt;&gt;R: pkt0
+    R-&gt;&gt;S: ack0
+    S-&gt;&gt;R: pkt1
+    Note right of R: deliver, ack1 is slow
+    Note left of S: timeout: resend pkt1
+    S-&gt;&gt;R: pkt1
+    R-&gt;&gt;S: ack1 (the slow one)
+    Note left of S: send pkt0
+    Note right of R: duplicate pkt1: ack1
+    R-&gt;&gt;S: ack1 (second)
+    S-&gt;&gt;R: pkt0
+    Note left of S: second ack1: ignore
+    R-&gt;&gt;S: ack0</code></pre>
+<p><em>rdt3.0 scenarios (a) to (d), after L08 pp.47–48. In (c) and (d) the receiver does not deliver the duplicate pkt1 but still sends ack1; in (d) the sender ignores the second ack1, as it now waits for ack0.</em></p>
+<div class="admonition exam">
+<p class="admonition-title">On the exam</p>
+<p>Midterm 2 Q1(b): an rdt3.0 receiver has delivered a packet whose ACK went missing, then gets the retransmitted copy. What does it send back, and what happens if it drops the copy silently? Don't deliver it again, but re-send the ACK for that number; with no ACK, the sender keeps timing out and resending the same packet instead of moving on.</p>
+</div>
+<p><strong>Example 1.</strong> An rdt3.0 sender has four messages, m1 to m4, sent in packets with sequence numbers 0, 1, 0, 1. No packet is ever corrupted. The only mishap is that the ACK the receiver sends for the <strong>first</strong> copy of m2's packet is lost. The timeout is long enough that no timer expires except after that loss.</p>
+<p>(a) List in order every packet and ACK that is sent, and what the receiver delivers.</p>
+<p>(b) When the second copy of m2's packet arrives, which state is the receiver in, and what does it do? Why must it send something?</p>
+<p>(c) How many data packets and how many ACKs are transmitted in total?</p>
+<details class="success">
+<summary>Solution</summary>
+<p>(a) The sequence, which is scenario (c) of L08 p.48:</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Sender</th>
+<th>Receiver</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>send pkt0 (m1)</td>
+<td>deliver m1, send ack0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>get ack0, send pkt1 (m2)</td>
+<td>deliver m2, send ack1, <strong>lost</strong></td>
+</tr>
+<tr>
+<td>3</td>
+<td>timeout, resend pkt1 (m2)</td>
+<td>duplicate: no delivery, send ack1</td>
+</tr>
+<tr>
+<td>4</td>
+<td>get ack1, send pkt0 (m3)</td>
+<td>deliver m3, send ack0</td>
+</tr>
+<tr>
+<td>5</td>
+<td>get ack0, send pkt1 (m4)</td>
+<td>deliver m4, send ack1</td>
+</tr>
+</tbody>
+</table>
+<p>Each message is delivered exactly once.</p>
+<p>(b) Having delivered m2, the receiver is in <strong>"Wait for 0 from below"</strong>. A good packet 1 is a <strong>duplicate</strong>: it does <strong>not</strong> deliver it but <strong>sends ack1 again</strong> (L08 p.42 self-loop; L08 p.48 (c)). Silent, it would leave the sender in "Wait for ACK1", resending pkt1 forever, and m3 would never be sent.</p>
+<p>(c) Data packets: m1, m2, m2 again, m3, m4, so <strong>5</strong>. ACKs: ack0, ack1 (lost), ack1, ack0, ack1, so <strong>5</strong>, one of which is lost.</p>
+<p>Check: the sender's numbers are 0, 1, 1, 0, 1: one repeat (the retransmission), otherwise alternating. ✓</p>
+</details>
+<h2 id="performance-stop-and-wait-against-pipelining">Performance: stop-and-wait against pipelining</h2>
+<p>The <strong>sender utilisation</strong> <span class="arithmatex">\(U_{\text{sender}}\)</span> is the fraction of time the sender is busy sending (L08 p.49). Stop-and-wait sends one <span class="arithmatex">\(L\)</span>-bit packet in <span class="arithmatex">\(L/R\)</span>; its last bit arrives half an RTT later and the ACK takes the other half, so the next packet starts at <span class="arithmatex">\(t = \text{RTT} + L/R\)</span> (L08 p.50). Hence (L08 p.51):</p>
+<div class="arithmatex">\[
+U_{\text{sender}} = \frac{L/R}{\text{RTT} + L/R} .
+\]</div>
+<p>The slides' example (L08 pp.49–51): 1 Gb/s, 15 ms propagation delay and 8000-bit packets give <span class="arithmatex">\(L/R = 8\ \mu\)</span>s, RTT = 30 ms and <span class="arithmatex">\(U = 0.008/30.008 = 0.00027\)</span>. The protocol, not the link, limits performance.</p>
+<p><strong>Pipelining</strong> allows several <strong>in-flight</strong>, unACKed packets (L08 p.52), which needs more sequence numbers and buffering at the sender and/or receiver. With <span class="arithmatex">\(N\)</span> packets sent back to back in each round (L08 p.53 works <span class="arithmatex">\(N = 3\)</span>, giving <span class="arithmatex">\(U = 0.0024/30.008 = 0.00081\)</span>):</p>
+<div class="arithmatex">\[
+U_{\text{sender}} = \frac{N \cdot L/R}{\text{RTT} + L/R} ,
+\]</div>
+<p>generalising L08 p.53. This holds while <span class="arithmatex">\(N \cdot L/R \le \text{RTT} + L/R\)</span>; beyond that, <span class="arithmatex">\(U = 1\)</span> (derived). A target <span class="arithmatex">\(U^*\)</span> needs <span class="arithmatex">\(N \ge U^* (\text{RTT} + L/R)/(L/R)\)</span>, rounded up (derived).</p>
+<p><img alt="Two space-time diagrams with time 0 to 8 ms going down. Left, stop-and-wait: one packet from 0 to 1 ms, its ACK back at 5 ms, the next packet from 5 to 6 ms; U = 1/5. Right, three pipelined packets from 0 to 3 ms, ACKs back at 5, 6 and 7 ms, sending resumes at 5 ms; U = 3/5" src="../img/n07-stop-wait-pipeline.svg" />
+<em>Stop-and-wait against 3-packet pipelining, after L08 pp.50 and 53, with new numbers: <span class="arithmatex">\(L/R = 1\)</span> ms and a 2 ms one-way delay, so a round lasts RTT + L/R = 5 ms. Orange bars mark when the sender is busy: 1 ms in 5, against 3 ms in 5. Five packets per round would keep it busy all the time.</em></p>
+<p><strong>Example 2.</strong> A sender and a receiver are joined by a 500 Mb/s link with a one-way propagation delay of 9 ms. Packets are 1500 bytes. Ignore ACK transmission time, processing and queueing, so RTT = 18 ms (1 Mb/s <span class="arithmatex">\(= 10^6\)</span> b/s).</p>
+<p>(a) Find the transmission time <span class="arithmatex">\(L/R\)</span>, the stop-and-wait utilisation, and the stop-and-wait throughput in kb/s.</p>
+<p>(b) What is the smallest window <span class="arithmatex">\(N\)</span> that gives a utilisation of at least 0.8? What window keeps the sender busy all the time?</p>
+<p>(c) The window from the 0.8 target is used by both GBN and SR (for SR, the sender and receiver windows are equal). What is the fewest number of sequence-number bits <span class="arithmatex">\(k\)</span> each protocol needs? Use the window rules at the end of this page.</p>
+<details class="success">
+<summary>Solution</summary>
+<p>(a) <span class="arithmatex">\(L = 1500 \times 8 = 12\,000\)</span> bits, so</p>
+<div class="arithmatex">\[
+\frac{L}{R} = \frac{12\,000}{500 \times 10^6} = 24\ \mu\text{s}, \qquad
+U = \frac{0.024}{18 + 0.024} = \frac{0.024}{18.024} \approx 1.332 \times 10^{-3}
+\]</div>
+<p>(times in ms, L08 p.51). The throughput is one packet per round: <span class="arithmatex">\(L/(\text{RTT} + L/R) = 12\,000/0.018024 \approx 665.8\)</span> kb/s, which equals <span class="arithmatex">\(U \cdot R\)</span>.</p>
+<p>(b) The round lasts <span class="arithmatex">\((\text{RTT} + L/R)/(L/R) = 18.024/0.024 = 751\)</span> transmission times. For <span class="arithmatex">\(U \ge 0.8\)</span>: <span class="arithmatex">\(N \ge 0.8 \times 751 = 600.8\)</span>, so <span class="arithmatex">\(N = 601\)</span>, which gives <span class="arithmatex">\(U = 601/751 \approx 0.8003\)</span>. Full utilisation needs <span class="arithmatex">\(N \ge 751\)</span>.</p>
+<p>(c) GBN needs <span class="arithmatex">\(N \le 2^k - 1\)</span>: <span class="arithmatex">\(2^9 - 1 = 511 &lt; 601\)</span> but <span class="arithmatex">\(2^{10} - 1 = 1023 \ge 601\)</span>, so <strong><span class="arithmatex">\(k = 10\)</span></strong>. SR needs <span class="arithmatex">\(2W \le 2^k\)</span>, i.e. <span class="arithmatex">\(2^k \ge 1202\)</span>: <span class="arithmatex">\(2^{10} = 1024\)</span> is too small and <span class="arithmatex">\(2^{11} = 2048\)</span> works, so <strong><span class="arithmatex">\(k = 11\)</span></strong>.</p>
+<p>Check: with <span class="arithmatex">\(N = 600\)</span>, <span class="arithmatex">\(U = 600/751 \approx 0.7989 &lt; 0.8\)</span>, so 601 is indeed the smallest window. ✓</p>
+</details>
+<h2 id="go-back-n">Go-Back-N</h2>
+<p><strong>Sender</strong> (L08 p.54):</p>
+<ul>
+<li>a <strong>window</strong> of up to <span class="arithmatex">\(N\)</span> consecutive transmitted but unACKed packets;</li>
+<li>a <strong><span class="arithmatex">\(k\)</span>-bit sequence number</strong> in the packet header;</li>
+<li><strong>cumulative ACK</strong>: ACK(<span class="arithmatex">\(n\)</span>) acknowledges <strong>all packets up to and including</strong> <span class="arithmatex">\(n\)</span>; on receiving it, the window moves forward to begin at <span class="arithmatex">\(n + 1\)</span>;</li>
+<li><strong>one timer</strong>, for the oldest in-flight packet;</li>
+<li><strong>timeout(<span class="arithmatex">\(n\)</span>)</strong>: retransmit packet <span class="arithmatex">\(n\)</span> <strong>and all higher-numbered packets</strong> in the window.</li>
+</ul>
+<p><img alt="Two rows of sequence-number boxes 0 to 15. In both, the window of size 6 runs from the send base at 4 to 9, and the next sequence number is 8. GBN row: 0 to 3 ACKed, 4 to 7 sent but not ACKed, 8 and 9 usable, 10 to 15 not usable. SR row: the same, except that 5 and 7 are ACKed inside the window" src="../img/n07-windows.svg" />
+<em>Sender view of the sequence numbers, after L08 pp.54 and 58, with <span class="arithmatex">\(N = 6\)</span>, send base 4 and next sequence number 8. In GBN, nothing from the base up is ACKed; in SR, packets inside the window can be (5 and 7 here), but the base waits at 4 until packet 4 is ACKed.</em></p>
+<p><strong>Receiver</strong> (L08 p.55):</p>
+<ul>
+<li>it always sends an ACK for the correctly received packet with the <strong>highest in-order</strong> sequence number. This can produce <strong>duplicate ACKs</strong>;</li>
+<li>it needs to remember only <strong>rcv_base</strong>, the next sequence number it expects;</li>
+<li>an <strong>out-of-order</strong> packet may be discarded or buffered (an implementation decision), and the receiver <strong>re-ACKs</strong> the highest in-order packet. The run on L08 p.56, and this page, <strong>discard</strong> it.</li>
+</ul>
+<p>The run below uses <span class="arithmatex">\(N = 3\)</span> and six packets, and the first copy of packet 1 is lost.</p>
+<pre class="mermaid"><code>sequenceDiagram
+    participant S as GBN sender, N = 3
+    participant R as receiver
+    S-&gt;&gt;R: pkt0
+    S-xR: pkt1 (lost)
+    S-&gt;&gt;R: pkt2
+    Note right of R: pkt0: deliver, ack0
+    R-&gt;&gt;S: ack0
+    Note right of R: pkt2: discard, ack0 again
+    R-&gt;&gt;S: ack0
+    Note left of S: ack0: window 1-3, send pkt3
+    S-&gt;&gt;R: pkt3
+    Note left of S: duplicate ack0: ignore
+    Note right of R: pkt3: discard, ack0 again
+    R-&gt;&gt;S: ack0
+    Note left of S: pkt1 timeout: resend 1, 2, 3
+    S-&gt;&gt;R: pkt1, pkt2, pkt3
+    Note right of R: deliver 1, 2, 3 in turn
+    R-&gt;&gt;S: ack1, ack2, ack3
+    Note left of S: window slides: send 4, then 5</code></pre>
+<p><em>Go-Back-N in action with new numbers, after L08 p.56. Total data transmissions: 6 + 3 = 9.</em></p>
+<h2 id="selective-repeat">Selective Repeat</h2>
+<p><strong>Selective Repeat</strong> (L08 p.57):</p>
+<ul>
+<li>pipelining: multiple packets in flight;</li>
+<li>the <strong>receiver individually ACKs every correctly received packet</strong>, and <strong>buffers</strong> packets as needed so that it can deliver them in order to the upper layer;</li>
+<li>the sender keeps (conceptually) <strong>a timer for each unACKed packet</strong>; a timeout retransmits <strong>only that one packet</strong>;</li>
+<li>the sender keeps (conceptually) a window over <span class="arithmatex">\(N\)</span> consecutive sequence numbers, which limits the in-flight packets.</li>
+</ul>
+<p>The same run with SR:</p>
+<pre class="mermaid"><code>sequenceDiagram
+    participant S as SR sender, N = 3
+    participant R as receiver
+    S-&gt;&gt;R: pkt0
+    S-xR: pkt1 (lost)
+    S-&gt;&gt;R: pkt2
+    Note right of R: pkt0: deliver, ack0
+    R-&gt;&gt;S: ack0
+    Note right of R: pkt2: buffer, ack2
+    R-&gt;&gt;S: ack2
+    Note left of S: ack0: window 1-3, send pkt3
+    S-&gt;&gt;R: pkt3
+    Note left of S: ack2: mark 2 as ACKed
+    Note right of R: pkt3: buffer, ack3
+    R-&gt;&gt;S: ack3
+    Note left of S: pkt1 timeout: resend pkt1 only
+    S-&gt;&gt;R: pkt1
+    Note right of R: deliver 1, 2, 3, then ack1
+    R-&gt;&gt;S: ack1
+    Note left of S: base jumps to 4: send 4, 5</code></pre>
+<p><em>Selective Repeat in action with new numbers, after L08 p.59. Total data transmissions: 6 + 1 = 7. GBN's receiver threw away the good packets 2 and 3, to be resent; SR's buffered them.</em></p>
+<div class="admonition exam">
+<p class="admonition-title">On the exam</p>
+<p>Midterm 2 Q3 ran one short transfer with GBN and with SR, one data packet lost. Part (a) asked each receiver's ACK and action (deliver, buffer or discard) per out-of-order arrival; (b) each sender's window base and unACKed packets after the first ACKs; (c) what each sender resends on timeout and the total data transmissions; (d) what SR delivers when the missing packet arrives, and whether a proposed SR window suited the sequence-number range (last section): compare <span class="arithmatex">\(2W\)</span> with the count of sequence numbers, not the largest one.</p>
+</div>
+<p><strong>Example 3.</strong> Six packets, 0 to 5, are sent with sequence numbers 0 to 15 (none reused), once with GBN (window <span class="arithmatex">\(N = 5\)</span>, cumulative ACKs) and once with SR (both windows 5). In both runs:</p>
+<ul>
+<li>the sender starts by sending 0 to 4 back to back;</li>
+<li>the first copy of packet 2 is lost, and so is the ACK for packet 0's first arrival; nothing else is lost or corrupted;</li>
+<li>every surviving ACK for those first five copies arrives before any timer expires, and the sender sends as soon as its window allows;</li>
+<li>timers expire in sending order, and in SR packet 2's timer expires before any retransmission's ACK returns.</li>
+</ul>
+<p>(a) For the first arrivals of packets 0, 1, 3 and 4, give the ACK each receiver sends and its action: deliver, buffer or discard.</p>
+<p>(b) Once those ACKs are in, give each sender's window base (oldest unACKed packet), its unACKed packets, and any new packet it sends.</p>
+<p>(c) When the timers expire, what does each sender resend, and how many data transmissions does each run need in total?</p>
+<p>(d) In the SR run, what does the receiver deliver when the resent packet 2 arrives?</p>
+<details class="success">
+<summary>Solution</summary>
+<p>(a)</p>
+<table>
+<thead>
+<tr>
+<th>First arrival</th>
+<th>GBN: ACK</th>
+<th>GBN: action</th>
+<th>SR: ACK</th>
+<th>SR: action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>pkt0</td>
+<td>ack0 (lost)</td>
+<td>deliver</td>
+<td>ack0 (lost)</td>
+<td>deliver</td>
+</tr>
+<tr>
+<td>pkt1</td>
+<td>ack1</td>
+<td>deliver</td>
+<td>ack1</td>
+<td>deliver</td>
+</tr>
+<tr>
+<td>pkt3</td>
+<td>ack1</td>
+<td>discard</td>
+<td>ack3</td>
+<td>buffer</td>
+</tr>
+<tr>
+<td>pkt4</td>
+<td>ack1</td>
+<td>discard</td>
+<td>ack4</td>
+<td>buffer</td>
+</tr>
+</tbody>
+</table>
+<p>GBN re-ACKs the highest in-order packet, 1 (L08 p.55); SR ACKs each packet and buffers it (L08 p.57).</p>
+<p>(b) <strong>GBN:</strong> ack1 is cumulative, so it also covers packet 0, whose own ACK was lost. The base moves to <strong>2</strong>, the window becomes 2 to 6, and the sender <strong>sends packet 5</strong>. The two duplicate ack1s are ignored. UnACKed: <strong>{2, 3, 4, 5}</strong>.
+<strong>SR:</strong> ack1, ack3 and ack4 mark those packets, but packet 0 is not yet ACKed, so the base stays at <strong>0</strong>. The window 0 to 4 is fully used, so <strong>no new packet</strong> is sent. UnACKed: <strong>{0, 2}</strong>.</p>
+<p>(c) <strong>GBN:</strong> the one timer belongs to the oldest unACKed packet, 2; on timeout the sender resends <strong>2, 3, 4 and 5</strong> (L08 p.54). Total: <span class="arithmatex">\(6 + 4 = 10\)</span>.
+<strong>SR:</strong> packet 0's timer expires, then packet 2's; each resends <strong>only its own packet</strong> (L08 p.57). The receiver does not deliver the duplicate 0 again but re-sends ack0 (as in rdt3.0, L08 p.48); the base moves to 2 and packet 5 is sent for the first time. Total: <span class="arithmatex">\(6 + 2 = 8\)</span>.</p>
+<p>(d) With 3 and 4 buffered, it <strong>delivers 2, 3 and 4</strong> in order and sends ack2. Packet 5 later arrives in order and is delivered.</p>
+<p>Check: at timeout GBN resends its whole outstanding window, {2, 3, 4, 5}, so 4 extra; SR resends only its unACKed packets, {0, 2}, so 2 extra. The lost ACK cost SR one retransmission but GBN none, thanks to cumulative ACKs. ✓</p>
+</details>
+<h2 id="window-size-and-sequence-numbers">Window size and sequence numbers</h2>
+<p>Sequence numbers are reused: with <span class="arithmatex">\(k\)</span> bits they run from 0 to <span class="arithmatex">\(2^k - 1\)</span> and wrap around (L08 pp.54, 60). If the window is too large, the receiver cannot tell a new packet from an old retransmission. The slides show this for SR with numbers 0 to 3 and a window of 3 (L08 pp.60–61). Here is the same dilemma with numbers <strong>0 to 5</strong> (modulo 6) and a window of <strong>4</strong>; in both runs, the receiver delivers 0 to 3 and moves its window to {4, 5, 0, 1}.</p>
+<pre class="mermaid"><code>sequenceDiagram
+    participant S as sender, window 4
+    participant R as receiver
+    Note over S,R: (a) no problem
+    S-&gt;&gt;R: pkt0, pkt1, pkt2, pkt3
+    Note right of R: deliver 0-3, window 4,5,0,1
+    R-&gt;&gt;S: ack0, ack1, ack2, ack3
+    Note left of S: window 4,5,0,1
+    S-xR: pkt4, pkt5 (both lost)
+    S-&gt;&gt;R: pkt0 (NEW data)
+    Note right of R: accept 0: correct</code></pre>
+<pre class="mermaid"><code>sequenceDiagram
+    participant S as sender, window 4
+    participant R as receiver
+    Note over S,R: (b) oops
+    S-&gt;&gt;R: pkt0, pkt1, pkt2, pkt3
+    Note right of R: deliver 0-3, window 4,5,0,1
+    R-xS: ack0, ack1, ack2, ack3 (all lost)
+    Note left of S: pkt0 timeout
+    S-&gt;&gt;R: pkt0 (OLD data, resent)
+    Note right of R: accept 0 as new: WRONG</code></pre>
+<p><em>The SR dilemma with new numbers, after L08 pp.60–61. The receiver sees the same arrivals in (a) and (b), a packet 0 after 0 to 3, so in (b) it accepts old data as new.</em></p>
+<p>The fix is to make the receiver's window and the numbers the sender might still resend <strong>disjoint</strong>: the receiver's window holds the next <span class="arithmatex">\(W\)</span> numbers, but if every ACK was lost, the sender may resend any of the previous <span class="arithmatex">\(W\)</span>. Those <span class="arithmatex">\(2W\)</span> numbers must all differ.</p>
+<div class="admonition offslides">
+<p class="admonition-title">Not on the slides</p>
+<p><strong>SR window rule</strong> (source: MT2 solutions p.2). With sender and receiver windows of size <span class="arithmatex">\(W\)</span>,</p>
+<div class="arithmatex">\[
+2W \le \text{the number of sequence numbers},
+\]</div>
+<p>which with <span class="arithmatex">\(k\)</span>-bit numbers is <span class="arithmatex">\(2W \le 2^k\)</span>, i.e. <span class="arithmatex">\(W \le 2^{k-1}\)</span>.</p>
+<p>Above, <span class="arithmatex">\(2 \times 4 = 8 &gt; 6\)</span>, so a window of 4 fails; with <span class="arithmatex">\(W = 3\)</span>, the receiver's window after 0 to 2 is {3, 4, 5}, so a resent packet 0 is recognised as old and re-ACKed.</p>
+</div>
+<div class="admonition offslides">
+<p class="admonition-title">Not on the slides</p>
+<p><strong>GBN window rule</strong> (derived from the <span class="arithmatex">\(k\)</span>-bit sequence numbers of L08 p.54, by the reasoning of the SR dilemma on L08 pp.60–61; GBN is treated in KR 7e §3.4.3). The GBN receiver accepts only the <strong>one</strong> number it expects next, but the sender may resend any of the <span class="arithmatex">\(N\)</span> before it, so those <span class="arithmatex">\(N + 1\)</span> numbers must differ:</p>
+<div class="arithmatex">\[
+N + 1 \le 2^k, \qquad\text{i.e.}\qquad N \le 2^k - 1 .
+\]</div>
+<p>With <span class="arithmatex">\(N = 2^k\)</span>, the sender could send <span class="arithmatex">\(0, \dots, 2^k - 1\)</span>, lose every ACK, and resend packet 0 just when the receiver expects a new packet 0.</p>
+</div>
+<h2 id="quiz">Quiz</h2>
+<script type="application/json" class="quiz">
+[
+  {"type":"tf","q":"In rdt2.0, if an ACK or NAK arrives corrupted, the sender can safely just retransmit the current packet. Decide, and write a one-sentence justification or counterexample before checking.","answer":false,"why":"rdt2.0 packets carry no sequence numbers, so if the garbled response was an ACK, the retransmission is a duplicate that the receiver cannot recognise and would deliver twice; that is rdt2.0's fatal flaw (L08 p.37)."},
+  {"type":"mcq","q":"An rdt2.1 receiver is in the state \"Wait for 1 from below\" and receives an uncorrupted packet with sequence number 0. What does it do?","options":["Deliver the data, send an ACK and move to \"Wait for 0 from below\"","Send a NAK so that the sender resends packet 1","Send an ACK without delivering the data, and stay in \"Wait for 1 from below\"","Discard the packet silently and stay in the same state"],"answer":2,"why":"Packet 0 is a duplicate of the packet already delivered, so the receiver does not deliver it again but re-sends an ACK, because its earlier ACK may have been garbled (L08 pp.39–40)."},
+  {"type":"mcq","q":"An rdt3.0 sender is in \"Wait for ACK0\" and receives an uncorrupted ACK1. What does it do?","options":["Retransmit pkt0 immediately, as a duplicate ACK means a NAK","Nothing: it keeps waiting, and only a timeout makes it resend pkt0","Stop the timer and move to \"Wait for call 1 from above\"","Send pkt1, since ACK1 acknowledges the next packet"],"answer":1,"why":"In rdt3.0 the transition for a corrupted response or isACK(rcvpkt,1) in \"Wait for ACK0\" has the action Λ; retransmission happens only on timeout (L08 p.46). Retransmitting at once is the rdt2.2 rule (L08 p.42)."},
+  {"type":"num","q":"A stop-and-wait (rdt3.0) sender uses an 800 Mb/s link with an RTT of 30 ms and sends 9600-bit packets. Ignore ACK transmission time and processing. What is the sender utilisation (a fraction, not a percentage)?","answer":0.0003998,"why":"L/R = 9600/(800×10^6) = 12 μs, so U = (L/R)/(RTT + L/R) = 0.012/30.012 ≈ 0.0003998 (L08 p.51)."},
+  {"type":"num","q":"For the same link (800 Mb/s, RTT 30 ms, 9600-bit packets, ACK transmission time ignored), what is the smallest number of pipelined packets per round that gives a utilisation of at least 0.5?","answer":1251,"unit":"packets","rtol":0,"atol":0.5,"why":"U = N(L/R)/(RTT + L/R), so N ≥ 0.5 × 30.012/0.012 = 1250.5, which rounds up to 1251 (generalising L08 p.53)."},
+  {"type":"num","q":"Go-Back-N uses 4-bit sequence numbers. What is the largest sender window N that is safe?","answer":15,"unit":"packets","rtol":0,"atol":0.5,"why":"The receiver's expected number and the N numbers the sender might resend must be distinct, so N + 1 ≤ 2^k and N ≤ 2^4 − 1 = 15 (derived from the k-bit sequence numbers of L08 p.54 and the dilemma of L08 p.60)."},
+  {"type":"num","q":"Selective Repeat uses 5-bit sequence numbers, with equal sender and receiver windows W. What is the largest safe W?","answer":16,"unit":"packets","rtol":0,"atol":0.5,"why":"SR needs 2W ≤ sequence space (MT2 solutions p.2): 2W ≤ 2^5 = 32, so W ≤ 16."},
+  {"type":"tf","q":"When a Go-Back-N sender's timer expires, it retransmits only the oldest unacknowledged packet. Decide, and write a one-sentence justification or counterexample before checking.","answer":false,"why":"On timeout(n), GBN retransmits packet n and all higher-numbered packets in the window; resending only the timed-out packet is Selective Repeat's behaviour (L08 pp.54, 57)."},
+  {"type":"open","q":"Explain why rdt2.1 and rdt3.0 can manage with just two sequence numbers, 0 and 1, while a pipelined protocol cannot.","model":"A stop-and-wait sender does not move on until the current packet is ACKed, so the receiver sees only the packet it expects or a retransmission of the previous one, and one bit tells them apart (L08 p.40; reasoning derived). A pipelined sender has many unACKed packets in flight, so the sequence-number range must grow (L08 p.52): new packets must be told apart from retransmissions of any of the last N, which needs N + 1 distinct numbers for GBN (derived from the k-bit numbers of L08 p.54) and 2W for SR (MT2 solutions p.2)."},
+  {"type":"open","q":"Using the SR dilemma, explain why a Selective Repeat receiver can mistake an old packet for a new one when the window is too large, and state the rule that prevents it.","model":"After delivering a full window, the receiver moves its window to the next W numbers. If every ACK was lost, the sender times out and resends the first packet of the old window. With too few sequence numbers, that number also lies in the receiver's new window, and the arrival looks identical to a new packet, so old data is accepted as new (L08 pp.60–61). The receiver's window and the sender's W possible retransmissions must be disjoint, so 2W ≤ sequence-number space (MT2 solutions p.2)."}
+]
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../n06-transport-udp/" class="md-footer__link md-footer__link--prev" aria-label="Previous: N6. Transport services, multiplexing and UDP">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                N6. Transport services, multiplexing and UDP
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../n08-tcp/" class="md-footer__link md-footer__link--next" aria-label="Next: N8. TCP: segments, sequence numbers, timeouts and connections">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                N8. TCP: segments, sequence numbers, timeouts and connections
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.footer", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0.19.1/dist/katex.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0.19.1/dist/contrib/auto-render.min.js"></script>
+      
+        <script src="../../js/quiz.js"></script>
+      
+        <script src="../../js/math.js"></script>
+      
+    
+  </body>
+</html>

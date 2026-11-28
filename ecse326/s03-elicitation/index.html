@@ -1,0 +1,2467 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Study guides for ECSE 326 and ECSE 316.">
+      
+      
+      
+        <link rel="canonical" href="https://rampex1.github.io/study/ecse326/s03-elicitation/">
+      
+      
+        <link rel="prev" href="../s02-inception/">
+      
+      
+        <link rel="next" href="../s04-elicitation-techniques/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>3. Elicitation basics - McGill Study Guides</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../css/quiz.css">
+    
+      <link rel="stylesheet" href="https://unpkg.com/katex@0.19.1/dist/katex.min.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#3-elicitation-basics" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="McGill Study Guides" class="md-header__button md-logo" aria-label="McGill Study Guides" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            McGill Study Guides
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              3. Elicitation basics
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+  ECSE 326
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../ecse316/" class="md-tabs__link">
+          
+  
+  
+  ECSE 316
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="McGill Study Guides" class="md-nav__button md-logo" aria-label="McGill Study Guides" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    McGill Study Guides
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ECSE 326
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ECSE 326
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sections
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Sections
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s01-fundamentals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Fundamentals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s02-inception/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Inception
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Elicitation basics
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Elicitation basics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-elicitation-is" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What elicitation is
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#risks-and-challenges" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Risks and challenges
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sources-of-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sources of requirements
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stakeholders" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stakeholders
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Stakeholders">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-main-roles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The main roles
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ten-typical-stakeholders" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ten typical stakeholders
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#human-values" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Human values
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#user-classes-and-personas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        User classes and personas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="User classes and personas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#varied-characteristics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VARIED characteristics
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#worked-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Worked example
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#elicitation-tasks-and-plan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Elicitation tasks and plan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quiz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quiz
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s04-elicitation-techniques/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Elicitation techniques
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s05-use-cases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Use cases, user stories, misuse cases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s06-existing-systems-prototyping/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Existing systems, prototyping, usage data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s07-specification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Specification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s08-urn-feature-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. URN overview and feature models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s09-grl-ucm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. GRL and UCM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s10-uml/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. UML for requirements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s11-nfr-measures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. NFRs and quality measures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s12-traceability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Management and traceability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s13-vv/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Verification and validation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s14-negotiation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Negotiation and prioritization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s15-guest-talks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Guest talks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../final-exam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Final exam
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ECSE 316
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ECSE 316
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Signals
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Signals
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/s01-signals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S1. Signals, energy and power
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/s02-operations-impulse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S2. Operations, steps and the impulse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/s03-convolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S3. Convolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/s04-fourier-series/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S4. Fourier series
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/s05-fourier-transform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S5. Fourier transform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/s06-dt-dtft/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S6. Discrete-time signals and the DTFT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/s07-sampling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S7. Sampling, aliasing and reconstruction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/s08-systems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S8. Systems: properties, LTI, filters and interconnection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/s09-laplace/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S9. The Laplace transform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networks
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Networks
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/n01-internet-overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N1. Internet overview, edge, core and switching
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/n02-delay-throughput/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N2. Delay, loss, throughput and layering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/n03-http/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N3. Applications, the Web and HTTP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/n04-email-dns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N4. Email and DNS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/n05-p2p-video-sockets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N5. P2P distribution, video streaming and sockets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/n06-transport-udp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N6. Transport services, multiplexing and UDP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/n07-rdt-gbn-sr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N7. Reliable data transfer: rdt, Go-Back-N and Selective Repeat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/n08-tcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N8. TCP: segments, sequence numbers, timeouts and connections
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/n09-congestion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N9. Congestion control
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/n10-router/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N10. The network layer: data plane and router architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/n11-ip/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N11. IP: datagrams, addressing, DHCP and NAT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/final-exam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practice final
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-elicitation-is" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What elicitation is
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#risks-and-challenges" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Risks and challenges
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sources-of-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sources of requirements
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stakeholders" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stakeholders
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Stakeholders">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-main-roles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The main roles
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ten-typical-stakeholders" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ten typical stakeholders
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#human-values" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Human values
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#user-classes-and-personas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        User classes and personas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="User classes and personas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#varied-characteristics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VARIED characteristics
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#worked-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Worked example
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#elicitation-tasks-and-plan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Elicitation tasks and plan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quiz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quiz
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="3-elicitation-basics">3. Elicitation basics</h1>
+<p><em>Lecture 03 — Elicitation</em></p>
+<h2 id="what-elicitation-is">What elicitation is</h2>
+<p>Requirements elicitation is the process of discovering what a system must do by communicating with customers, users and anyone else with a stake in its development. The word itself means to bring out or call forth, and the slides add that it can even require provoking people. It is a human activity between very different kinds of people (03 Elicitation p.4).</p>
+<p>The goals are to (p.5):</p>
+<ul>
+<li>Decide which sources of information and which techniques to use.</li>
+<li>Collect information about the domain, the problem and the constraints.</li>
+<li>Produce a first document, mostly user requirements plus elicitation notes. It may be incomplete, disorganized and inconsistent, but a start has to be made.</li>
+</ul>
+<div class="admonition exam">
+<p class="admonition-title">On the exam</p>
+<p>The Review deck lists "What is requirements elicitation?" among the key topics (Review p.5). Give the definition above and the goals.</p>
+</div>
+<h2 id="risks-and-challenges">Risks and challenges</h2>
+<table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Typical problem (03 Elicitation pp.6-7)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scope</td>
+<td>Boundaries defined badly or too early; needless technical detail</td>
+</tr>
+<tr>
+<td>Understanding</td>
+<td>Stakeholders unsure what they need, unable to express it, unaware of what computers can do, or short on domain knowledge; stakeholders contradict each other, which is hard to detect, negotiate and prioritize</td>
+</tr>
+<tr>
+<td>Volatility</td>
+<td>Stakeholders will not commit to written requirements</td>
+</tr>
+<tr>
+<td>Other</td>
+<td>Experts rarely available; people lack motivation or resist change; hard to find the right level of detail; requirements mixed with design; no shared vocabulary</td>
+</tr>
+</tbody>
+</table>
+<p>Requirements do not simply appear. Some are hidden, others so obvious that nobody mentions them, and innovative requirements need creative thinking (p.7). Exercise #3 asked for three important challenges, and the model answer was scope, stakeholder understanding and changing requirements (03 Lecture Exercises p.15).</p>
+<h2 id="sources-of-requirements">Sources of requirements</h2>
+<p>Stakeholders are only one source. The slides show requirements fed by (p.10):</p>
+<ul>
+<li>Stakeholders.</li>
+<li>The environment the software will run in.</li>
+<li>The current situation and its problems.</li>
+<li>Existing documents.</li>
+<li>Similar systems.</li>
+<li>Previous systems (a reuse library).</li>
+<li>Requirements checklists, namely the PIECES framework.</li>
+</ul>
+<p>A second list (p.11) names pre-existing systems (not necessarily software), pre-existing documentation, competing systems, documentation of interfacing systems, and standards, policies, collective agreements and legislation. Stakeholders include clients, customers, past and future users, buyers, managers, domain experts, developers, marketing and QA staff, lawyers, people on related systems, and anyone who can add value.</p>
+<p><strong>TELIS</strong> is a taxonomy of elicitation information sources from a 2016 paper by Burnay (p.12). Its top level has five branches: People, Environment, Vision, Infrastructure and Activities. People covers stakeholders, behaviour and experience. Environment covers interactions, market and community. Vision covers corporate life style and the value proposition. Infrastructure covers business artifacts and IT artifacts. Activities covers processes and finance.</p>
+<div class="admonition exam">
+<p class="admonition-title">On the exam</p>
+<p>"Name typical sources of requirements" is a Review study question (Review p.13). A safe answer lists stakeholders, existing documentation, existing and competing systems, interfacing systems, and standards, policies and legislation (03 Elicitation p.11).</p>
+</div>
+<h2 id="stakeholders">Stakeholders</h2>
+<p>The Robertson model (p.13) draws stakeholders as rings: the intended product at the centre, then the operational work area, the containing business, and the outside world. Regulators, negative stakeholders and interfacing technology sit in the outer ring.</p>
+<pre class="mermaid"><code>flowchart TD
+    S["Stakeholders"] --&gt; CORE["Core team"]
+    S --&gt; BUS["Containing business"]
+    S --&gt; OUT["Outside world"]
+    CORE --&gt; C1["Project manager / leader"]
+    CORE --&gt; C2["Business analysts, designers, programmers, testers"]
+    BUS --&gt; B1["Client / sponsor, customer"]
+    BUS --&gt; B2["Users: normal operators, operational support"]
+    BUS --&gt; B3["Internal consultants (lawyers, marketing, support, ...)"]
+    OUT --&gt; O1["Regulators"]
+    OUT --&gt; O2["Interfacing technology"]
+    OUT --&gt; O3["Negative stakeholders"]</code></pre>
+<h3 id="the-main-roles">The main roles</h3>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Description (03 Elicitation pp.14-19, 21)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Owner / client / champion</td>
+<td>Pays for the software and usually has the last word. For custom work it is whoever holds the budget, for mass-market software it may be the company or its marketing department, for in-house software it is probably the users' manager</td>
+</tr>
+<tr>
+<td>Customer / buyer</td>
+<td>Buys the product once built. May be the client, the user, or an office manager buying for staff. Must take part actively or through a representative, such as a marketing person</td>
+</tr>
+<tr>
+<td>Domain expert</td>
+<td>Knows the problem domain, typical users, the environment and relevant standards (for example a meteorologist for weather forecasting)</td>
+</tr>
+<tr>
+<td>Software engineer</td>
+<td>Knows technology and process, represents the development team, judges technical and economic feasibility, estimates cost and time, and advises on new technology</td>
+</tr>
+<tr>
+<td>Inspector</td>
+<td>Expert in government and safety regulations (auditors, certification inspectors)</td>
+</tr>
+<tr>
+<td>Market research specialist</td>
+<td>Knows market trends and needs; can stand in for the customer in mass-market products</td>
+</tr>
+<tr>
+<td>Lawyer</td>
+<td>Knows the relevant laws</td>
+</tr>
+<tr>
+<td>Expert of interacting systems</td>
+<td>Knows the interfaces and special demands of systems that connect to yours</td>
+</tr>
+<tr>
+<td>Negative stakeholder</td>
+<td>Does not want the project to succeed; understand why, since they may hold competing requirements worth considering</td>
+</tr>
+<tr>
+<td>User</td>
+<td>Of the current and future system; knows what to keep or improve; includes expert users and users with disabilities</td>
+</tr>
+</tbody>
+</table>
+<p>Stakeholders are busy and see elicitation as an extra task, so you need their managers' commitment and must avoid appearing to threaten jobs, autonomy or recognition (p.20). Users should be chosen with care, with different seniority, and should speak with authority and be motivated (p.21).</p>
+<h3 id="ten-typical-stakeholders">Ten typical stakeholders</h3>
+<p>Exercise #3 asked for ten stakeholder types for Pokemon Go. The results slide (03 Lecture Exercises p.16) shows nine:</p>
+<ol>
+<li>Player.</li>
+<li>Developer (Niantic).</li>
+<li>Shareholder (Nintendo holds 32%).</li>
+<li>Smartphone operating system provider (Google, Apple).</li>
+<li>Smartphone AR kit developer.</li>
+<li>Usability expert.</li>
+<li>Privacy and security consultant.</li>
+<li>App store (Google Play, Apple App Store).</li>
+<li>Restaurant owner who adds a PokeStop.</li>
+</ol>
+<p>A generic ten from the lecture roles: client, customer, user, domain expert, software engineer, inspector, market research specialist, lawyer, expert of an interacting system, negative stakeholder.</p>
+<div class="admonition exam">
+<p class="admonition-title">On the exam</p>
+<p>"Name ten typical stakeholders" is a Review study question (Review p.13), and the Review deck also asks for the definition of a stakeholder under Fundamentals.</p>
+</div>
+<h2 id="human-values">Human values</h2>
+<p>The slides present Schwartz's theory of basic human values as a circular map (03 Elicitation p.22). The ten top-level categories are self-direction, stimulation, hedonism, achievement, power, security, conformity, tradition, benevolence and universalism, each with specific values such as freedom, wealth, family security or social justice.</p>
+<p>Exercise #1 used personal flotation devices. Students listed stakeholders (industrial designer, traveler, cabin crew, maintenance crew, rescuer, transportation agency, physicist, airline, manufacturer, distributor, saboteur) and picked three top-level value categories for each (03 Lecture Exercises p.2). For the traveler the answer was that almost anything is possible, from stimulation and hedonism to benevolence and tradition, so the group is too broad and users must be split into finer categories (p.7). That motivates user classes and personas.</p>
+<h2 id="user-classes-and-personas">User classes and personas</h2>
+<p>Users can be classified by (03 Elicitation p.24): access privilege, tasks performed, features used, frequency of use, domain and computer expertise, platform, language or culture, direct versus indirect interaction, disfavored users who must be denied access for legal, security or safety reasons, and software agents or bots.</p>
+<p>A <strong>persona</strong> is a fictitious but probable user of an important user class. It is useful when real users are unavailable or too many to interview. It should be detailed enough to feel real, and it should not be an outlier (p.25). Ideally it is built from real data, encounters or observation, and a name and photo create focus and empathy. It cannot interact, however. It describes behaviour patterns, objectives, problems, abilities, attitudes, environment, culture and demographics (p.26).</p>
+<div class="admonition exam">
+<p class="admonition-title">On the exam</p>
+<p>"Why are personas used to describe users of a system?" is a Review study question (Review p.13). Answer: they partly make up for absent users, stand in for user groups too large to interview, and give the team a concrete person to focus on and empathize with (03 Elicitation pp.25-26).</p>
+</div>
+<h3 id="varied-characteristics">VARIED characteristics</h3>
+<table>
+<thead>
+<tr>
+<th>Letter</th>
+<th>Meaning (p.28)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V</td>
+<td>Vivid: reads like someone you could meet</td>
+</tr>
+<tr>
+<td>A</td>
+<td>Actionable: each detail informs some product decision</td>
+</tr>
+<tr>
+<td>R</td>
+<td>Real: grounded in observation or data, not invented</td>
+</tr>
+<tr>
+<td>I</td>
+<td>Identifiable: you can actually find and reach these people</td>
+</tr>
+<tr>
+<td>E</td>
+<td>Exact: clearly distinct; no catch-all "everyone" persona</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Detailed: rich enough to reflect real complexity</td>
+</tr>
+</tbody>
+</table>
+<h3 id="worked-example">Worked example</h3>
+<p>The exercise results build personas for flotation devices (03 Lecture Exercises pp.10-14). Each has a name, tagline, short biography, ratings out of 10 (for example safety knowledge or mobility), typical activities, drivers, goals and pain points. The feedback was that typical activities, drivers and goals should relate to the system, here the flotation device.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Cabin crew example (p.10)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name / role</td>
+<td>Cab, flight attendant ("Safety comes first!")</td>
+</tr>
+<tr>
+<td>Background</td>
+<td>Moved from Slovakia, works for Air Canada, trained with life vests as a lifeguard</td>
+</tr>
+<tr>
+<td>Ratings</td>
+<td>Safety knowledge 10/10, leadership 8/10, work experience 7/10</td>
+</tr>
+<tr>
+<td>Activities</td>
+<td>Demonstrates safety procedures, attends airline workshops, helps attach life vests</td>
+</tr>
+<tr>
+<td>Goals</td>
+<td>Make all passengers familiar with safety procedures; help those in need in an emergency</td>
+</tr>
+<tr>
+<td>Pain points</td>
+<td>Unclear life vest instructions; life vest not reliable</td>
+</tr>
+</tbody>
+</table>
+<p>The frequent traveler persona (p.11) was marked for improvement because activities such as overdrinking tequila are not related to the device, while goals such as maximizing profit are too distant from it. Other personas were the traveler with small children, the traveler with disabilities and the traveler who cannot swim (pp.12-14).</p>
+<h2 id="elicitation-tasks-and-plan">Elicitation tasks and plan</h2>
+<pre class="mermaid"><code>flowchart TD
+    PL["Plan: why, who, when, how, risks"] --&gt; DU["During: viability, empathy, essence, models, invent, brainstorm"]
+    DU --&gt; AF["After: analyse, negotiate and prioritize, record in specification"]
+    AF --&gt;|"repeat as needed"| PL</code></pre>
+<ul>
+<li><strong>Planning</strong> answers why, who, when, how and what risks (03 Elicitation p.36).</li>
+<li><strong>During</strong> the work you confirm the project is worth doing, understand each stakeholder's view with empathy, extract the essence of requirements and interpret descriptions. You may build models, and gaps in a model point to unknown or ambiguous situations that stakeholders, especially users, should resolve (p.36). You also invent better ways of working, ask why requirements are wanted since views are limited by past experience, and brainstorm for requirements stakeholders have not thought of (p.37).</li>
+<li><strong>Following</strong> it you analyse the results, negotiate a coherent set acceptable to all stakeholders with priorities, and record it in the requirements specification (p.37).</li>
+<li>The cycle is incremental and driven by what you learn. Elicitation, analysis, specification and verification happen together (p.38).</li>
+</ul>
+<p>An <strong>elicitation plan</strong> (p.39) states the objectives (for example validate market data, explore usage scenarios or develop a set of requirements), the strategies and processes (often a mix of surveys, workshops and interviews, depending on stakeholder types and numbers), and the resulting products (rough requirements and written, audio or video notes, generally unorganized, redundant and incomplete).</p>
+<h2 id="quiz">Quiz</h2>
+<script type="application/json" class="quiz">
+[
+  {"type": "mcq", "q": "Which person is typically the 'ultimate stakeholder' who has the last say on what the product does?", "options": ["The owner/client", "The domain expert", "The inspector", "The software engineer"], "answer": 0, "why": "The owner or client funds the work and, in nearly every case, makes the final call on what the product does (03 Elicitation p.14)."},
+  {"type": "mcq", "q": "Which is NOT one of the Schwartz top-level value categories shown in the lecture?", "options": ["Security", "Benevolence", "Scalability", "Achievement"], "answer": 2, "why": "The Schwartz map lists categories such as security, benevolence and achievement; scalability is not a human value (figure on 03 Elicitation p.22)."},
+  {"type": "mcq", "q": "In the VARIED persona characteristics, what does the letter A stand for?", "options": ["Accurate", "Actionable", "Authentic", "Active"], "answer": 1, "why": "A is Actionable: persona details should trace to a product decision (03 Elicitation p.28)."},
+  {"type": "mcq", "q": "Which statement about a negative stakeholder is correct?", "options": ["Their concerns should be removed from the requirements", "They should be kept out of elicitation sessions", "It is worth understanding why they oppose the project, since they may hold competing requirements", "They should be treated like any other end user"], "answer": 2, "why": "A negative stakeholder may simply hold competing requirements worth considering (03 Elicitation p.19)."},
+  {"type": "tf", "q": "The first document produced by elicitation is expected to be complete, organized and consistent.", "answer": false, "why": "It is potentially incomplete, disorganized and inconsistent, but a start is needed (03 Elicitation p.5)."},
+  {"type": "tf", "q": "A persona should represent an outlier or unlikely case so that edge cases are covered.", "answer": false, "why": "A persona is a probable user and not an outlier or unlikely case (03 Elicitation p.25)."},
+  {"type": "tf", "q": "Competing systems and legislation are valid sources of requirements.", "answer": true, "why": "Sources include competing systems, standards, policies and legislation (03 Elicitation p.11)."},
+  {"type": "tf", "q": "Elicitation is done once, before analysis and specification begin, and is never repeated.", "answer": false, "why": "It is incremental and repeated; elicitation, analysis, specification and verification happen together (03 Elicitation p.38)."},
+  {"type": "open", "q": "Name ten typical stakeholders for a system and say what one of them contributes.", "model": "Examples: client, customer/buyer, user, domain expert, software engineer, inspector, market research specialist, lawyer, expert of an interacting system, negative stakeholder. A domain expert knows the problem domain, typical users, the environment and relevant standards (03 Elicitation pp.14-19)."},
+  {"type": "open", "q": "Why are personas used to describe users of a system?", "model": "They are useful when real users are unavailable or too numerous to interview, they partly compensate for the absence of users, and a named, detailed fictitious user gives the team focus and empathy (03 Elicitation pp.25-26)."}
+]
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../s02-inception/" class="md-footer__link md-footer__link--prev" aria-label="Previous: 2. Inception">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                2. Inception
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../s04-elicitation-techniques/" class="md-footer__link md-footer__link--next" aria-label="Next: 4. Elicitation techniques">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                4. Elicitation techniques
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.footer", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0.19.1/dist/katex.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0.19.1/dist/contrib/auto-render.min.js"></script>
+      
+        <script src="../../js/quiz.js"></script>
+      
+        <script src="../../js/math.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,2393 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Study guides for ECSE 326 and ECSE 316.">
+      
+      
+      
+        <link rel="canonical" href="https://rampex1.github.io/study/ecse316/n01-internet-overview/">
+      
+      
+        <link rel="prev" href="../s09-laplace/">
+      
+      
+        <link rel="next" href="../n02-delay-throughput/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>N1. Internet overview, edge, core and switching - McGill Study Guides</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../css/quiz.css">
+    
+      <link rel="stylesheet" href="https://unpkg.com/katex@0.19.1/dist/katex.min.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#n1-internet-overview-edge-core-and-switching" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="McGill Study Guides" class="md-header__button md-logo" aria-label="McGill Study Guides" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            McGill Study Guides
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              N1. Internet overview, edge, core and switching
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../ecse326/" class="md-tabs__link">
+          
+  
+  
+  ECSE 326
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+  ECSE 316
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="McGill Study Guides" class="md-nav__button md-logo" aria-label="McGill Study Guides" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    McGill Study Guides
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ECSE 326
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ECSE 326
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sections
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Sections
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s01-fundamentals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Fundamentals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s02-inception/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Inception
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s03-elicitation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Elicitation basics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s04-elicitation-techniques/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Elicitation techniques
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s05-use-cases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Use cases, user stories, misuse cases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s06-existing-systems-prototyping/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Existing systems, prototyping, usage data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s07-specification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Specification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s08-urn-feature-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. URN overview and feature models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s09-grl-ucm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. GRL and UCM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s10-uml/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. UML for requirements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s11-nfr-measures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. NFRs and quality measures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s12-traceability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Management and traceability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s13-vv/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Verification and validation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s14-negotiation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Negotiation and prioritization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s15-guest-talks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Guest talks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/final-exam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Final exam
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ECSE 316
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ECSE 316
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Signals
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Signals
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s01-signals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S1. Signals, energy and power
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s02-operations-impulse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S2. Operations, steps and the impulse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s03-convolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S3. Convolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s04-fourier-series/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S4. Fourier series
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s05-fourier-transform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S5. Fourier transform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s06-dt-dtft/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S6. Discrete-time signals and the DTFT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s07-sampling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S7. Sampling, aliasing and reconstruction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s08-systems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S8. Systems: properties, LTI, filters and interconnection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s09-laplace/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S9. The Laplace transform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networks
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Networks
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N1. Internet overview, edge, core and switching
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N1. Internet overview, edge, core and switching
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-internet-is" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the Internet is
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#edge-access-networks-and-core" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Edge, access networks and core
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-network-core-forwarding-and-routing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The network core: forwarding and routing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#packet-switching-store-and-forward-queueing-and-loss" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Packet switching: store-and-forward, queueing and loss
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#circuit-switching-fdm-and-tdm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Circuit switching, FDM and TDM
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#packet-switching-versus-circuit-switching" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Packet switching versus circuit switching
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-network-of-networks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A network of networks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quiz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quiz
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n02-delay-throughput/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N2. Delay, loss, throughput and layering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n03-http/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N3. Applications, the Web and HTTP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n04-email-dns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N4. Email and DNS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n05-p2p-video-sockets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N5. P2P distribution, video streaming and sockets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n06-transport-udp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N6. Transport services, multiplexing and UDP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n07-rdt-gbn-sr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N7. Reliable data transfer: rdt, Go-Back-N and Selective Repeat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n08-tcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N8. TCP: segments, sequence numbers, timeouts and connections
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n09-congestion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N9. Congestion control
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n10-router/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N10. The network layer: data plane and router architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n11-ip/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N11. IP: datagrams, addressing, DHCP and NAT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../final-exam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practice final
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-internet-is" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the Internet is
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#edge-access-networks-and-core" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Edge, access networks and core
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-network-core-forwarding-and-routing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The network core: forwarding and routing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#packet-switching-store-and-forward-queueing-and-loss" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Packet switching: store-and-forward, queueing and loss
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#circuit-switching-fdm-and-tdm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Circuit switching, FDM and TDM
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#packet-switching-versus-circuit-switching" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Packet switching versus circuit switching
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-network-of-networks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A network of networks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quiz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quiz
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="n1-internet-overview-edge-core-and-switching">N1. Internet overview, edge, core and switching</h1>
+<p><em>Lecture 1 (L01), Introduction, pp. 1–36</em></p>
+<p>This page is the map for the networks half: what the Internet is made of, where the edge ends and the core begins, and the two ways a core can share its links (packet switching and circuit switching). The calculations are short: rate per user under FDM and TDM, and how many users each kind of switching can carry, which takes one binomial probability. Store-and-forward is introduced here and worked properly in <a href="../n02-delay-throughput/">N2</a>.</p>
+<h2 id="what-the-internet-is">What the Internet is</h2>
+<p><strong>The "nuts and bolts" view</strong> (L01 pp.2–3) lists the parts:</p>
+<ul>
+<li><strong>Hosts</strong>, also called <strong>end systems</strong>: laptops, phones, servers. They run the network applications and sit at the Internet's <strong>edge</strong>.</li>
+<li><strong>Packet switches</strong>: <strong>routers</strong> and link-layer <strong>switches</strong>. They forward <strong>packets</strong>, the chunks a message is cut into.</li>
+<li><strong>Communication links</strong>: fibre, copper, radio, satellite. A link's <strong>transmission rate</strong> in bits per second is often called its <strong>bandwidth</strong>.</li>
+<li><strong>Networks</strong>: collections of devices, routers and links managed by one organisation. The Internet is a <strong>network of networks</strong>: interconnected <strong>ISPs</strong> (Internet Service Providers).</li>
+</ul>
+<p><strong>The services view</strong> (L01 p.4): the Internet is an infrastructure that provides services to distributed applications (Web, streaming, email, games), plus a programming interface that lets an application hand data to the network and receive it, much as a postal service offers several delivery options.</p>
+<p><strong>Protocols</strong> are everywhere: HTTP, TCP, IP, WiFi, Ethernet. Internet standards are published as <strong>RFCs</strong> (Request for Comments) by the <strong>IETF</strong> (Internet Engineering Task Force) (L01 p.3).</p>
+<blockquote>
+<p>A <strong>protocol</strong> defines the <strong>format</strong> and the <strong>order</strong> of messages sent and received among network entities, and the <strong>actions</strong> taken when a message is sent or received (L01 p.5).</p>
+</blockquote>
+<p>L01 p.6 sets a human exchange ("Hi" / "Hi" / "Got the time?" / "2:00") beside a computer one (TCP connection request, TCP connection response, an HTTP GET, the file). Both have agreed message formats, a fixed order, and a defined reaction to each message.</p>
+<h2 id="edge-access-networks-and-core">Edge, access networks and core</h2>
+<p>The lecture splits the Internet into three parts (L01 pp.7–9):</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>What it contains</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Network edge</strong></td>
+<td>hosts: clients and servers</td>
+<td>laptops, phones; servers, often in data centres</td>
+</tr>
+<tr>
+<td><strong>Access network</strong></td>
+<td>the link(s) from a host to its first ("edge") router; wired or wireless</td>
+<td>home cable or DSL, campus Ethernet, WiFi, 4G/5G</td>
+</tr>
+<tr>
+<td><strong>Network core</strong></td>
+<td>the mesh of interconnected routers; the network of networks</td>
+<td>ISP backbones</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Access networks</strong> (L01 pp.10–15):</p>
+<table>
+<thead>
+<tr>
+<th>Access type</th>
+<th>How it works</th>
+<th>Shared or dedicated</th>
+<th>Rates on the slides</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cable (p.11)</td>
+<td>homes on a neighbourhood cable, to the <strong>cable headend</strong>; video, data and control use separate frequency channels (<strong>FDM</strong>)</td>
+<td>shared by the homes on the cable</td>
+<td>—</td>
+</tr>
+<tr>
+<td>DSL (p.12)</td>
+<td>the existing telephone line to the central office's <strong>DSLAM</strong>; voice and data on different frequencies; data goes to the Internet, voice to the telephone network</td>
+<td>dedicated line per home</td>
+<td>24–52 Mb/s down, 3.5–16 Mb/s up</td>
+</tr>
+<tr>
+<td>Home network (p.13)</td>
+<td>cable or DSL modem, a router with firewall and NAT, a WiFi access point, wired Ethernet; often one box</td>
+<td>—</td>
+<td>WiFi 54, 450 Mb/s; Ethernet 1 Gb/s</td>
+</tr>
+<tr>
+<td>Wireless LAN (p.14)</td>
+<td>access point within about 100 ft, 802.11b/g/n (WiFi)</td>
+<td>shared</td>
+<td>11, 54, 450 Mb/s</td>
+</tr>
+<tr>
+<td>Cellular (p.14)</td>
+<td>base station run by a mobile operator, tens of km</td>
+<td>shared</td>
+<td>tens of Mb/s (4G/5G)</td>
+</tr>
+<tr>
+<td>Enterprise (p.15)</td>
+<td>companies, universities: a mix of Ethernet switches, routers and WiFi</td>
+<td>—</td>
+<td>Ethernet 100 Mb/s, 1, 10 Gb/s</td>
+</tr>
+</tbody>
+</table>
+<p>Wireless access is shared by definition: every host in range of a base station (access point) competes for it (L01 p.14).</p>
+<h2 id="the-network-core-forwarding-and-routing">The network core: forwarding and routing</h2>
+<p>The core is a <strong>mesh of interconnected routers</strong>. With <strong>packet switching</strong>, hosts break application messages into packets, and the network passes each packet from router to router along a path from source to destination (L01 p.16).</p>
+<p>A router does two jobs (L01 p.17):</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Forwarding</th>
+<th>Routing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scope</td>
+<td><strong>local</strong>, inside one router</td>
+<td><strong>global</strong>, across the network</td>
+</tr>
+<tr>
+<td>What it does</td>
+<td>moves an arriving packet from the input link to the right output link</td>
+<td>decides the source-to-destination paths packets take</td>
+</tr>
+<tr>
+<td>How</td>
+<td>look up a header value (the destination address) in the <strong>local forwarding table</strong> and read off the output link</td>
+<td><strong>routing algorithms</strong> compute the paths, and their result fills the forwarding tables</td>
+</tr>
+<tr>
+<td>Other name</td>
+<td>"switching"</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>On L01 p.17 the table maps header values to output links, for instance <code>0111 → 2</code>: a packet whose header holds <code>0111</code> leaves on link 2. The road-trip analogy (L01 pp.18–19): <strong>routing</strong> is planning the whole route across the country; <strong>forwarding</strong> is choosing the right exit at each interchange you reach.</p>
+<h2 id="packet-switching-store-and-forward-queueing-and-loss">Packet switching: store-and-forward, queueing and loss</h2>
+<p><strong>Transmission delay.</strong> Pushing all <span class="arithmatex">\(L\)</span> bits of a packet onto a link of rate <span class="arithmatex">\(R\)</span> bits/s takes (L01 p.20)</p>
+<div class="arithmatex">\[
+d_{\text{trans}} = \frac{L}{R} \ \text{seconds}.
+\]</div>
+<p>L01 p.20's one-hop example: <span class="arithmatex">\(L = 10\)</span> kbit on <span class="arithmatex">\(R = 100\)</span> Mb/s takes <span class="arithmatex">\(10^4 / 10^8 = 10^{-4}\)</span> s <span class="arithmatex">\(= 0.1\)</span> ms.</p>
+<p><strong>Store-and-forward.</strong> A router must receive the <strong>entire</strong> packet before it can start sending it on the next link (L01 p.20). So a packet pays the full <span class="arithmatex">\(L/R\)</span> on every link it crosses, not once.</p>
+<p><img alt="Timeline with two rows, link 1 and link 2. Packets 1, 2 and 3 occupy link 1 during the first, second and third L/R intervals and link 2 one interval later each, so packet 1 starts on link 2 at L/R and packet 3 finishes at 4L/R" src="../img/n01-store-forward.svg" />
+<em>Three packets of <span class="arithmatex">\(L\)</span> bits over two links of rate <span class="arithmatex">\(R\)</span> (the picture on L01 p.20, redrawn as a timeline). Packet 1 starts on link 2 only once its last bit has arrived. While it crosses link 2, packet 2 crosses link 1: the links work in parallel.</em></p>
+<p>Reading the timeline, ignoring propagation and processing (derived from the store-and-forward rule; not stated on the slides):</p>
+<ul>
+<li>one packet over <span class="arithmatex">\(N\)</span> equal links arrives after <span class="arithmatex">\(N\dfrac{L}{R}\)</span>;</li>
+<li><span class="arithmatex">\(P\)</span> packets sent back to back over <span class="arithmatex">\(N\)</span> equal links finish after <span class="arithmatex">\((N + P - 1)\dfrac{L}{R}\)</span>: the first packet takes <span class="arithmatex">\(N L/R\)</span>, and each later one arrives <span class="arithmatex">\(L/R\)</span> behind it. In the figure, <span class="arithmatex">\(N = 2\)</span> and <span class="arithmatex">\(P = 3\)</span> give <span class="arithmatex">\(4L/R\)</span>.</li>
+</ul>
+<p>When the two links have different rates, packets can pile up at the router; <a href="../n02-delay-throughput/">N2</a> works that case with a timing table.</p>
+<div class="admonition exam">
+<p class="admonition-title">On the exam</p>
+<p>Midterm 1 had a 12-mark packet-timing question built on store-and-forward: one packet's arrival time, then several packets, then the same message sent as a single packet, with an explanation of how many bits the router must hold before it can begin forwarding. <a href="../n02-delay-throughput/">N2</a> works the full pattern with new numbers.</p>
+</div>
+<p><strong>Queueing and loss</strong> (L01 pp.21–22). On L01 p.21, hosts A and B send over 100 Mb/s links into a router whose output link runs at 1.5 Mb/s. If the arrival rate in bits/s exceeds the output link's rate for a while:</p>
+<ul>
+<li>packets <strong>queue</strong> in the router's buffer, waiting for the output link (queueing delay);</li>
+<li>if the buffer fills, arriving packets are <strong>dropped</strong> (lost).</li>
+</ul>
+<pre class="mermaid"><code>flowchart LR
+    A["host A"] --&gt;|"R = 100 Mb/s"| Q
+    B["host B"] --&gt;|"R = 100 Mb/s"| Q
+    Q["router: queue of packets&lt;br/&gt;waiting for the output link&lt;br/&gt;▮ ▮ ▮ ▮ ▮"] --&gt;|"R = 1.5 Mb/s"| C["host C"]
+    Q -.-&gt;|"buffer full"| X["packet dropped"]</code></pre>
+<p><em>The picture on L01 p.21, redrawn: two fast input links feed one slow output link, so packets wait in the router's buffer; L01 p.22 adds the loss when that buffer is full.</em></p>
+<p>Queueing happens whenever work arrives faster than it can be served, like cars at a toll plaza or people at a bus stop.</p>
+<h2 id="circuit-switching-fdm-and-tdm">Circuit switching, FDM and TDM</h2>
+<p><strong>Circuit switching</strong> reserves end-to-end resources for a "call" between source and destination (L01 p.23):</p>
+<ul>
+<li>In the slide's network every link carries four circuits; one call holds the 2nd circuit on the top link and the 1st on the right link.</li>
+<li>The resources are <strong>dedicated</strong>: no sharing, so performance is guaranteed, like a circuit.</li>
+<li>A reserved circuit sits <strong>idle</strong> when its call has nothing to send; nobody else can use it.</li>
+<li>Traditional telephone networks work this way.</li>
+</ul>
+<p>A link's capacity is split into circuits in one of two ways (L01 p.24):</p>
+<ul>
+<li><strong>FDM</strong> (frequency division multiplexing): the frequency range is cut into narrow bands. Each call owns one band <strong>all the time</strong> and can send at that narrow band's maximum rate.</li>
+<li><strong>TDM</strong> (time division multiplexing): time is cut into repeating <strong>frames</strong> of slots. Each call owns periodic slot(s) and sends at the <strong>full</strong> rate of the wide band, but only during its own slots.</li>
+</ul>
+<p><img alt="Left: a frequency-time plane cut into four horizontal bands labelled user A to D. Right: the same plane cut into vertical slots cycling A, B, C, D, with one frame of four slots marked" src="../img/n01-fdm-tdm.svg" />
+<em>FDM gives each user a narrow strip of frequency for all time; TDM gives each user the whole band for a strip of time (the idea on L01 p.24, redrawn). With equal shares the long-run rate per user is the same.</em></p>
+<p><strong>Rate per user</strong> (derived from L01 p.24). Take a link of rate <span class="arithmatex">\(R\)</span> shared by <span class="arithmatex">\(n\)</span> circuits:</p>
+<ul>
+<li><strong>FDM</strong>, <span class="arithmatex">\(n\)</span> equal bands: each user gets <span class="arithmatex">\(R/n\)</span>, continuously.</li>
+<li><strong>TDM</strong>, <span class="arithmatex">\(n\)</span> slots per frame, one each: each user sends at <span class="arithmatex">\(R\)</span> during its slot, which is a fraction <span class="arithmatex">\(1/n\)</span> of the time, so its average rate is <span class="arithmatex">\(R/n\)</span>. A user that owns <span class="arithmatex">\(m\)</span> of the <span class="arithmatex">\(n\)</span> slots averages <span class="arithmatex">\(mR/n\)</span>.</li>
+</ul>
+<p>Bits sent in one slot of length <span class="arithmatex">\(\tau\)</span> are <span class="arithmatex">\(R\tau\)</span>; one slot per frame of length <span class="arithmatex">\(T_f\)</span> gives a rate <span class="arithmatex">\(R\tau/T_f\)</span>.</p>
+<p><strong>Example 1.</strong> A circuit-switched link runs at 2.4 Mb/s (1 Mb/s <span class="arithmatex">\(= 10^6\)</span> b/s) and uses TDM with 12 slots per frame. Each slot lasts 0.5 ms, so a frame lasts 6 ms. Setting up a circuit takes 400 ms, and a user's circuit is one slot per frame.</p>
+<p>(a) How many bits does a user send in one slot, and what is its average rate?</p>
+<p>(b) How long does it take to send a 1.5 Mbit file (<span class="arithmatex">\(1.5 \times 10^6\)</span> bits), from the start of circuit setup until the last bit is sent, using the user's average rate?</p>
+<p>(c) An FDM link of the same total rate is split into 12 equal bands. What rate does one user get, and how long does the same file take with the same setup time?</p>
+<p>(d) Repeat (b) for a user granted 3 of the 12 slots.</p>
+<details class="success">
+<summary>Solution</summary>
+<p>(a) Bits per slot: <span class="arithmatex">\(R\tau = (2.4 \times 10^6)(0.5 \times 10^{-3}) = 1200\)</span> bits. One slot every 6 ms gives</p>
+<div class="arithmatex">\[
+\frac{1200 \text{ bits}}{6 \times 10^{-3} \text{ s}} = 2 \times 10^5 \text{ b/s} = 0.2 \text{ Mb/s},
+\]</div>
+<p>the same as <span class="arithmatex">\(R/n = 2.4/12 = 0.2\)</span> Mb/s.</p>
+<p>(b) Setup, then the file at the user's average rate:</p>
+<div class="arithmatex">\[
+t = 0.4 + \frac{1.5 \times 10^6}{0.2 \times 10^6} = 0.4 + 7.5 = 7.9 \text{ s}.
+\]</div>
+<p>(c) One band carries <span class="arithmatex">\(2.4/12 = 0.2\)</span> Mb/s continuously, the same average as TDM, so the time is again <span class="arithmatex">\(7.9\)</span> s. FDM and TDM differ in <em>how</em> the share is delivered (a narrow band all the time versus the full band in bursts), not in the long-run rate.</p>
+<p>(d) <span class="arithmatex">\(m = 3\)</span> slots: rate <span class="arithmatex">\(3 \times 0.2 = 0.6\)</span> Mb/s, and <span class="arithmatex">\(t = 0.4 + 1.5/0.6 = 0.4 + 2.5 = 2.9\)</span> s.</p>
+<p>Check: in (b), 7.5 s of sending is 1250 frames, and <span class="arithmatex">\(1250 \times 1200 = 1.5 \times 10^6\)</span> bits. ✓ Note also that the user's slots stay reserved even when the user stops sending: that is the idle-circuit cost of circuit switching.</p>
+</details>
+<h2 id="packet-switching-versus-circuit-switching">Packet switching versus circuit switching</h2>
+<p>L01 p.25 sets up the comparison:</p>
+<ul>
+<li>one 1 Gb/s link;</li>
+<li>each user sends at 100 Mb/s when <strong>active</strong>, and is active 10% of the time.</li>
+</ul>
+<p><strong>Circuit switching</strong> must reserve 100 Mb/s for every user, active or not: <span class="arithmatex">\(1000 / 100 = 10\)</span> users.</p>
+<p><strong>Packet switching</strong> reserves nothing. Trouble (queueing, then loss) comes only when more than 10 users are active at the same moment, since <span class="arithmatex">\(11 \times 100\)</span> Mb/s exceeds the link. With 35 users, the slide says this happens with probability "less than .0004", and asks how that value was obtained.</p>
+<p><strong>The binomial model</strong> (derived; the binomial formula is not on the slides). Using the rules on L01 p.26 (independent events multiply; <span class="arithmatex">\(P(\text{not } A) = 1 - P(A)\)</span>), assume users are active independently, each with probability <span class="arithmatex">\(p\)</span>. The number active, <span class="arithmatex">\(X\)</span>, out of <span class="arithmatex">\(N\)</span> users, is binomial:</p>
+<div class="arithmatex">\[
+P(X = k) = \binom{N}{k} p^k (1 - p)^{N - k}, \qquad \binom{N}{k} = \frac{N!}{k!\,(N - k)!}.
+\]</div>
+<p>Choose <span class="arithmatex">\(k\)</span> active users in <span class="arithmatex">\(\binom{N}{k}\)</span> ways; each specific choice has probability <span class="arithmatex">\(p^k(1-p)^{N-k}\)</span>. If the link carries <span class="arithmatex">\(n\)</span> simultaneous active users, the overload probability is the tail</p>
+<div class="arithmatex">\[
+P(X &gt; n) = \sum_{k = n + 1}^{N} \binom{N}{k} p^k (1 - p)^{N - k} = 1 - \sum_{k = 0}^{n} \binom{N}{k} p^k (1 - p)^{N - k}.
+\]</div>
+<p>Use whichever sum is shorter. For the slide's numbers (<span class="arithmatex">\(N = 35\)</span>, <span class="arithmatex">\(p = 0.1\)</span>, <span class="arithmatex">\(n = 10\)</span>) the exact tail is <span class="arithmatex">\(P(X \ge 11) \approx 0.00042\)</span>, so the slide's "less than .0004" is a rounded figure: read it as "about 0.0004".</p>
+<p><strong>Why packet switching wins for bursty traffic</strong> (L01 p.27):</p>
+<ul>
+<li>it shares resources: an idle user costs nothing, so far more users fit;</li>
+<li>there is no call setup;</li>
+<li>but heavy congestion is possible, giving delay and loss when buffers overflow; protocols for reliable transfer and congestion control are needed to cope (transport layer, later sections).</li>
+</ul>
+<p>Circuit switching is the reverse: guaranteed rate and delay, at the price of idle reserved capacity and setup time.</p>
+<p><strong>Example 2.</strong> A 400 Mb/s link is shared by users who each send at 50 Mb/s while active and are active 15% of the time, independently of one another.</p>
+<p>(a) With circuit switching, how many users can the link support?</p>
+<p>(b) With packet switching and 20 users, find the probability that the active users need more than the link's rate. Write the expression before evaluating it.</p>
+<p>(c) On average, how many of the 20 users are active, and what load do they offer?</p>
+<p>(d) What is the largest number of users packet switching can admit while keeping the probability in (b) below 0.01?</p>
+<details class="success">
+<summary>Solution</summary>
+<p>(a) Each circuit reserves 50 Mb/s whether or not it is used: <span class="arithmatex">\(400/50 = 8\)</span> users.</p>
+<p>(b) The link carries 8 active users at once (<span class="arithmatex">\(8 \times 50 = 400\)</span> Mb/s). Overload means <span class="arithmatex">\(X &gt; 8\)</span>, with <span class="arithmatex">\(X \sim \text{Binomial}(20, 0.15)\)</span>:</p>
+<div class="arithmatex">\[
+P(X &gt; 8) = \sum_{k = 9}^{20} \binom{20}{k} (0.15)^k (0.85)^{20 - k} = 1 - \sum_{k = 0}^{8} \binom{20}{k} (0.15)^k (0.85)^{20 - k} \approx 0.00133 .
+\]</div>
+<p>The first terms dominate: <span class="arithmatex">\(P(X = 9) \approx 0.00108\)</span> and <span class="arithmatex">\(P(X = 10) \approx 0.00021\)</span>; the rest add about <span class="arithmatex">\(0.00004\)</span>.</p>
+<p>(c) The mean of a binomial is <span class="arithmatex">\(Np = 20 \times 0.15 = 3\)</span> active users, offering <span class="arithmatex">\(3 \times 50 = 150\)</span> Mb/s on average, well under 400 Mb/s.</p>
+<p>(d) Recompute the tail <span class="arithmatex">\(P(X &gt; 8)\)</span> as <span class="arithmatex">\(N\)</span> grows: <span class="arithmatex">\(N = 25\)</span> gives <span class="arithmatex">\(0.00797\)</span> and <span class="arithmatex">\(N = 26\)</span> gives <span class="arithmatex">\(0.0106\)</span>. So the limit is <span class="arithmatex">\(N = 25\)</span> users, more than three times the 8 of circuit switching.</p>
+<p>Check: the probabilities in (b) are small because 9 or more active users is far above the mean of 3; and the tail grows with <span class="arithmatex">\(N\)</span>, as it must, since more users means more chances of a crowd.</p>
+</details>
+<h2 id="a-network-of-networks">A network of networks</h2>
+<p>Hosts reach the Internet through <strong>access ISPs</strong>, and the access ISPs must be interconnected so that any two hosts can exchange packets. The structure grew step by step, driven by economics and national policy (L01 pp.28–36):</p>
+<ol>
+<li><strong>Connect every access ISP to every other directly?</strong> That needs <span class="arithmatex">\(O(N^2)\)</span> links for <span class="arithmatex">\(N\)</span> ISPs: it does not scale (p.30).</li>
+<li><strong>Connect each access ISP to one global transit ISP.</strong> The access ISP is the <strong>customer</strong> and pays the <strong>provider</strong> ISP (p.31).</li>
+<li><strong>Competing global ISPs</strong> appear (p.32). They must interconnect too, through <strong>peering links</strong> and <strong>IXPs</strong> (Internet exchange points, where many ISPs meet) (p.33).</li>
+<li><strong>Regional ISPs</strong> arise between access ISPs and the large ISPs (p.34).</li>
+<li><strong>Content provider networks</strong> (Google, Microsoft, Akamai) run their own private networks to bring services and content close to users (p.35).</li>
+</ol>
+<pre class="mermaid"><code>flowchart TB
+    T1a["Tier-1 ISP"] --- IXP1(("IXP"))
+    T1b["Tier-1 ISP"] --- IXP1
+    T1b --- IXP2(("IXP"))
+    CP["Content provider network"] --- IXP2
+    T1a --- A5["access ISP"]
+    T1a --- RA["Regional ISP"]
+    IXP1 --- RA
+    T1b --- RB["Regional ISP"]
+    IXP2 --- RB
+    RA --- A1["access ISP"]
+    RA --- A2["access ISP"]
+    RB --- A3["access ISP"]
+    RB --- A4["access ISP"]
+    CP --- A4</code></pre>
+<p><em>The hierarchy on L01 p.36, simplified. Lines are connections between networks; the top-level networks interconnect at IXPs, and some access ISPs connect straight to a tier-1 ISP or a content provider, skipping a level.</em></p>
+<p>At the centre sits a small number of large, well-connected networks (L01 p.36):</p>
+<ul>
+<li><strong>Tier-1 commercial ISPs</strong> (e.g. Level 3, Sprint, AT&amp;T, NTT), with national and international coverage;</li>
+<li><strong>content provider networks</strong> (e.g. Google, Facebook): private networks that connect their data centres to the Internet, often <strong>bypassing</strong> tier-1 and regional ISPs.</li>
+</ul>
+<h2 id="quiz">Quiz</h2>
+<script type="application/json" class="quiz">
+[
+  {"type":"mcq","q":"A router reads the destination address in an arriving packet, looks it up in its table, and sends the packet out on link 3. Which network-core function is this?","options":["Routing, because it uses the destination address","Forwarding, a local per-packet action","Multiplexing, because several packets share link 3","Circuit setup, because the output link is chosen in advance"],"answer":1,"why":"Moving a packet from an input link to the right output link by a table lookup is forwarding (also called switching), a local action. Routing is the global computation of paths that fills those tables (L01 p.17)."},
+  {"type":"tf","q":"With DSL, each home's line to the central office is shared with its neighbours' lines, the way a cable network is shared. Decide, and write a one-sentence justification or counterexample before checking.","answer":false,"why":"DSL uses each home's own existing telephone line, a dedicated line to the DSLAM at the central office, with dedicated downstream and upstream rates; it is cable that puts many homes on one shared cable (L01 pp.11–12)."},
+  {"type":"num","q":"A 600 Mb/s link uses circuit switching. Each user needs 40 Mb/s while active and is active 10% of the time. How many users can the link support?","answer":15,"unit":"users","why":"Circuit switching reserves each user's full rate whether or not the user is active: 600 / 40 = 15 users (the reasoning of L01 p.25)."},
+  {"type":"num","q":"Five users share a packet-switched link that can carry 2 active users at once. Each is active with probability 0.1, independently. Find the probability that more than 2 are active.","answer":0.00856,"why":"\\(P(X \\gt 2) = \\binom{5}{3}(0.1)^3(0.9)^2 + \\binom{5}{4}(0.1)^4(0.9) + (0.1)^5 = 0.0081 + 0.00045 + 0.00001 = 0.00856\\) (binomial model, derived; it answers the question posed on L01 p.25)."},
+  {"type":"num","q":"A 4.8 Mb/s link uses TDM with 16 slots per frame, and each user owns one slot per frame. What is one user's average rate, in Mb/s?","answer":0.3,"unit":"Mb/s","why":"The user sends at the full 4.8 Mb/s during one slot in 16, so its average is 4.8 / 16 = 0.3 Mb/s (TDM on L01 p.24)."},
+  {"type":"tf","q":"Under TDM, a user transmits at only a fraction of the link's rate, but does so all the time. Decide, and write a one-sentence justification or counterexample before checking.","answer":false,"why":"That describes FDM. Under TDM a user sends at the full rate of the (wide) band, but only during its own periodic slots (L01 p.24)."},
+  {"type":"mcq","q":"Why is the Internet not built by connecting every access ISP directly to every other access ISP?","options":["Direct links would need a circuit-switched core","Access ISPs are forbidden to exchange traffic directly","The number of links grows as the square of the number of ISPs, so it does not scale","Direct links cannot carry packets between different countries"],"answer":2,"why":"With N access ISPs a full mesh needs on the order of N² links, which does not scale; instead ISPs connect through transit providers, IXPs and peering (L01 p.30)."},
+  {"type":"open","q":"Name the three parts of the Internet the lecture distinguishes (edge, access, core), give one example of each, and say where an IXP and a content provider network fit.","model":"Edge: hosts (end systems), the clients and servers that run applications, e.g. a laptop or a server in a data centre. Access network: the links from a host to its first router, e.g. home cable or DSL, campus Ethernet, WiFi or 4G/5G. Core: the mesh of interconnected routers, a network of networks run by ISPs (L01 pp.7–9). An IXP is a meeting point in the core where several ISPs interconnect and peer (L01 p.33). A content provider network such as Google's is a private network linking its data centres to the Internet, often bypassing tier-1 and regional ISPs to get close to users (L01 pp.35–36)."},
+  {"type":"open","q":"Explain why packet switching can admit many more users than circuit switching on the same link, and what it gives up in exchange.","model":"Circuit switching reserves each user's peak rate for the whole call, even while the user is idle, so the user count is link rate divided by per-user rate. Packet switching reserves nothing: idle users cost nothing, and trouble arises only when more users are active at once than the link can carry, which for bursty users is rare (a binomial tail). In exchange it loses the guarantee: when too many users are active, packets queue (delay) and can be dropped when the buffer fills (loss), so protocols for reliable transfer and congestion control are needed (L01 pp.25, 27)."}
+]
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../s09-laplace/" class="md-footer__link md-footer__link--prev" aria-label="Previous: S9. The Laplace transform">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                S9. The Laplace transform
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../n02-delay-throughput/" class="md-footer__link md-footer__link--next" aria-label="Next: N2. Delay, loss, throughput and layering">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                N2. Delay, loss, throughput and layering
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.footer", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0.19.1/dist/katex.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0.19.1/dist/contrib/auto-render.min.js"></script>
+      
+        <script src="../../js/quiz.js"></script>
+      
+        <script src="../../js/math.js"></script>
+      
+    
+  </body>
+</html>

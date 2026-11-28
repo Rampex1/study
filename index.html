@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Software Requirements Engineering, from zero to the final exam.">
+        <meta name="description" content="Study guides for ECSE 326 and ECSE 316.">
       
       
       
@@ -14,7 +14,7 @@
       
       
       
-        <link rel="next" href="s01-fundamentals/">
+        <link rel="next" href="ecse326/">
       
       
         
@@ -25,7 +25,7 @@
     
     
       
-        <title>ECSE 326 Study Guide</title>
+        <title>McGill Study Guides</title>
       
     
     
@@ -53,6 +53,8 @@
     
       <link rel="stylesheet" href="css/quiz.css">
     
+      <link rel="stylesheet" href="https://unpkg.com/katex@0.19.1/dist/katex.min.css">
+    
     <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
@@ -78,7 +80,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#ecse-326-study-guide" class="md-skip">
+        <a href="#mcgill-study-guides" class="md-skip">
           Skip to content
         </a>
       
@@ -90,11 +92,9 @@
     
       
 
-  
-
-<header class="md-header md-header--shadow" data-md-component="header">
+<header class="md-header" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="." title="ECSE 326 Study Guide" class="md-header__button md-logo" aria-label="ECSE 326 Study Guide" data-md-component="logo">
+    <a href="." title="McGill Study Guides" class="md-header__button md-logo" aria-label="McGill Study Guides" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
@@ -108,7 +108,7 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            ECSE 326 Study Guide
+            McGill Study Guides
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
@@ -202,6 +202,76 @@
       
         
           
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="ecse326/" class="md-tabs__link">
+          
+  
+  
+  ECSE 326
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="ecse316/" class="md-tabs__link">
+          
+  
+  
+  ECSE 316
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
         
       
       <main class="md-main" data-md-component="main">
@@ -215,16 +285,18 @@
                     
 
 
+  
 
-<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="." title="ECSE 326 Study Guide" class="md-nav__button md-logo" aria-label="ECSE 326 Study Guide" data-md-component="logo">
+    <a href="." title="McGill Study Guides" class="md-nav__button md-logo" aria-label="McGill Study Guides" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
 
     </a>
-    ECSE 326 Study Guide
+    McGill Study Guides
   </label>
   
   <ul class="md-nav__list" data-md-scrollfix>
@@ -245,24 +317,6 @@
         
       
       
-        <label class="md-nav__link md-nav__link--active" for="__toc">
-          
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Home
-  
-
-    
-  </span>
-  
-  
-
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
       <a href="." class="md-nav__link md-nav__link--active">
         
   
@@ -280,36 +334,6 @@
 
       </a>
       
-        
-
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
-  
-  
-  
-    
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#sections" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Sections
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
-</nav>
-      
     </li>
   
 
@@ -325,19 +349,99 @@
     
     
       
-        
+      
         
       
     
     
-    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--nested">
       
         
         
         <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
         
           
-          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ECSE 326
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ECSE 326
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ecse326/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
             
   
   
@@ -355,8 +459,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -373,7 +477,7 @@
   
   
     <li class="md-nav__item">
-      <a href="s01-fundamentals/" class="md-nav__link">
+      <a href="ecse326/s01-fundamentals/" class="md-nav__link">
         
   
   
@@ -401,7 +505,7 @@
   
   
     <li class="md-nav__item">
-      <a href="s02-inception/" class="md-nav__link">
+      <a href="ecse326/s02-inception/" class="md-nav__link">
         
   
   
@@ -429,7 +533,7 @@
   
   
     <li class="md-nav__item">
-      <a href="s03-elicitation/" class="md-nav__link">
+      <a href="ecse326/s03-elicitation/" class="md-nav__link">
         
   
   
@@ -457,7 +561,7 @@
   
   
     <li class="md-nav__item">
-      <a href="s04-elicitation-techniques/" class="md-nav__link">
+      <a href="ecse326/s04-elicitation-techniques/" class="md-nav__link">
         
   
   
@@ -485,7 +589,7 @@
   
   
     <li class="md-nav__item">
-      <a href="s05-use-cases/" class="md-nav__link">
+      <a href="ecse326/s05-use-cases/" class="md-nav__link">
         
   
   
@@ -513,7 +617,7 @@
   
   
     <li class="md-nav__item">
-      <a href="s06-existing-systems-prototyping/" class="md-nav__link">
+      <a href="ecse326/s06-existing-systems-prototyping/" class="md-nav__link">
         
   
   
@@ -541,7 +645,7 @@
   
   
     <li class="md-nav__item">
-      <a href="s07-specification/" class="md-nav__link">
+      <a href="ecse326/s07-specification/" class="md-nav__link">
         
   
   
@@ -569,7 +673,7 @@
   
   
     <li class="md-nav__item">
-      <a href="s08-urn-feature-models/" class="md-nav__link">
+      <a href="ecse326/s08-urn-feature-models/" class="md-nav__link">
         
   
   
@@ -597,7 +701,7 @@
   
   
     <li class="md-nav__item">
-      <a href="s09-grl-ucm/" class="md-nav__link">
+      <a href="ecse326/s09-grl-ucm/" class="md-nav__link">
         
   
   
@@ -625,7 +729,7 @@
   
   
     <li class="md-nav__item">
-      <a href="s10-uml/" class="md-nav__link">
+      <a href="ecse326/s10-uml/" class="md-nav__link">
         
   
   
@@ -653,7 +757,7 @@
   
   
     <li class="md-nav__item">
-      <a href="s11-nfr-measures/" class="md-nav__link">
+      <a href="ecse326/s11-nfr-measures/" class="md-nav__link">
         
   
   
@@ -681,7 +785,7 @@
   
   
     <li class="md-nav__item">
-      <a href="s12-traceability/" class="md-nav__link">
+      <a href="ecse326/s12-traceability/" class="md-nav__link">
         
   
   
@@ -709,7 +813,7 @@
   
   
     <li class="md-nav__item">
-      <a href="s13-vv/" class="md-nav__link">
+      <a href="ecse326/s13-vv/" class="md-nav__link">
         
   
   
@@ -737,7 +841,7 @@
   
   
     <li class="md-nav__item">
-      <a href="s14-negotiation/" class="md-nav__link">
+      <a href="ecse326/s14-negotiation/" class="md-nav__link">
         
   
   
@@ -765,7 +869,7 @@
   
   
     <li class="md-nav__item">
-      <a href="s15-guest-talks/" class="md-nav__link">
+      <a href="ecse326/s15-guest-talks/" class="md-nav__link">
         
   
   
@@ -792,15 +896,16 @@
     </li>
   
 
-    
-      
-      
+              
+            
+              
+                
   
   
   
   
     <li class="md-nav__item">
-      <a href="final-exam/" class="md-nav__link">
+      <a href="ecse326/final-exam/" class="md-nav__link">
         
   
   
@@ -816,6 +921,809 @@
   
 
       </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ECSE 316
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ECSE 316
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ecse316/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Signals
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Signals
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ecse316/s01-signals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S1. Signals, energy and power
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ecse316/s02-operations-impulse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S2. Operations, steps and the impulse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ecse316/s03-convolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S3. Convolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ecse316/s04-fourier-series/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S4. Fourier series
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ecse316/s05-fourier-transform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S5. Fourier transform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ecse316/s06-dt-dtft/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S6. Discrete-time signals and the DTFT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ecse316/s07-sampling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S7. Sampling, aliasing and reconstruction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ecse316/s08-systems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S8. Systems: properties, LTI, filters and interconnection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ecse316/s09-laplace/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S9. The Laplace transform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networks
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Networks
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ecse316/n01-internet-overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N1. Internet overview, edge, core and switching
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ecse316/n02-delay-throughput/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N2. Delay, loss, throughput and layering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ecse316/n03-http/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N3. Applications, the Web and HTTP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ecse316/n04-email-dns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N4. Email and DNS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ecse316/n05-p2p-video-sockets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N5. P2P distribution, video streaming and sockets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ecse316/n06-transport-udp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N6. Transport services, multiplexing and UDP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ecse316/n07-rdt-gbn-sr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N7. Reliable data transfer: rdt, Go-Back-N and Selective Repeat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ecse316/n08-tcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N8. TCP: segments, sequence numbers, timeouts and connections
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ecse316/n09-congestion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N9. Congestion control
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ecse316/n10-router/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N10. The network layer: data plane and router architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ecse316/n11-ip/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N11. IP: datagrams, addressing, DHCP and NAT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ecse316/final-exam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practice final
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -840,25 +1748,6 @@
     
   
   
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#sections" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Sections
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
 </nav>
                   </div>
                 </div>
@@ -874,28 +1763,12 @@
 
 
 
-<h1 id="ecse-326-study-guide">ECSE 326 Study Guide</h1>
-<p>This guide covers ECSE 326 Software Requirements Engineering for someone who missed every lecture. Each section gives you the content that matters for the final, with diagrams for the notations you must be able to draw, and ends with a short quiz. A full practice exam is at the end.</p>
-<p><strong>Final exam format:</strong> 20% multiple choice, 5% true/false, 75% open-ended.</p>
-<h2 id="sections">Sections</h2>
-<ol>
-<li><a href="s01-fundamentals/">Fundamentals</a></li>
-<li><a href="s02-inception/">Inception</a></li>
-<li><a href="s03-elicitation/">Elicitation basics</a></li>
-<li><a href="s04-elicitation-techniques/">Elicitation techniques: brainstorming, interviews, questionnaires</a></li>
-<li><a href="s05-use-cases/">Use cases, user stories and misuse cases</a></li>
-<li><a href="s06-existing-systems-prototyping/">Existing systems, prototyping and usage data</a></li>
-<li><a href="s07-specification/">Specification</a></li>
-<li><a href="s08-urn-feature-models/">URN overview and feature models</a></li>
-<li><a href="s09-grl-ucm/">GRL and UCM</a></li>
-<li><a href="s10-uml/">UML for requirements</a></li>
-<li><a href="s11-nfr-measures/">Non-functional requirements and quality measures</a></li>
-<li><a href="s12-traceability/">Requirements management and traceability</a></li>
-<li><a href="s13-vv/">Verification and validation</a></li>
-<li><a href="s14-negotiation/">Negotiation and prioritization</a> (not on the review list)</li>
-<li><a href="s15-guest-talks/">Guest talks</a></li>
-<li><a href="final-exam/">Final exam</a></li>
-</ol>
+<h1 id="mcgill-study-guides">McGill Study Guides</h1>
+<p>Pick a class. You can switch between them with the tabs at the top of every page.</p>
+<ul>
+<li><a href="ecse326/">ECSE 326: Software Requirements Engineering</a></li>
+<li><a href="ecse316/">ECSE 316: Signals and Networks</a></li>
+</ul>
 
 
 
@@ -926,13 +1799,13 @@
         
         
           
-          <a href="s01-fundamentals/" class="md-footer__link md-footer__link--next" aria-label="Next: 1. Fundamentals">
+          <a href="ecse326/" class="md-footer__link md-footer__link--next" aria-label="Next: Overview">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                1. Fundamentals
+                Overview
               </div>
             </div>
             <div class="md-footer__button md-icon">
@@ -969,12 +1842,18 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.footer", "search.highlight"], "search": "assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.tabs", "navigation.sections", "navigation.footer", "search.highlight"], "search": "assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
+        <script src="https://unpkg.com/katex@0.19.1/dist/katex.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0.19.1/dist/contrib/auto-render.min.js"></script>
+      
         <script src="js/quiz.js"></script>
+      
+        <script src="js/math.js"></script>
       
     
   </body>

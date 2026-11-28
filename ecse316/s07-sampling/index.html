@@ -1,0 +1,2400 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Study guides for ECSE 326 and ECSE 316.">
+      
+      
+      
+        <link rel="canonical" href="https://rampex1.github.io/study/ecse316/s07-sampling/">
+      
+      
+        <link rel="prev" href="../s06-dt-dtft/">
+      
+      
+        <link rel="next" href="../s08-systems/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>S7. Sampling, aliasing and reconstruction - McGill Study Guides</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../css/quiz.css">
+    
+      <link rel="stylesheet" href="https://unpkg.com/katex@0.19.1/dist/katex.min.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#s7-sampling-aliasing-and-reconstruction" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="McGill Study Guides" class="md-header__button md-logo" aria-label="McGill Study Guides" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            McGill Study Guides
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              S7. Sampling, aliasing and reconstruction
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../ecse326/" class="md-tabs__link">
+          
+  
+  
+  ECSE 326
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+  ECSE 316
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="McGill Study Guides" class="md-nav__button md-logo" aria-label="McGill Study Guides" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    McGill Study Guides
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ECSE 326
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ECSE 326
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sections
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Sections
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s01-fundamentals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Fundamentals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s02-inception/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Inception
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s03-elicitation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Elicitation basics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s04-elicitation-techniques/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Elicitation techniques
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s05-use-cases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Use cases, user stories, misuse cases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s06-existing-systems-prototyping/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Existing systems, prototyping, usage data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s07-specification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Specification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s08-urn-feature-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. URN overview and feature models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s09-grl-ucm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. GRL and UCM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s10-uml/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. UML for requirements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s11-nfr-measures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. NFRs and quality measures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s12-traceability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Management and traceability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s13-vv/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Verification and validation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s14-negotiation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Negotiation and prioritization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s15-guest-talks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Guest talks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/final-exam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Final exam
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ECSE 316
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ECSE 316
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Signals
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Signals
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s01-signals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S1. Signals, energy and power
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s02-operations-impulse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S2. Operations, steps and the impulse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s03-convolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S3. Convolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s04-fourier-series/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S4. Fourier series
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s05-fourier-transform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S5. Fourier transform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s06-dt-dtft/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S6. Discrete-time signals and the DTFT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S7. Sampling, aliasing and reconstruction
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S7. Sampling, aliasing and reconstruction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#sampling-as-multiplication-by-an-impulse-train" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sampling as multiplication by an impulse train
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#why-sampling-repeats-the-spectrum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why sampling repeats the spectrum
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#when-do-the-copies-overlap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When do the copies overlap?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="When do the copies overlap?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#nyquist-rate-and-nyquist-frequency" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nyquist rate and Nyquist frequency
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reconstruction-with-an-ideal-low-pass-filter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reconstruction with an ideal low-pass filter
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sinc-interpolation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sinc interpolation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#different-tones-identical-samples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Different tones, identical samples
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quiz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quiz
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s08-systems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S8. Systems: properties, LTI, filters and interconnection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s09-laplace/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S9. The Laplace transform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networks
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Networks
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n01-internet-overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N1. Internet overview, edge, core and switching
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n02-delay-throughput/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N2. Delay, loss, throughput and layering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n03-http/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N3. Applications, the Web and HTTP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n04-email-dns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N4. Email and DNS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n05-p2p-video-sockets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N5. P2P distribution, video streaming and sockets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n06-transport-udp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N6. Transport services, multiplexing and UDP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n07-rdt-gbn-sr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N7. Reliable data transfer: rdt, Go-Back-N and Selective Repeat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n08-tcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N8. TCP: segments, sequence numbers, timeouts and connections
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n09-congestion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N9. Congestion control
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n10-router/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N10. The network layer: data plane and router architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n11-ip/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N11. IP: datagrams, addressing, DHCP and NAT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../final-exam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practice final
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#sampling-as-multiplication-by-an-impulse-train" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sampling as multiplication by an impulse train
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#why-sampling-repeats-the-spectrum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why sampling repeats the spectrum
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#when-do-the-copies-overlap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When do the copies overlap?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="When do the copies overlap?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#nyquist-rate-and-nyquist-frequency" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nyquist rate and Nyquist frequency
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reconstruction-with-an-ideal-low-pass-filter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reconstruction with an ideal low-pass filter
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sinc-interpolation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sinc interpolation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#different-tones-identical-samples" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Different tones, identical samples
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quiz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quiz
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="s7-sampling-aliasing-and-reconstruction">S7. Sampling, aliasing and reconstruction</h1>
+<p><em>Lecture 7, Discrete-time signals and sampling, pp. 14–19</em></p>
+<p>Sampling turns a continuous-time signal <span class="arithmatex">\(x(t)\)</span> into a sequence <span class="arithmatex">\(x[n] = x(nT_s)\)</span>. In frequency it makes periodic copies of <span class="arithmatex">\(X(\omega)\)</span>; if the copies do not overlap, an ideal low-pass filter recovers <span class="arithmatex">\(x(t)\)</span> exactly, and if they do, different signals give the same samples. This page uses the Fourier transform of <a href="../s05-fourier-transform/">S5</a> and the discrete-time frequencies of <a href="../s06-dt-dtft/">S6</a>. Midterm 2 spent three parts of a question on it.</p>
+<h2 id="sampling-as-multiplication-by-an-impulse-train">Sampling as multiplication by an impulse train</h2>
+<p>Uniform sampling keeps the values at times <span class="arithmatex">\(nT_s\)</span>, where <span class="arithmatex">\(T_s &gt; 0\)</span> is the <strong>sampling interval</strong> (L7 p.14):</p>
+<div class="arithmatex">\[
+x[n] = x(nT_s), \qquad f_s = \frac{1}{T_s} \ \text{samples/s}, \qquad \omega_s = 2\pi f_s = \frac{2\pi}{T_s} \ \text{rad/s} .
+\]</div>
+<p>To use the continuous-time transform, model the sampler as multiplication by a periodic <strong>impulse train</strong>:</p>
+<div class="arithmatex">\[
+p(t) = \sum_{n=-\infty}^{\infty}\delta(t - nT_s), \qquad \tilde{x}(t) = x(t)\,p(t) = \sum_{n=-\infty}^{\infty} x[n]\,\delta(t - nT_s) .
+\]</div>
+<p>The second form uses <span class="arithmatex">\(x(t)\delta(t - nT_s) = x(nT_s)\delta(t - nT_s)\)</span> (<a href="../s02-operations-impulse/">S2</a>). The impulse <strong>weights</strong> (areas) are the sample values. Keep three objects apart:</p>
+<table>
+<thead>
+<tr>
+<th>Object</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(x(t)\)</span></td>
+<td>the continuous-time signal</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\tilde{x}(t)\)</span></td>
+<td>a continuous-time train of impulses, weights <span class="arithmatex">\(x[n]\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(x[n]\)</span></td>
+<td>a sequence indexed by integers</td>
+</tr>
+</tbody>
+</table>
+<p>Sampling does not round the values; quantization is a separate step (L7 p.14).</p>
+<h2 id="why-sampling-repeats-the-spectrum">Why sampling repeats the spectrum</h2>
+<p><span class="arithmatex">\(p(t)\)</span> is periodic with period <span class="arithmatex">\(T_s\)</span>. Only the impulse at <span class="arithmatex">\(t = 0\)</span> lies in <span class="arithmatex">\((-T_s/2, T_s/2)\)</span>, so every Fourier-series coefficient is <span class="arithmatex">\(d_k = 1/T_s\)</span> (L7 p.15). Each term <span class="arithmatex">\(\frac{1}{T_s}e^{jk\omega_s t}\)</span> transforms to <span class="arithmatex">\(\frac{2\pi}{T_s}\delta(\omega - k\omega_s)\)</span> (<a href="../s05-fourier-transform/">S5</a>), so</p>
+<div class="arithmatex">\[
+P(\omega) = \frac{2\pi}{T_s}\sum_{k=-\infty}^{\infty}\delta(\omega - k\omega_s) .
+\]</div>
+<p>An impulse train in time has an impulse-train spectrum; closer samples in time mean wider spacing <span class="arithmatex">\(\omega_s\)</span> in frequency. Sampling is a product in time, so it is a convolution in frequency, with the <span class="arithmatex">\(1/2\pi\)</span> of the multiplication property (L7 p.15):</p>
+<div class="arithmatex">\[
+\tilde{X}(\omega) = \frac{1}{2\pi}(X * P)(\omega) = \frac{1}{T_s}\sum_{k=-\infty}^{\infty} X(\omega - k\omega_s) .
+\]</div>
+<p><strong>Sampling makes copies of <span class="arithmatex">\(X(\omega)\)</span> centred at every multiple of <span class="arithmatex">\(\omega_s\)</span>, each scaled by <span class="arithmatex">\(1/T_s\)</span>; where copies overlap, they add.</strong></p>
+<p>For a sinusoid this is a list of impulses. <span class="arithmatex">\(A\cos(\omega_0 t)\)</span> has impulses of weight <span class="arithmatex">\(A\pi\)</span> at <span class="arithmatex">\(\pm\omega_0\)</span>, so <span class="arithmatex">\(\tilde{X}\)</span> has impulses of weight <span class="arithmatex">\(A\pi/T_s\)</span> at <span class="arithmatex">\(\pm\omega_0 + k\omega_s\)</span> for every integer <span class="arithmatex">\(k\)</span>.</p>
+<p><strong>Link to the DTFT</strong> (L7 p.15). Transforming the weighted impulses directly gives</p>
+<div class="arithmatex">\[
+\tilde{X}(\omega) = \sum_{n} x[n]\,e^{-j\omega nT_s} = X_d(\omega T_s), \qquad \Omega = \omega T_s .
+\]</div>
+<p>A continuous frequency <span class="arithmatex">\(\omega\)</span> (rad/s) becomes <span class="arithmatex">\(\Omega = \omega T_s = 2\pi f/f_s\)</span> (rad/sample). One period <span class="arithmatex">\(\omega_s\)</span> on the <span class="arithmatex">\(\omega\)</span> axis is one period <span class="arithmatex">\(2\pi\)</span> on the <span class="arithmatex">\(\Omega\)</span> axis, and <span class="arithmatex">\(\omega = \omega_s/2\)</span> maps to <span class="arithmatex">\(\Omega = \pi\)</span>.</p>
+<h2 id="when-do-the-copies-overlap">When do the copies overlap?</h2>
+<p>Let <span class="arithmatex">\(x(t)\)</span> be <strong>bandlimited</strong>: <span class="arithmatex">\(X(\omega) = 0\)</span> for <span class="arithmatex">\(|\omega| &gt; B\)</span>, with <span class="arithmatex">\(B\)</span> in rad/s (L7 p.16). The central copy ends at <span class="arithmatex">\(B\)</span> and the next one starts at <span class="arithmatex">\(\omega_s - B\)</span>. There is a gap between them when</p>
+<div class="arithmatex">\[
+B &lt; \omega_s - B \iff \omega_s &gt; 2B .
+\]</div>
+<ul>
+<li><span class="arithmatex">\(\omega_s &gt; 2B\)</span>: separated copies. A low-pass filter can isolate the central copy and <span class="arithmatex">\(x(t)\)</span> is recoverable.</li>
+<li><span class="arithmatex">\(\omega_s = 2B\)</span>: copies touch at their edges. For a spectrum that is zero at the edge, like a triangle, recovery still works (L7 p.16). A sinusoid at exactly <span class="arithmatex">\(B\)</span> can fail: <span class="arithmatex">\(\sin(Bt)\)</span> sampled at <span class="arithmatex">\(\omega_s = 2B\)</span>, so <span class="arithmatex">\(T_s = \pi/B\)</span>, gives <span class="arithmatex">\(\sin(\pi n) = 0\)</span> for every <span class="arithmatex">\(n\)</span>, the same samples as the zero signal (derived). This is why the guarantee on L7 p.19 asks for a rate strictly above the Nyquist rate.</li>
+<li><span class="arithmatex">\(\omega_s &lt; 2B\)</span>: copies overlap and add. Content from different original frequencies lands at the same place. This is <strong>aliasing</strong>, and the samples no longer determine <span class="arithmatex">\(x(t)\)</span>.</li>
+</ul>
+<p><img alt="Three rows of triangular spectra. Top: copies at multiples of omega_s with a gap between the central copy, which ends at B, and the next. Middle: copies touching at their corners. Bottom: copies overlapping, with their sum drawn in orange as a raised, flattened curve" src="../img/s07-three-cases.svg" />
+<em>The three cases for a triangular <span class="arithmatex">\(X(\omega)\)</span> of half-width <span class="arithmatex">\(B\)</span>, drawn as <span class="arithmatex">\(T_s\tilde{X}(\omega)\)</span> so each copy has peak 1. Only the top two can be undone by a filter.</em></p>
+<h3 id="nyquist-rate-and-nyquist-frequency">Nyquist rate and Nyquist frequency</h3>
+<p>The two names sound alike and mean different things (L7 p.19):</p>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Depends on</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Nyquist rate</strong></td>
+<td>the signal's bandlimit <span class="arithmatex">\(B\)</span></td>
+<td><span class="arithmatex">\(2B\)</span> rad/s, or <span class="arithmatex">\(B/\pi\)</span> samples/s; with <span class="arithmatex">\(f_B = B/2\pi\)</span> Hz, it is <span class="arithmatex">\(2f_B\)</span></td>
+</tr>
+<tr>
+<td><strong>Nyquist frequency</strong></td>
+<td>the chosen sampler</td>
+<td><span class="arithmatex">\(\omega_s/2\)</span> rad/s, or <span class="arithmatex">\(f_s/2\)</span> Hz</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>The Nyquist rate is a property of <span class="arithmatex">\(x(t)\)</span>: the threshold the sampling rate must beat. The guarantee uses a rate <strong>strictly above</strong> it (L7 p.19).</li>
+<li>The Nyquist frequency is a property of the sampler: the highest frequency it can represent without folding. It maps to <span class="arithmatex">\(\Omega = \pi\)</span>.</li>
+<li><strong>Units.</strong> Highest frequency <span class="arithmatex">\(f_B\)</span> in Hz → Nyquist rate <span class="arithmatex">\(2f_B\)</span> samples/s. In rad/s: <span class="arithmatex">\(2B\)</span>. Converting between them: <span class="arithmatex">\(2B / 2\pi = B/\pi = 2f_B\)</span>.</li>
+</ul>
+<div class="admonition exam">
+<p class="admonition-title">On the exam</p>
+<p>Midterm 2 gave a sum of two cosines in seconds and a sampling rate, and wanted the top frequency in Hz and the signal's Nyquist rate in samples/s (the threshold the sampling rate must exceed). Read the angular frequencies off the cosines, divide by <span class="arithmatex">\(2\pi\)</span>, and double the largest.</p>
+<p>The same question then sampled the signal below its Nyquist rate and asked for the samples as one discrete-time cosine, with the frequency-reduction step written out; then for a sketch of the impulse-sampled spectrum over one band, marking each impulse's frequency and weight; and finally for the output of an ideal low-pass filter. Each copy of a cosine impulse has weight <span class="arithmatex">\(A\pi/T_s\)</span>; copies that land on the same frequency add.</p>
+<p>Midterm 2 wrote the impulse-sampled signal as <span class="arithmatex">\(x_s(t)\)</span> with spectrum <span class="arithmatex">\(X_s(\omega)\)</span>: the same objects as <span class="arithmatex">\(\tilde{x}(t)\)</span> and <span class="arithmatex">\(\tilde{X}(\omega)\)</span> on this page.</p>
+</div>
+<p><strong>Example 1.</strong> Let <span class="arithmatex">\(x(t) = 3\cos(20\pi t) + 2\cos(70\pi t)\)</span>, with <span class="arithmatex">\(t\)</span> in seconds, sampled at <span class="arithmatex">\(f_s = 50\)</span> samples/s to give <span class="arithmatex">\(x[n] = x(nT_s)\)</span>.</p>
+<p>(a) Give the highest frequency in <span class="arithmatex">\(x(t)\)</span> in Hz and rad/s, its Nyquist rate in rad/s and samples/s, and the Nyquist frequency of this sampler in Hz and rad/s. Will the samples alias?</p>
+<p>(b) Express <span class="arithmatex">\(x[n]\)</span> as two discrete-time cosines whose frequencies lie in <span class="arithmatex">\([0, \pi]\)</span>. Show the step that moves the second frequency.</p>
+<p>(c) Model the sampler as <span class="arithmatex">\(\tilde{x}(t) = x(t)p(t)\)</span>. List every impulse of <span class="arithmatex">\(\tilde{X}(\omega)\)</span> with <span class="arithmatex">\(|\omega| &lt; 100\pi\)</span>: its frequency and its weight.</p>
+<p>(d) <span class="arithmatex">\(\tilde{x}(t)\)</span> passes through an ideal low-pass filter with gain <span class="arithmatex">\(1/50\)</span> for <span class="arithmatex">\(|\omega| &lt; 50\pi\)</span> and 0 for <span class="arithmatex">\(|\omega| &gt; 50\pi\)</span>. Find the output <span class="arithmatex">\(y(t)\)</span>. Is it <span class="arithmatex">\(x(t)\)</span>?</p>
+<p>(e) Repeat (b) and (d) for <span class="arithmatex">\(f_s = 80\)</span> samples/s, with filter gain <span class="arithmatex">\(1/80\)</span> and cutoff <span class="arithmatex">\(80\pi\)</span> rad/s.</p>
+<p>(f) Now sample at <span class="arithmatex">\(f_s = 25\)</span> samples/s. Write <span class="arithmatex">\(x[n]\)</span> as two discrete-time cosines and then as one cosine with frequency in <span class="arithmatex">\([0, \pi]\)</span>. List the impulses of <span class="arithmatex">\(\tilde{X}(\omega)\)</span> with <span class="arithmatex">\(|\omega| &lt; 100\pi\)</span>, and find the output of an ideal low-pass filter with gain <span class="arithmatex">\(1/25\)</span> and cutoff <span class="arithmatex">\(25\pi\)</span> rad/s.</p>
+<details class="success">
+<summary>Solution</summary>
+<p>(a) The tones are at <span class="arithmatex">\(20\pi\)</span> rad/s (10 Hz) and <span class="arithmatex">\(70\pi\)</span> rad/s (35 Hz). Highest: <span class="arithmatex">\(f_B = 35\)</span> Hz, <span class="arithmatex">\(B = 70\pi\)</span> rad/s.</p>
+<ul>
+<li>Nyquist rate: <span class="arithmatex">\(2B = 140\pi\)</span> rad/s, or <span class="arithmatex">\(B/\pi = 70\)</span> samples/s.</li>
+<li>Nyquist frequency of the sampler: <span class="arithmatex">\(f_s/2 = 25\)</span> Hz, or <span class="arithmatex">\(\omega_s/2 = 50\pi\)</span> rad/s.</li>
+</ul>
+<p><span class="arithmatex">\(f_s = 50 &lt; 70\)</span> samples/s, so the 35 Hz tone, above the 25 Hz Nyquist frequency, will alias.</p>
+<p>(b) <span class="arithmatex">\(T_s = 1/50\)</span> s, so <span class="arithmatex">\(\Omega = \omega T_s\)</span>:</p>
+<div class="arithmatex">\[
+x[n] = 3\cos\!\left(\frac{20\pi n}{50}\right) + 2\cos\!\left(\frac{70\pi n}{50}\right) = 3\cos\!\left(\frac{2\pi n}{5}\right) + 2\cos\!\left(\frac{7\pi n}{5}\right) .
+\]</div>
+<p><span class="arithmatex">\(7\pi/5 &gt; \pi\)</span>, so subtract <span class="arithmatex">\(2\pi\)</span>: <span class="arithmatex">\(\frac{7\pi}{5}n = 2\pi n - \frac{3\pi}{5}n\)</span>, and <span class="arithmatex">\(\cos(2\pi n - \theta) = \cos\theta\)</span> at integer <span class="arithmatex">\(n\)</span> (L7 p.8). Hence</p>
+<div class="arithmatex">\[
+x[n] = 3\cos\!\left(\frac{2\pi n}{5}\right) + 2\cos\!\left(\frac{3\pi n}{5}\right) .
+\]</div>
+<p>In hertz: <span class="arithmatex">\(3\pi/5\)</span> rad/sample corresponds to <span class="arithmatex">\(\frac{3\pi/5}{2\pi} \cdot 50 = 15\)</span> Hz, which is <span class="arithmatex">\(50 - 35\)</span>.</p>
+<p>(c) <span class="arithmatex">\(X(\omega) = 3\pi[\delta(\omega - 20\pi) + \delta(\omega + 20\pi)] + 2\pi[\delta(\omega - 70\pi) + \delta(\omega + 70\pi)]\)</span>. With <span class="arithmatex">\(\omega_s = 100\pi\)</span> rad/s and <span class="arithmatex">\(1/T_s = 50\)</span>, each impulse of <span class="arithmatex">\(X\)</span> appears at its own frequency plus every multiple of <span class="arithmatex">\(100\pi\)</span>, with 50 times its weight:</p>
+<table>
+<thead>
+<tr>
+<th>Frequency (rad/s)</th>
+<th>Comes from</th>
+<th>Weight</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(\pm20\pi\)</span></td>
+<td><span class="arithmatex">\(\pm20\pi\)</span>, <span class="arithmatex">\(k = 0\)</span></td>
+<td><span class="arithmatex">\(50 \cdot 3\pi = 150\pi\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\pm30\pi\)</span></td>
+<td><span class="arithmatex">\(\mp70\pi\)</span> moved by <span class="arithmatex">\(\pm100\pi\)</span></td>
+<td><span class="arithmatex">\(50 \cdot 2\pi = 100\pi\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\pm70\pi\)</span></td>
+<td><span class="arithmatex">\(\pm70\pi\)</span>, <span class="arithmatex">\(k = 0\)</span></td>
+<td><span class="arithmatex">\(100\pi\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\pm80\pi\)</span></td>
+<td><span class="arithmatex">\(\mp20\pi\)</span> moved by <span class="arithmatex">\(\pm100\pi\)</span></td>
+<td><span class="arithmatex">\(150\pi\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>No other shift lands inside <span class="arithmatex">\(|\omega| &lt; 100\pi\)</span>; the next ones are at <span class="arithmatex">\(\pm120\pi\)</span> and <span class="arithmatex">\(\pm130\pi\)</span>.</p>
+<p>(d) The filter keeps <span class="arithmatex">\(|\omega| &lt; 50\pi\)</span>: the impulses at <span class="arithmatex">\(\pm20\pi\)</span> and <span class="arithmatex">\(\pm30\pi\)</span>, each multiplied by <span class="arithmatex">\(1/50\)</span>. That leaves <span class="arithmatex">\(3\pi\)</span> at <span class="arithmatex">\(\pm20\pi\)</span> and <span class="arithmatex">\(2\pi\)</span> at <span class="arithmatex">\(\pm30\pi\)</span>, which is the transform of</p>
+<div class="arithmatex">\[
+y(t) = 3\cos(20\pi t) + 2\cos(30\pi t) \ne x(t) .
+\]</div>
+<p>The 35 Hz tone comes out at 15 Hz. Check: this <span class="arithmatex">\(y(t)\)</span> has the same samples as <span class="arithmatex">\(x(t)\)</span>, by (b). A sinc interpolation of 40,000 samples evaluated at <span class="arithmatex">\(t = 0.013\)</span>, <span class="arithmatex">\(0.031\)</span> and <span class="arithmatex">\(0.27\)</span> s matches <span class="arithmatex">\(y(t)\)</span>, not <span class="arithmatex">\(x(t)\)</span>.</p>
+<p>(e) Now <span class="arithmatex">\(T_s = 1/80\)</span> s, so <span class="arithmatex">\(\Omega = 20\pi/80 = \pi/4\)</span> and <span class="arithmatex">\(70\pi/80 = 7\pi/8\)</span>, both already in <span class="arithmatex">\([0, \pi]\)</span>: <span class="arithmatex">\(x[n] = 3\cos(\pi n/4) + 2\cos(7\pi n/8)\)</span>. <span class="arithmatex">\(\omega_s = 160\pi\)</span>; the nearest copies of the tones are at <span class="arithmatex">\(\pm(160\pi - 70\pi) = \pm90\pi\)</span> and beyond, outside the cutoff <span class="arithmatex">\(80\pi\)</span>. The filter keeps <span class="arithmatex">\(\pm20\pi\)</span> and <span class="arithmatex">\(\pm70\pi\)</span> with weights <span class="arithmatex">\(80 \cdot 3\pi / 80 = 3\pi\)</span> and <span class="arithmatex">\(2\pi\)</span>, so <span class="arithmatex">\(y(t) = x(t)\)</span>. This works because <span class="arithmatex">\(80 &gt; 70\)</span> samples/s.</p>
+<p>(f) <span class="arithmatex">\(T_s = 1/25\)</span> s, so</p>
+<div class="arithmatex">\[
+x[n] = 3\cos\!\left(\frac{20\pi n}{25}\right) + 2\cos\!\left(\frac{70\pi n}{25}\right) = 3\cos\!\left(\frac{4\pi n}{5}\right) + 2\cos\!\left(\frac{14\pi n}{5}\right) .
+\]</div>
+<p><span class="arithmatex">\(14\pi/5 &gt; \pi\)</span>, so subtract <span class="arithmatex">\(2\pi\)</span>: <span class="arithmatex">\(\frac{14\pi}{5}n = 2\pi n + \frac{4\pi}{5}n\)</span>, and adding <span class="arithmatex">\(2\pi n\)</span> changes no sample (L7 p.8). Both terms now have the same frequency, so they combine:</p>
+<div class="arithmatex">\[
+x[n] = 3\cos\!\left(\frac{4\pi n}{5}\right) + 2\cos\!\left(\frac{4\pi n}{5}\right) = 5\cos\!\left(\frac{4\pi n}{5}\right) .
+\]</div>
+<p>In hertz: 35 Hz is <span class="arithmatex">\(10 + 25\)</span> Hz, so at 25 samples/s it gives the same samples as 10 Hz.</p>
+<p><span class="arithmatex">\(\omega_s = 50\pi\)</span> rad/s and <span class="arithmatex">\(1/T_s = 25\)</span>, so each tone's copies sit at its frequency plus multiples of <span class="arithmatex">\(50\pi\)</span>, with 25 times its weight: <span class="arithmatex">\(25 \cdot 3\pi = 75\pi\)</span> for the <span class="arithmatex">\(20\pi\)</span> tone and <span class="arithmatex">\(25 \cdot 2\pi = 50\pi\)</span> for the <span class="arithmatex">\(70\pi\)</span> tone. This time the copies <strong>coincide</strong>, and coincident impulses add:</p>
+<table>
+<thead>
+<tr>
+<th>Frequency (rad/s)</th>
+<th>Copies that land there</th>
+<th>Weight</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(\pm20\pi\)</span></td>
+<td><span class="arithmatex">\(\pm20\pi\)</span> (<span class="arithmatex">\(k = 0\)</span>) and <span class="arithmatex">\(\pm70\pi\)</span> moved by <span class="arithmatex">\(\mp50\pi\)</span></td>
+<td><span class="arithmatex">\(75\pi + 50\pi = 125\pi\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\pm30\pi\)</span></td>
+<td><span class="arithmatex">\(\mp20\pi\)</span> moved by <span class="arithmatex">\(\pm50\pi\)</span> and <span class="arithmatex">\(\mp70\pi\)</span> moved by <span class="arithmatex">\(\pm100\pi\)</span></td>
+<td><span class="arithmatex">\(125\pi\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\pm70\pi\)</span></td>
+<td><span class="arithmatex">\(\pm20\pi\)</span> moved by <span class="arithmatex">\(\pm50\pi\)</span> and <span class="arithmatex">\(\pm70\pi\)</span> (<span class="arithmatex">\(k = 0\)</span>)</td>
+<td><span class="arithmatex">\(125\pi\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\pm80\pi\)</span></td>
+<td><span class="arithmatex">\(\mp20\pi\)</span> moved by <span class="arithmatex">\(\pm100\pi\)</span> and <span class="arithmatex">\(\mp70\pi\)</span> moved by <span class="arithmatex">\(\pm150\pi\)</span></td>
+<td><span class="arithmatex">\(125\pi\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Every impulse has weight <span class="arithmatex">\(125\pi = 25 \cdot 5\pi\)</span>, which is the sampled spectrum of <span class="arithmatex">\(5\cos(20\pi t)\)</span>. The filter keeps only <span class="arithmatex">\(\pm20\pi\)</span>, each scaled by <span class="arithmatex">\(1/25\)</span> to <span class="arithmatex">\(5\pi\)</span>, so</p>
+<div class="arithmatex">\[
+y(t) = 5\cos(20\pi t) \ne x(t) .
+\]</div>
+<p>The 35 Hz tone lands on top of the 10 Hz tone and the two amplitudes add. Check: summing the shifted copies for <span class="arithmatex">\(k = -10, \dots, 10\)</span> in Python gives weight <span class="arithmatex">\(125\pi\)</span> at each of the eight frequencies; the samples of <span class="arithmatex">\(x(t)\)</span> equal <span class="arithmatex">\(5\cos(4\pi n/5)\)</span> for <span class="arithmatex">\(n = -200, \dots, 199\)</span>; and sinc interpolation of 40,001 samples at <span class="arithmatex">\(t = 0.013\)</span>, <span class="arithmatex">\(0.031\)</span> and <span class="arithmatex">\(0.27\)</span> s matches <span class="arithmatex">\(5\cos(20\pi t)\)</span> to <span class="arithmatex">\(10^{-7}\)</span>.</p>
+</details>
+<p><img alt="Impulse spectrum on omega from -100 pi to 100 pi: blue arrows of weight 150 pi at plus and minus 20 pi and plus and minus 80 pi, orange arrows of weight 100 pi at plus and minus 30 pi and plus and minus 70 pi, and a dashed box marking the filter passband from -50 pi to 50 pi" src="../img/s07-impulse-spectrum.svg" />
+<em>Example 1(c). The 35 Hz tone has copies at <span class="arithmatex">\(\pm30\pi\)</span> inside the passband, so the filter returns a 15 Hz tone in its place.</em></p>
+<p><strong>Example 2.</strong> A signal has <span class="arithmatex">\(X(\omega) = 1 - |\omega|/(40\pi)\)</span> for <span class="arithmatex">\(|\omega| &lt; 40\pi\)</span> rad/s and <span class="arithmatex">\(X(\omega) = 0\)</span> otherwise.</p>
+<p>(a) Give <span class="arithmatex">\(B\)</span> and the Nyquist rate in rad/s and samples/s.</p>
+<p>(b) Sample at <span class="arithmatex">\(f_s = 50\)</span> samples/s. Evaluate <span class="arithmatex">\(\tilde{X}(0)\)</span> and <span class="arithmatex">\(\tilde{X}(30\pi)\)</span>, state where the gap between copies lies, and give the gain and cutoff of the ideal reconstruction filter. To which <span class="arithmatex">\(\Omega\)</span> does the band edge map?</p>
+<p>(c) Sample at <span class="arithmatex">\(f_s = 30\)</span> samples/s instead. Evaluate <span class="arithmatex">\(\tilde{X}(30\pi)\)</span>, and the reconstruction filter's output spectrum at <span class="arithmatex">\(\omega = 25\pi\)</span>. Compare with <span class="arithmatex">\(X(25\pi)\)</span>.</p>
+<p>(d) What is the smallest sampling rate at which the copies do not overlap?</p>
+<details class="success">
+<summary>Solution</summary>
+<p>(a) <span class="arithmatex">\(B = 40\pi\)</span> rad/s (<span class="arithmatex">\(f_B = 20\)</span> Hz). Nyquist rate <span class="arithmatex">\(2B = 80\pi\)</span> rad/s <span class="arithmatex">\(= B/\pi = 40\)</span> samples/s.</p>
+<p>(b) <span class="arithmatex">\(\omega_s = 100\pi\)</span> rad/s and <span class="arithmatex">\(1/T_s = 50\)</span>. At <span class="arithmatex">\(\omega = 0\)</span> only the central copy is nonzero: <span class="arithmatex">\(\tilde{X}(0) = 50 \cdot 1 = 50\)</span>. At <span class="arithmatex">\(30\pi\)</span>: <span class="arithmatex">\(X(30\pi) = 0.25\)</span>, and the copies centred at <span class="arithmatex">\(\pm100\pi\)</span> are zero there, so <span class="arithmatex">\(\tilde{X}(30\pi) = 50 \cdot 0.25 = 12.5\)</span>. The central copy ends at <span class="arithmatex">\(40\pi\)</span> and the next starts at <span class="arithmatex">\(100\pi - 40\pi = 60\pi\)</span>: the gap is <span class="arithmatex">\(40\pi &lt; |\omega| &lt; 60\pi\)</span>. Filter: gain <span class="arithmatex">\(T_s = 1/50\)</span>, cutoff <span class="arithmatex">\(\pi/T_s = \omega_s/2 = 50\pi\)</span> rad/s, in the middle of the gap. Band edge: <span class="arithmatex">\(\Omega = 40\pi \cdot \tfrac{1}{50} = 0.8\pi\)</span> rad/sample, inside <span class="arithmatex">\((-\pi, \pi)\)</span>.</p>
+<p>(c) <span class="arithmatex">\(\omega_s = 60\pi &lt; 80\pi\)</span>: aliasing. At <span class="arithmatex">\(30\pi\)</span> the copy centred at <span class="arithmatex">\(60\pi\)</span> contributes <span class="arithmatex">\(X(30\pi - 60\pi) = X(-30\pi) = 0.25\)</span>, so</p>
+<div class="arithmatex">\[
+\tilde{X}(30\pi) = 30\left[X(30\pi) + X(-30\pi)\right] = 30(0.25 + 0.25) = 15 ,
+\]</div>
+<p>twice what the central copy alone gives. The filter has gain <span class="arithmatex">\(1/30\)</span> and cutoff <span class="arithmatex">\(30\pi\)</span>. At <span class="arithmatex">\(25\pi\)</span> its output is <span class="arithmatex">\(X(25\pi) + X(25\pi - 60\pi) = 0.375 + 0.125 = 0.5\)</span>, but <span class="arithmatex">\(X(25\pi) = 0.375\)</span>. The output is not <span class="arithmatex">\(X\)</span>: the high-frequency end of the neighbouring copy folded in.</p>
+<p>(d) Copies stop overlapping when <span class="arithmatex">\(\omega_s \ge 2B = 80\pi\)</span>, i.e. <span class="arithmatex">\(f_s = 40\)</span> samples/s, where they just touch. Because this triangle is zero at its edge, recovery still works at exactly 40 (L7 p.16); the general guarantee asks for <span class="arithmatex">\(f_s &gt; 40\)</span> samples/s.</p>
+<p>Check (b): <span class="arithmatex">\(T_s\tilde{X}(0) = 1 = X(0)\)</span>, so the filter output at DC is right. ✓ A numerical sum over the copies <span class="arithmatex">\(k = -10, \dots, 10\)</span> gives the same values as above for both rates.</p>
+</details>
+<h2 id="reconstruction-with-an-ideal-low-pass-filter">Reconstruction with an ideal low-pass filter</h2>
+<p>Assume <span class="arithmatex">\(B &lt; \omega_s/2\)</span>. Choose the cutoff halfway between the centres of neighbouring copies (L7 p.17):</p>
+<div class="arithmatex">\[
+H(\omega) = \begin{cases} T_s, &amp; |\omega| &lt; \pi/T_s , \\ 0, &amp; |\omega| &gt; \pi/T_s . \end{cases}
+\]</div>
+<ul>
+<li><strong>Gain <span class="arithmatex">\(T_s\)</span></strong> cancels the <span class="arithmatex">\(1/T_s\)</span> from sampling.</li>
+<li><strong>Cutoff <span class="arithmatex">\(\pi/T_s = \omega_s/2\)</span></strong>, the Nyquist frequency. Inside the passband only the central copy is present, so <span class="arithmatex">\(Y(\omega) = H(\omega)\tilde{X}(\omega) = X(\omega)\)</span>.</li>
+<li>The value of <span class="arithmatex">\(H\)</span> exactly at the cutoff does not matter, because there is a gap there.</li>
+</ul>
+<p><strong>The filter in time</strong> (L7 p.17). Invert <span class="arithmatex">\(H\)</span>:</p>
+<div class="arithmatex">\[
+h(t) = \frac{1}{2\pi}\int_{-\pi/T_s}^{\pi/T_s} T_s e^{j\omega t}\,d\omega = \frac{\sin(\pi t/T_s)}{\pi t/T_s} = \operatorname{sinc}\!\left(\frac{\pi t}{T_s}\right) ,
+\]</div>
+<p>with <span class="arithmatex">\(h(0) = 1\)</span>. Its zeros are at <span class="arithmatex">\(t = mT_s\)</span>, <span class="arithmatex">\(m \ne 0\)</span>: every sampling instant except <span class="arithmatex">\(t = 0\)</span>.</p>
+<p><img alt="Top: three triangular spectral copies, the central one in blue, with an orange rectangular filter from minus omega_s over 2 to omega_s over 2 that encloses only the central copy. Bottom: h(t) = sinc(pi t / T_s) with orange dots at the integers, equal to 1 at t = 0 and 0 at every nonzero integer" src="../img/s07-lpf-sinc.svg" />
+<em>The ideal reconstruction filter keeps only the central copy. Its impulse response is 1 at <span class="arithmatex">\(t = 0\)</span> and 0 at every sampling instant except <span class="arithmatex">\(t = 0\)</span>.</em></p>
+<h2 id="sinc-interpolation">Sinc interpolation</h2>
+<p>Filtering <span class="arithmatex">\(\tilde{x}\)</span> is convolving with <span class="arithmatex">\(h\)</span>, and convolving with <span class="arithmatex">\(\delta(t - nT_s)\)</span> shifts <span class="arithmatex">\(h\)</span> there (L7 p.18):</p>
+<div class="arithmatex">\[
+x(t) = \tilde{x}(t) * h(t) = \sum_{n=-\infty}^{\infty} x[n]\,h(t - nT_s) = \sum_{n=-\infty}^{\infty} x[n]\operatorname{sinc}\!\left(\pi\,\frac{t - nT_s}{T_s}\right) .
+\]</div>
+<ul>
+<li>Each sample weights a sinc centred at its own sampling time, and the sincs add up to the whole waveform, including between samples.</li>
+<li><strong>It passes through the samples.</strong> At <span class="arithmatex">\(t = mT_s\)</span>, <span class="arithmatex">\(h(mT_s - nT_s)\)</span> is 1 for <span class="arithmatex">\(n = m\)</span> and 0 otherwise, so the sum returns <span class="arithmatex">\(x[m]\)</span>.</li>
+<li>It holds under the bandlimit and sampling assumptions, and it generally needs every sample, past and future.</li>
+</ul>
+<p>For example, with <span class="arithmatex">\(x[0] = 1\)</span>, <span class="arithmatex">\(x[1] = \tfrac12\)</span> and all other samples 0, the interpolant is <span class="arithmatex">\(\operatorname{sinc}(\pi t/T_s) + \tfrac12\operatorname{sinc}(\pi(t - T_s)/T_s)\)</span> (L7 p.18). Halfway between the two samples, at <span class="arithmatex">\(t = T_s/2\)</span>, each sinc equals <span class="arithmatex">\(\operatorname{sinc}(\pi/2) = 2/\pi\)</span>, so the value is <span class="arithmatex">\(\tfrac32 \cdot \tfrac{2}{\pi} = 3/\pi \approx 0.955\)</span>.</p>
+<div class="admonition tip">
+<p class="admonition-title">Check yourself</p>
+<p>L7 p.18 draws the two shifted sincs and their sum. Recompute the sum at <span class="arithmatex">\(t = -T_s/2\)</span> and <span class="arithmatex">\(t = 2T_s\)</span> and compare with the picture. (Answers: <span class="arithmatex">\(5/(3\pi) \approx 0.531\)</span> and 0.)</p>
+</div>
+<h2 id="different-tones-identical-samples">Different tones, identical samples</h2>
+<p>Sampling <span class="arithmatex">\(e^{j\omega t}\)</span> gives <span class="arithmatex">\(e^{j\omega T_s n}\)</span>. Replacing <span class="arithmatex">\(\omega\)</span> by <span class="arithmatex">\(\omega + k\omega_s\)</span> adds <span class="arithmatex">\(2\pi kn\)</span> to the phase, which changes no sample (L7 p.19). For real cosines, <span class="arithmatex">\(\pm\omega\)</span> give the same cosine as well. So at sampling rate <span class="arithmatex">\(f_s\)</span>:</p>
+<div class="arithmatex">\[
+f, \quad f + kf_s, \quad -f + kf_s \quad \text{(any integer } k\text{) all give the same cosine samples.}
+\]</div>
+<p><strong>Folding rule.</strong> To find the frequency a tone appears at after ideal reconstruction, move it by multiples of <span class="arithmatex">\(f_s\)</span> into <span class="arithmatex">\([-f_s/2, f_s/2]\)</span> and drop the sign (for a sine, the sign flips the amplitude). In discrete time this is the label-repetition rule of <a href="../s06-dt-dtft/#frequency-labels-repeat-every-2pi">S6</a>: reduce <span class="arithmatex">\(\Omega = 2\pi f/f_s\)</span> into <span class="arithmatex">\([-\pi, \pi)\)</span>.</p>
+<p>For example, at <span class="arithmatex">\(f_s = 10\)</span> samples/s, 7 Hz and 3 Hz give the same samples: <span class="arithmatex">\(\cos(2\pi \cdot 7n/10) = \cos(2\pi n - 2\pi \cdot 3n/10) = \cos(2\pi \cdot 3n/10)\)</span>. A filter that keeps <span class="arithmatex">\(|f| &lt; 5\)</span> Hz returns the 3 Hz waveform, and the samples carry no hint that the source was at 7 Hz.</p>
+<p><img alt="A solid 3 Hz cosine and a dashed 7 Hz cosine over one second, with black dots at the 11 sampling instants t = 0, 0.1, ..., 1 s, where both curves pass through the same points" src="../img/s07-two-tones.svg" />
+<em>At 10 samples/s, a 7 Hz cosine (dashed) and a 3 Hz cosine (solid) pass through the same samples; 7 Hz is <span class="arithmatex">\(-3\)</span> Hz moved up by <span class="arithmatex">\(f_s\)</span>.</em></p>
+<h2 id="quiz">Quiz</h2>
+<script type="application/json" class="quiz">
+[
+  {"type":"num","q":"\\(x(t) = 2\\cos(60\\pi t) + \\cos(140\\pi t)\\), with \\(t\\) in seconds. Give the Nyquist rate (samples per second).","answer":140,"rtol":0,"atol":0.5,"unit":"samples/s","why":"The highest tone is \\(140\\pi\\) rad/s, i.e. \\(f_B = 70\\) Hz, so the Nyquist rate is \\(2f_B = B/\\pi = 140\\) samples/s (L7 p.19)."},
+  {"type":"num","q":"A sampler runs at \\(f_s = 400\\) samples/s. What is its Nyquist frequency in rad/s?","answer":1256.6370614359173,"unit":"rad/s","why":"The Nyquist frequency is half the sampling rate: \\(\\omega_s/2 = \\pi f_s = 400\\pi \\approx 1257\\) rad/s, i.e. 200 Hz; it depends on the sampler, not on the signal (L7 p.19)."},
+  {"type":"tf","q":"Sampling a signal at exactly its Nyquist rate always lets an ideal low-pass filter recover it. Decide, and write a one-sentence justification or counterexample before checking.","answer":false,"why":"Counterexample: \\(\\sin(10\\pi t)\\) has Nyquist rate 10 samples/s, and sampling at 10 samples/s gives \\(\\sin(\\pi n) = 0\\) at every \\(n\\), so the output is 0; the guarantee needs a rate strictly above the Nyquist rate (L7 p.19)."},
+  {"type":"num","q":"A 70 Hz cosine is sampled at 100 samples/s and reconstructed with an ideal low-pass filter of gain \\(T_s\\) and cutoff \\(\\pi/T_s\\). At what frequency, in Hz, is the output cosine?","answer":30,"unit":"Hz","why":"70 Hz is above the Nyquist frequency of 50 Hz; \\(70 - 100 = -30\\) Hz gives the same cosine samples, so the filter returns a 30 Hz cosine (L7 p.19)."},
+  {"type":"num","q":"The samples are \\(x[0] = 2\\), \\(x[1] = 1\\) and \\(x[n] = 0\\) otherwise. Using ideal sinc interpolation, find the reconstructed value at \\(t = T_s/2\\).","answer":1.909859317102744,"why":"\\(x(t) = 2\\,\\mathrm{sinc}(\\pi t/T_s) + \\mathrm{sinc}(\\pi(t - T_s)/T_s)\\); at \\(t = T_s/2\\) both sincs equal \\(\\sin(\\pi/2)/(\\pi/2) = 2/\\pi\\), so the value is \\(3 \\cdot 2/\\pi = 6/\\pi \\approx 1.910\\) (L7 p.18)."},
+  {"type":"mcq","q":"A bandlimited \\(x(t)\\) is sampled every \\(T_s\\) seconds with no aliasing. Which ideal low-pass filter turns the impulse train \\(\\tilde{x}(t)\\) back into \\(x(t)\\)?","options":["Gain 1, cutoff \\(\\pi/T_s\\) rad/s","Gain \\(T_s\\), cutoff \\(2\\pi/T_s\\) rad/s","Gain \\(T_s\\), cutoff \\(\\pi/T_s\\) rad/s","Gain \\(1/T_s\\), cutoff \\(\\pi/T_s\\) rad/s"],"answer":2,"why":"Sampling scales each copy by \\(1/T_s\\), so the gain must be \\(T_s\\); the cutoff \\(\\omega_s/2 = \\pi/T_s\\) sits between the central copy and its neighbours, while \\(2\\pi/T_s = \\omega_s\\) would let a neighbouring copy through (L7 p.17)."},
+  {"type":"num","q":"A 40 Hz cosine is sampled at 50 samples/s. Write the samples as \\(\\cos(\\Omega_0 n)\\) with \\(\\Omega_0\\) in \\([0, \\pi]\\). Find \\(\\Omega_0\\) in rad/sample.","answer":1.2566370614359172,"unit":"rad/sample","why":"\\(\\Omega = 2\\pi \\cdot 40/50 = 1.6\\pi\\); subtracting \\(2\\pi\\) gives \\(-0.4\\pi\\), and cosine is even, so \\(\\Omega_0 = 0.4\\pi \\approx 1.257\\) rad/sample, which corresponds to 10 Hz (L7 pp.8, 15)."},
+  {"type":"open","q":"Explain why the spectrum of the impulse-sampled signal \\(\\tilde{x}(t)\\) consists of copies of \\(X(\\omega)\\) spaced \\(\\omega_s\\) apart and scaled by \\(1/T_s\\), and state the condition on \\(\\omega_s\\) under which the copies do not overlap.","model":"\\(\\tilde{x} = x\\,p\\) with \\(p\\) an impulse train of period \\(T_s\\). Its series coefficients are all \\(1/T_s\\), so \\(P(\\omega) = (2\\pi/T_s)\\sum_k \\delta(\\omega - k\\omega_s)\\). A product in time is \\(1/2\\pi\\) times a convolution in frequency, and convolving with a shifted impulse shifts, so \\(\\tilde{X}(\\omega) = (1/T_s)\\sum_k X(\\omega - k\\omega_s)\\). If \\(X = 0\\) for \\(|\\omega| \\gt B\\), the central copy ends at \\(B\\) and the next begins at \\(\\omega_s - B\\), so there is a gap when \\(\\omega_s \\gt 2B\\) (L7 pp.15–16)."},
+  {"type":"open","q":"Explain why ideal sinc interpolation reproduces every sample exactly, whatever the samples are.","model":"The interpolant is \\(\\sum_n x[n]\\,\\mathrm{sinc}(\\pi(t - nT_s)/T_s)\\). At a sampling instant \\(t = mT_s\\), the sinc centred at \\(nT_s\\) has argument \\(\\pi(m - n)\\): it equals 1 when \\(n = m\\) and \\(\\sin(\\pi(m - n))/(\\pi(m - n)) = 0\\) otherwise. So only the \\(n = m\\) term survives and the sum equals \\(x[m]\\) (L7 pp.17–18)."}
+]
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../s06-dt-dtft/" class="md-footer__link md-footer__link--prev" aria-label="Previous: S6. Discrete-time signals and the DTFT">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                S6. Discrete-time signals and the DTFT
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../s08-systems/" class="md-footer__link md-footer__link--next" aria-label="Next: S8. Systems: properties, LTI, filters and interconnection">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                S8. Systems: properties, LTI, filters and interconnection
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.footer", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0.19.1/dist/katex.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0.19.1/dist/contrib/auto-render.min.js"></script>
+      
+        <script src="../../js/quiz.js"></script>
+      
+        <script src="../../js/math.js"></script>
+      
+    
+  </body>
+</html>

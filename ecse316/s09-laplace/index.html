@@ -1,0 +1,2683 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Study guides for ECSE 326 and ECSE 316.">
+      
+      
+      
+        <link rel="canonical" href="https://rampex1.github.io/study/ecse316/s09-laplace/">
+      
+      
+        <link rel="prev" href="../s08-systems/">
+      
+      
+        <link rel="next" href="../n01-internet-overview/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>S9. The Laplace transform - McGill Study Guides</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../css/quiz.css">
+    
+      <link rel="stylesheet" href="https://unpkg.com/katex@0.19.1/dist/katex.min.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#s9-the-laplace-transform" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="McGill Study Guides" class="md-header__button md-logo" aria-label="McGill Study Guides" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            McGill Study Guides
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              S9. The Laplace transform
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../ecse326/" class="md-tabs__link">
+          
+  
+  
+  ECSE 326
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+  ECSE 316
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="McGill Study Guides" class="md-nav__button md-logo" aria-label="McGill Study Guides" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    McGill Study Guides
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ECSE 326
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ECSE 326
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sections
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Sections
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s01-fundamentals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Fundamentals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s02-inception/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Inception
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s03-elicitation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Elicitation basics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s04-elicitation-techniques/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Elicitation techniques
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s05-use-cases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Use cases, user stories, misuse cases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s06-existing-systems-prototyping/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Existing systems, prototyping, usage data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s07-specification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Specification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s08-urn-feature-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. URN overview and feature models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s09-grl-ucm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. GRL and UCM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s10-uml/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. UML for requirements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s11-nfr-measures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. NFRs and quality measures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s12-traceability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Management and traceability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s13-vv/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Verification and validation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s14-negotiation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Negotiation and prioritization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s15-guest-talks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Guest talks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/final-exam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Final exam
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ECSE 316
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ECSE 316
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Signals
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Signals
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s01-signals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S1. Signals, energy and power
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s02-operations-impulse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S2. Operations, steps and the impulse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s03-convolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S3. Convolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s04-fourier-series/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S4. Fourier series
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s05-fourier-transform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S5. Fourier transform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s06-dt-dtft/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S6. Discrete-time signals and the DTFT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s07-sampling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S7. Sampling, aliasing and reconstruction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s08-systems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S8. Systems: properties, LTI, filters and interconnection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S9. The Laplace transform
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S9. The Laplace transform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#definition-and-region-of-convergence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Definition and region of convergence
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Definition and region of convergence">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#when-xs-gives-the-fourier-transform" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When \(X(s)\) gives the Fourier transform
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#transform-pairs-and-properties" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Transform pairs and properties
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Transform pairs and properties">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#derivatives-and-initial-conditions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Derivatives and initial conditions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#transfer-functions-poles-and-stability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Transfer functions, poles and stability
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Transfer functions, poles and stability">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#feedback-and-a-stable-gain-range" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Feedback and a stable gain range
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#partial-fractions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Partial fractions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#solving-a-differential-equation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solving a differential equation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Solving a differential equation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-buffer-with-initial-work" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A buffer with initial work
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quiz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quiz
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networks
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Networks
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n01-internet-overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N1. Internet overview, edge, core and switching
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n02-delay-throughput/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N2. Delay, loss, throughput and layering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n03-http/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N3. Applications, the Web and HTTP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n04-email-dns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N4. Email and DNS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n05-p2p-video-sockets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N5. P2P distribution, video streaming and sockets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n06-transport-udp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N6. Transport services, multiplexing and UDP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n07-rdt-gbn-sr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N7. Reliable data transfer: rdt, Go-Back-N and Selective Repeat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n08-tcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N8. TCP: segments, sequence numbers, timeouts and connections
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n09-congestion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N9. Congestion control
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n10-router/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N10. The network layer: data plane and router architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n11-ip/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N11. IP: datagrams, addressing, DHCP and NAT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../final-exam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practice final
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#definition-and-region-of-convergence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Definition and region of convergence
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Definition and region of convergence">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#when-xs-gives-the-fourier-transform" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When \(X(s)\) gives the Fourier transform
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#transform-pairs-and-properties" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Transform pairs and properties
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Transform pairs and properties">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#derivatives-and-initial-conditions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Derivatives and initial conditions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#transfer-functions-poles-and-stability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Transfer functions, poles and stability
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Transfer functions, poles and stability">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#feedback-and-a-stable-gain-range" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Feedback and a stable gain range
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#partial-fractions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Partial fractions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#solving-a-differential-equation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Solving a differential equation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Solving a differential equation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-buffer-with-initial-work" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A buffer with initial work
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quiz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quiz
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="s9-the-laplace-transform">S9. The Laplace transform</h1>
+<p><em>Lecture 9, Systems, pp. 9–14</em></p>
+<p>The Laplace transform weights a signal by <span class="arithmatex">\(e^{-\sigma t}\)</span> before taking a Fourier-type integral, so it exists for growing signals that have no Fourier transform. It turns a linear differential equation with initial conditions into algebra: transform, solve for <span class="arithmatex">\(Y(s)\)</span>, split into partial fractions, read the answer off a table. The same algebra gives the transfer function <span class="arithmatex">\(H(s)\)</span>, whose poles decide stability.</p>
+<p>The midterm formula sheets had no Laplace table: the six pairs and the derivative rule below were not on them.</p>
+<h2 id="definition-and-region-of-convergence">Definition and region of convergence</h2>
+<p>From here on, systems are causal continuous-time LTI systems and inputs are zero for <span class="arithmatex">\(t &lt; 0\)</span>. With the complex variable <span class="arithmatex">\(s = \sigma + j\omega\)</span>, the <strong>unilateral Laplace transform</strong> is (L9 p.9)</p>
+<div class="arithmatex">\[
+X(s) = \mathcal{L}\{x(t)\} = \int_{0^-}^{\infty} x(t)\,e^{-st}\,dt .
+\]</div>
+<ul>
+<li>The lower limit <span class="arithmatex">\(0^-\)</span> includes an impulse at <span class="arithmatex">\(t = 0\)</span>, so <span class="arithmatex">\(\mathcal{L}\{\delta(t)\} = 1\)</span>.</li>
+<li><span class="arithmatex">\(e^{-st} = e^{-\sigma t}e^{-j\omega t}\)</span>: the real part <span class="arithmatex">\(\sigma\)</span> is an exponential weight that tames growth, and the imaginary part <span class="arithmatex">\(\omega\)</span> plays the role of the Fourier frequency in rad/s.</li>
+</ul>
+<p>The <strong>region of convergence (ROC)</strong> is the set of <span class="arithmatex">\(s\)</span> for which the integral converges (L9 p.9). For real <span class="arithmatex">\(a\)</span>,</p>
+<div class="arithmatex">\[
+\mathcal{L}\{e^{at}u(t)\} = \int_0^\infty e^{-(s - a)t}\,dt = \left[\frac{-e^{-(s - a)t}}{s - a}\right]_0^\infty = \frac{1}{s - a}, \qquad \operatorname{Re}(s) &gt; a ,
+\]</div>
+<p>because the term at infinity vanishes only when <span class="arithmatex">\(\operatorname{Re}(s - a) &gt; 0\)</span>. For example <span class="arithmatex">\(e^{t}u(t)\)</span> has no Fourier transform, but its Laplace transform <span class="arithmatex">\(1/(s - 1)\)</span> exists for <span class="arithmatex">\(\operatorname{Re}(s) &gt; 1\)</span>.</p>
+<ul>
+<li>For a unilateral transform the ROC is a <strong>right half-plane</strong> <span class="arithmatex">\(\operatorname{Re}(s) &gt; \sigma_0\)</span>, to the right of a vertical line, or the whole plane, as for <span class="arithmatex">\(\delta(t)\)</span> (L9 p.9).</li>
+<li>For a rational <span class="arithmatex">\(X(s)\)</span>, the boundary passes through the <strong>rightmost pole</strong>: <span class="arithmatex">\(\operatorname{Re}(s) &gt; \max_p \operatorname{Re}(p)\)</span> (L9 p.11).</li>
+<li>For a sum, both integrals must converge, so the ROC contains the overlap of the individual ROCs (usually it equals it; it can be larger when terms cancel) (generalising the linearity row of L9 p.10, which holds "wherever the transforms converge").</li>
+</ul>
+<h3 id="when-xs-gives-the-fourier-transform">When <span class="arithmatex">\(X(s)\)</span> gives the Fourier transform</h3>
+<p>On the imaginary axis, <span class="arithmatex">\(s = j\omega\)</span>, the Laplace integral is the Fourier integral of <a href="../s05-fourier-transform/">S5</a> (the signal is 0 for <span class="arithmatex">\(t &lt; 0\)</span>). So</p>
+<div class="arithmatex">\[
+X(\omega) = X(s)\big|_{s = j\omega} \quad \text{when the imaginary axis lies inside the ROC} \quad \text{(L9 pp.9, 11)}.
+\]</div>
+<ul>
+<li><span class="arithmatex">\(e^{-2t}u(t)\)</span>: ROC <span class="arithmatex">\(\operatorname{Re}(s) &gt; -2\)</span> contains the axis, so <span class="arithmatex">\(X(\omega) = 1/(2 + j\omega)\)</span>, as in S5.</li>
+<li><span class="arithmatex">\(e^{t}u(t)\)</span>: ROC <span class="arithmatex">\(\operatorname{Re}(s) &gt; 1\)</span> misses the axis, so substituting <span class="arithmatex">\(s = j\omega\)</span> into <span class="arithmatex">\(1/(s - 1)\)</span> does <strong>not</strong> give a Fourier transform; there is none (L9 p.9).</li>
+<li>If a pole sits <strong>on</strong> the axis (as for <span class="arithmatex">\(u(t)\)</span>, with a pole at 0), the axis is the ROC's boundary, not inside it, and the substitution again fails.</li>
+</ul>
+<h2 id="transform-pairs-and-properties">Transform pairs and properties</h2>
+<p>Here <span class="arithmatex">\(a\)</span> is real, <span class="arithmatex">\(\omega_0 &gt; 0\)</span> and <span class="arithmatex">\(m\)</span> is a positive integer (L9 p.10).</p>
+<table>
+<thead>
+<tr>
+<th>Signal</th>
+<th>Transform</th>
+<th>ROC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(\delta(t)\)</span></td>
+<td><span class="arithmatex">\(1\)</span></td>
+<td>all <span class="arithmatex">\(s\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(u(t)\)</span></td>
+<td><span class="arithmatex">\(\dfrac{1}{s}\)</span></td>
+<td><span class="arithmatex">\(\operatorname{Re}(s) &gt; 0\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(e^{at}u(t)\)</span></td>
+<td><span class="arithmatex">\(\dfrac{1}{s - a}\)</span></td>
+<td><span class="arithmatex">\(\operatorname{Re}(s) &gt; a\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\dfrac{t^{m-1}}{(m-1)!}e^{at}u(t)\)</span></td>
+<td><span class="arithmatex">\(\dfrac{1}{(s - a)^m}\)</span></td>
+<td><span class="arithmatex">\(\operatorname{Re}(s) &gt; a\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\cos(\omega_0 t)u(t)\)</span></td>
+<td><span class="arithmatex">\(\dfrac{s}{s^2 + \omega_0^2}\)</span></td>
+<td><span class="arithmatex">\(\operatorname{Re}(s) &gt; 0\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\sin(\omega_0 t)u(t)\)</span></td>
+<td><span class="arithmatex">\(\dfrac{\omega_0}{s^2 + \omega_0^2}\)</span></td>
+<td><span class="arithmatex">\(\operatorname{Re}(s) &gt; 0\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>With <span class="arithmatex">\(x(t) \overset{\mathcal{L}}{\longleftrightarrow} X(s)\)</span> (L9 p.10):</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Signal</th>
+<th>Transform</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linearity</td>
+<td><span class="arithmatex">\(ax_1(t) + bx_2(t)\)</span></td>
+<td><span class="arithmatex">\(aX_1(s) + bX_2(s)\)</span></td>
+</tr>
+<tr>
+<td>Delay, <span class="arithmatex">\(T \ge 0\)</span></td>
+<td><span class="arithmatex">\(x(t - T)u(t - T)\)</span></td>
+<td><span class="arithmatex">\(e^{-sT}X(s)\)</span></td>
+</tr>
+<tr>
+<td>Exponential weighting</td>
+<td><span class="arithmatex">\(e^{at}x(t)\)</span></td>
+<td><span class="arithmatex">\(X(s - a)\)</span></td>
+</tr>
+<tr>
+<td>Time scaling, <span class="arithmatex">\(c &gt; 0\)</span></td>
+<td><span class="arithmatex">\(x(ct)\)</span></td>
+<td><span class="arithmatex">\(\dfrac{1}{c}X\!\left(\dfrac{s}{c}\right)\)</span></td>
+</tr>
+<tr>
+<td>Convolution</td>
+<td><span class="arithmatex">\(\displaystyle\int_0^t x_1(\tau)x_2(t - \tau)\,d\tau\)</span></td>
+<td><span class="arithmatex">\(X_1(s)X_2(s)\)</span></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Delay</strong> needs the whole signal shifted, including its step: <span class="arithmatex">\(x(t - T)u(t - T)\)</span>, not <span class="arithmatex">\(x(t - T)u(t)\)</span>.</li>
+<li><strong>Exponential weighting</strong> shifts the ROC too: <span class="arithmatex">\(e^{at}x(t)\)</span> converges where <span class="arithmatex">\(s - a\)</span> is in the old ROC, so the boundary moves right by <span class="arithmatex">\(a\)</span>. Applied to the cosine and sine rows it gives the damped pairs <span class="arithmatex">\(e^{-at}\cos(\omega_0 t)u(t) \leftrightarrow \dfrac{s + a}{(s + a)^2 + \omega_0^2}\)</span> and <span class="arithmatex">\(e^{-at}\sin(\omega_0 t)u(t) \leftrightarrow \dfrac{\omega_0}{(s + a)^2 + \omega_0^2}\)</span>, which partial fractions need.</li>
+<li><strong>Convolution</strong> has limits 0 to <span class="arithmatex">\(t\)</span> because both signals are zero for negative time.</li>
+</ul>
+<h3 id="derivatives-and-initial-conditions">Derivatives and initial conditions</h3>
+<p><span class="arithmatex">\(0^-\)</span> is the instant just before <span class="arithmatex">\(t = 0\)</span>: <span class="arithmatex">\(y(0^-) = \lim_{t \uparrow 0}y(t)\)</span>. Integration by parts gives (L9 p.10)</p>
+<div class="arithmatex">\[
+\mathcal{L}\{\dot y\} = sY(s) - y(0^-), \qquad \mathcal{L}\{\ddot y\} = s^2Y(s) - s\,y(0^-) - \dot y(0^-) .
+\]</div>
+<p>The same rules apply to derivatives of the input. The initial conditions enter the algebra directly; this is what makes the method useful. For example, <span class="arithmatex">\(\ddot y + y = f(t)\)</span> with <span class="arithmatex">\(y(0^-) = c\)</span>, <span class="arithmatex">\(\dot y(0^-) = v\)</span> becomes <span class="arithmatex">\((s^2 + 1)Y(s) = F(s) + sc + v\)</span> (L9 p.10).</p>
+<p><strong>Example 1.</strong> Use the table and properties, with no new integrals.</p>
+<p>(a) <span class="arithmatex">\(x_1(t) = 3e^{-2t}u(t) - 2u(t)\)</span>: find <span class="arithmatex">\(X_1(s)\)</span> as one fraction, and its ROC.</p>
+<p>(b) <span class="arithmatex">\(x_2(t) = t\,e^{-3t}u(t)\)</span>: find <span class="arithmatex">\(X_2(s)\)</span> and its ROC.</p>
+<p>(c) <span class="arithmatex">\(x_3(t) = e^{-t}\cos(2t)\,u(t)\)</span>: find <span class="arithmatex">\(X_3(s)\)</span> and its ROC.</p>
+<p>(d) <span class="arithmatex">\(x_4(t) = e^{-(t - 1)}u(t - 1)\)</span>: find <span class="arithmatex">\(X_4(s)\)</span> and its ROC.</p>
+<p>(e) <span class="arithmatex">\(x_5(t) = x_3(2t)\)</span>: find <span class="arithmatex">\(X_5(s)\)</span> from <span class="arithmatex">\(X_3\)</span>, then check it against the table.</p>
+<p>(f) Which of <span class="arithmatex">\(x_1, \dots, x_5\)</span> have a Fourier transform equal to <span class="arithmatex">\(X(s)\)</span> at <span class="arithmatex">\(s = j\omega\)</span>? Give <span class="arithmatex">\(X_2(\omega)\)</span>.</p>
+<details class="success">
+<summary>Solution</summary>
+<p>(a) Linearity with the <span class="arithmatex">\(e^{at}u(t)\)</span> row (<span class="arithmatex">\(a = -2\)</span>) and the <span class="arithmatex">\(u(t)\)</span> row:</p>
+<div class="arithmatex">\[
+X_1(s) = \frac{3}{s + 2} - \frac{2}{s} = \frac{3s - 2(s + 2)}{s(s + 2)} = \frac{s - 4}{s(s + 2)} .
+\]</div>
+<p>ROC: the overlap of <span class="arithmatex">\(\operatorname{Re}(s) &gt; -2\)</span> and <span class="arithmatex">\(\operatorname{Re}(s) &gt; 0\)</span>, so <span class="arithmatex">\(\operatorname{Re}(s) &gt; 0\)</span>. The rightmost pole is at 0. ✓</p>
+<p>(b) The <span class="arithmatex">\(t^{m-1}e^{at}u(t)/(m-1)!\)</span> row with <span class="arithmatex">\(m = 2\)</span>, <span class="arithmatex">\(a = -3\)</span> (and <span class="arithmatex">\(1! = 1\)</span>): <span class="arithmatex">\(X_2(s) = \dfrac{1}{(s + 3)^2}\)</span>, ROC <span class="arithmatex">\(\operatorname{Re}(s) &gt; -3\)</span>.</p>
+<p>(c) Exponential weighting with <span class="arithmatex">\(a = -1\)</span> applied to <span class="arithmatex">\(\cos(2t)u(t) \leftrightarrow s/(s^2 + 4)\)</span>: replace <span class="arithmatex">\(s\)</span> by <span class="arithmatex">\(s + 1\)</span>.</p>
+<div class="arithmatex">\[
+X_3(s) = \frac{s + 1}{(s + 1)^2 + 4} = \frac{s + 1}{s^2 + 2s + 5}, \qquad \operatorname{Re}(s) &gt; -1 .
+\]</div>
+<p>The poles are <span class="arithmatex">\(-1 \pm 2j\)</span>, real part <span class="arithmatex">\(-1\)</span>. ✓</p>
+<p>(d) This is <span class="arithmatex">\(x(t - 1)u(t - 1)\)</span> with <span class="arithmatex">\(x(t) = e^{-t}u(t)\)</span>, so the delay property gives <span class="arithmatex">\(X_4(s) = \dfrac{e^{-s}}{s + 1}\)</span>, ROC <span class="arithmatex">\(\operatorname{Re}(s) &gt; -1\)</span>.</p>
+<p>(e) Time scaling with <span class="arithmatex">\(c = 2\)</span>:</p>
+<div class="arithmatex">\[
+X_5(s) = \frac12 X_3\!\left(\frac{s}{2}\right) = \frac12\cdot\frac{s/2 + 1}{(s/2 + 1)^2 + 4} = \frac{s + 2}{(s + 2)^2 + 16} .
+\]</div>
+<p>Directly, <span class="arithmatex">\(x_5 = e^{-2t}\cos(4t)u(t)\)</span>, and the damped-cosine pair with <span class="arithmatex">\(a = 2\)</span>, <span class="arithmatex">\(\omega_0 = 4\)</span> gives the same. ✓ ROC <span class="arithmatex">\(\operatorname{Re}(s) &gt; -2\)</span>.</p>
+<p>(f) The imaginary axis must lie inside the ROC: true for <span class="arithmatex">\(x_2\)</span>, <span class="arithmatex">\(x_3\)</span>, <span class="arithmatex">\(x_4\)</span> and <span class="arithmatex">\(x_5\)</span>, false for <span class="arithmatex">\(x_1\)</span> (its ROC <span class="arithmatex">\(\operatorname{Re}(s) &gt; 0\)</span> stops at the axis; the <span class="arithmatex">\(-2u(t)\)</span> term has no ordinary Fourier transform). For <span class="arithmatex">\(x_2\)</span>:</p>
+<div class="arithmatex">\[
+X_2(\omega) = \frac{1}{(3 + j\omega)^2} .
+\]</div>
+<p>Check by numerical integration of <span class="arithmatex">\(\int_0^\infty x(t)e^{-st}\,dt\)</span> at real <span class="arithmatex">\(s\)</span> inside each ROC: <span class="arithmatex">\(X_1(1) = -1\)</span>, <span class="arithmatex">\(X_2(0) = 1/9\)</span>, <span class="arithmatex">\(X_3(0) = 0.2\)</span>, <span class="arithmatex">\(X_4(0) = 1\)</span>, <span class="arithmatex">\(X_5(0) = 0.1\)</span>, all matched. At <span class="arithmatex">\(s = 0\)</span> the integral is the signal's area: for instance <span class="arithmatex">\(\int_0^\infty e^{-t}\cos 2t\,dt = 1/5\)</span>.</p>
+</details>
+<h2 id="transfer-functions-poles-and-stability">Transfer functions, poles and stability</h2>
+<p>The <strong>transfer function</strong> is <span class="arithmatex">\(H(s) = \mathcal{L}\{h(t)\}\)</span>. With zero initial state, <span class="arithmatex">\(y = x * h\)</span> becomes (L9 p.11)</p>
+<div class="arithmatex">\[
+Y(s) = X(s)H(s), \qquad H(s) = \frac{Y(s)}{X(s)} .
+\]</div>
+<p><strong>From a differential equation.</strong> Transform both sides with <strong>all initial conditions zero</strong>, then divide. For the spring, <span class="arithmatex">\(m\ddot y + ky = f\)</span> gives <span class="arithmatex">\((ms^2 + k)Y = F\)</span>, so <span class="arithmatex">\(H(s) = \dfrac{1}{ms^2 + k}\)</span> (L9 p.11). In general, for</p>
+<div class="arithmatex">\[
+a_2\ddot y + a_1\dot y + a_0y = b_1\dot x + b_0x \quad \Longrightarrow \quad H(s) = \frac{b_1s + b_0}{a_2s^2 + a_1s + a_0} ,
+\]</div>
+<p>the coefficients on the left form the denominator and those on the right the numerator (generalising L9 p.11). <span class="arithmatex">\(H(s)\)</span> never depends on the initial conditions; they only add a zero-input term (see <a href="#solving-a-differential-equation">below</a>).</p>
+<p><strong>Poles and zeros</strong> (L9 p.11). Write <span class="arithmatex">\(H(s) = N(s)/D(s)\)</span> and <strong>cancel common factors first</strong>. Then</p>
+<ul>
+<li><strong>zeros</strong> are the roots of <span class="arithmatex">\(N\)</span>, marked ○ on the <span class="arithmatex">\(s\)</span>-plane;</li>
+<li><strong>poles</strong> are the roots of <span class="arithmatex">\(D\)</span>, marked ×;</li>
+<li>the ROC is <span class="arithmatex">\(\operatorname{Re}(s) &gt; \max_p \operatorname{Re}(p)\)</span>;</li>
+<li>when the imaginary axis is in the ROC, <span class="arithmatex">\(H(\omega) = H(s)|_{s = j\omega}\)</span> is the frequency response of <a href="../s08-systems/#lti-systems-impulse-response-and-frequency-response">S8</a>.</li>
+</ul>
+<p><strong>BIBO stability from the poles.</strong> For a proper rational <span class="arithmatex">\(H(s)\)</span> (<span class="arithmatex">\(\deg N \le \deg D\)</span>) (L9 p.11):</p>
+<div class="arithmatex">\[
+\text{BIBO stable} \iff \operatorname{Re}(p) &lt; 0 \text{ for every pole } p .
+\]</div>
+<p>All poles in the open left half-plane is the same as "the ROC contains the imaginary axis". It matches the impulse-response test of <a href="../s08-systems/#properties-from-the-impulse-response">S8</a>: a pole at <span class="arithmatex">\(p\)</span> contributes <span class="arithmatex">\(e^{pt}\)</span> to <span class="arithmatex">\(h(t)\)</span>, which is absolutely integrable only if <span class="arithmatex">\(\operatorname{Re}(p) &lt; 0\)</span>.</p>
+<table>
+<thead>
+<tr>
+<th><span class="arithmatex">\(H(s)\)</span></th>
+<th>Zeros</th>
+<th>Poles</th>
+<th>ROC</th>
+<th><span class="arithmatex">\(h(t)\)</span></th>
+<th>BIBO stable?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(\dfrac{s + 3}{(s + 1)(s + 2)}\)</span></td>
+<td><span class="arithmatex">\(-3\)</span></td>
+<td><span class="arithmatex">\(-1, -2\)</span></td>
+<td><span class="arithmatex">\(\operatorname{Re}(s) &gt; -1\)</span></td>
+<td><span class="arithmatex">\((2e^{-t} - e^{-2t})u(t)\)</span></td>
+<td>yes</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\dfrac{1}{s^2 + 1}\)</span></td>
+<td>none</td>
+<td><span class="arithmatex">\(\pm j\)</span></td>
+<td><span class="arithmatex">\(\operatorname{Re}(s) &gt; 0\)</span></td>
+<td><span class="arithmatex">\(\sin(t)\,u(t)\)</span></td>
+<td>no</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\dfrac{1}{s - 1}\)</span></td>
+<td>none</td>
+<td><span class="arithmatex">\(1\)</span></td>
+<td><span class="arithmatex">\(\operatorname{Re}(s) &gt; 1\)</span></td>
+<td><span class="arithmatex">\(e^{t}u(t)\)</span></td>
+<td>no</td>
+</tr>
+</tbody>
+</table>
+<p>(From L9 p.11.) Poles <strong>on</strong> the axis, like <span class="arithmatex">\(\pm j\)</span>, are not stable: <span class="arithmatex">\(\int_0^\infty\lvert\sin t \rvert\,dt = \infty\)</span>, and the bounded input <span class="arithmatex">\(\sin(t)u(t)\)</span> produces a response that grows like <span class="arithmatex">\(t\)</span> (derived), the same mechanism as <a href="../s08-systems/#properties-from-the-impulse-response">S8 Example 4(c)</a>.</p>
+<p><strong>Example 2.</strong> An LTI system at rest obeys <span class="arithmatex">\(\ddot y + 2\dot y + 10y = \dot x + 3x\)</span>.</p>
+<p>(a) Find <span class="arithmatex">\(H(s)\)</span>.</p>
+<p>(b) Find its zeros, poles and ROC, and sketch them on the <span class="arithmatex">\(s\)</span>-plane.</p>
+<p>(c) Is the system BIBO stable?</p>
+<p>(d) Find <span class="arithmatex">\(h(t)\)</span>.</p>
+<p>(e) Find the frequency response <span class="arithmatex">\(H(\omega)\)</span> and evaluate <span class="arithmatex">\(H(0)\)</span> and <span class="arithmatex">\(\lvert H(3) \rvert\)</span>, with <span class="arithmatex">\(\omega\)</span> in rad/s.</p>
+<details class="success">
+<summary>Solution</summary>
+<p>(a) Zero initial conditions: <span class="arithmatex">\((s^2 + 2s + 10)Y = (s + 3)X\)</span>, so</p>
+<div class="arithmatex">\[
+H(s) = \frac{s + 3}{s^2 + 2s + 10} .
+\]</div>
+<p>(b) Zero: <span class="arithmatex">\(s = -3\)</span>. Poles: <span class="arithmatex">\(s = \dfrac{-2 \pm \sqrt{4 - 40}}{2} = -1 \pm 3j\)</span>. No common factor cancels. ROC: <span class="arithmatex">\(\operatorname{Re}(s) &gt; -1\)</span>.</p>
+<p>(c) Both poles have real part <span class="arithmatex">\(-1 &lt; 0\)</span>, and <span class="arithmatex">\(H\)</span> is proper: <strong>BIBO stable</strong>. Equivalently, the ROC contains the imaginary axis.</p>
+<p>(d) Complete the square, <span class="arithmatex">\(s^2 + 2s + 10 = (s + 1)^2 + 9\)</span>, so <span class="arithmatex">\(a = 1\)</span>, <span class="arithmatex">\(\omega_0 = 3\)</span>. Split the numerator as <span class="arithmatex">\((s + 1) + 2\)</span>:</p>
+<div class="arithmatex">\[
+H(s) = \frac{s + 1}{(s + 1)^2 + 9} + \frac{2}{3}\cdot\frac{3}{(s + 1)^2 + 9}
+\quad\Longrightarrow\quad
+h(t) = e^{-t}\left[\cos 3t + \frac23\sin 3t\right]u(t) .
+\]</div>
+<p>(e) The axis is in the ROC, so substitute <span class="arithmatex">\(s = j\omega\)</span>:</p>
+<div class="arithmatex">\[
+H(\omega) = \frac{3 + j\omega}{10 - \omega^2 + 2j\omega} .
+\]</div>
+<p><span class="arithmatex">\(H(0) = 3/10 = 0.3\)</span>. At <span class="arithmatex">\(\omega = 3\)</span>: <span class="arithmatex">\(H = \dfrac{3 + 3j}{1 + 6j}\)</span>, so <span class="arithmatex">\(\lvert H(3) \rvert = \sqrt{18}/\sqrt{37} \approx 0.697\)</span>.</p>
+<p>Checks: <span class="arithmatex">\(H(0) = \int_0^\infty h\,dt\)</span>, and numerical integration of <span class="arithmatex">\(h\)</span> gives 0.3. ✓ Numerical Laplace integrals of <span class="arithmatex">\(h\)</span> at <span class="arithmatex">\(s = 1\)</span> and <span class="arithmatex">\(s = 2.5\)</span> match <span class="arithmatex">\(H(s)\)</span> (0.3077 and 0.2588). ✓ Finite differences confirm <span class="arithmatex">\(\ddot h + 2\dot h + 10h = 0\)</span> for <span class="arithmatex">\(t &gt; 0\)</span>. ✓</p>
+</details>
+<p><img alt="s-plane from -4 to 2.5 on the real axis and -4 to 4 on the imaginary axis. A circle marks the zero at -3 on the real axis. Two crosses mark the poles at -1 plus 3j and -1 minus 3j. A dashed vertical line at real part -1 bounds the shaded ROC to its right, which contains the imaginary axis" src="../img/s09-pole-zero.svg" />
+<em>Example 2. The ROC lies to the right of the rightmost poles and contains the imaginary axis, so the system is stable and <span class="arithmatex">\(H(\omega) = H(s)\big|_{s=j\omega}\)</span>.</em></p>
+<h3 id="feedback-and-a-stable-gain-range">Feedback and a stable gain range</h3>
+<p>The feedback formula of <a href="../s08-systems/#interconnection">S8</a> holds with <span class="arithmatex">\(s\)</span> in place of <span class="arithmatex">\(\omega\)</span>, since the block algebra is the same (generalising L9 p.7):</p>
+<div class="arithmatex">\[
+H(s) = \frac{G(s)}{1 + G(s)B(s)} .
+\]</div>
+<p>Feedback moves the poles. With an adjustable gain, find the closed-loop pole(s) as a function of the gain, then impose <span class="arithmatex">\(\operatorname{Re}(p) &lt; 0\)</span>.</p>
+<p><strong>Example 3.</strong> An unstable plant obeys <span class="arithmatex">\(\dot y - 2y = 3e(t)\)</span>, starting from rest. A controller feeds back the output: <span class="arithmatex">\(e(t) = x(t) - b\,y(t)\)</span> with a real constant <span class="arithmatex">\(b\)</span>.</p>
+<p>(a) Eliminate <span class="arithmatex">\(e\)</span> and find <span class="arithmatex">\(H(s) = Y(s)/X(s)\)</span>. Confirm it with the feedback formula.</p>
+<p>(b) For which <span class="arithmatex">\(b\)</span> is the closed loop BIBO stable? List the pole for <span class="arithmatex">\(b = 0, 0.5, 2/3, 1, 2\)</span>.</p>
+<p>(c) At the boundary value of <span class="arithmatex">\(b\)</span>, find the response to <span class="arithmatex">\(x(t) = u(t)\)</span>.</p>
+<p>(d) With <span class="arithmatex">\(b = 1\)</span> and <span class="arithmatex">\(x(t) = u(t)\)</span>, find <span class="arithmatex">\(y(t)\)</span> by partial fractions and check it.</p>
+<details class="success">
+<summary>Solution</summary>
+<p>(a) Substitute <span class="arithmatex">\(e\)</span>: <span class="arithmatex">\(\dot y - 2y = 3x - 3by\)</span>, so <span class="arithmatex">\(\dot y + (3b - 2)y = 3x\)</span>. With zero initial state,</p>
+<div class="arithmatex">\[
+H(s) = \frac{3}{s + 3b - 2} .
+\]</div>
+<p>Feedback formula: the plant alone is <span class="arithmatex">\(G(s) = 3/(s - 2)\)</span> and <span class="arithmatex">\(B(s) = b\)</span>, so <span class="arithmatex">\(\dfrac{G}{1 + Gb} = \dfrac{3}{s - 2 + 3b}\)</span>. ✓</p>
+<p>(b) One pole, <span class="arithmatex">\(p = 2 - 3b\)</span>. Stable iff <span class="arithmatex">\(2 - 3b &lt; 0\)</span>:</p>
+<div class="arithmatex">\[
+b &gt; \frac23 .
+\]</div>
+<table>
+<thead>
+<tr>
+<th><span class="arithmatex">\(b\)</span></th>
+<th>0</th>
+<th>0.5</th>
+<th>2/3</th>
+<th>1</th>
+<th>2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>pole <span class="arithmatex">\(2 - 3b\)</span></td>
+<td>2</td>
+<td>0.5</td>
+<td>0</td>
+<td><span class="arithmatex">\(-1\)</span></td>
+<td><span class="arithmatex">\(-4\)</span></td>
+</tr>
+<tr>
+<td>stable?</td>
+<td>no</td>
+<td>no</td>
+<td>no</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table>
+<p>With <span class="arithmatex">\(b = 0\)</span> (no feedback) the plant's own pole at 2 remains: <span class="arithmatex">\(h = 3e^{2t}u(t)\)</span>.</p>
+<p>(c) <span class="arithmatex">\(b = 2/3\)</span>: <span class="arithmatex">\(H = 3/s\)</span>, <span class="arithmatex">\(Y = 3/s^2\)</span>, so <span class="arithmatex">\(y(t) = 3t\,u(t)\)</span>, a ramp. A bounded input gives an unbounded output, so the boundary itself is unstable and the inequality is strict.</p>
+<p>(d) <span class="arithmatex">\(b = 1\)</span>: <span class="arithmatex">\(Y(s) = \dfrac{3}{s(s + 1)} = \dfrac{A}{s} + \dfrac{B}{s + 1}\)</span> with <span class="arithmatex">\(A = \dfrac{3}{s + 1}\Big|_{s=0} = 3\)</span> and <span class="arithmatex">\(B = \dfrac{3}{s}\Big|_{s=-1} = -3\)</span>:</p>
+<div class="arithmatex">\[
+y(t) = 3\left(1 - e^{-t}\right)u(t) .
+\]</div>
+<p>Checks: <span class="arithmatex">\(y(0^+) = 0\)</span>, as the system starts at rest. In <span class="arithmatex">\(\dot y + y = 3\)</span>: <span class="arithmatex">\(3e^{-t} + 3 - 3e^{-t} = 3\)</span>. ✓ Final value <span class="arithmatex">\(3 = H(0)\)</span>. ✓</p>
+</details>
+<div class="admonition tip">
+<p class="admonition-title">Practice</p>
+<p>L9 p.11 practice asks for the pole-zero plot, ROC and stability of a transfer function whose numerator cancels one denominator factor; cancel first. L9 p.14 practice 3 is a first-order feedback loop with a gain <span class="arithmatex">\(b\)</span>: find the stable range of <span class="arithmatex">\(b\)</span>, then a step response.</p>
+</div>
+<h2 id="partial-fractions">Partial fractions</h2>
+<p>To invert a rational <span class="arithmatex">\(X(s)\)</span>, write it as a sum of table entries (L9 p.12).</p>
+<ol>
+<li><strong>Cancel</strong> common factors of numerator and denominator.</li>
+<li><strong>Improper</strong> (<span class="arithmatex">\(\deg N \ge \deg D\)</span>)? Divide first: polynomial + strictly proper fraction. A constant term gives an impulse (higher powers of <span class="arithmatex">\(s\)</span> give derivatives of impulses).</li>
+<li><strong>Expand</strong> the proper part by the type of each denominator factor:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Denominator factor</th>
+<th>Terms</th>
+<th>Coefficients</th>
+<th>Inverse</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>distinct real pole <span class="arithmatex">\((s - p_i)\)</span></td>
+<td><span class="arithmatex">\(\dfrac{A_i}{s - p_i}\)</span></td>
+<td><span class="arithmatex">\(A_i = (s - p_i)X(s)\big\rvert_{s = p_i}\)</span></td>
+<td><span class="arithmatex">\(A_ie^{p_it}u(t)\)</span></td>
+</tr>
+<tr>
+<td>repeated pole <span class="arithmatex">\((s - p)^m\)</span></td>
+<td><span class="arithmatex">\(\dfrac{A_1}{s - p} + \dots + \dfrac{A_m}{(s - p)^m}\)</span></td>
+<td>multiply out and match powers of <span class="arithmatex">\(s\)</span></td>
+<td><span class="arithmatex">\(\dfrac{A_k}{(k - 1)!}t^{k-1}e^{pt}u(t)\)</span></td>
+</tr>
+<tr>
+<td>irreducible quadratic <span class="arithmatex">\((s + a)^2 + \omega_0^2\)</span></td>
+<td><span class="arithmatex">\(\dfrac{Bs + C}{(s + a)^2 + \omega_0^2}\)</span></td>
+<td>multiply out and match powers of <span class="arithmatex">\(s\)</span></td>
+<td><span class="arithmatex">\(e^{-at}\left[B\cos\omega_0t + \dfrac{C - aB}{\omega_0}\sin\omega_0t\right]u(t)\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>The quadratic row comes from rewriting the numerator to match the damped pairs (L9 p.12):</p>
+<div class="arithmatex">\[
+\frac{Bs + C}{(s + a)^2 + \omega_0^2} = B\,\frac{s + a}{(s + a)^2 + \omega_0^2} + \frac{C - aB}{\omega_0}\cdot\frac{\omega_0}{(s + a)^2 + \omega_0^2} .
+\]</div>
+<p>A repeated quadratic needs a linear numerator over each power. The lecture's repeated-pole example: <span class="arithmatex">\(\dfrac{1}{s(s + 1)^2} = \dfrac1s - \dfrac{1}{s + 1} - \dfrac{1}{(s + 1)^2}\)</span>, so the inverse is <span class="arithmatex">\(\left[1 - e^{-t} - te^{-t}\right]u(t)\)</span> (L9 p.12).</p>
+<p><strong>Shortcuts.</strong> For a repeated pole, the top coefficient <span class="arithmatex">\(A_m\)</span> comes from the cover-up rule, <span class="arithmatex">\(A_m = (s - p)^mX(s)|_{s = p}\)</span> (as in the lecture example, where setting <span class="arithmatex">\(s = -1\)</span> gives it). Matching the highest power of <span class="arithmatex">\(s\)</span> then usually gives the rest. <strong>Check</strong> every expansion by recombining at one test value of <span class="arithmatex">\(s\)</span>.</p>
+<p><strong>Example 4.</strong> Find <span class="arithmatex">\(x(t)\)</span> for each transform (all ROCs to the right of the poles).</p>
+<p>(a) <span class="arithmatex">\(X(s) = \dfrac{s^2 + 2s + 6}{s(s + 1)(s + 3)}\)</span>.</p>
+<p>(b) <span class="arithmatex">\(X(s) = \dfrac{2s + 3}{(s + 1)^2(s + 3)}\)</span>.</p>
+<p>(c) <span class="arithmatex">\(X(s) = \dfrac{2s + 10}{s(s^2 + 4s + 8)}\)</span>.</p>
+<p>(d) <span class="arithmatex">\(X(s) = \dfrac{s^2 + 5s + 5}{s^2 + 3s + 2}\)</span>.</p>
+<details class="success">
+<summary>Solution</summary>
+<p>(a) Three distinct poles. Cover-up:</p>
+<div class="arithmatex">\[
+A_1 = \frac{6}{(1)(3)} = 2, \quad A_2 = \frac{1 - 2 + 6}{(-1)(2)} = -\frac52, \quad A_3 = \frac{9 - 6 + 6}{(-3)(-2)} = \frac32 .
+\]</div>
+<div class="arithmatex">\[
+x(t) = \left[2 - \frac52e^{-t} + \frac32e^{-3t}\right]u(t) .
+\]</div>
+<p>Check at <span class="arithmatex">\(s = 1\)</span>: <span class="arithmatex">\(X(1) = 9/8 = 1.125\)</span> and <span class="arithmatex">\(2 - 1.25 + 0.375 = 1.125\)</span>. ✓</p>
+<p>(b) Write <span class="arithmatex">\(\dfrac{A}{s + 1} + \dfrac{B}{(s + 1)^2} + \dfrac{C}{s + 3}\)</span>, so <span class="arithmatex">\(2s + 3 = A(s + 1)(s + 3) + B(s + 3) + C(s + 1)^2\)</span>.</p>
+<ul>
+<li><span class="arithmatex">\(s = -1\)</span>: <span class="arithmatex">\(1 = 2B\)</span>, so <span class="arithmatex">\(B = \tfrac12\)</span>.</li>
+<li><span class="arithmatex">\(s = -3\)</span>: <span class="arithmatex">\(-3 = 4C\)</span>, so <span class="arithmatex">\(C = -\tfrac34\)</span>.</li>
+<li>Coefficient of <span class="arithmatex">\(s^2\)</span>: <span class="arithmatex">\(0 = A + C\)</span>, so <span class="arithmatex">\(A = \tfrac34\)</span>.</li>
+</ul>
+<div class="arithmatex">\[
+x(t) = \left[\frac34e^{-t} + \frac12te^{-t} - \frac34e^{-3t}\right]u(t) .
+\]</div>
+<p>Check at <span class="arithmatex">\(s = 0\)</span>: <span class="arithmatex">\(X(0) = 3/3 = 1\)</span> and <span class="arithmatex">\(\tfrac34 + \tfrac12 - \tfrac14 = 1\)</span>. ✓</p>
+<p>(c) <span class="arithmatex">\(s^2 + 4s + 8 = (s + 2)^2 + 4\)</span> has complex roots: <span class="arithmatex">\(a = 2\)</span>, <span class="arithmatex">\(\omega_0 = 2\)</span>. Write <span class="arithmatex">\(\dfrac{A}{s} + \dfrac{Bs + C}{s^2 + 4s + 8}\)</span>, so <span class="arithmatex">\(2s + 10 = A(s^2 + 4s + 8) + (Bs + C)s\)</span>.</p>
+<ul>
+<li><span class="arithmatex">\(s = 0\)</span>: <span class="arithmatex">\(10 = 8A\)</span>, so <span class="arithmatex">\(A = \tfrac54\)</span>.</li>
+<li><span class="arithmatex">\(s^2\)</span>: <span class="arithmatex">\(0 = A + B\)</span>, so <span class="arithmatex">\(B = -\tfrac54\)</span>.</li>
+<li><span class="arithmatex">\(s^1\)</span>: <span class="arithmatex">\(2 = 4A + C\)</span>, so <span class="arithmatex">\(C = -3\)</span>.</li>
+</ul>
+<p>Then <span class="arithmatex">\(\dfrac{C - aB}{\omega_0} = \dfrac{-3 + \tfrac52}{2} = -\dfrac14\)</span>, and</p>
+<div class="arithmatex">\[
+x(t) = \left[\frac54 - e^{-2t}\left(\frac54\cos 2t + \frac14\sin 2t\right)\right]u(t) .
+\]</div>
+<p>Check: <span class="arithmatex">\(x(0) = \tfrac54 - \tfrac54 = 0\)</span> ✓, and <span class="arithmatex">\(X(1) = 12/13 \approx 0.923 = \tfrac54 + (-\tfrac54 - 3)/13\)</span>. ✓</p>
+<p>(d) Equal degrees: divide. <span class="arithmatex">\(s^2 + 5s + 5 = (s^2 + 3s + 2) + (2s + 3)\)</span>, so</p>
+<div class="arithmatex">\[
+X(s) = 1 + \frac{2s + 3}{(s + 1)(s + 2)} = 1 + \frac{1}{s + 1} + \frac{1}{s + 2} ,
+\]</div>
+<p>with cover-up values <span class="arithmatex">\(\tfrac{1}{1} = 1\)</span> at <span class="arithmatex">\(s = -1\)</span> and <span class="arithmatex">\(\tfrac{-1}{-1} = 1\)</span> at <span class="arithmatex">\(s = -2\)</span>. Hence</p>
+<div class="arithmatex">\[
+x(t) = \delta(t) + \left(e^{-t} + e^{-2t}\right)u(t) .
+\]</div>
+<p>Check at <span class="arithmatex">\(s = 0\)</span>: <span class="arithmatex">\(5/2 = 1 + 1 + \tfrac12\)</span>. ✓</p>
+<p>All four expansions also agree with the original fractions at <span class="arithmatex">\(s = 0.7, 1.9, 3.3\)</span>, and numerical Laplace integrals of (a)–(c) match <span class="arithmatex">\(X(s)\)</span> at two real <span class="arithmatex">\(s\)</span> each.</p>
+</details>
+<h2 id="solving-a-differential-equation">Solving a differential equation</h2>
+<p>The recipe (L9 p.13):</p>
+<ol>
+<li>Transform both sides, <strong>including every initial-condition term</strong>.</li>
+<li>Collect the <span class="arithmatex">\(Y(s)\)</span> terms and solve for <span class="arithmatex">\(Y(s)\)</span>.</li>
+<li>Split into partial fractions and read <span class="arithmatex">\(y(t)\)</span>, <span class="arithmatex">\(t \ge 0\)</span>, off the table.</li>
+<li>Check the initial values, and substitute back into the equation.</li>
+</ol>
+<p>After step 2, <span class="arithmatex">\(Y(s)\)</span> separates on its own into two parts:</p>
+<div class="arithmatex">\[
+Y(s) = \underbrace{\frac{\text{initial-condition terms}}{D(s)}}_{Y_{zi}(s)} + \underbrace{H(s)X(s)}_{Y_{zs}(s)} ,
+\]</div>
+<p>the <strong>zero-input</strong> and <strong>zero-state</strong> responses of <a href="../s08-systems/#zero-input-and-zero-state-response">S8</a>. The lecture's spring with <span class="arithmatex">\(m = k = 1\)</span>, a unit-step force and <span class="arithmatex">\(y(0^-) = c\)</span>, <span class="arithmatex">\(\dot y(0^-) = v\)</span> gives <span class="arithmatex">\(Y = \dfrac{sc + v}{s^2 + 1} + \dfrac{1}{s(s^2 + 1)}\)</span>, hence <span class="arithmatex">\(y = \underbrace{c\cos t + v\sin t}_{y_{zi}} + \underbrace{1 - \cos t}_{y_{zs}}\)</span> for <span class="arithmatex">\(t \ge 0\)</span> (L9 p.13).</p>
+<p>A step input causes no jump in <span class="arithmatex">\(y\)</span> or <span class="arithmatex">\(\dot y\)</span> for a second-order equation like this one, so <span class="arithmatex">\(y(0^+) = y(0^-)\)</span> and <span class="arithmatex">\(\dot y(0^+) = \dot y(0^-)\)</span> (L9 p.13): check the answer against them.</p>
+<p><strong>Example 5.</strong> Solve <span class="arithmatex">\(\ddot y + 5\dot y + 4y = 8u(t)\)</span> with <span class="arithmatex">\(y(0^-) = 1\)</span> and <span class="arithmatex">\(\dot y(0^-) = -2\)</span>.</p>
+<p>(a) Transform the equation and solve for <span class="arithmatex">\(Y(s)\)</span>, separating <span class="arithmatex">\(Y_{zi}\)</span> and <span class="arithmatex">\(Y_{zs}\)</span>.</p>
+<p>(b) Find <span class="arithmatex">\(y_{zi}(t)\)</span> and <span class="arithmatex">\(y_{zs}(t)\)</span> and add them.</p>
+<p>(c) Check the initial conditions of each part, the equation, and the final value.</p>
+<details class="success">
+<summary>Solution</summary>
+<p>(a) With the derivative rules:</p>
+<div class="arithmatex">\[
+\left[s^2Y - s(1) - (-2)\right] + 5\left[sY - 1\right] + 4Y = \frac{8}{s} \quad\Longrightarrow\quad (s^2 + 5s + 4)Y = (s + 3) + \frac{8}{s} .
+\]</div>
+<p>Since <span class="arithmatex">\(s^2 + 5s + 4 = (s + 1)(s + 4)\)</span>,</p>
+<div class="arithmatex">\[
+Y(s) = \underbrace{\frac{s + 3}{(s + 1)(s + 4)}}_{Y_{zi}} + \underbrace{\frac{8}{s(s + 1)(s + 4)}}_{Y_{zs}} .
+\]</div>
+<p>(b) Cover-up on each:</p>
+<div class="arithmatex">\[
+Y_{zi} = \frac{2/3}{s + 1} + \frac{1/3}{s + 4}, \qquad Y_{zs} = \frac{2}{s} - \frac{8/3}{s + 1} + \frac{2/3}{s + 4} .
+\]</div>
+<div class="arithmatex">\[
+y_{zi}(t) = \frac23e^{-t} + \frac13e^{-4t}, \qquad y_{zs}(t) = 2 - \frac83e^{-t} + \frac23e^{-4t}, \qquad t \ge 0,
+\]</div>
+<div class="arithmatex">\[
+y(t) = 2 - 2e^{-t} + e^{-4t}, \qquad t \ge 0 .
+\]</div>
+<p>(c) <span class="arithmatex">\(y_{zi}(0) = 1\)</span> and <span class="arithmatex">\(\dot y_{zi}(0) = -\tfrac23 - \tfrac43 = -2\)</span>: it carries the initial state. ✓ <span class="arithmatex">\(y_{zs}(0) = 2 - \tfrac83 + \tfrac23 = 0\)</span> and <span class="arithmatex">\(\dot y_{zs}(0) = \tfrac83 - \tfrac83 = 0\)</span>: it starts at rest. ✓ So <span class="arithmatex">\(y(0) = 1\)</span> and <span class="arithmatex">\(\dot y(0) = -2\)</span>. ✓</p>
+<p>In the equation, <span class="arithmatex">\(\ddot y + 5\dot y + 4y = (-2e^{-t} + 16e^{-4t}) + 5(2e^{-t} - 4e^{-4t}) + 4(2 - 2e^{-t} + e^{-4t}) = 8\)</span>. ✓ Final value: <span class="arithmatex">\(y \to 2 = 8/4\)</span>, the constant balance <span class="arithmatex">\(4y = 8\)</span>. ✓ Finite-difference residuals of all three functions are below <span class="arithmatex">\(10^{-6}\)</span>.</p>
+<p>The output first falls, because it starts moving down at <span class="arithmatex">\(-2\)</span>, reaches a minimum of <span class="arithmatex">\(\approx 0.809\)</span> at <span class="arithmatex">\(t = \tfrac13\ln 2 \approx 0.231\)</span> s, then rises to 2.</p>
+</details>
+<p><img alt="Three curves for t from 0 to 5 seconds: the zero-input response, grey dashed, decays from 1 to 0; the zero-state response, orange dotted, rises from 0 to 2; their sum, blue, starts at 1, dips to about 0.81 near t = 0.23 and then rises to 2" src="../img/s09-ode-response.svg" />
+<em>Example 5. The zero-input part fades with the initial state; the zero-state part carries the step to its final value 2.</em></p>
+<h3 id="a-buffer-with-initial-work">A buffer with initial work</h3>
+<p>Rate-balance problems are first-order equations: <strong>rate of change = rate in − rate out</strong>.</p>
+<p><strong>Example 6.</strong> A buffer holds <span class="arithmatex">\(q(t)\)</span> units of work. Work arrives at <span class="arithmatex">\(r(t) = 6e^{-t}u(t)\)</span> units/s and is served at <span class="arithmatex">\(3q(t)\)</span> units/s, with <span class="arithmatex">\(t\)</span> in seconds. Just before <span class="arithmatex">\(t = 0\)</span> the buffer holds 1 unit.</p>
+<p>(a) Write the rate balance and the initial condition.</p>
+<p>(b) Use the unilateral Laplace transform to find <span class="arithmatex">\(q_{zi}\)</span>, <span class="arithmatex">\(q_{zs}\)</span> and <span class="arithmatex">\(q(t)\)</span> for <span class="arithmatex">\(t \ge 0\)</span>.</p>
+<p>(c) Find <span class="arithmatex">\(q(0^+)\)</span>. Is the buffer filling or draining just after <span class="arithmatex">\(t = 0\)</span>? Find its largest content.</p>
+<details class="success">
+<summary>Solution</summary>
+<p>(a) <span class="arithmatex">\(\dot q(t) = r(t) - 3q(t)\)</span>, so <span class="arithmatex">\(\dot q + 3q = 6e^{-t}u(t)\)</span>, with <span class="arithmatex">\(q(0^-) = 1\)</span>.</p>
+<p>(b) Transform: <span class="arithmatex">\(sQ - 1 + 3Q = \dfrac{6}{s + 1}\)</span>, so</p>
+<div class="arithmatex">\[
+Q(s) = \underbrace{\frac{1}{s + 3}}_{Q_{zi}} + \underbrace{\frac{6}{(s + 1)(s + 3)}}_{Q_{zs}}, \qquad \frac{6}{(s + 1)(s + 3)} = \frac{3}{s + 1} - \frac{3}{s + 3} .
+\]</div>
+<div class="arithmatex">\[
+q_{zi} = e^{-3t}, \qquad q_{zs} = 3e^{-t} - 3e^{-3t}, \qquad q(t) = 3e^{-t} - 2e^{-3t} \text{ units}, \quad t \ge 0 .
+\]</div>
+<p>(c) <span class="arithmatex">\(q(0^+) = 3 - 2 = 1\)</span> unit: the arrivals contain no impulse, so the content cannot jump. ✓ From the rate balance, <span class="arithmatex">\(\dot q(0^+) = r(0^+) - 3q(0^+) = 6 - 3 = 3\)</span> units/s <span class="arithmatex">\(&gt; 0\)</span>: <strong>filling</strong>. It peaks where <span class="arithmatex">\(\dot q = -3e^{-t} + 6e^{-3t} = 0\)</span>, that is <span class="arithmatex">\(e^{2t} = 2\)</span>, <span class="arithmatex">\(t = \tfrac12\ln 2 \approx 0.347\)</span> s, with</p>
+<div class="arithmatex">\[
+q_{\max} = \frac{3}{\sqrt2} - \frac{2}{2\sqrt2} = \sqrt2 \approx 1.414 \text{ units},
+\]</div>
+<p>and then drains to 0 as the arrivals die out. Check: <span class="arithmatex">\(\dot q + 3q = (-3e^{-t} + 6e^{-3t}) + (9e^{-t} - 6e^{-3t}) = 6e^{-t}\)</span>. ✓ A grid search on <span class="arithmatex">\([0, 5]\)</span> s finds the same peak.</p>
+</details>
+<div class="admonition tip">
+<p class="admonition-title">Practice</p>
+<p>L9 p.14 practice 4 is a buffer whose arrival rate decays at the same rate as the service term, so <span class="arithmatex">\(Q(s)\)</span> has a repeated pole; use the repeated-pole row. L9 p.13 also has a first-order practice with a step input.</p>
+</div>
+<h2 id="quiz">Quiz</h2>
+<script type="application/json" class="quiz">
+[
+  {"type":"tf","q":"Substituting \\(s = j\\omega\\) into \\(\\mathcal{L}\\{e^{3t}u(t)\\} = 1/(s - 3)\\) gives the Fourier transform of \\(e^{3t}u(t)\\). Decide, and write a one-sentence justification or counterexample before checking.","answer":false,"why":"The ROC is \\(\\mathrm{Re}(s) \\gt 3\\), which does not contain the imaginary axis; the Fourier integral of a growing exponential diverges, so there is no Fourier transform (L9 p.9)."},
+  {"type":"tf","q":"For a linear constant-coefficient ODE, changing the initial conditions leaves the transfer function \\(H(s)\\) unchanged. Decide, and write a one-sentence justification or counterexample before checking.","answer":true,"why":"\\(H(s) = Y(s)/X(s)\\) is defined with zero initial state, so it depends only on the coefficients; initial conditions only add the zero-input term \\(Y_{zi}(s)\\) (L9 pp.11, 13)."},
+  {"type":"num","q":"Evaluate the Laplace transform of \\(t\\,e^{-2t}u(t)\\) at \\(s = 0\\).","answer":0.25,"why":"\\(t\\,e^{-2t}u(t) \\leftrightarrow 1/(s + 2)^2\\) with ROC \\(\\mathrm{Re}(s) \\gt -2\\), which contains 0, so \\(X(0) = 1/4\\), the area of the signal (L9 p.10)."},
+  {"type":"num","q":"The ROC of \\(X(s) = \\dfrac{s + 2}{(s + 1)(s - 4)}\\) is \\(\\mathrm{Re}(s) \\gt \\sigma_0\\). Find \\(\\sigma_0\\).","answer":4,"why":"The ROC lies to the right of the rightmost pole; the poles are \\(-1\\) and \\(4\\), so \\(\\sigma_0 = 4\\) (L9 p.11)."},
+  {"type":"mcq","q":"Which transfer function is BIBO stable?","options":["\\(\\dfrac{1}{s^2 + 9}\\)","\\(\\dfrac{1}{s^2 - 2s + 5}\\)","\\(\\dfrac{s - 2}{(s + 1)(s + 3)}\\)","\\(\\dfrac{1}{s(s + 2)}\\)"],"answer":2,"why":"Stability depends on the poles only: \\(-1, -3\\) are in the left half-plane, and the zero at 2 does not matter. \\(\\pm 3j\\) and \\(0\\) lie on the axis, and \\(1 \\pm 2j\\) are in the right half-plane (L9 p.11)."},
+  {"type":"num","q":"A plant \\(G(s) = 4/(s - 1)\\) is placed in negative feedback with a constant gain \\(b\\). The closed loop is BIBO stable exactly when \\(b \\gt b_0\\). Find \\(b_0\\).","answer":0.25,"why":"\\(H = G/(1 + Gb) = 4/(s - 1 + 4b)\\) has its pole at \\(1 - 4b\\), which is negative iff \\(b \\gt 1/4\\) (feedback formula L9 p.7; pole test L9 p.11)."},
+  {"type":"num","q":"Write \\(\\dfrac{s + 5}{(s + 1)(s + 2)} = \\dfrac{A}{s + 1} + \\dfrac{B}{s + 2}\\). Find \\(A\\).","answer":4,"why":"Cover-up: \\(A = (s + 5)/(s + 2)\\) at \\(s = -1\\), which is \\(4/1 = 4\\); similarly \\(B = -3\\), so \\(x(t) = (4e^{-t} - 3e^{-2t})u(t)\\) (L9 p.12)."},
+  {"type":"num","q":"Solve \\(\\dot y + 2y = 6u(t)\\) with \\(y(0^-) = 1\\), and evaluate \\(y(\\ln 2)\\) (t in seconds).","answer":2.5,"why":"\\((s + 2)Y = 1 + 6/s\\), so \\(Y = 1/(s + 2) + 3/s - 3/(s + 2)\\) and \\(y = 3 - 2e^{-2t}\\); at \\(t = \\ln 2\\), \\(y = 3 - 2/4 = 2.5\\) (L9 p.13)."},
+  {"type":"open","q":"Explain when the Fourier transform of a causal signal can be read off its Laplace transform by setting \\(s = j\\omega\\), and give one signal for which it works and one for which it does not.","model":"The Laplace integral at \\(s = j\\omega\\) is the Fourier integral, so the substitution is valid exactly when the imaginary axis lies inside the ROC, i.e. every pole has negative real part. For \\(e^{-2t}u(t)\\) the ROC \\(\\mathrm{Re}(s) \\gt -2\\) contains the axis and \\(X(\\omega) = 1/(2 + j\\omega)\\); for \\(e^{t}u(t)\\) the ROC \\(\\mathrm{Re}(s) \\gt 1\\) misses the axis and the Fourier transform does not exist (L9 p.9)."},
+  {"type":"open","q":"Describe how to solve a second-order linear ODE with nonzero initial conditions and a step input using the Laplace transform, and how to identify the zero-input and zero-state responses in the result.","model":"Transform both sides using \\(\\mathcal{L}\\{\\dot y\\} = sY - y(0^-)\\) and \\(\\mathcal{L}\\{\\ddot y\\} = s^2Y - sy(0^-) - \\dot y(0^-)\\), collect the \\(Y\\) terms and solve. The terms built from the initial conditions, divided by the characteristic polynomial, form \\(Y_{zi}\\); the input transform times \\(H(s)\\) forms \\(Y_{zs}\\). Invert each by partial fractions and the table, add them, and check \\(y(0^+)\\), \\(\\dot y(0^+)\\) and the equation (L9 p.13)."}
+]
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../s08-systems/" class="md-footer__link md-footer__link--prev" aria-label="Previous: S8. Systems: properties, LTI, filters and interconnection">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                S8. Systems: properties, LTI, filters and interconnection
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../n01-internet-overview/" class="md-footer__link md-footer__link--next" aria-label="Next: N1. Internet overview, edge, core and switching">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                N1. Internet overview, edge, core and switching
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.footer", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0.19.1/dist/katex.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0.19.1/dist/contrib/auto-render.min.js"></script>
+      
+        <script src="../../js/quiz.js"></script>
+      
+        <script src="../../js/math.js"></script>
+      
+    
+  </body>
+</html>

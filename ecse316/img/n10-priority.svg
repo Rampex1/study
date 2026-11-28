@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" width="900" height="330">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<title>Example 4 timeline: six packets arrive at times 0, 0.5, 1.2, 1.5, 2.5 and 5.5 (packets 1, 4, 5 high priority; 2, 3, 6 low). FCFS sends them in the order 1 to 6; non-preemptive priority sends 1, 2, 4, 5, 3, 6. Both depart at 1, 2, 3, 4, 5 and 6.5</title>
+<defs><marker id="aH" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e03131"/></marker><marker id="aL" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f9e44"/></marker></defs>
+<g font-family="system-ui, sans-serif">
+<line x1="170" y1="96" x2="170" y2="252" stroke="#dee2e6" stroke-dasharray="4 4"/>
+<text x="170" y="274" font-size="14" style="font-size: 14px" text-anchor="middle" fill="#868e96">0</text>
+<line x1="270" y1="96" x2="270" y2="252" stroke="#dee2e6" stroke-dasharray="4 4"/>
+<text x="270" y="274" font-size="14" style="font-size: 14px" text-anchor="middle" fill="#868e96">1</text>
+<line x1="370" y1="96" x2="370" y2="252" stroke="#dee2e6" stroke-dasharray="4 4"/>
+<text x="370" y="274" font-size="14" style="font-size: 14px" text-anchor="middle" fill="#868e96">2</text>
+<line x1="470" y1="96" x2="470" y2="252" stroke="#dee2e6" stroke-dasharray="4 4"/>
+<text x="470" y="274" font-size="14" style="font-size: 14px" text-anchor="middle" fill="#868e96">3</text>
+<line x1="570" y1="96" x2="570" y2="252" stroke="#dee2e6" stroke-dasharray="4 4"/>
+<text x="570" y="274" font-size="14" style="font-size: 14px" text-anchor="middle" fill="#868e96">4</text>
+<line x1="670" y1="96" x2="670" y2="252" stroke="#dee2e6" stroke-dasharray="4 4"/>
+<text x="670" y="274" font-size="14" style="font-size: 14px" text-anchor="middle" fill="#868e96">5</text>
+<line x1="770" y1="96" x2="770" y2="252" stroke="#dee2e6" stroke-dasharray="4 4"/>
+<text x="770" y="274" font-size="14" style="font-size: 14px" text-anchor="middle" fill="#868e96">6</text>
+<line x1="870" y1="96" x2="870" y2="252" stroke="#dee2e6" stroke-dasharray="4 4"/>
+<text x="870" y="274" font-size="14" style="font-size: 14px" text-anchor="middle" fill="#868e96">7</text>
+<line x1="170" y1="252" x2="880.0" y2="252" stroke="#212529" stroke-width="1.5"/>
+<text x="150" y="274" font-size="14" style="font-size: 14px" text-anchor="end" fill="#868e96">time</text>
+<text x="150" y="70" font-size="14" style="font-size: 14px" text-anchor="end" fill="#212529">arrivals</text>
+<circle cx="170" cy="34" r="13" fill="#ffe3e3" stroke="#e03131" stroke-width="2"/>
+<text x="170" y="39" font-size="14" style="font-size: 14px" text-anchor="middle" fill="#e03131" font-weight="600">1</text>
+<line x1="170" y1="48" x2="170" y2="94" stroke="#e03131" stroke-width="2" marker-end="url(#aH)"/>
+<circle cx="220" cy="34" r="13" fill="#ebfbee" stroke="#2f9e44" stroke-width="2"/>
+<text x="220" y="39" font-size="14" style="font-size: 14px" text-anchor="middle" fill="#2f9e44" font-weight="600">2</text>
+<line x1="220" y1="48" x2="220" y2="94" stroke="#2f9e44" stroke-width="2" marker-end="url(#aL)"/>
+<circle cx="290" cy="34" r="13" fill="#ebfbee" stroke="#2f9e44" stroke-width="2"/>
+<text x="290" y="39" font-size="14" style="font-size: 14px" text-anchor="middle" fill="#2f9e44" font-weight="600">3</text>
+<line x1="290" y1="48" x2="290" y2="94" stroke="#2f9e44" stroke-width="2" marker-end="url(#aL)"/>
+<circle cx="320" cy="34" r="13" fill="#ffe3e3" stroke="#e03131" stroke-width="2"/>
+<text x="320" y="39" font-size="14" style="font-size: 14px" text-anchor="middle" fill="#e03131" font-weight="600">4</text>
+<line x1="320" y1="48" x2="320" y2="94" stroke="#e03131" stroke-width="2" marker-end="url(#aH)"/>
+<circle cx="420" cy="34" r="13" fill="#ffe3e3" stroke="#e03131" stroke-width="2"/>
+<text x="420" y="39" font-size="14" style="font-size: 14px" text-anchor="middle" fill="#e03131" font-weight="600">5</text>
+<line x1="420" y1="48" x2="420" y2="94" stroke="#e03131" stroke-width="2" marker-end="url(#aH)"/>
+<circle cx="720" cy="34" r="13" fill="#ebfbee" stroke="#2f9e44" stroke-width="2"/>
+<text x="720" y="39" font-size="14" style="font-size: 14px" text-anchor="middle" fill="#2f9e44" font-weight="600">6</text>
+<line x1="720" y1="48" x2="720" y2="94" stroke="#2f9e44" stroke-width="2" marker-end="url(#aL)"/>
+<text x="150" y="135" font-size="14" style="font-size: 14px" text-anchor="end" fill="#212529" font-weight="600">FCFS</text>
+<rect x="170" y="110" width="100" height="40" fill="#ffe3e3" stroke="#e03131" stroke-width="2"/>
+<text x="220" y="136" font-size="16" style="font-size: 16px" text-anchor="middle" fill="#e03131" font-weight="600">1</text>
+<rect x="270" y="110" width="100" height="40" fill="#ebfbee" stroke="#2f9e44" stroke-width="2"/>
+<text x="320" y="136" font-size="16" style="font-size: 16px" text-anchor="middle" fill="#2f9e44" font-weight="600">2</text>
+<rect x="370" y="110" width="100" height="40" fill="#ebfbee" stroke="#2f9e44" stroke-width="2"/>
+<text x="420" y="136" font-size="16" style="font-size: 16px" text-anchor="middle" fill="#2f9e44" font-weight="600">3</text>
+<rect x="470" y="110" width="100" height="40" fill="#ffe3e3" stroke="#e03131" stroke-width="2"/>
+<text x="520" y="136" font-size="16" style="font-size: 16px" text-anchor="middle" fill="#e03131" font-weight="600">4</text>
+<rect x="570" y="110" width="100" height="40" fill="#ffe3e3" stroke="#e03131" stroke-width="2"/>
+<text x="620" y="136" font-size="16" style="font-size: 16px" text-anchor="middle" fill="#e03131" font-weight="600">5</text>
+<rect x="720" y="110" width="100" height="40" fill="#ebfbee" stroke="#2f9e44" stroke-width="2"/>
+<text x="770" y="136" font-size="16" style="font-size: 16px" text-anchor="middle" fill="#2f9e44" font-weight="600">6</text>
+<text x="150" y="205" font-size="14" style="font-size: 14px" text-anchor="end" fill="#212529" font-weight="600">priority</text>
+<rect x="170" y="180" width="100" height="40" fill="#ffe3e3" stroke="#e03131" stroke-width="2"/>
+<text x="220" y="206" font-size="16" style="font-size: 16px" text-anchor="middle" fill="#e03131" font-weight="600">1</text>
+<rect x="270" y="180" width="100" height="40" fill="#ebfbee" stroke="#2f9e44" stroke-width="2"/>
+<text x="320" y="206" font-size="16" style="font-size: 16px" text-anchor="middle" fill="#2f9e44" font-weight="600">2</text>
+<rect x="370" y="180" width="100" height="40" fill="#ffe3e3" stroke="#e03131" stroke-width="2"/>
+<text x="420" y="206" font-size="16" style="font-size: 16px" text-anchor="middle" fill="#e03131" font-weight="600">4</text>
+<rect x="470" y="180" width="100" height="40" fill="#ffe3e3" stroke="#e03131" stroke-width="2"/>
+<text x="520" y="206" font-size="16" style="font-size: 16px" text-anchor="middle" fill="#e03131" font-weight="600">5</text>
+<rect x="570" y="180" width="100" height="40" fill="#ebfbee" stroke="#2f9e44" stroke-width="2"/>
+<text x="620" y="206" font-size="16" style="font-size: 16px" text-anchor="middle" fill="#2f9e44" font-weight="600">3</text>
+<rect x="720" y="180" width="100" height="40" fill="#ebfbee" stroke="#2f9e44" stroke-width="2"/>
+<text x="770" y="206" font-size="16" style="font-size: 16px" text-anchor="middle" fill="#2f9e44" font-weight="600">6</text>
+<rect x="170" y="296" width="18" height="18" fill="#ffe3e3" stroke="#e03131" stroke-width="2"/>
+<text x="196" y="310" font-size="14" style="font-size: 14px" text-anchor="start" fill="#212529">H, high priority</text>
+<rect x="370" y="296" width="18" height="18" fill="#ebfbee" stroke="#2f9e44" stroke-width="2"/>
+<text x="396" y="310" font-size="14" style="font-size: 14px" text-anchor="start" fill="#212529">L, low priority</text>
+<text x="570" y="310" font-size="14" style="font-size: 14px" text-anchor="start" fill="#868e96">packet in service, 1 time unit each</text>
+</g>
+</svg>

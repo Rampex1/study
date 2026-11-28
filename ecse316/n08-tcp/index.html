@@ -1,0 +1,2572 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Study guides for ECSE 326 and ECSE 316.">
+      
+      
+      
+        <link rel="canonical" href="https://rampex1.github.io/study/ecse316/n08-tcp/">
+      
+      
+        <link rel="prev" href="../n07-rdt-gbn-sr/">
+      
+      
+        <link rel="next" href="../n09-congestion/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>N8. TCP: segments, sequence numbers, timeouts and connections - McGill Study Guides</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../css/quiz.css">
+    
+      <link rel="stylesheet" href="https://unpkg.com/katex@0.19.1/dist/katex.min.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#n8-tcp-segments-sequence-numbers-timeouts-and-connections" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="McGill Study Guides" class="md-header__button md-logo" aria-label="McGill Study Guides" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            McGill Study Guides
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              N8. TCP: segments, sequence numbers, timeouts and connections
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../ecse326/" class="md-tabs__link">
+          
+  
+  
+  ECSE 326
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+  ECSE 316
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="McGill Study Guides" class="md-nav__button md-logo" aria-label="McGill Study Guides" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    McGill Study Guides
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ECSE 326
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ECSE 326
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sections
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Sections
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s01-fundamentals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Fundamentals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s02-inception/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Inception
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s03-elicitation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Elicitation basics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s04-elicitation-techniques/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Elicitation techniques
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s05-use-cases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Use cases, user stories, misuse cases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s06-existing-systems-prototyping/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Existing systems, prototyping, usage data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s07-specification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Specification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s08-urn-feature-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. URN overview and feature models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s09-grl-ucm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. GRL and UCM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s10-uml/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. UML for requirements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s11-nfr-measures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. NFRs and quality measures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s12-traceability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Management and traceability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s13-vv/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Verification and validation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s14-negotiation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Negotiation and prioritization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s15-guest-talks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Guest talks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/final-exam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Final exam
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ECSE 316
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ECSE 316
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Signals
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Signals
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s01-signals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S1. Signals, energy and power
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s02-operations-impulse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S2. Operations, steps and the impulse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s03-convolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S3. Convolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s04-fourier-series/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S4. Fourier series
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s05-fourier-transform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S5. Fourier transform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s06-dt-dtft/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S6. Discrete-time signals and the DTFT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s07-sampling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S7. Sampling, aliasing and reconstruction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s08-systems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S8. Systems: properties, LTI, filters and interconnection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s09-laplace/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S9. The Laplace transform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networks
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Networks
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n01-internet-overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N1. Internet overview, edge, core and switching
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n02-delay-throughput/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N2. Delay, loss, throughput and layering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n03-http/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N3. Applications, the Web and HTTP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n04-email-dns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N4. Email and DNS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n05-p2p-video-sockets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N5. P2P distribution, video streaming and sockets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n06-transport-udp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N6. Transport services, multiplexing and UDP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n07-rdt-gbn-sr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N7. Reliable data transfer: rdt, Go-Back-N and Selective Repeat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N8. TCP: segments, sequence numbers, timeouts and connections
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N8. TCP: segments, sequence numbers, timeouts and connections
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tcp-at-a-glance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TCP at a glance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-tcp-segment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The TCP segment
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sequence-numbers-and-acks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sequence numbers and ACKs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#round-trip-time-and-the-timeout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Round-trip time and the timeout
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#retransmission-scenarios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Retransmission scenarios
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fast-retransmit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fast retransmit
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#flow-control" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Flow control
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#connection-management" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Connection management
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Connection management">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-3-way-handshake" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The 3-way handshake
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#closing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Closing
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quiz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quiz
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n09-congestion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N9. Congestion control
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n10-router/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N10. The network layer: data plane and router architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n11-ip/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N11. IP: datagrams, addressing, DHCP and NAT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../final-exam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practice final
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tcp-at-a-glance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TCP at a glance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-tcp-segment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The TCP segment
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sequence-numbers-and-acks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sequence numbers and ACKs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#round-trip-time-and-the-timeout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Round-trip time and the timeout
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#retransmission-scenarios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Retransmission scenarios
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fast-retransmit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fast retransmit
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#flow-control" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Flow control
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#connection-management" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Connection management
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Connection management">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-3-way-handshake" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The 3-way handshake
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#closing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Closing
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quiz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quiz
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="n8-tcp-segments-sequence-numbers-timeouts-and-connections">N8. TCP: segments, sequence numbers, timeouts and connections</h1>
+<p><em>Lecture 8 (L08), Transport layer, pp. 62–80</em></p>
+<p>TCP is the Internet's reliable transport protocol. It takes the ideas of <a href="../n07-rdt-gbn-sr/">N7</a>, sequence numbers, cumulative ACKs, a timer and pipelining, and applies them to a stream of <strong>bytes</strong>. This page covers the segment format, how sequence and ACK numbers count bytes, how TCP sets its timeout, its retransmission rules (including fast retransmit), flow control, and opening and closing a connection. Midterm 1 asked about TCP's byte stream and Midterm 2 asked for an ACK number. Congestion control, the other half of TCP's sender, is <a href="../n09-congestion/">N9</a>.</p>
+<h2 id="tcp-at-a-glance">TCP at a glance</h2>
+<p>The overview slide (L08 p.62) lists TCP's properties:</p>
+<ul>
+<li><strong>point-to-point:</strong> one sender, one receiver;</li>
+<li><strong>reliable, in-order byte stream</strong>, with <strong>no "message boundaries"</strong>;</li>
+<li><strong>full duplex:</strong> data flows in both directions in the same connection;</li>
+<li><strong>MSS</strong>, the maximum segment size, caps the data in one segment;</li>
+<li><strong>cumulative ACKs</strong>, as in Go-Back-N (<a href="../n07-rdt-gbn-sr/#go-back-n">N7</a>);</li>
+<li><strong>pipelining:</strong> congestion control and flow control set the window size;</li>
+<li><strong>connection-oriented:</strong> a handshake initialises the state of sender and receiver before any data moves;</li>
+<li><strong>flow controlled:</strong> the sender will not overwhelm the receiver.</li>
+</ul>
+<p><strong>No message boundaries.</strong> The application writes bytes into the socket, and TCP numbers and delivers <em>bytes</em>, not the application's writes. Two writes of 20 and 50 bytes may reach the receiving application as one read of 70 bytes, or as reads of 45 and 25. TCP guarantees the bytes and their order, nothing about how they are grouped. An application that needs records must mark them itself, for example with a length field or a delimiter (derived).</p>
+<div class="admonition exam">
+<p class="admonition-title">On the exam</p>
+<p>Midterm 1 Q1(b) had an application make two writes of different lengths on one TCP connection, and asked whether the receiver's reads were sure to return the same two pieces. They are not: TCP gives a byte stream and keeps no trace of where one write ended and the next began. A yes/no and one sentence naming the byte stream earned the marks.</p>
+</div>
+<h2 id="the-tcp-segment">The TCP segment</h2>
+<p><img alt="TCP segment format: a 32-bit-wide box with rows for source and destination port, sequence number, acknowledgement number, then header length, unused bits, flags C E U A P R S F and receive window, then checksum and urgent data pointer, then options and application data; the first five rows are bracketed as a 20-byte header" src="../img/n08-tcp-header.svg" />
+<em>TCP segment format, redrawn after L08 p.63, with field widths from RFC 793 (listed on L08 p.62). Field widths in bits are in brackets; the 20-byte figure is derived from the five fixed 32-bit rows.</em></p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Bits</th>
+<th>Purpose (L08 p.63)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>source port, dest. port</td>
+<td>16 each</td>
+<td>demultiplexing with the 4-tuple (<a href="../n06-transport-udp/#connection-oriented-demultiplexing-tcp">N6</a>)</td>
+</tr>
+<tr>
+<td>sequence number</td>
+<td>32</td>
+<td>counts <strong>bytes</strong> of data in the byte stream, not segments</td>
+</tr>
+<tr>
+<td>acknowledgement number</td>
+<td>32</td>
+<td>the sequence number of the <strong>next byte expected</strong>; valid when the A bit is set</td>
+</tr>
+<tr>
+<td>head len</td>
+<td>4</td>
+<td>length of the TCP header (it varies with the options)</td>
+</tr>
+<tr>
+<td>C, E</td>
+<td>1 each</td>
+<td>congestion notification (network-assisted congestion control, <a href="../n09-congestion/#two-approaches">N9</a>)</td>
+</tr>
+<tr>
+<td>A</td>
+<td>1</td>
+<td>"this segment carries an ACK"</td>
+</tr>
+<tr>
+<td>R, S, F</td>
+<td>1 each</td>
+<td>RST, SYN, FIN: connection management (below)</td>
+</tr>
+<tr>
+<td>U, P</td>
+<td>1 each</td>
+<td>urgent and push (names from RFC 793); greyed out on the slide</td>
+</tr>
+<tr>
+<td>receive window</td>
+<td>16</td>
+<td>flow control: the number of bytes the receiver is willing to accept</td>
+</tr>
+<tr>
+<td>checksum</td>
+<td>16</td>
+<td>the Internet checksum, as in UDP (<a href="../n06-transport-udp/#the-internet-checksum">N6</a>)</td>
+</tr>
+<tr>
+<td>options</td>
+<td>variable</td>
+<td>TCP options</td>
+</tr>
+<tr>
+<td>data</td>
+<td>variable</td>
+<td>the bytes the application wrote into the socket</td>
+</tr>
+</tbody>
+</table>
+<p>With no options the header is five 32-bit rows, <span class="arithmatex">\(5 \times 4 = 20\)</span> bytes (derived), against UDP's 8.</p>
+<h2 id="sequence-numbers-and-acks">Sequence numbers and ACKs</h2>
+<p>Both definitions count bytes (L08 p.64):</p>
+<ul>
+<li><strong>Sequence number:</strong> the byte-stream "number" of the <strong>first byte</strong> in the segment's data.</li>
+<li><strong>Acknowledgement number:</strong> the sequence number of the <strong>next byte expected</strong> from the other side. The ACK is <strong>cumulative</strong>: ACK <span class="arithmatex">\(= n\)</span> says every byte before <span class="arithmatex">\(n\)</span> has arrived.</li>
+</ul>
+<p>Two consequences (derived from these definitions):</p>
+<div class="arithmatex">\[
+\text{next Seq} = \text{Seq} + \text{payload bytes}, \qquad \text{ACK for an in-order segment} = \text{Seq} + \text{payload bytes}.
+\]</div>
+<p>What a receiver does with <strong>out-of-order</strong> segments is not fixed: the TCP specification leaves it to the implementor (L08 p.64). Either way, it keeps sending the ACK number of the first missing byte, because that is the next byte it expects.</p>
+<p>Because TCP is full duplex, each direction has its own byte numbering, and a segment carrying data one way can also carry the ACK for the other way. The slide's "simple telnet scenario" (L08 p.65) shows this: one host sends a typed character, the other ACKs it and echoes it back in the same segment, and the first host ACKs the echo.</p>
+<pre class="mermaid"><code>sequenceDiagram
+    participant A as Host A
+    participant B as Host B
+    Note left of A: user types 'K'
+    A-&gt;&gt;B: Seq=1730, ACK=640, data='K'
+    Note right of B: ACKs 'K', echoes it
+    B-&gt;&gt;A: Seq=640, ACK=1731, data='K'
+    Note left of A: ACKs the echo
+    A-&gt;&gt;B: Seq=1731, ACK=641</code></pre>
+<p><em>Telnet-style echo with new numbers, after L08 p.65. Each 1-byte segment moves its sender's sequence number on by 1, and each ACK names the next byte expected from the other side. The last segment carries no data, so it only acknowledges.</em></p>
+<div class="admonition exam">
+<p class="admonition-title">On the exam</p>
+<p>Midterm 2 Q1(c) gave a receiver that already held an unbroken run of bytes and then accepted the next in-order segment, which had no SYN or FIN flag, and asked for the ACK number it returns and what that number means. The answer is the segment's sequence number plus its payload length: the number of the next byte the receiver expects, which also says that every earlier byte has arrived.</p>
+</div>
+<p><strong>Example 1.</strong> Host A's application writes 2,400 bytes into a TCP connection to host B. The byte numbering in this direction starts so that the first data byte is numbered 8,301. The MSS is 600 bytes and A sends full segments. B sends one ACK per segment it receives, and it buffers out-of-order segments.</p>
+<p>(a) Give the sequence number of each segment A sends.</p>
+<p>(b) Nothing is lost. Give the ACK number B sends after each segment.</p>
+<p>(c) Instead, the second segment is lost and the others arrive. Give B's ACKs for the three segments that arrive, and the ACK after the retransmitted second segment arrives.</p>
+<p>(d) After everything has arrived, B replies with 250 bytes of its own, whose first byte is numbered 77,001 in the B-to-A direction. Give the Seq and ACK fields of B's segment, and the ACK number A then returns.</p>
+<details class="success">
+<summary>Solution</summary>
+<p>(a) Four segments of 600 bytes. Each starts where the last ended (L08 p.64): Seq = <strong>8301, 8901, 9501, 10101</strong>.</p>
+<p>(b) Each ACK is Seq + 600, the next byte expected: <strong>8901, 9501, 10101, 10701</strong>.</p>
+<p>(c) Segment 1 arrives: ACK <strong>8901</strong>. Segments 3 and 4 arrive out of order; byte 8901 is still missing, so B repeats ACK <strong>8901</strong> twice (cumulative ACK, L08 p.64). When the retransmitted segment 2 (Seq = 8901) arrives, B holds bytes 8301 to 10700 in order and sends ACK <strong>10701</strong>.</p>
+<p>(d) B's segment: <strong>Seq = 77001</strong>, <strong>ACK = 10701</strong>; the ACK rides on B's data segment, as the echo does on L08 p.65. A then ACKs <strong>77001 + 250 = 77251</strong>.</p>
+<p>Check: 2,400 bytes starting at 8,301 end at byte <span class="arithmatex">\(8301 + 2400 - 1 = 10700\)</span>, so the final ACK, the next byte expected, is 10701. ✓</p>
+</details>
+<h2 id="round-trip-time-and-the-timeout">Round-trip time and the timeout</h2>
+<p>TCP retransmits a segment when its timer expires. How long should the timeout be (L08 p.66)?</p>
+<ul>
+<li><strong>longer than the RTT</strong>, but the RTT varies;</li>
+<li><strong>too short:</strong> premature timeouts and unnecessary retransmissions;</li>
+<li><strong>too long:</strong> slow reaction to a lost segment.</li>
+</ul>
+<p>TCP measures <strong>SampleRTT</strong>, the time from sending a segment until its ACK arrives, and <strong>ignores retransmitted segments</strong> when it measures, since their ACK could belong to either copy (L08 p.66). SampleRTT jumps around, so TCP smooths it with an <strong>exponentially weighted moving average (EWMA)</strong> (L08 p.67):</p>
+<div class="arithmatex">\[
+\text{EstimatedRTT} = (1-\alpha)\,\text{EstimatedRTT} + \alpha\,\text{SampleRTT}, \qquad \alpha = 0.125 \text{ (typical)}.
+\]</div>
+<p>The influence of a past sample decreases exponentially fast. The timeout adds a <strong>safety margin</strong> that grows when the RTT varies a lot (L08 p.68):</p>
+<div class="arithmatex">\[
+\text{DevRTT} = (1-\beta)\,\text{DevRTT} + \beta\,\lvert \text{SampleRTT} - \text{EstimatedRTT} \rvert, \qquad \beta = 0.25 \text{ (typical)},
+\]</div>
+<div class="arithmatex">\[
+\text{TimeoutInterval} = \text{EstimatedRTT} + 4\,\text{DevRTT}.
+\]</div>
+<p>The slides don't say which estimate DevRTT uses; this page updates EstimatedRTT first and uses the new value. Follow the order a question states.</p>
+<p><img alt="SampleRTT for 60 samples fluctuating around 120 ms with a few spikes up to about 200 ms, the smoother EstimatedRTT curve staying between about 115 and 145 ms, and the TimeoutInterval curve above it, jumping up after each spike and decaying afterwards" src="../img/n08-rtt-ewma.svg" />
+<em>SampleRTT, EstimatedRTT and TimeoutInterval for a made-up series, with α = 0.125 and β = 0.25, in the style of L08 p.67. EstimatedRTT barely moves on a single spike; the timeout reacts more because DevRTT jumps.</em></p>
+<p><strong>Example 2.</strong> A TCP sender has EstimatedRTT = 120 ms and DevRTT = 10 ms. It then measures three SampleRTTs in turn: 136 ms, 104 ms and 152 ms. Use α = 0.125 and β = 0.25. Update EstimatedRTT first, then DevRTT with the new estimate.</p>
+<p>(a) Update EstimatedRTT and DevRTT after each sample.</p>
+<p>(b) Give the TimeoutInterval after each sample.</p>
+<p>(c) A fourth segment is retransmitted after a timeout, and an ACK arrives 300 ms after the first copy was sent. Should 300 ms be used as a SampleRTT?</p>
+<details class="success">
+<summary>Solution</summary>
+<p>(a) and (b), with the formulas of L08 pp.67–68:</p>
+<table>
+<thead>
+<tr>
+<th>Sample (ms)</th>
+<th>EstimatedRTT (ms)</th>
+<th><span class="arithmatex">\(\lvert\)</span>Sample − Est<span class="arithmatex">\(\rvert\)</span></th>
+<th>DevRTT (ms)</th>
+<th>TimeoutInterval (ms)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>136</td>
+<td><span class="arithmatex">\(0.875(120) + 0.125(136) = 122\)</span></td>
+<td>14</td>
+<td><span class="arithmatex">\(0.75(10) + 0.25(14) = 11\)</span></td>
+<td><span class="arithmatex">\(122 + 44 = 166\)</span></td>
+</tr>
+<tr>
+<td>104</td>
+<td><span class="arithmatex">\(0.875(122) + 0.125(104) = 119.75\)</span></td>
+<td>15.75</td>
+<td><span class="arithmatex">\(0.75(11) + 0.25(15.75) = 12.1875\)</span></td>
+<td><span class="arithmatex">\(119.75 + 48.75 = 168.5\)</span></td>
+</tr>
+<tr>
+<td>152</td>
+<td><span class="arithmatex">\(0.875(119.75) + 0.125(152) = 123.78\)</span></td>
+<td>28.22</td>
+<td><span class="arithmatex">\(0.75(12.1875) + 0.25(28.22) = 16.20\)</span></td>
+<td><span class="arithmatex">\(123.78 + 64.78 = 188.56\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>So after three samples, EstimatedRTT ≈ <strong>123.8 ms</strong>, DevRTT ≈ <strong>16.2 ms</strong> and TimeoutInterval ≈ <strong>188.6 ms</strong>.</p>
+<p>(c) <strong>No.</strong> The ACK may answer either the original or the retransmission, so the measurement is ambiguous; SampleRTT ignores retransmissions (L08 p.66).</p>
+<p>Check: the 104 ms sample pulled EstimatedRTT <em>down</em>, yet the timeout went <em>up</em> (166 → 168.5 ms), because the sample was far from the estimate and DevRTT grew. That is the safety margin of L08 p.68 at work. ✓</p>
+</details>
+<h2 id="retransmission-scenarios">Retransmission scenarios</h2>
+<p>TCP's sender keeps <strong>SendBase</strong>, the oldest byte not yet ACKed, and the timeout in the scenarios runs for the oldest unACKed segment. A cumulative ACK of <span class="arithmatex">\(n\)</span> moves SendBase to <span class="arithmatex">\(n\)</span> (L08 p.69). The slides' three scenarios (L08 pp.69–70), redrawn with new numbers; a cross marks a lost message.</p>
+<pre class="mermaid"><code>sequenceDiagram
+    participant A as Host A
+    participant B as Host B
+    Note over A,B: (a) lost ACK
+    A-&gt;&gt;B: Seq=500, 40 bytes
+    B-xA: ACK=540 (lost)
+    Note left of A: timeout: resend
+    A-&gt;&gt;B: Seq=500, 40 bytes
+    Note right of B: already has 500 to 539
+    B-&gt;&gt;A: ACK=540</code></pre>
+<pre class="mermaid"><code>sequenceDiagram
+    participant A as Host A
+    participant B as Host B
+    Note over A,B: (b) premature timeout
+    Note left of A: SendBase=500
+    A-&gt;&gt;B: Seq=500, 40 bytes
+    A-&gt;&gt;B: Seq=540, 60 bytes
+    Note right of B: sends ACK=540, ACK=600
+    Note left of A: ACKs slow: timeout
+    A-&gt;&gt;B: Seq=500, 40 bytes
+    B-&gt;&gt;A: ACK=540 (slow one)
+    Note left of A: SendBase=540
+    B-&gt;&gt;A: ACK=600 (slow one)
+    Note left of A: SendBase=600
+    B-&gt;&gt;A: ACK=600 (cumulative)
+    Note left of A: SendBase stays 600</code></pre>
+<pre class="mermaid"><code>sequenceDiagram
+    participant A as Host A
+    participant B as Host B
+    Note over A,B: (c) cumulative ACK
+    A-&gt;&gt;B: Seq=500, 40 bytes
+    A-&gt;&gt;B: Seq=540, 60 bytes
+    B-xA: ACK=540 (lost)
+    B-&gt;&gt;A: ACK=600
+    Note left of A: 600 covers 500 to 599
+    A-&gt;&gt;B: Seq=600, 30 bytes</code></pre>
+<p><em>TCP retransmission scenarios, after L08 pp.69–70. (a) The ACK is lost, the timer expires and the segment is resent; B ACKs it again. (b) The ACKs are only late: A resends needlessly, and B answers the duplicate with a cumulative ACK for everything it holds. (c) A later cumulative ACK arrives before the timeout and covers the lost one, so nothing is resent.</em></p>
+<p>Scenario (b) shows why only the <strong>oldest</strong> segment is resent: the slow ACKs then cover both segments, so the second one never needs a retransmission. In (b), B's duplicate-triggered ACK says 600, not 540, because the ACK names the next byte B expects, whatever segment triggered it.</p>
+<h2 id="fast-retransmit">Fast retransmit</h2>
+<p>A timeout can be long, so TCP also uses duplicate ACKs as a loss signal (L08 p.71). If the sender receives <strong>3 additional ACKs for the same data</strong> ("triple duplicate ACKs"), it <strong>resends the unACKed segment with the smallest sequence number</strong> without waiting for the timeout. Three duplicates mean three segments arrived after a gap, so the segment at the gap is likely lost.</p>
+<pre class="mermaid"><code>sequenceDiagram
+    participant A as Host A
+    participant B as Host B
+    A-&gt;&gt;B: Seq=1000, 100 bytes
+    A-xB: Seq=1100, 100 bytes (lost)
+    A-&gt;&gt;B: Seq=1200, 100 bytes
+    A-&gt;&gt;B: Seq=1300, 100 bytes
+    A-&gt;&gt;B: Seq=1400, 100 bytes
+    B-&gt;&gt;A: ACK=1100
+    B-&gt;&gt;A: ACK=1100 (duplicate 1)
+    B-&gt;&gt;A: ACK=1100 (duplicate 2)
+    B-&gt;&gt;A: ACK=1100 (duplicate 3)
+    Note left of A: 3 dup ACKs: resend now
+    A-&gt;&gt;B: Seq=1100, 100 bytes
+    B-&gt;&gt;A: ACK=1500</code></pre>
+<p><em>Fast retransmit with new numbers, after L08 p.71. The first ACK=1100 answers the segment at 1000; the three after it are the duplicates. The final ACK=1500 assumes B buffered the segments at 1200 to 1400.</em></p>
+<p>The same three-duplicate event is also a congestion signal: TCP Reno halves its window on it rather than restarting from one segment (<a href="../n09-congestion/#tcp-reno-fast-recovery-and-timeouts">N9</a>).</p>
+<p><strong>Example 3.</strong> Host A sends five 200-byte segments back to back, with sequence numbers 3000, 3200, 3400, 3600 and 3800. The segment at 3200 is lost; the others arrive. B sends one ACK per segment and buffers out-of-order data. The timeout is long.</p>
+<p>(a) List B's ACK numbers in order, and say which of them are duplicates.</p>
+<p>(b) When does A retransmit, and which segment does it resend?</p>
+<p>(c) What does B send when the retransmission arrives?</p>
+<p>(d) Suppose A had sent only the first four segments (3000 to 3600), with the same loss. Would fast retransmit happen?</p>
+<p>(e) In a separate run, A sends only the segments at 3000 and 3200, with SendBase = 3000, and both arrive. B's ACK for the first is lost, and its ACK for the second is delayed until after A's timer expires. What does A resend, what does B answer, and how does SendBase move?</p>
+<details class="success">
+<summary>Solution</summary>
+<p>(a) The segment at 3000 gives ACK <strong>3200</strong>. The segments at 3400, 3600 and 3800 each find byte 3200 still missing, so each gives ACK <strong>3200</strong> again (L08 p.64). The ACKs are 3200, 3200, 3200, 3200: the first is a normal ACK and the last three are <strong>duplicates</strong>.</p>
+<p>(b) On the <strong>third duplicate</strong> (the fourth ACK of 3200), A resends the unACKed segment with the smallest sequence number, <strong>Seq = 3200</strong>, 200 bytes, before the timer expires (L08 p.71).</p>
+<p>(c) B now holds bytes 3000 to 3999 in order: ACK <strong>4000</strong>.</p>
+<p>(d) <strong>No.</strong> B would send ACK 3200 three times: one normal ACK and only <strong>two</strong> duplicates. A would wait for the timeout to resend 3200.</p>
+<p>(e) The lost ACK 3200 never reaches A, so SendBase stays <strong>3000</strong> and the timer for the oldest unACKed segment expires. A resends only <strong>Seq = 3000</strong>, 200 bytes (L08 pp.69–70). The delayed ACK <strong>3400</strong> then arrives and moves SendBase to <strong>3400</strong>: it covers both segments, as on L08 p.70. B already holds bytes 3000 to 3399, so it answers the duplicate with ACK <strong>3400</strong> again, the next byte it expects; SendBase stays 3400 and nothing else is resent.</p>
+<p>Check: five segments of 200 bytes from 3000 end at byte 3999, so once nothing is missing the ACK must be 4000. ✓</p>
+</details>
+<h2 id="flow-control">Flow control</h2>
+<p>What if the network layer delivers data faster than the application removes it from the socket buffer (L08 pp.72–74)? <strong>Flow control</strong>: the receiver controls the sender, so that the sender won't overflow the receiver's buffer by sending too much, too fast (L08 p.75).</p>
+<p><img alt="The receive buffer of size RcvBuffer drawn as a bar: buffered data received but not yet read on the left, free space on the right labelled rwnd and advertised to the sender; segment payloads enter from the right and data leaves to the application on the left" src="../img/n08-rwnd-buffer.svg" />
+<em>TCP receive-side buffering, redrawn after L08 p.76.</em></p>
+<p>How it works (L08 p.76):</p>
+<ul>
+<li>The receiver <strong>advertises its free buffer space</strong> in the <strong>rwnd</strong> (receive window) field of every segment it sends.</li>
+<li><strong>RcvBuffer</strong>, the buffer size, is set through socket options (a typical default is 4096 bytes); many operating systems auto-adjust it.</li>
+<li>The <strong>sender limits its unACKed ("in-flight") data to the last rwnd it received.</strong> This guarantees the receive buffer will not overflow.</li>
+</ul>
+<p>From the figure (derived):</p>
+<div class="arithmatex">\[
+\text{rwnd} = \text{RcvBuffer} - (\text{bytes received but not yet read by the application}).
+\]</div>
+<p>If the application stops reading, rwnd shrinks to 0 and the sender must stop sending new data. Congestion control adds a second limit, cwnd; the sender respects the smaller of the two (<a href="../n09-congestion/#the-congestion-window-and-the-sending-rate">N9</a>).</p>
+<h2 id="connection-management">Connection management</h2>
+<p>Before exchanging data, the two sides <strong>handshake</strong> (L08 p.77):</p>
+<ul>
+<li>they agree to establish the connection, each knowing the other is willing;</li>
+<li>they agree on connection parameters, such as the <strong>starting sequence numbers</strong> in each direction.</li>
+</ul>
+<p>Each side then holds the connection state ESTAB and variables such as both sequence numbers and the buffer sizes (L08 p.77). In the socket code of <a href="../n05-p2p-video-sockets/#tcp">N5</a>, the client's <code>connect()</code> starts the handshake and the server's <code>accept()</code> returns the new connection socket.</p>
+<h3 id="the-3-way-handshake">The 3-way handshake</h3>
+<p>The handshake (L08 p.78):</p>
+<ol>
+<li><strong>SYN.</strong> The client chooses an initial sequence number <span class="arithmatex">\(x\)</span> and sends a SYN segment: SYNbit = 1, Seq = <span class="arithmatex">\(x\)</span>. Client state: SYNSENT.</li>
+<li><strong>SYNACK.</strong> The server chooses its own initial sequence number <span class="arithmatex">\(y\)</span> and replies with SYNbit = 1, Seq = <span class="arithmatex">\(y\)</span>, ACKbit = 1, ACKnum = <span class="arithmatex">\(x + 1\)</span>. Server state: SYN RCVD. Receiving it tells the client the server is live; client state: ESTAB.</li>
+<li><strong>ACK.</strong> The client sends ACKbit = 1, ACKnum = <span class="arithmatex">\(y + 1\)</span>. <strong>This segment may already carry client-to-server data.</strong> Receiving it tells the server the client is live; server state: ESTAB.</li>
+</ol>
+<p>ACKnum = <span class="arithmatex">\(x + 1\)</span> means the SYN itself uses up sequence number <span class="arithmatex">\(x\)</span>, so the client's first data byte is numbered <span class="arithmatex">\(x + 1\)</span> (derived from the ACK rule above). The same holds for <span class="arithmatex">\(y\)</span> in the other direction. The slides' human version is a climbing exchange: "On belay?", "Belay on.", "Climbing." (L08 p.79).</p>
+<h3 id="closing">Closing</h3>
+<p>Each side closes its own half of the connection (L08 p.80):</p>
+<ul>
+<li>it sends a TCP segment with the <strong>FIN bit = 1</strong>;</li>
+<li>the other side responds to the FIN with an <strong>ACK</strong>; that ACK can be combined with its own FIN;</li>
+<li>simultaneous FIN exchanges can be handled.</li>
+</ul>
+<p>A FIN, like a SYN, uses one sequence number (RFC 793 §3.3, one of the RFCs listed on L08 p.62), so a segment with neither flag needs no adjustment.</p>
+<pre class="mermaid"><code>sequenceDiagram
+    participant C as client
+    participant S as server
+    Note right of S: LISTEN
+    Note left of C: choose x: SYNSENT
+    C-&gt;&gt;S: SYN=1, Seq=x
+    Note right of S: choose y: SYN RCVD
+    S-&gt;&gt;C: SYN=1, Seq=y, ACK=1, ACKnum=x+1
+    Note left of C: ESTAB
+    C-&gt;&gt;S: ACK=1, ACKnum=y+1, may carry data
+    Note right of S: ESTAB
+    Note over C,S: data flows both ways
+    C-&gt;&gt;S: FIN=1
+    S-&gt;&gt;C: ACK
+    S-&gt;&gt;C: FIN=1
+    C-&gt;&gt;S: ACK
+    Note over C,S: both halves closed</code></pre>
+<p><em>3-way handshake with the states of L08 p.78, followed by a close as described on L08 p.80. The server may instead send its ACK and FIN in one segment.</em></p>
+<p><strong>Example 4.</strong> A client opens a TCP connection to a server. The client's initial sequence number is 27,000 and the server's is 91,500. The client's third handshake segment carries the first 1,000 bytes of a request. The server's RcvBuffer is 4,096 bytes, and its application reads nothing until the whole request has arrived. Ignore congestion control.</p>
+<p>(a) Give the SYN, SYNACK and ACK flags and the Seq and ACK numbers of the three handshake segments.</p>
+<p>(b) What ACK number and what rwnd does the server send after it receives the third segment?</p>
+<p>(c) The request has 5,000 more bytes. How many bytes may the client have in flight right after reading that ACK?</p>
+<p>(d) After the reply, the client closes and then the server closes. How many segments does the close take, and how could it take fewer?</p>
+<details class="success">
+<summary>Solution</summary>
+<p>(a) Following L08 p.78:</p>
+<table>
+<thead>
+<tr>
+<th>Segment</th>
+<th>Flags</th>
+<th>Seq</th>
+<th>ACKnum</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SYN, client → server</td>
+<td>SYN = 1</td>
+<td>27000</td>
+<td>none</td>
+</tr>
+<tr>
+<td>SYNACK, server → client</td>
+<td>SYN = 1, ACK = 1</td>
+<td>91500</td>
+<td>27001</td>
+</tr>
+<tr>
+<td>ACK, client → server</td>
+<td>ACK = 1</td>
+<td>27001</td>
+<td>91501</td>
+</tr>
+</tbody>
+</table>
+<p>The third segment's Seq is 27001 because the SYN used number 27000 (derived above), and its 1,000 data bytes are numbered 27001 to 28000.</p>
+<p>(b) ACK = 27001 + 1000 = <strong>28001</strong>, the next byte expected. Those 1,000 bytes sit unread in the buffer, so rwnd = 4096 − 1000 = <strong>3096 bytes</strong> (L08 p.76).</p>
+<p>(c) In-flight data is limited to rwnd (L08 p.76): at most <strong>3,096 bytes</strong>, so the client sends only part of the 5,000 and waits for ACKs that reopen the window.</p>
+<p>(d) Each side sends a FIN and the other ACKs it: <strong>4 segments</strong> (FIN, ACK, FIN, ACK). If the server combines its ACK with its own FIN, the close takes <strong>3</strong> (L08 p.80).</p>
+<p>Check: the client's bytes so far run from 27001 to 28000, and the server's ACK of 28001 is one past the last, as a next-byte-expected number must be. ✓</p>
+</details>
+<h2 id="quiz">Quiz</h2>
+<script type="application/json" class="quiz">
+[
+  {"type":"tf","q":"A client writes a 300-byte record and then a 200-byte record into one TCP socket. With no loss, the server's first read of up to 1,000 bytes returns exactly the 300-byte record. Decide, and write a one-sentence justification or counterexample before checking.","answer":false,"why":"TCP delivers a reliable, in-order byte stream with no message boundaries, so the read may return 500 bytes, or any other split, because TCP does not record where one write ended (L08 p.62)."},
+  {"type":"num","q":"Host B has received, in order, every byte of a connection up to and including byte 6,499, and nothing later. A segment with Seq = 7,300 and 800 bytes of data now arrives intact. What acknowledgement number does B send?","answer":6500,"rtol":0,"atol":0.5,"why":"The ACK is cumulative and names the next byte expected (L08 p.64). Bytes 6,500 to 7,299 are still missing, so B repeats ACK 6,500 even though it got new data; how it handles the out-of-order segment is up to the implementation (L08 p.64)."},
+  {"type":"num","q":"A TCP sender has EstimatedRTT = 80 ms and DevRTT = 6 ms. It measures SampleRTT = 96 ms. With α = 0.125 and β = 0.25, updating EstimatedRTT first and then DevRTT with the new estimate, what is the new TimeoutInterval in ms?","answer":114,"unit":"ms","rtol":0,"atol":0.5,"why":"EstimatedRTT = 0.875(80) + 0.125(96) = 82 ms (L08 p.67). DevRTT = 0.75(6) + 0.25|96 − 82| = 4.5 + 3.5 = 8 ms, and TimeoutInterval = 82 + 4(8) = 114 ms (L08 p.68)."},
+  {"type":"mcq","q":"A TCP sender has several segments outstanding and then receives four ACKs in a row, all with acknowledgement number 5,000, and no timer has expired. What does it do?","options":["Nothing yet: it waits for its timer before resending anything","Resend every outstanding segment from byte 5,000 onwards, as Go-Back-N does","Resend only the unACKed segment that starts at byte 5,000, right away","Treat the ACKs as confirming byte 5,000 and send new data instead"],"answer":2,"why":"The second, third and fourth ACKs are three duplicates of the first, so fast retransmit resends the unACKed segment with the smallest sequence number, the one at 5,000, without waiting for the timeout (L08 p.71). An ACK of 5,000 means byte 5,000 is the next one expected, not one received (L08 p.64)."},
+  {"type":"tf","q":"When an ACK arrives for a segment that was retransmitted, the time since the retransmission is a good SampleRTT, because it is the most recent measurement. Decide, and write a one-sentence justification or counterexample before checking.","answer":false,"why":"SampleRTT ignores retransmissions: the ACK could answer either copy, so the measured time is ambiguous (L08 p.66)."},
+  {"type":"num","q":"A TCP receiver has RcvBuffer = 8,192 bytes. So far 5,000 bytes have arrived in order, and the application has read 2,000 of them. What rwnd, in bytes, does the receiver advertise?","answer":5192,"unit":"bytes","rtol":0,"atol":0.5,"why":"rwnd is the free buffer space (L08 p.76): 5,000 − 2,000 = 3,000 bytes are buffered and unread, so rwnd = 8,192 − 3,000 = 5,192 bytes (derived from the figure on L08 p.76)."},
+  {"type":"mcq","q":"In a TCP 3-way handshake, the client's initial sequence number is 610 and the server's is 2,900. What acknowledgement number does the client put in the third segment?","options":["2,900","2,901","611","610"],"answer":1,"why":"The SYNACK has Seq = y = 2,900, and the client answers with ACKnum = y + 1 = 2,901 (L08 p.78). 611 is the ACKnum the server puts in the SYNACK."},
+  {"type":"open","q":"Describe the TCP 3-way handshake, with the flags, sequence numbers and states on each side, and explain what each side learns from it. Then describe how the connection is closed.","model":"The client picks an initial sequence number x and sends SYNbit = 1, Seq = x (state SYNSENT). The server picks y and replies with SYNbit = 1, Seq = y, ACKbit = 1, ACKnum = x + 1 (state SYN RCVD); this tells the client the server is live, and the client enters ESTAB. The client sends ACKbit = 1, ACKnum = y + 1, which may carry data; this tells the server the client is live, and it enters ESTAB (L08 p.78). Both sides thereby agree to connect and agree on the starting sequence numbers (L08 p.77). To close, each side sends a segment with FIN = 1 and the other ACKs it; an ACK can be combined with the receiver's own FIN, and simultaneous FINs are handled (L08 p.80)."},
+  {"type":"open","q":"Why must TCP's timeout be longer than the RTT but not much longer, and how does TCP compute it from its RTT measurements?","model":"Too short a timeout causes premature timeouts and unnecessary retransmissions; too long a timeout reacts slowly to loss (L08 p.66). TCP measures SampleRTT from sending a segment to receiving its ACK, ignoring retransmissions, and smooths it: EstimatedRTT = (1 − α)EstimatedRTT + α SampleRTT with α = 0.125 (L08 p.67). It tracks the variation as DevRTT = (1 − β)DevRTT + β|SampleRTT − EstimatedRTT| with β = 0.25, and sets TimeoutInterval = EstimatedRTT + 4 DevRTT, a safety margin that grows when the RTT varies (L08 p.68)."}
+]
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../n07-rdt-gbn-sr/" class="md-footer__link md-footer__link--prev" aria-label="Previous: N7. Reliable data transfer: rdt, Go-Back-N and Selective Repeat">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                N7. Reliable data transfer: rdt, Go-Back-N and Selective Repeat
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../n09-congestion/" class="md-footer__link md-footer__link--next" aria-label="Next: N9. Congestion control">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                N9. Congestion control
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.footer", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0.19.1/dist/katex.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0.19.1/dist/contrib/auto-render.min.js"></script>
+      
+        <script src="../../js/quiz.js"></script>
+      
+        <script src="../../js/math.js"></script>
+      
+    
+  </body>
+</html>

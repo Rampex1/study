@@ -1,0 +1,2701 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Study guides for ECSE 326 and ECSE 316.">
+      
+      
+      
+        <link rel="canonical" href="https://rampex1.github.io/study/ecse316/n03-http/">
+      
+      
+        <link rel="prev" href="../n02-delay-throughput/">
+      
+      
+        <link rel="next" href="../n04-email-dns/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>N3. Applications, the Web and HTTP - McGill Study Guides</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../css/quiz.css">
+    
+      <link rel="stylesheet" href="https://unpkg.com/katex@0.19.1/dist/katex.min.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#n3-applications-the-web-and-http" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="McGill Study Guides" class="md-header__button md-logo" aria-label="McGill Study Guides" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            McGill Study Guides
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              N3. Applications, the Web and HTTP
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../ecse326/" class="md-tabs__link">
+          
+  
+  
+  ECSE 326
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+  ECSE 316
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="McGill Study Guides" class="md-nav__button md-logo" aria-label="McGill Study Guides" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    McGill Study Guides
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ECSE 326
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ECSE 326
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sections
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Sections
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s01-fundamentals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Fundamentals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s02-inception/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Inception
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s03-elicitation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Elicitation basics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s04-elicitation-techniques/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Elicitation techniques
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s05-use-cases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Use cases, user stories, misuse cases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s06-existing-systems-prototyping/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Existing systems, prototyping, usage data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s07-specification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Specification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s08-urn-feature-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. URN overview and feature models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s09-grl-ucm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. GRL and UCM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s10-uml/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. UML for requirements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s11-nfr-measures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. NFRs and quality measures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s12-traceability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Management and traceability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s13-vv/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Verification and validation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s14-negotiation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Negotiation and prioritization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s15-guest-talks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Guest talks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/final-exam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Final exam
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ECSE 316
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ECSE 316
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Signals
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Signals
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s01-signals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S1. Signals, energy and power
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s02-operations-impulse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S2. Operations, steps and the impulse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s03-convolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S3. Convolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s04-fourier-series/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S4. Fourier series
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s05-fourier-transform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S5. Fourier transform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s06-dt-dtft/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S6. Discrete-time signals and the DTFT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s07-sampling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S7. Sampling, aliasing and reconstruction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s08-systems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S8. Systems: properties, LTI, filters and interconnection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s09-laplace/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S9. The Laplace transform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networks
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Networks
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n01-internet-overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N1. Internet overview, edge, core and switching
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n02-delay-throughput/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N2. Delay, loss, throughput and layering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N3. Applications, the Web and HTTP
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N3. Applications, the Web and HTTP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#application-architectures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Application architectures
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-an-application-needs-from-transport" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What an application needs from transport
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tcp-and-udp-services" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TCP and UDP services
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-web-and-http" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Web and HTTP
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#non-persistent-and-persistent-http" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Non-persistent and persistent HTTP
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#http-messages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HTTP messages
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cookies-state-on-top-of-a-stateless-protocol" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cookies: state on top of a stateless protocol
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#web-caches" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Web caches
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#conditional-get" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conditional GET
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#http2-http3-and-quic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HTTP/2, HTTP/3 and QUIC
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quiz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quiz
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n04-email-dns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N4. Email and DNS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n05-p2p-video-sockets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N5. P2P distribution, video streaming and sockets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n06-transport-udp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N6. Transport services, multiplexing and UDP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n07-rdt-gbn-sr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N7. Reliable data transfer: rdt, Go-Back-N and Selective Repeat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n08-tcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N8. TCP: segments, sequence numbers, timeouts and connections
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n09-congestion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N9. Congestion control
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n10-router/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N10. The network layer: data plane and router architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n11-ip/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N11. IP: datagrams, addressing, DHCP and NAT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../final-exam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practice final
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#application-architectures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Application architectures
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-an-application-needs-from-transport" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What an application needs from transport
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tcp-and-udp-services" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TCP and UDP services
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-web-and-http" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Web and HTTP
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#non-persistent-and-persistent-http" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Non-persistent and persistent HTTP
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#http-messages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HTTP messages
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cookies-state-on-top-of-a-stateless-protocol" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cookies: state on top of a stateless protocol
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#web-caches" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Web caches
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#conditional-get" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conditional GET
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#http2-http3-and-quic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HTTP/2, HTTP/3 and QUIC
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quiz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quiz
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="n3-applications-the-web-and-http">N3. Applications, the Web and HTTP</h1>
+<p><em>Lecture 2 (L02), Network applications, pp. 1–48</em></p>
+<p>This page covers how network applications are organised, what TCP and UDP promise them, and HTTP: response times, messages, cookies, web caches, conditional GET and HTTP/2. The calculations reuse the delays of <a href="../n02-delay-throughput/">N2</a>: transmission time <span class="arithmatex">\(L/R\)</span>, propagation, and queueing that grows with utilisation.</p>
+<h2 id="application-architectures">Application architectures</h2>
+<p>A network application is a set of programs on <strong>end systems</strong> that talk over the network, such as a browser and a web server. Routers and switches run no user applications, so software is written only for the edge (L02 p.4).</p>
+<p>There are two ways to organise one (L02 pp.5–6):</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Client-server</th>
+<th>Peer-to-peer (P2P)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Who serves</td>
+<td>an <strong>always-on server</strong> with a permanent IP address, often in a data centre</td>
+<td>no always-on server; arbitrary end systems talk directly</td>
+</tr>
+<tr>
+<td>Who asks</td>
+<td><strong>clients</strong>, which may be connected only intermittently and have dynamic IP addresses, and never talk to each other directly</td>
+<td>peers request service from other peers and serve others in return</td>
+</tr>
+<tr>
+<td>Scaling</td>
+<td>add servers (data centres)</td>
+<td><strong>self-scalability</strong>: new peers bring new demand and new capacity</td>
+</tr>
+<tr>
+<td>Drawbacks</td>
+<td>the server is a bottleneck (derived)</td>
+<td>peers come and go and change addresses, so management is complex</td>
+</tr>
+<tr>
+<td>Examples</td>
+<td>HTTP, SSH, FTP</td>
+<td>P2P file sharing (BitTorrent)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Processes and sockets.</strong> Processes on different hosts exchange <strong>messages</strong>; the <strong>client process</strong> starts the communication and the <strong>server process</strong> waits to be contacted (a P2P peer runs both) (L02 p.7). A process sends and receives through its <strong>socket</strong>, a door between the application, which the developer controls, and the transport layer, which the OS controls (L02 p.8). A process is addressed by the host's <strong>IP address plus a port number</strong>, since one host runs many processes: HTTP servers use port 80, mail servers port 25 (L02 p.9).</p>
+<h2 id="what-an-application-needs-from-transport">What an application needs from transport</h2>
+<p>Applications differ in four needs: <strong>data integrity</strong> (100% reliable delivery or some loss tolerated), <strong>throughput</strong> (a minimum rate, or <strong>elastic</strong>: whatever it gets), <strong>timing</strong> (low delay) and <strong>security</strong> (L02 pp.10–11).</p>
+<table>
+<thead>
+<tr>
+<th>Application</th>
+<th>Data loss</th>
+<th>Throughput</th>
+<th>Time-sensitive?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>File transfer, e-mail, Web documents</td>
+<td>no loss</td>
+<td>elastic</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Real-time audio/video</td>
+<td>loss-tolerant</td>
+<td>audio 5 kb/s–1 Mb/s, video 10 kb/s–5 Mb/s</td>
+<td>yes, tens of ms</td>
+</tr>
+<tr>
+<td>Streaming stored audio/video</td>
+<td>loss-tolerant</td>
+<td>as above</td>
+<td>yes, a few seconds</td>
+</tr>
+<tr>
+<td>Interactive games</td>
+<td>loss-tolerant</td>
+<td>kb/s and up</td>
+<td>yes, tens of ms</td>
+</tr>
+<tr>
+<td>Text messaging</td>
+<td>no loss</td>
+<td>elastic</td>
+<td>yes and no</td>
+</tr>
+</tbody>
+</table>
+<h2 id="tcp-and-udp-services">TCP and UDP services</h2>
+<p>The Internet offers two transport protocols. Midterm 1 tested the difference between what they <strong>provide</strong> and what they <strong>do not provide</strong> (L02 p.12):</p>
+<table>
+<thead>
+<tr>
+<th>Service</th>
+<th>TCP</th>
+<th>UDP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reliable delivery between the two processes</td>
+<td>yes</td>
+<td>no ("unreliable data transfer")</td>
+</tr>
+<tr>
+<td>Flow control (the sender won't overwhelm the receiver)</td>
+<td>yes</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Congestion control (the sender is throttled when the network is overloaded)</td>
+<td>yes</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Connection setup between client and server first</td>
+<td>yes (connection-oriented)</td>
+<td>no</td>
+</tr>
+<tr>
+<td><strong>Timing guarantee</strong> (a delay bound)</td>
+<td><strong>no</strong></td>
+<td><strong>no</strong></td>
+</tr>
+<tr>
+<td><strong>Minimum throughput guarantee</strong></td>
+<td><strong>no</strong></td>
+<td><strong>no</strong></td>
+</tr>
+<tr>
+<td>Security</td>
+<td>no</td>
+<td>no</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Neither protocol promises anything about delay or rate.</strong> Packets can sit in congested router queues (queueing delay, <a href="../n02-delay-throughput/">N2</a>), a lost TCP segment must be retransmitted while the application waits, and congestion control can slow a TCP sender below what the application wants.</p>
+<p>TCP also delivers a <strong>reliable, in-order byte stream with no message boundaries</strong> (L08 p.62). If the sender writes 4 bytes and then 6, the receiver may read all 10 at once, or 3 then 7; an application that needs records must mark the boundaries itself.</p>
+<p>The Web, e-mail and file transfer run over TCP; Internet telephony and games use TCP or UDP (L02 p.13).</p>
+<div class="admonition exam">
+<p class="admonition-title">On the exam</p>
+<p>Midterm 1's short answers included two 2-mark yes/no questions about the TCP service (Q1(b) and (c)). One asked whether two separate application writes are sure to come out as two separate reads at the receiver, with a statement about write boundaries. The other asked whether TCP ensures that a record reaches the receiving application within a fixed number of milliseconds, and to name a source of network delay that could make it late. Both answers are "no"; the reasons are the byte-stream property and the missing timing guarantee above.</p>
+</div>
+<p><strong>Example 1.</strong> Answer each with yes or no and a one-sentence reason, as in a 2-mark short answer.</p>
+<p>(a) A video call sends each audio frame in a UDP segment and needs it delivered within 40 ms. Does UDP guarantee this?</p>
+<p>(b) A data logger needs a sustained 2 Mb/s to its server and uses TCP. Does TCP guarantee 2 Mb/s, given that the logger's own access link runs at 100 Mb/s?</p>
+<p>(c) A chat client writes <code>HI</code> and then <code>THERE</code> to one TCP connection. Can the receiver's first read return <code>HITH</code>?</p>
+<p>(d) A banking application must get every byte of a transaction intact and in order. Which of TCP and UDP provides this as a transport-layer service?</p>
+<details class="success">
+<summary>Solution</summary>
+<p>(a) No. UDP provides no timing guarantee (L02 p.12); a frame can wait in a congested router queue past 40 ms, or be lost.</p>
+<p>(b) No. TCP gives no minimum-throughput guarantee (L02 p.12); another link on the path can be the bottleneck, and congestion control slows the sender when the network is overloaded.</p>
+<p>(c) Yes. TCP is a byte stream without message boundaries (L08 p.62): only the order of the bytes <code>HITHERE</code> is guaranteed, not how they are grouped into reads.</p>
+<p>(d) TCP: it provides reliable, in-order delivery between the two processes, and UDP provides unreliable data transfer (L02 p.12).</p>
+<p>Check: each answer traces to a row of the L02 p.12 table or to the byte-stream property. ✓</p>
+</details>
+<h2 id="the-web-and-http">The Web and HTTP</h2>
+<p>A <strong>web page</strong> is a <strong>base HTML file</strong> that references other <strong>objects</strong> (images, scripts, audio), each with its own URL, made of a <strong>host name</strong> and a <strong>path name</strong>: in <code>www.example.edu/ece/fig1.png</code> the host is <code>www.example.edu</code> and the path <code>/ece/fig1.png</code> (L02 p.15).</p>
+<p><strong>HTTP</strong> is the Web's client-server protocol (L02 pp.16–17). The browser requests objects and the server sends them. HTTP runs over <strong>TCP</strong>: the client opens a connection to port 80, the two exchange HTTP messages, and the connection is closed. HTTP is <strong>stateless</strong>: the server keeps no information about past requests, because keeping state is complex (history must be stored, and views must be reconciled after a crash). Cookies add state on top.</p>
+<h2 id="non-persistent-and-persistent-http">Non-persistent and persistent HTTP</h2>
+<p>There are two ways to use TCP connections for a page (L02 p.18):</p>
+<ul>
+<li><strong>Non-persistent HTTP</strong>: open a TCP connection, send <strong>at most one object</strong>, close it. A page with <span class="arithmatex">\(N\)</span> referenced objects needs <span class="arithmatex">\(N + 1\)</span> connections.</li>
+<li><strong>Persistent HTTP</strong> (HTTP/1.1): open one TCP connection to a server and send <strong>many objects</strong> over it, then close it.</li>
+</ul>
+<p>L02 pp.19–20 traces a non-persistent fetch: connect, request, receive the HTML, close, parse it, and repeat for each of the 10 images it references.</p>
+<p>The <strong>RTT</strong> is the time for a small packet to go from client to server and back (L02 p.21), including every delay of <a href="../n02-delay-throughput/">N2</a> both ways.</p>
+<p><strong>Response time for one object, non-persistent</strong> (L02 p.21):</p>
+<ol>
+<li>one RTT to set up the TCP connection;</li>
+<li>one RTT for the HTTP request to reach the server and the first bits of the response to come back;</li>
+<li>the object's transmission time, <span class="arithmatex">\(L/R\)</span> for an object of <span class="arithmatex">\(L\)</span> bits sent at <span class="arithmatex">\(R\)</span> bits/s.</li>
+</ol>
+<div class="arithmatex">\[
+T_{\text{object}} = 2\,\text{RTT} + \frac{L}{R} .
+\]</div>
+<pre class="mermaid"><code>sequenceDiagram
+    participant C as Client
+    participant S as Server
+    Note over C,S: connection 1, base HTML file
+    C-&gt;&gt;S: TCP connection request
+    S--&gt;&gt;C: connection accepted (1 RTT so far)
+    C-&gt;&gt;S: GET /index.html
+    S--&gt;&gt;C: index.html, takes L/R to transmit
+    Note over C,S: 2 RTT + L/R, then close
+    Note over C,S: connection 2, first image
+    C-&gt;&gt;S: TCP connection request
+    S--&gt;&gt;C: connection accepted
+    C-&gt;&gt;S: GET /img1.png
+    S--&gt;&gt;C: img1.png, takes L/R to transmit
+    Note over C,S: 2 RTT + L/R per image</code></pre>
+<p><em>Non-persistent HTTP: each object pays connection setup, request-response and transmission (L02 p.21).</em></p>
+<p><strong>Persistent HTTP</strong> (L02 p.22) avoids non-persistent HTTP's 2 RTTs per object and per-connection OS overhead: the server leaves the connection open, and later messages travel over it. The client sends a request <strong>as soon as it finds a referenced object</strong>, so the referenced objects can cost as little as <strong>one RTT in total</strong>: one RTT for all of them instead of two RTTs per object (the slide calls this cutting the response time in half).</p>
+<pre class="mermaid"><code>sequenceDiagram
+    participant C as Client
+    participant S as Server
+    C-&gt;&gt;S: TCP connection request
+    S--&gt;&gt;C: connection accepted (1 RTT)
+    C-&gt;&gt;S: GET /index.html
+    S--&gt;&gt;C: index.html, takes L/R
+    Note over C,S: base file 2 RTT + L/R, stays open
+    C-&gt;&gt;S: GET /img1.png
+    C-&gt;&gt;S: GET /img2.png (sent right away, no waiting)
+    S--&gt;&gt;C: img1.png, takes L/R
+    S--&gt;&gt;C: img2.png, takes L/R
+    Note over C,S: 1 RTT + 2 L/R for both images</code></pre>
+<p><em>Persistent HTTP, requests back to back: one setup per page, one RTT for all referenced objects (L02 p.22).</em></p>
+<p><strong>Page response times.</strong> Take a base file and <span class="arithmatex">\(N\)</span> referenced objects, all of <span class="arithmatex">\(L\)</span> bits, sent at <span class="arithmatex">\(R\)</span> bits/s, with request messages so short that their transmission time is negligible. Generalising L02 pp.21–22:</p>
+<table>
+<thead>
+<tr>
+<th>Scheme</th>
+<th>Page response time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Non-persistent, one connection at a time</td>
+<td><span class="arithmatex">\((N + 1)\left(2\,\text{RTT} + \dfrac{L}{R}\right)\)</span></td>
+</tr>
+<tr>
+<td>Persistent, referenced objects requested at once</td>
+<td><span class="arithmatex">\(\left(2\,\text{RTT} + \dfrac{L}{R}\right) + \text{RTT} + N\dfrac{L}{R}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>The base file always costs <span class="arithmatex">\(2\,\text{RTT} + L/R\)</span>, since the client can't ask for the images before parsing the HTML. Persistence saves round trips, not transmission time.</p>
+<p><strong>Example 2.</strong> A web page is a base HTML file that references 6 images. Every object (the base file and each image) is 250,000 bits. The server sends at 10 Mb/s (1 Mb/s <span class="arithmatex">\(= 10^6\)</span> b/s) and the RTT between client and server is 60 ms. Request messages are small enough that their transmission time can be ignored; ignore the DNS lookup; there is no other traffic. Give times in ms from the moment the user enters the URL.</p>
+<p>(a) Find one object's transmission time and its response time with non-persistent HTTP.</p>
+<p>(b) Find the page response time with non-persistent HTTP, one connection at a time.</p>
+<p>(c) Find the page response time with persistent HTTP, the client requesting all 6 images as soon as it has parsed the base file.</p>
+<p>(d) Compare (b) and (c). What does persistence save?</p>
+<details class="success">
+<summary>Solution</summary>
+<p>(a) <span class="arithmatex">\(L/R = 250000 / (10 \times 10^6) = 25\)</span> ms. Response time <span class="arithmatex">\(2(60) + 25 = 145\)</span> ms.</p>
+<p>(b) Seven objects, each with its own connection:</p>
+<div class="arithmatex">\[
+7\,(2 \times 60 + 25) = 7 \times 145 = 1015 \text{ ms}.
+\]</div>
+<p>(c) Base file <span class="arithmatex">\(145\)</span> ms, then one RTT for all 6 requests and their responses, plus 6 transmission times:</p>
+<div class="arithmatex">\[
+145 + 60 + 6 \times 25 = 145 + 60 + 150 = 355 \text{ ms}.
+\]</div>
+<p>(d) Persistent HTTP is faster, 355 against 1015 ms. Both spend the same <span class="arithmatex">\(7 \times 25 = 175\)</span> ms transmitting; the difference is round trips. (b) pays <span class="arithmatex">\(14\)</span> RTTs (<span class="arithmatex">\(840\)</span> ms), (c) only <span class="arithmatex">\(3\)</span> (<span class="arithmatex">\(180\)</span> ms).</p>
+<p>Check: <span class="arithmatex">\(840 + 175 = 1015\)</span> and <span class="arithmatex">\(180 + 175 = 355\)</span>. ✓</p>
+</details>
+<h2 id="http-messages">HTTP messages</h2>
+<p>HTTP has two kinds of message, <strong>request</strong> and <strong>response</strong>, both readable ASCII. A <strong>request</strong> (L02 pp.23–24) is a <strong>request line</strong> (method, URL, version), then <strong>header lines</strong> (<code>name: value</code>), then a blank line, then an optional <strong>body</strong>. Every line ends with a carriage return and line feed, <code>\r\n</code>; a line containing only <code>\r\n</code> marks the end of the headers.</p>
+<div class="highlight"><pre><span></span><code>GET /ece/notes/index.html HTTP/1.1
+Host: www.example.edu
+User-Agent: Firefox/120.0
+Accept: text/html
+Accept-Language: en-ca,fr
+Connection: keep-alive
+</code></pre></div>
+<p><strong>Methods</strong> (L02 pp.23, 25):</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>GET</strong></td>
+<td>asks for the object at the URL; can carry user input in the URL after a <code>?</code>, e.g. <code>/search?router&amp;buffer</code></td>
+</tr>
+<tr>
+<td><strong>POST</strong></td>
+<td>sends user input (a web form) in the request <strong>body</strong></td>
+</tr>
+<tr>
+<td><strong>HEAD</strong></td>
+<td>asks for <strong>only the headers</strong> a GET for that URL would return</td>
+</tr>
+<tr>
+<td><strong>PUT</strong></td>
+<td>uploads an object, <strong>completely replacing</strong> whatever is at that URL</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Response message</strong> (L02 p.26): a <strong>status line</strong> (version, status code, status phrase), header lines, a blank line, then the data (the requested object).</p>
+<div class="highlight"><pre><span></span><code>HTTP/1.1 200 OK
+Date: Mon, 02 Nov 2026 14:05:11 GMT
+Server: Apache/2.4
+Last-Modified: Fri, 30 Oct 2026 09:12:40 GMT
+Content-Length: 5120
+Content-Type: text/html; charset=UTF-8
+
+(5,120 bytes of HTML)
+</code></pre></div>
+<p><strong>Status codes</strong> appear in the first line of every response (L02 p.27, plus 304 from p.42):</p>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Phrase</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200</td>
+<td>OK</td>
+<td>request succeeded; the object follows in this message</td>
+</tr>
+<tr>
+<td>301</td>
+<td>Moved Permanently</td>
+<td>the object has moved; the new location is in the <code>Location:</code> header</td>
+</tr>
+<tr>
+<td>304</td>
+<td>Not Modified</td>
+<td>the cached copy is still current; no object is sent (conditional GET, below)</td>
+</tr>
+<tr>
+<td>400</td>
+<td>Bad Request</td>
+<td>the server did not understand the request</td>
+</tr>
+<tr>
+<td>404</td>
+<td>Not Found</td>
+<td>the requested document is not on this server</td>
+</tr>
+<tr>
+<td>505</td>
+<td>HTTP Version Not Supported</td>
+<td>the server does not support the request's HTTP version</td>
+</tr>
+</tbody>
+</table>
+<h2 id="cookies-state-on-top-of-a-stateless-protocol">Cookies: state on top of a stateless protocol</h2>
+<p>Sites want to remember a user between requests (a cart, a login). <strong>Cookies</strong> add this state with four components (L02 p.28):</p>
+<ol>
+<li>a <strong>cookie header line in the HTTP response</strong> (<code>Set-cookie:</code>);</li>
+<li>a <strong>cookie header line in later HTTP requests</strong> (<code>Cookie:</code>);</li>
+<li>a <strong>cookie file</strong> on the user's host, managed by the browser;</li>
+<li>a <strong>back-end database</strong> at the web site.</li>
+</ol>
+<p>On the first visit the site creates a unique ID and a database entry for it, and returns the ID with <code>Set-cookie</code>. The browser stores it in the cookie file and puts it in every later request to that site, so the site can identify the user and take a cookie-specific action (L02 pp.28–29).</p>
+<pre class="mermaid"><code>sequenceDiagram
+    participant B as Browser and cookie file
+    participant S as shop.example server
+    participant D as Back-end database
+    Note over B: cookie file has only other sites
+    B-&gt;&gt;S: usual HTTP request (no cookie for this site)
+    S-&gt;&gt;D: create entry for new ID 5521
+    S--&gt;&gt;B: usual HTTP response + Set-cookie: 5521
+    Note over B: cookie file: shop 5521
+    B-&gt;&gt;S: usual HTTP request + Cookie: 5521
+    S-&gt;&gt;D: look up 5521
+    S--&gt;&gt;B: response tailored to user 5521
+    Note over B,S: three days later
+    B-&gt;&gt;S: usual HTTP request + Cookie: 5521
+    S-&gt;&gt;D: look up 5521
+    S--&gt;&gt;B: response tailored to user 5521</code></pre>
+<p><em>Cookie exchange, redrawn after L02 p.29: the ID is created once and then carried in every request.</em></p>
+<p><strong>Tracking</strong> (L02 pp.30–35). A <strong>first-party cookie</strong> comes from the site you chose to visit and tracks you on that site. A <strong>third-party cookie</strong> comes from a site you did not choose, typically an ad network embedded in the page: each ad request carries a referrer naming your page plus the network's cookie, so the network follows you <strong>across every site that carries its ads</strong>. Firefox and Safari block third-party cookies by default. Under the EU <strong>GDPR</strong>, identifying cookies are <strong>personal data</strong>, and the user must explicitly control them.</p>
+<h2 id="web-caches">Web caches</h2>
+<p>A <strong>web cache</strong> (<strong>proxy server</strong>) answers requests without involving the origin server (L02 pp.36–37). Browsers send all HTTP requests to it; on a hit it returns the object, on a miss it fetches the object from the origin, keeps a copy and returns it. It is a <strong>server</strong> to the client and a <strong>client</strong> to the origin server. Caching cuts response time (the cache is closer) and traffic on an institution's access link (L02 p.37).</p>
+<pre class="mermaid"><code>flowchart TB
+    O["origin servers"] --- P(("public Internet"))
+    P --- RO["router on the ISP side"]
+    RO ---|"access link, rate Ra"| RI["institutional router"]
+    RI ---|"LAN, e.g. 1 Gb/s"| H["clients (browsers)"]
+    RI ---|"LAN"| WC["local web cache (optional)"]</code></pre>
+<p><em>The institutional network of L02 pp.38–41, redrawn. Requests are small, so only the objects returning over the access link count toward its load.</em></p>
+<p><strong>The calculation</strong> (L02 pp.38–41). Let objects be <span class="arithmatex">\(L\)</span> bits, the browsers' average request rate be <span class="arithmatex">\(a\)</span> requests/s, and the access link rate be <span class="arithmatex">\(R_a\)</span>.</p>
+<ol>
+<li>Average data rate to the browsers: <span class="arithmatex">\(aL\)</span> bits/s.</li>
+<li><strong>Access-link utilisation</strong> without a cache: <span class="arithmatex">\(\rho = aL / R_a\)</span>, the traffic intensity of <a href="../n02-delay-throughput/">N2</a>. Near 1, the access link's queueing delay is huge (the slide's 0.97 gives "minutes"). LAN utilisation is <span class="arithmatex">\(aL\)</span> over the LAN rate, tiny.</li>
+<li>End-to-end delay = Internet delay (router to origin and back) + access-link delay + LAN delay.</li>
+<li><strong>Option 1, a faster access link</strong> (L02 p.39): <span class="arithmatex">\(\rho\)</span> drops and the access-link delay falls to milliseconds, but <strong>every</strong> request still pays the Internet delay, and it is expensive.</li>
+<li>
+<p><strong>Option 2, a cache with hit rate <span class="arithmatex">\(h\)</span></strong> (generalising L02 pp.40–41): only the misses, a fraction <span class="arithmatex">\(1 - h\)</span>, cross the access link:</p>
+<div class="arithmatex">\[
+\rho_{\text{cache}} = \frac{(1 - h)\,aL}{R_a} ,
+\]</div>
+<p>and the average delay is a weighted average of the two kinds of request:</p>
+<div class="arithmatex">\[
+\bar{d} = (1 - h)\,d_{\text{origin}} + h\,d_{\text{cache}} ,
+\]</div>
+<p>where <span class="arithmatex">\(d_{\text{origin}}\)</span> is the Internet delay plus a now-small access-link delay and <span class="arithmatex">\(d_{\text{cache}}\)</span> is a few ms. On L02 p.41 the cheap cache beats the expensive faster link, because hits skip the Internet delay.</p>
+</li>
+</ol>
+<p><strong>Example 3.</strong> An institution's LAN runs at 1 Gb/s and connects to its ISP through a 20 Mb/s access link (1 Mb/s <span class="arithmatex">\(= 10^6\)</span> b/s). Browsers request, on average, 36 objects per second from origin servers, each object 500,000 bits. The Internet delay (from the institutional router to an origin server and back) is 1.5 s. Ignore request-message traffic.</p>
+<p>(a) Find the average data rate to the browsers, the access-link utilisation and the LAN utilisation. What can you say about the average delay?</p>
+<p>(b) The access link is upgraded to 200 Mb/s. Find the new utilisation and roughly the average delay.</p>
+<p>(c) Instead, keep the 20 Mb/s link and install a cache with hit rate 0.35. Find the data rate on the access link and its utilisation. Assume that at this utilisation a request served by an origin server takes 1.52 s in total, and a cache hit takes 10 ms. Find the average delay.</p>
+<p>(d) What is the smallest hit rate that keeps the 20 Mb/s access link at or below 70% utilisation?</p>
+<p>(e) Which is better for average delay, (b) or (c), and why?</p>
+<details class="success">
+<summary>Solution</summary>
+<p>(a) <span class="arithmatex">\(aL = 36 \times 500000 = 18\)</span> Mb/s. Access link <span class="arithmatex">\(\rho = 18/20 = 0.9\)</span>; LAN <span class="arithmatex">\(18 / 1000 = 0.018\)</span>. At 0.9 the access-link queueing delay is large, so the average delay is 1.5 s <strong>plus</strong> a large access-link delay.</p>
+<p>(b) <span class="arithmatex">\(\rho = 18 / 200 = 0.09\)</span>: access-link delay of milliseconds, so the average delay is about <span class="arithmatex">\(1.5\)</span> s, almost all Internet delay.</p>
+<p>(c) Misses: <span class="arithmatex">\((1 - 0.35) \times 18 = 0.65 \times 18 = 11.7\)</span> Mb/s on the access link, so</p>
+<div class="arithmatex">\[
+\rho_{\text{cache}} = \frac{11.7}{20} = 0.585 .
+\]</div>
+<div class="arithmatex">\[
+\bar{d} = 0.65 \times 1.52 + 0.35 \times 0.01 = 0.988 + 0.0035 = 0.9915 \approx 0.99 \text{ s}.
+\]</div>
+<p>(d) Need <span class="arithmatex">\((1 - h) \times 0.9 \le 0.7\)</span>, so <span class="arithmatex">\(1 - h \le 7/9\)</span> and <span class="arithmatex">\(h \ge 2/9 \approx 0.222\)</span>.</p>
+<p>(e) The cache: about 0.99 s against 1.5 s. With the faster link every request still crosses the Internet; with the cache 35% never leave the LAN.</p>
+<p>Check: in (d), <span class="arithmatex">\(h = 2/9\)</span> gives <span class="arithmatex">\((7/9)(18) = 14\)</span> Mb/s, and <span class="arithmatex">\(14/20 = 0.7\)</span>. ✓</p>
+</details>
+<h2 id="conditional-get">Conditional GET</h2>
+<p><strong>Conditional GET</strong> stops the server resending an object the browser already has an up-to-date copy of, saving transmission delay and network capacity (L02 p.42):</p>
+<ul>
+<li><strong>client</strong>: puts the date of its cached copy in the request, <code>If-modified-since: &lt;date&gt;</code>;</li>
+<li><strong>server</strong>: if the object has not changed since that date, it replies <code>304 Not Modified</code> with <strong>no object</strong>; if it has, it replies <code>200 OK</code> with the new object.</li>
+</ul>
+<pre class="mermaid"><code>sequenceDiagram
+    participant B as Browser, copy cached on date D
+    participant S as Server
+    B-&gt;&gt;S: GET /logo.png + If-modified-since: D
+    alt object not modified since D
+        S--&gt;&gt;B: 304 Not Modified (no object in the body)
+    else object modified after D
+        S--&gt;&gt;B: 200 OK + the new logo.png
+    end</code></pre>
+<p><em>Conditional GET, after L02 p.42 (the slide's responses say HTTP/1.0).</em></p>
+<p><strong>Example 4.</strong> A browser has a cached copy of a 2,000,000-bit image and reopens the page over an open persistent connection. The server sends at 10 Mb/s (1 Mb/s <span class="arithmatex">\(= 10^6\)</span> b/s), the RTT is 50 ms, and request and 304 messages take negligible time to transmit. How long does the browser wait if the image has not changed, and if it has?</p>
+<details class="success">
+<summary>Solution</summary>
+<p>Unchanged: the browser's <code>If-modified-since:</code> request gets <code>304 Not Modified</code> with no object (L02 p.42), so it waits one RTT, <span class="arithmatex">\(50\)</span> ms. Changed: <code>200 OK</code> with the image, <span class="arithmatex">\(\text{RTT} + L/R = 50 + 2000000 / (10 \times 10^6) \text{ s} = 50 + 200 = 250\)</span> ms.</p>
+<p>Check: the 304 saves <span class="arithmatex">\(250 - 50 = 200\)</span> ms <span class="arithmatex">\(= L/R\)</span> and 2,000,000 bits on the server's link. ✓</p>
+</details>
+<h2 id="http2-http3-and-quic">HTTP/2, HTTP/3 and QUIC</h2>
+<p>HTTP/1.1 lets the client <strong>pipeline</strong> several GETs over one TCP connection, but the server answers <strong>in order</strong> (FCFS), so a small object requested after a large one waits for all of it: <strong>head-of-line (HOL) blocking</strong>. A lost TCP segment also stalls every object behind it (L02 p.43).</p>
+<p><strong>HTTP/2</strong> (RFC 7540, 2015) keeps HTTP/1.1's methods, status codes and most headers, but the server may send objects in <strong>client-priority</strong> order, <strong>push</strong> unrequested objects, and <strong>divide objects into frames</strong> whose transmission is interleaved, which mitigates HOL blocking (L02 p.44). On L02 pp.45–46 a large <span class="arithmatex">\(O_1\)</span> is requested before three small objects: under HTTP/1.1 they wait behind <span class="arithmatex">\(O_1\)</span>; under HTTP/2 they arrive quickly and <span class="arithmatex">\(O_1\)</span> is only slightly delayed. Example 5 traces this with numbers.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>HTTP/1.1</th>
+<th>HTTP/2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unit the server schedules</td>
+<td>whole objects</td>
+<td>frames of objects</td>
+</tr>
+<tr>
+<td>Order</td>
+<td>the order of the requests (FCFS)</td>
+<td>client priorities; frames interleaved</td>
+</tr>
+<tr>
+<td>Small object behind a large one</td>
+<td>waits for all of the large one</td>
+<td>finishes early</td>
+</tr>
+<tr>
+<td>Lost TCP segment</td>
+<td>stalls all objects</td>
+<td><strong>still</strong> stalls all objects (one TCP connection)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>What HTTP/2 does not fix</strong> (L02 p.47): over a single TCP connection, loss recovery still stalls all objects (so browsers still open parallel connections), and plain TCP has no security. <strong>HTTP/3</strong> adds security and per-object error and congestion control over <strong>UDP</strong>, using <strong>QUIC</strong> (Quick UDP Internet Connections), an application-layer protocol on UDP deployed on many Google servers. The stack becomes HTTP/3 over QUIC over UDP over IP, instead of HTTP/2 over TLS over TCP over IP (L02 p.48); QUIC takes TLS's place in the stack, which is where HTTP/3's security comes from (derived).</p>
+<p><strong>Example 5.</strong> Over one connection, a client requests a 9 Mbit video clip <span class="arithmatex">\(O_1\)</span> and then three 0.5 Mbit images <span class="arithmatex">\(O_2\)</span>, <span class="arithmatex">\(O_3\)</span>, <span class="arithmatex">\(O_4\)</span>. The server's link runs at 10 Mb/s (1 Mb/s <span class="arithmatex">\(= 10^6\)</span> b/s). Measure times from when the server starts sending, and ignore propagation and headers.</p>
+<p>(a) HTTP/1.1, objects sent whole in request order: when does each object finish? What is the average completion time?</p>
+<p>(b) HTTP/2: the server cuts every object into 0.1 Mbit frames and sends one frame of each unfinished object in turn (<span class="arithmatex">\(O_1, O_2, O_3, O_4, O_1, \dots\)</span>). When does each object finish? Average completion time?</p>
+<p>(c) Compare. When does the last bit leave the server in each case, and why?</p>
+<details class="success">
+<summary>Solution</summary>
+<p>Transmission times: <span class="arithmatex">\(O_1\)</span> takes <span class="arithmatex">\(9/10 = 0.9\)</span> s <span class="arithmatex">\(= 900\)</span> ms, each image <span class="arithmatex">\(0.5/10 = 50\)</span> ms, and an HTTP/2 frame <span class="arithmatex">\(0.1/10 = 10\)</span> ms (images are 5 frames, <span class="arithmatex">\(O_1\)</span> is 90). One HTTP/2 round of four frames takes 40 ms, so after 4 rounds each image has one frame left; <span class="arithmatex">\(O_1\)</span>'s remaining 85 frames go alone from 200 ms, ending at <span class="arithmatex">\(200 + 85 \times 10 = 1050\)</span> ms.</p>
+<table>
+<thead>
+<tr>
+<th>Interval (ms)</th>
+<th>HTTP/1.1 sending</th>
+<th>HTTP/2 sending</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–160</td>
+<td><span class="arithmatex">\(O_1\)</span></td>
+<td>frames of <span class="arithmatex">\(O_1, O_2, O_3, O_4\)</span> in turn (4 rounds)</td>
+</tr>
+<tr>
+<td>160–200</td>
+<td><span class="arithmatex">\(O_1\)</span></td>
+<td>one <span class="arithmatex">\(O_1\)</span> frame, then the last frames of <span class="arithmatex">\(O_2, O_3, O_4\)</span></td>
+</tr>
+<tr>
+<td>200–900</td>
+<td><span class="arithmatex">\(O_1\)</span></td>
+<td><span class="arithmatex">\(O_1\)</span> alone</td>
+</tr>
+<tr>
+<td>900–1050</td>
+<td><span class="arithmatex">\(O_2, O_3, O_4\)</span>, 50 ms each</td>
+<td><span class="arithmatex">\(O_1\)</span> alone</td>
+</tr>
+<tr>
+<td><strong>Finish times</strong></td>
+<td><span class="arithmatex">\(O_1\)</span> 900, <span class="arithmatex">\(O_2\)</span> 950, <span class="arithmatex">\(O_3\)</span> 1000, <span class="arithmatex">\(O_4\)</span> 1050</td>
+<td><span class="arithmatex">\(O_2\)</span> 180, <span class="arithmatex">\(O_3\)</span> 190, <span class="arithmatex">\(O_4\)</span> 200, <span class="arithmatex">\(O_1\)</span> 1050</td>
+</tr>
+</tbody>
+</table>
+<p>(a) Average <span class="arithmatex">\((900 + 950 + 1000 + 1050)/4 = 975\)</span> ms.</p>
+<p>(b) Average <span class="arithmatex">\((180 + 190 + 200 + 1050)/4 = 405\)</span> ms.</p>
+<p>(c) The last bit leaves at 1050 ms in both: the link sends the same <span class="arithmatex">\(10.5\)</span> Mbit at the same rate, and HTTP/2 changes only the <strong>order</strong>. The small objects finish about 5 times sooner, while <span class="arithmatex">\(O_1\)</span> is delayed by 150 ms, their total transmission time: the trade of L02 p.46.</p>
+<p>Check: total <span class="arithmatex">\(9 + 3 \times 0.5 = 10.5\)</span> Mbit at 10 Mb/s <span class="arithmatex">\(= 1.05\)</span> s in both schemes. ✓</p>
+</details>
+<h2 id="quiz">Quiz</h2>
+<script type="application/json" class="quiz">
+[
+  {"type":"tf","q":"An online game sends each player update over TCP. Because TCP retransmits lost segments and controls congestion, every update is guaranteed to reach the other player within 50 ms. Decide, and write a one-sentence justification or counterexample before checking.","answer":false,"why":"TCP provides reliability but no timing guarantee (L02 p.12): an update can wait in a congested router queue, or wait for a retransmission, well past 50 ms."},
+  {"type":"mcq","q":"Which of these services does TCP provide and UDP does not?","options":["A guaranteed minimum throughput","Flow control, so the sender won't overwhelm the receiver","A bound on end-to-end delay","Encryption of the application's data"],"answer":1,"why":"TCP offers reliable transport, flow control, congestion control and connection setup; neither TCP nor UDP offers timing, minimum-throughput or security guarantees (L02 p.12)."},
+  {"type":"mcq","q":"A client wants to see the headers a server would return for a URL, without downloading the object itself. Which HTTP method should it use?","options":["GET","POST","PUT","HEAD"],"answer":3,"why":"HEAD requests only the header lines that a GET for the same URL would return (L02 p.25); PUT would replace the object at that URL."},
+  {"type":"num","q":"A page is a base HTML file plus 4 referenced images. Each object takes 5 ms to transmit, the RTT is 30 ms, and request messages take negligible time to transmit; there is no other traffic. With non-persistent HTTP and one TCP connection at a time, what is the page response time, in ms?","answer":325,"unit":"ms","rtol":0,"atol":0.5,"why":"Each of the 5 objects costs \\(2\\,\\text{RTT} + L/R = 60 + 5 = 65\\) ms, so \\(5 \\times 65 = 325\\) ms (generalising L02 p.21)."},
+  {"type":"num","q":"Same page as before (base file plus 4 images, 5 ms to transmit each object, RTT 30 ms, negligible request transmission, no other traffic), now with persistent HTTP: the client requests all 4 images back to back as soon as it has parsed the base file. What is the page response time, in ms?","answer":115,"unit":"ms","rtol":0,"atol":0.5,"why":"Base file \\(2(30) + 5 = 65\\) ms, then one RTT for all four requests plus four transmission times: \\(65 + 30 + 4 \\times 5 = 115\\) ms (generalising L02 p.22)."},
+  {"type":"num","q":"Browsers on a campus request 1-Mbit objects at an average of 40 per second (1 Mb/s = \\(10^6\\) b/s) over a 50 Mb/s access link. A web cache with hit rate 0.3 is installed; ignore request-message traffic. What is the access-link utilisation?","answer":0.56,"why":"Only misses cross the access link: \\(0.7 \\times 40 = 28\\) Mb/s, and \\(28/50 = 0.56\\) (the method of L02 p.41)."},
+  {"type":"num","q":"With a cache of hit rate 0.3, a request served by an origin server takes 1.2 s and a cache hit takes 10 ms. What is the average delay per request, in seconds?","answer":0.843,"unit":"s","rtol":0,"atol":0.001,"why":"\\(\\bar{d} = 0.7 \\times 1.2 + 0.3 \\times 0.01 = 0.84 + 0.003 = 0.843\\) s, a weighted average over misses and hits (L02 p.41)."},
+  {"type":"mcq","q":"A browser sends a GET with an If-modified-since line, and the object has not changed since that date. What is the server's status line?","options":["200 OK, with the object","301 Moved Permanently","304 Not Modified, with no object","404 Not Found"],"answer":2,"why":"If the browser's cached copy is up to date, the server replies 304 Not Modified and sends no object, saving the transmission delay (L02 p.42)."},
+  {"type":"open","q":"HTTP is stateless, yet a shopping site recognises you when you come back a week later. Explain how, naming the four components of the cookie mechanism, and say what a third-party cookie adds.","model":"On the first visit the site creates an ID and a back-end database entry, and returns the ID in a Set-cookie response header. The browser stores it in its cookie file and sends it in a Cookie header of every later request, so the site looks up the ID (L02 pp.28–29). The four components: those two header lines, the cookie file and the database. A third-party cookie comes from a site the user did not choose, such as an ad network embedded in many pages, and lets it follow the user across all of them (L02 pp.31–34)."},
+  {"type":"open","q":"Explain head-of-line blocking in HTTP/1.1, how HTTP/2 reduces it, and what HTTP/3 fixes that HTTP/2 cannot.","model":"HTTP/1.1 answers pipelined requests in order, so a small object requested after a large one waits for all of it (L02 p.43). HTTP/2 interleaves frames of objects by client priority, so small objects finish early and the large one is slightly delayed (L02 pp.44–46). HTTP/2 still uses one TCP connection, so a lost segment stalls every object; HTTP/3 runs over QUIC on UDP with per-object error and congestion control and security (L02 pp.47–48)."},
+  {"type":"open","q":"An institution's access link runs at 95% utilisation. Explain why installing a web cache can give a lower average delay than buying an access link 100 times faster.","model":"At 95% utilisation the access link's queueing delay is huge (L02 p.38). A 100-times-faster link removes the queueing, but every request still pays the full Internet delay (L02 p.39). A cache with hit rate h serves a fraction h over the LAN in milliseconds and leaves only (1 − h) of the traffic on the access link, so its queueing becomes small. The average delay (1 − h) d_origin + h d_cache then falls below the Internet delay itself, at lower cost (L02 p.41)."}
+]
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../n02-delay-throughput/" class="md-footer__link md-footer__link--prev" aria-label="Previous: N2. Delay, loss, throughput and layering">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                N2. Delay, loss, throughput and layering
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../n04-email-dns/" class="md-footer__link md-footer__link--next" aria-label="Next: N4. Email and DNS">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                N4. Email and DNS
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.footer", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0.19.1/dist/katex.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0.19.1/dist/contrib/auto-render.min.js"></script>
+      
+        <script src="../../js/quiz.js"></script>
+      
+        <script src="../../js/math.js"></script>
+      
+    
+  </body>
+</html>

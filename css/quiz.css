@@ -25,6 +25,17 @@
   background: var(--md-code-bg-color);
   border-radius: 4px;
 }
+.quiz-num { display: flex; align-items: center; gap: 0.5em; margin: 0.25em 0; }
+.quiz-num input {
+  width: 14em;
+  font: inherit;
+  color: inherit;
+  background: var(--md-code-bg-color);
+  border: 1px solid var(--md-default-fg-color--lighter);
+  border-radius: 4px;
+  padding: 0.3em 0.5em;
+}
+.quiz-unit { color: var(--md-default-fg-color--light); }
 .quiz-score { font-weight: 600; margin-top: 0.8em; }
 .quiz-error { color: #c62828; font-weight: 600; }
 
@@ -36,4 +47,14 @@
   background-color: #ef6c00;
   -webkit-mask-image: var(--md-admonition-icon--exam);
   mask-image: var(--md-admonition-icon--exam);
+}
+
+/* "!!! offslides" admonition: tested material that is not on the slides (from midterm solutions / KR) */
+:root { --md-admonition-icon--offslides: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M11 7h2v6h-2V7zm0 8h2v2h-2v-2zm1-13a10 10 0 1 0 0 20 10 10 0 0 0 0-20z"/></svg>'); }
+.md-typeset .admonition.offslides, .md-typeset details.offslides { border-color: #7048e8; }
+.md-typeset .offslides > .admonition-title, .md-typeset .offslides > summary { background-color: rgba(112, 72, 232, 0.1); }
+.md-typeset .offslides > .admonition-title::before, .md-typeset .offslides > summary::before {
+  background-color: #7048e8;
+  -webkit-mask-image: var(--md-admonition-icon--offslides);
+  mask-image: var(--md-admonition-icon--offslides);
 }

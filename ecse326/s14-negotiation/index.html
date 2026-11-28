@@ -1,0 +1,2405 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Study guides for ECSE 326 and ECSE 316.">
+      
+      
+      
+        <link rel="canonical" href="https://rampex1.github.io/study/ecse326/s14-negotiation/">
+      
+      
+        <link rel="prev" href="../s13-vv/">
+      
+      
+        <link rel="next" href="../s15-guest-talks/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>14. Negotiation and prioritization - McGill Study Guides</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../css/quiz.css">
+    
+      <link rel="stylesheet" href="https://unpkg.com/katex@0.19.1/dist/katex.min.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#14-negotiation-and-prioritization" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="McGill Study Guides" class="md-header__button md-logo" aria-label="McGill Study Guides" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            McGill Study Guides
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              14. Negotiation and prioritization
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+  ECSE 326
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../ecse316/" class="md-tabs__link">
+          
+  
+  
+  ECSE 316
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="McGill Study Guides" class="md-nav__button md-logo" aria-label="McGill Study Guides" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    McGill Study Guides
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ECSE 326
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ECSE 326
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sections
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Sections
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s01-fundamentals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Fundamentals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s02-inception/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Inception
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s03-elicitation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Elicitation basics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s04-elicitation-techniques/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Elicitation techniques
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s05-use-cases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Use cases, user stories, misuse cases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s06-existing-systems-prototyping/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Existing systems, prototyping, usage data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s07-specification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Specification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s08-urn-feature-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. URN overview and feature models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s09-grl-ucm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. GRL and UCM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s10-uml/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. UML for requirements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s11-nfr-measures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. NFRs and quality measures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s12-traceability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Management and traceability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s13-vv/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Verification and validation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Negotiation and prioritization
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Negotiation and prioritization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#negotiation-and-conflict" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Negotiation and conflict
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Negotiation and conflict">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#let-schedule-drive-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Let schedule drive requirements
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#triage-and-the-80-20-rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Triage and the 80-20 rule
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-seven-techniques" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The seven techniques
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The seven techniques">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kano-categories" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kano categories
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ahp-analytic-hierarchy-process" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AHP: Analytic Hierarchy Process
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="AHP: Analytic Hierarchy Process">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#consistency" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Consistency
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cost-value-diagrams-and-scale" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cost-value diagrams and scale
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#risk-management" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Risk management
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Risk management">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#defect-detection-and-prevention-appendix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Defect Detection and Prevention (appendix)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quiz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quiz
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s15-guest-talks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Guest talks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../final-exam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Final exam
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ECSE 316
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ECSE 316
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Signals
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Signals
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/s01-signals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S1. Signals, energy and power
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/s02-operations-impulse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S2. Operations, steps and the impulse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/s03-convolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S3. Convolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/s04-fourier-series/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S4. Fourier series
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/s05-fourier-transform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S5. Fourier transform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/s06-dt-dtft/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S6. Discrete-time signals and the DTFT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/s07-sampling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S7. Sampling, aliasing and reconstruction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/s08-systems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S8. Systems: properties, LTI, filters and interconnection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/s09-laplace/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S9. The Laplace transform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networks
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Networks
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/n01-internet-overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N1. Internet overview, edge, core and switching
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/n02-delay-throughput/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N2. Delay, loss, throughput and layering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/n03-http/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N3. Applications, the Web and HTTP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/n04-email-dns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N4. Email and DNS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/n05-p2p-video-sockets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N5. P2P distribution, video streaming and sockets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/n06-transport-udp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N6. Transport services, multiplexing and UDP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/n07-rdt-gbn-sr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N7. Reliable data transfer: rdt, Go-Back-N and Selective Repeat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/n08-tcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N8. TCP: segments, sequence numbers, timeouts and connections
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/n09-congestion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N9. Congestion control
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/n10-router/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N10. The network layer: data plane and router architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/n11-ip/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N11. IP: datagrams, addressing, DHCP and NAT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/final-exam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practice final
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#negotiation-and-conflict" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Negotiation and conflict
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Negotiation and conflict">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#let-schedule-drive-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Let schedule drive requirements
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#triage-and-the-80-20-rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Triage and the 80-20 rule
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-seven-techniques" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The seven techniques
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The seven techniques">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kano-categories" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kano categories
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ahp-analytic-hierarchy-process" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AHP: Analytic Hierarchy Process
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="AHP: Analytic Hierarchy Process">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#consistency" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Consistency
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cost-value-diagrams-and-scale" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cost-value diagrams and scale
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#risk-management" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Risk management
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Risk management">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#defect-detection-and-prevention-appendix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Defect Detection and Prevention (appendix)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quiz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quiz
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="14-negotiation-and-prioritization">14. Negotiation and prioritization</h1>
+<p><em>Lecture 13 — Requirements Negotiation and Prioritization</em></p>
+<div class="admonition note">
+<p class="admonition-title">Not on the review list</p>
+<p>The review deck does not list this lecture, so it is lower priority for the final.</p>
+</div>
+<h2 id="negotiation-and-conflict">Negotiation and conflict</h2>
+<p>Stakeholders rarely want the same things, so the analyst has to resolve conflicts among requirements (13 Negotiation and Prioritization pp.4-5). The lecture lists many sources of conflict: subjects, interests, values and relationships; supplier versus customer over costs, benefits and risks; power struggles inside the customer organization; competition with other projects for resources; conflicting goals, features and requirements; and misuse cases. In practice the causes are usually intermixed.</p>
+<p>Resolution strategies (p.5): agreement, compromise, voting, definition of variants, overruling, mediation (a neutral third party facilitates), arbitration (a neutral third party judges), and goal analysis (the GRL models from earlier sections).</p>
+<p>The lecture describes negotiation as four moves (p.6):</p>
+<ol>
+<li>Detect that requirements are inconsistent.</li>
+<li>Get each party to explain what it believes the other wants and why, so everyone understands the others' essential point of view.</li>
+<li>Agree on a coherent set that meets the needs of as many stakeholders as possible, ideally by finding solutions that support everybody's goals.</li>
+<li>Document the resolution: stakeholders, alternatives considered, the decision and its rationale (GRL helps here).</li>
+</ol>
+<h3 id="let-schedule-drive-requirements">Let schedule drive requirements</h3>
+<p>A typical bad scenario: the customer hands over the requirements and asks how long they take, the developers say nine months, and the customer says six. The better scenario builds in fixed increments (the example uses three months). The team states which requirements fit in an increment, the customer asks to swap one in for another, and both sides trade until the set fits the time box (pp.7-9). The schedule is fixed and the requirements are negotiated to fit, not the reverse.</p>
+<h2 id="triage-and-the-80-20-rule">Triage and the 80-20 rule</h2>
+<p>Prioritization is also called triage (p.13). It is needed because there are usually more requirements than can be built, all of them are claimed to be essential, and resources are limited (pp.11-12). Developers may not know a requirement's business value, and clients may not know its implementation cost. Stakeholders disagree, some carry more weight, priorities change, and companies often lack data and tools, so prioritization is done informally.</p>
+<div class="admonition exam">
+<p class="admonition-title">On the exam</p>
+<p>Key idea: triage decides which requirements really matter and belong in the current release (the minimum viable product), by trading benefits against cost, time-to-market and limited staff and budget (13 Negotiation and Prioritization p.13). The 80-20 rule says about 20% of the functionality gives 80% of the revenue; the other 80% adds delay and development and maintenance cost for lower return (p.14).</p>
+</div>
+<p>A useful view is a value-against-cost plot of requirements (p.15): the requirements worth focusing on are high value and low cost, and those to avoid are high cost and low value. Most companies prioritize by value (potential contribution to customer satisfaction) and cost, often as a cost-value ratio, though absolute values are hard to obtain, relative ones are easier, and interdependent requirements resist individual treatment (p.17). A triage process should be simple and fast, accurate, and weigh business value (maximize), penalty or harm avoided, risk, implementation cost (minimize) and time to market (minimize), at an agreed granularity such as use cases or features (p.18).</p>
+<pre class="mermaid"><code>flowchart TD
+    A["Too many requirements, limited budget and time"] --&gt; B["Agree on granularity (use cases / features)"]
+    B --&gt; C["Estimate value, cost, risk, penalty, time"]
+    C --&gt; D["Apply a prioritization technique"]
+    D --&gt; E{"Fits the release?"}
+    E --&gt;|yes| F["Plan release (minimum viable product)"]
+    E --&gt;|no| G["Negotiate: drop or defer requirements"]
+    G --&gt; D</code></pre>
+<h2 id="the-seven-techniques">The seven techniques</h2>
+<table>
+<thead>
+<tr>
+<th>Technique (page)</th>
+<th>How it works</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Priority ranking (p.19)</td>
+<td>Each requirement gets a unique rank 1, 2, ...</td>
+</tr>
+<tr>
+<td>100-dollar test (p.20)</td>
+<td>Each stakeholder spreads 100 points over the requirements; most points win</td>
+</tr>
+<tr>
+<td>Scales (p.21)</td>
+<td>Group requirements by urgency (high, medium, low) or importance (essential, conditional, optional)</td>
+</tr>
+<tr>
+<td>Kano surveys (pp.22-24)</td>
+<td>Survey customers on how they react if a feature is present or absent</td>
+</tr>
+<tr>
+<td>Wiegers (pp.25-26)</td>
+<td>Rate benefit, penalty, cost and risk (e.g. 0 to 9) with weights; compute a priority</td>
+</tr>
+<tr>
+<td>Volere (p.28)</td>
+<td>Spreadsheet scoring factors out of 10 with percentage weights, summed to a priority rating</td>
+</tr>
+<tr>
+<td>AHP (pp.29-39)</td>
+<td>Pairwise comparisons yield relative priorities</td>
+</tr>
+</tbody>
+</table>
+<p>Wiegers' formula (p.25) is priority = value % / (cost % x cost weight + risk % x risk weight), where value combines relative benefit and penalty. Volere (p.28) in the slide's example weights value to customer 40, value to business 20, minimize implementation cost 10 and ease of implementation 30; Requirement 1 scores 2, 7, 3, 8, so its total is 0.8 + 1.4 + 0.3 + 2.4 = 4.9. Requirement 6 has the highest rating, 6.9. The lecture also lists other criteria to weigh (p.27): time to implement, ease at the technical and organizational level, value to the company, and obligation to an external authority such as laws and standards.</p>
+<h3 id="kano-categories">Kano categories</h3>
+<p>Kano groups requirements by customer perception (p.22). For each requirement the customer answers a functional question (reaction if it is included) and a dysfunctional question (reaction if it is not), each with the answers like, expect, neutral, tolerate or dislike (p.23).</p>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Basic</td>
+<td>The customer takes it for granted</td>
+</tr>
+<tr>
+<td>Performance</td>
+<td>The customer specifically asked for it</td>
+</tr>
+<tr>
+<td>Excitement</td>
+<td>The customer neither requests nor expects it</td>
+</tr>
+<tr>
+<td>Indifferent</td>
+<td>The customer does not care</td>
+</tr>
+<tr>
+<td>Reverse</td>
+<td>The customer hates it</td>
+</tr>
+</tbody>
+</table>
+<p>The answer grid (p.24) maps each pair of answers to a category or to "questionable" for contradictory answers. For instance, like with dislike is Performance, like with neutral is Excitement, expect with dislike is Basic, and dislike with like is Reverse. The resulting priority order is Basic &gt; Performance &gt; Excitement &gt; Indifferent.</p>
+<div class="admonition exam">
+<p class="admonition-title">On the exam</p>
+<p>Key idea: Kano asks two questions per requirement, with and without it, and classifies the answer pair into Basic, Performance, Excitement, Indifferent or Reverse; Basic ranks highest and Indifferent lowest (13 Negotiation and Prioritization pp.22-24).</p>
+</div>
+<h2 id="ahp-analytic-hierarchy-process">AHP: Analytic Hierarchy Process</h2>
+<p>AHP, from Karlsson and Ryan based on Saaty's work, starts from the observation that absolute values and costs are hard to estimate but relative comparisons are easy (p.29). Stakeholders compare requirements in pairs, and the process produces a relative ranking. Comparisons use 1 (equal value), 3 (slightly preferred), 5 (strongly), 7 (very strongly) and 9 (extremely), with 2, 4, 6, 8 as compromises; if (x, y) has value n then (y, x) has 1/n (p.31). The lecture's example uses four requirements (p.32); here is a three-requirement version using the same steps.</p>
+<p>Say R1 is slightly preferred to R2 (3), strongly preferred to R3 (5), and R2 is preferred to R3 at 2.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>R1</th>
+<th>R2</th>
+<th>R3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1</td>
+<td>1</td>
+<td>3</td>
+<td>5</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>1/3</td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr>
+<td>R3</td>
+<td>1/5</td>
+<td>1/2</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>Column sums are 1.53, 4.5 and 8.</li>
+<li>Normalize each column by dividing each entry by its column sum. Row R1 becomes 0.65, 0.67, 0.63; R2 becomes 0.22, 0.22, 0.25; R3 becomes 0.13, 0.11, 0.13.</li>
+<li>Sum each row: 1.94, 0.69, 0.37.</li>
+<li>Normalize those sums (divide by 3, the number of requirements): 0.65, 0.23, 0.12.</li>
+<li>Report: R1 is 65%, R2 is 23%, R3 is 12%.</li>
+</ol>
+<p>The lecture's four-requirement example ends at 26%, 50%, 9% and 16% (p.32).</p>
+<div class="admonition exam">
+<p class="admonition-title">On the exam</p>
+<p>Key idea: AHP estimates priorities by averaging the normalized columns of a reciprocal pairwise-comparison matrix: normalize columns, sum rows, normalize again, report percentages (13 Negotiation and Prioritization p.32).</p>
+</div>
+<h3 id="consistency">Consistency</h3>
+<p>Because people can contradict themselves (A over B, B over C, C over A), AHP checks consistency (p.33). Multiply the comparison matrix by the priority vector, divide each result by the matching priority, and average those ratios to get the principal eigenvalue. Then the consistency index is CI = (eigenvalue - n) / (n - 1), and it is compared with the index of a random matrix, giving a ratio that should stay under 0.10. The slide's 4x4 example gets an eigenvalue of 4.37, CI = 0.12 and a ratio of 0.12 / 0.90 = 0.14, which is above the threshold and so too inconsistent. For the three-requirement example the ratios are about 3.01, 3.00 and 3.00, so the eigenvalue is about 3.00 and CI is about 0.002, almost perfectly consistent.</p>
+<h3 id="cost-value-diagrams-and-scale">Cost-value diagrams and scale</h3>
+<p>The same pairwise method estimates cost (experienced engineers do this) as well as value, and the results are plotted on a cost-value diagram, both axes in percent (p.34). Requirements near the top left (high value, low cost) are the priorities; those at the bottom right (low value, high cost) are likely to be removed (p.30).</p>
+<p>The drawback is the number of pairs (p.36). Remedies: use transitivity (if A is far above B and B above C, skip A versus C), use dependencies to cut pairs, and compare grouped features instead of 100 individual requirements. Stakeholder groups can also be weighted, for instance markets weighted by revenue, profit, licenses sold, lost contracts and growth potential, which changes the final priorities (pp.37-39). Commercial tools such as Focal Point automate pairwise questionnaires, reduce pairs dynamically and detect inconsistent answers (p.43).</p>
+<h2 id="risk-management">Risk management</h2>
+<p>Under ISO 31000 a risk is the effect of uncertainty on objectives, so it can be positive or negative (p.46). The steps: identify uncertainty, assess how susceptible critical assets are, determine the risk (potential damage or gain plus likelihood), find ways to reduce negative risks, and prioritize those measures. Risks can be product or process related.</p>
+<p>Risk exposure is RiEx = prob(occurrence) x cost(consequences), and it tells whether taking action to reduce the risk or mitigate its consequences makes sense (p.47).</p>
+<p>Worked example. Risk A: a key supplier delivers late, probability 0.30, cost $50,000. Risk B: a security flaw is found late, probability 0.10, cost $200,000.</p>
+<ul>
+<li>RiEx(A) = 0.30 x 50,000 = $15,000.</li>
+<li>RiEx(B) = 0.10 x 200,000 = $20,000.</li>
+</ul>
+<p>Risk B is less likely but has the higher exposure, so it deserves attention first.</p>
+<div class="admonition exam">
+<p class="admonition-title">On the exam</p>
+<p>Key idea: risk exposure is probability of occurrence times cost of consequences, used to decide where mitigation is worthwhile (13 Negotiation and Prioritization p.47).</p>
+</div>
+<h3 id="defect-detection-and-prevention-appendix">Defect Detection and Prevention (appendix)</h3>
+<p>DDP is a NASA process for systematic risk assessment and mitigation (p.50). It identifies critical requirements and their weights, potential risks and likelihoods, the impact of each risk on each requirement (0 means no loss, 1 total loss), and countermeasures, then picks the most effective ones. The loss to a requirement is its weight times the sum over risks of impact times likelihood (pp.51-52). The result is an optimized set of mitigating actions.</p>
+<h2 id="quiz">Quiz</h2>
+<script type="application/json" class="quiz">
+[
+  {"type": "mcq", "q": "In the 100-dollar test, how is the set of winning requirements decided?", "options": ["Each stakeholder gives every requirement a unique rank", "Each stakeholder answers how they would react if the feature is present or absent", "The requirements receiving the most points from the stakeholders win", "Requirements are grouped into essential, conditional and optional"], "answer": 2, "why": "Stakeholders distribute 100 points (votes) among the requirements, and those with the most points win; the other options describe ranking, Kano and scales (13 Negotiation and Prioritization p.20)."},
+  {"type": "mcq", "q": "A risk has probability 0.20 and consequence cost of $80,000. What is its risk exposure?", "options": ["$8,000", "$16,000", "$40,000", "$80,000"], "answer": 1, "why": "RiEx = probability x cost = 0.20 x 80,000 = 16,000 (13 Negotiation and Prioritization p.47)."},
+  {"type": "tf", "q": "The 80-20 rule says roughly 20% of the functionality provides 80% of the revenue.", "answer": true, "why": "The remaining functionality offers lower return while adding delay and development and maintenance cost (13 Negotiation and Prioritization p.14)."},
+  {"type": "mcq", "q": "In a Kano survey, which kind of requirement does the customer take for granted?", "options": ["Excitement", "Reverse", "Performance", "Basic"], "answer": 3, "why": "Basic requirements are taken for granted; Performance ones are asked for, Excitement ones are not expected, Reverse ones are disliked (13 Negotiation and Prioritization p.22)."},
+  {"type": "mcq", "q": "In AHP, if requirement x is rated 5 against y, what is the entry for y against x?", "options": ["5", "1/5", "-5", "1/3"], "answer": 1, "why": "If pair (x, y) has value n, the complementary pair (y, x) has the reciprocal 1/n (13 Negotiation and Prioritization p.31)."},
+  {"type": "tf", "q": "Priority ranking shows how much more important one requirement is than another.", "answer": false, "why": "Ranking assigns unique ranks but does not reveal the relative difference between requirements (13 Negotiation and Prioritization p.19)."},
+  {"type": "mcq", "q": "What is the main purpose of the AHP consistency check?", "options": ["Normalize each column of the comparison matrix", "Reduce the number of pairs to compare", "Detect contradictory pairwise judgments", "Weight stakeholder groups by revenue"], "answer": 2, "why": "The consistency index and ratio compare the matrix against a random one, with a ratio under 0.10 being acceptable (13 Negotiation and Prioritization p.33)."},
+  {"type": "open", "q": "Explain how AHP turns a pairwise comparison matrix into priorities, and name one problem with using AHP on many requirements.", "model": "Compare requirements in pairs on a 1 to 9 scale, with reciprocals for the reverse pair. Divide each entry by its column sum, sum each row, and normalize those sums to get relative values (13 Negotiation and Prioritization pp.31-32). The number of pairs grows quickly and becomes tedious; transitivity, dependencies and grouping requirements into features reduce it (p.36)."}
+]
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../s13-vv/" class="md-footer__link md-footer__link--prev" aria-label="Previous: 13. Verification and validation">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                13. Verification and validation
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../s15-guest-talks/" class="md-footer__link md-footer__link--next" aria-label="Next: 15. Guest talks">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                15. Guest talks
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.footer", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0.19.1/dist/katex.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0.19.1/dist/contrib/auto-render.min.js"></script>
+      
+        <script src="../../js/quiz.js"></script>
+      
+        <script src="../../js/math.js"></script>
+      
+    
+  </body>
+</html>

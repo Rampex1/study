@@ -1,0 +1,2682 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Study guides for ECSE 326 and ECSE 316.">
+      
+      
+      
+        <link rel="canonical" href="https://rampex1.github.io/study/ecse316/s06-dt-dtft/">
+      
+      
+        <link rel="prev" href="../s05-fourier-transform/">
+      
+      
+        <link rel="next" href="../s07-sampling/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>S6. Discrete-time signals and the DTFT - McGill Study Guides</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../css/quiz.css">
+    
+      <link rel="stylesheet" href="https://unpkg.com/katex@0.19.1/dist/katex.min.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#s6-discrete-time-signals-and-the-dtft" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="McGill Study Guides" class="md-header__button md-logo" aria-label="McGill Study Guides" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            McGill Study Guides
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              S6. Discrete-time signals and the DTFT
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../ecse326/" class="md-tabs__link">
+          
+  
+  
+  ECSE 326
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+  ECSE 316
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="McGill Study Guides" class="md-nav__button md-logo" aria-label="McGill Study Guides" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    McGill Study Guides
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ECSE 326
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ECSE 326
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sections
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Sections
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s01-fundamentals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Fundamentals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s02-inception/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Inception
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s03-elicitation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Elicitation basics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s04-elicitation-techniques/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Elicitation techniques
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s05-use-cases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Use cases, user stories, misuse cases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s06-existing-systems-prototyping/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Existing systems, prototyping, usage data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s07-specification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Specification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s08-urn-feature-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. URN overview and feature models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s09-grl-ucm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. GRL and UCM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s10-uml/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. UML for requirements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s11-nfr-measures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. NFRs and quality measures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s12-traceability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Management and traceability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s13-vv/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Verification and validation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s14-negotiation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Negotiation and prioritization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s15-guest-talks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Guest talks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/final-exam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Final exam
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ECSE 316
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ECSE 316
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Signals
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Signals
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s01-signals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S1. Signals, energy and power
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s02-operations-impulse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S2. Operations, steps and the impulse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s03-convolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S3. Convolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s04-fourier-series/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S4. Fourier series
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s05-fourier-transform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S5. Fourier transform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S6. Discrete-time signals and the DTFT
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S6. Discrete-time signals and the DTFT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#sequences-energy-and-power" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sequences, energy and power
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#shifts-reversal-decimation-and-expansion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shifts, reversal, decimation and expansion
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-unit-impulse-and-the-unit-step" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The unit impulse and the unit step
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#discrete-time-convolution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Discrete-time convolution
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#discrete-time-exponentials" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Discrete-time exponentials
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Discrete-time exponentials">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#frequency-labels-repeat-every-2pi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Frequency labels repeat every \(2\pi\)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#periodic-only-if-omega2pi-is-rational" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Periodic only if \(\Omega/2\pi\) is rational
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-discrete-time-fourier-transform" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The discrete-time Fourier transform
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The discrete-time Fourier transform">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-finite-sequence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A finite sequence
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-causal-geometric-sequence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The causal geometric sequence
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dtft-properties" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DTFT properties
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quiz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quiz
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s07-sampling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S7. Sampling, aliasing and reconstruction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s08-systems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S8. Systems: properties, LTI, filters and interconnection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s09-laplace/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S9. The Laplace transform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networks
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Networks
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n01-internet-overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N1. Internet overview, edge, core and switching
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n02-delay-throughput/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N2. Delay, loss, throughput and layering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n03-http/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N3. Applications, the Web and HTTP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n04-email-dns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N4. Email and DNS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n05-p2p-video-sockets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N5. P2P distribution, video streaming and sockets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n06-transport-udp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N6. Transport services, multiplexing and UDP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n07-rdt-gbn-sr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N7. Reliable data transfer: rdt, Go-Back-N and Selective Repeat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n08-tcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N8. TCP: segments, sequence numbers, timeouts and connections
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n09-congestion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N9. Congestion control
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n10-router/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N10. The network layer: data plane and router architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n11-ip/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N11. IP: datagrams, addressing, DHCP and NAT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../final-exam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practice final
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#sequences-energy-and-power" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sequences, energy and power
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#shifts-reversal-decimation-and-expansion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shifts, reversal, decimation and expansion
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-unit-impulse-and-the-unit-step" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The unit impulse and the unit step
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#discrete-time-convolution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Discrete-time convolution
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#discrete-time-exponentials" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Discrete-time exponentials
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Discrete-time exponentials">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#frequency-labels-repeat-every-2pi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Frequency labels repeat every \(2\pi\)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#periodic-only-if-omega2pi-is-rational" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Periodic only if \(\Omega/2\pi\) is rational
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-discrete-time-fourier-transform" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The discrete-time Fourier transform
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The discrete-time Fourier transform">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-finite-sequence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A finite sequence
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-causal-geometric-sequence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The causal geometric sequence
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dtft-properties" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DTFT properties
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quiz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quiz
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="s6-discrete-time-signals-and-the-dtft">S6. Discrete-time signals and the DTFT</h1>
+<p><em>Lecture 7, Discrete-time signals and sampling, pp. 1–13</em></p>
+<p>A discrete-time signal is a sequence <span class="arithmatex">\(x[n]\)</span> defined only at integers <span class="arithmatex">\(n\)</span>. Most continuous-time tools carry over with sums in place of integrals: energy and power, shifts, convolution, and a Fourier transform. Two things are new: frequency labels repeat every <span class="arithmatex">\(2\pi\)</span>, and a sampled exponential need not be periodic. Midterm 2 spent most of a question and three short answers on this material.</p>
+<h2 id="sequences-energy-and-power">Sequences, energy and power</h2>
+<p>A <strong>discrete-time signal</strong> is a sequence <span class="arithmatex">\(x[n]\)</span>, <span class="arithmatex">\(n \in \mathbb{Z}\)</span> (L7 p.1). The values may be real or complex and are not rounded: discrete time is about the index, not the amplitudes. There is nothing between <span class="arithmatex">\(n\)</span> and <span class="arithmatex">\(n + 1\)</span>. Draw it as a <strong>stem plot</strong>, one stem per sample, with no curve joining the dots.</p>
+<p>Energy and average power replace the integrals of <a href="../s01-signals/">S1</a> by sums (L7 p.1):</p>
+<div class="arithmatex">\[
+E_x = \sum_{n=-\infty}^{\infty} |x[n]|^2 , \qquad P_x = \lim_{N\to\infty} \frac{1}{2N + 1}\sum_{n=-N}^{N} |x[n]|^2 .
+\]</div>
+<ul>
+<li>The window <span class="arithmatex">\(-N \le n \le N\)</span> holds <span class="arithmatex">\(2N + 1\)</span> samples, not <span class="arithmatex">\(2N\)</span>.</li>
+<li><strong>Energy signal:</strong> <span class="arithmatex">\(0 &lt; E_x &lt; \infty\)</span>, and then <span class="arithmatex">\(P_x = 0\)</span>. <strong>Power signal:</strong> <span class="arithmatex">\(0 &lt; P_x &lt; \infty\)</span>, and then <span class="arithmatex">\(E_x = \infty\)</span>. Some signals are neither.</li>
+<li>A <strong>periodic</strong> sequence with period <span class="arithmatex">\(N_0\)</span> has <span class="arithmatex">\(P_x = \dfrac{1}{N_0}\sum_{n=0}^{N_0 - 1}|x[n]|^2\)</span>, an average over one period.</li>
+<li>A finite sequence has finite energy, so its power is zero. By contrast, <span class="arithmatex">\(x[n] = 1\)</span> for every <span class="arithmatex">\(n\)</span> has <span class="arithmatex">\(E_x = \infty\)</span> and <span class="arithmatex">\(P_x = 1\)</span>.</li>
+</ul>
+<div class="admonition exam">
+<p class="admonition-title">On the exam</p>
+<p>A Midterm 2 short answer gave a sequence of three weighted impulses and asked for its energy and its average power. Square each weight and add; then say why the power is 0 (finite energy divided by <span class="arithmatex">\(2N + 1 \to \infty\)</span>).</p>
+</div>
+<p><strong>Example 1.</strong> Find <span class="arithmatex">\(E_x\)</span> and <span class="arithmatex">\(P_x\)</span> for each sequence and classify it as an energy signal, a power signal or neither.</p>
+<p>(a) <span class="arithmatex">\(x_1[n] = 3\delta[n + 1] - 2\delta[n - 1] + \delta[n - 4]\)</span>.</p>
+<p>(b) <span class="arithmatex">\(x_2[n] = 3\cos(\pi n/2)\)</span>.</p>
+<p>(c) <span class="arithmatex">\(x_3[n] = (0.8)^n u[n]\)</span>.</p>
+<p>(d) <span class="arithmatex">\(u[n]\)</span>.</p>
+<details class="success">
+<summary>Solution</summary>
+<p>(a) Three nonzero samples: <span class="arithmatex">\(E = 3^2 + (-2)^2 + 1^2 = 14\)</span>. Then <span class="arithmatex">\(P = \lim 14/(2N + 1) = 0\)</span>. Energy signal.</p>
+<p>(b) The values repeat <span class="arithmatex">\(3, 0, -3, 0\)</span> with period <span class="arithmatex">\(N_0 = 4\)</span>. Over one period:</p>
+<div class="arithmatex">\[
+P = \frac{1}{4}\left(9 + 0 + 9 + 0\right) = 4.5 .
+\]</div>
+<p>Every period adds 18 to the energy, so <span class="arithmatex">\(E = \infty\)</span>. Power signal. Check: a cosine <span class="arithmatex">\(A\cos(\Omega n)\)</span> with <span class="arithmatex">\(0 &lt; \Omega &lt; \pi\)</span> has power <span class="arithmatex">\(A^2/2 = 4.5\)</span>, as in continuous time. The condition matters: <span class="arithmatex">\(A\cos(\pi n) = \pm A\)</span> has power <span class="arithmatex">\(A^2\)</span>.</p>
+<p>(c) <span class="arithmatex">\(|x_3[n]|^2 = (0.64)^n\)</span> for <span class="arithmatex">\(n \ge 0\)</span>. A geometric series with ratio <span class="arithmatex">\(0.64 &lt; 1\)</span> (the same series as L7 p.12):</p>
+<div class="arithmatex">\[
+E = \sum_{n=0}^{\infty}(0.64)^n = \frac{1}{1 - 0.64} = \frac{25}{9} \approx 2.778 .
+\]</div>
+<p><span class="arithmatex">\(P = 0\)</span>. Energy signal, even though it never ends.</p>
+<p>(d) <span class="arithmatex">\(E = \infty\)</span>. In the window, <span class="arithmatex">\(u[n] = 1\)</span> for <span class="arithmatex">\(n = 0, \dots, N\)</span>: that is <span class="arithmatex">\(N + 1\)</span> samples, so</p>
+<div class="arithmatex">\[
+P = \lim_{N\to\infty}\frac{N + 1}{2N + 1} = \frac12 .
+\]</div>
+<p>Power signal. Check: half the samples of the window are on, so half the power of the constant 1.</p>
+</details>
+<h2 id="shifts-reversal-decimation-and-expansion">Shifts, reversal, decimation and expansion</h2>
+<p>All four operations act on the <strong>index</strong> (L7 pp.2–3). Track where each sample goes.</p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Definition</th>
+<th>Sample at <span class="arithmatex">\(k\)</span> moves to</th>
+<th>Loses samples?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Delay by <span class="arithmatex">\(n_0 &gt; 0\)</span></td>
+<td><span class="arithmatex">\(x[n - n_0]\)</span></td>
+<td><span class="arithmatex">\(k + n_0\)</span></td>
+<td>no</td>
+</tr>
+<tr>
+<td>Advance by <span class="arithmatex">\(n_0 &gt; 0\)</span></td>
+<td><span class="arithmatex">\(x[n + n_0]\)</span></td>
+<td><span class="arithmatex">\(k - n_0\)</span></td>
+<td>no</td>
+</tr>
+<tr>
+<td>Reversal</td>
+<td><span class="arithmatex">\(x[-n]\)</span></td>
+<td><span class="arithmatex">\(-k\)</span></td>
+<td>no</td>
+</tr>
+<tr>
+<td>Decimation by <span class="arithmatex">\(M\)</span></td>
+<td><span class="arithmatex">\(x[Mn]\)</span></td>
+<td><span class="arithmatex">\(k/M\)</span>, only if <span class="arithmatex">\(M \mid k\)</span></td>
+<td>yes: drops samples not at multiples of <span class="arithmatex">\(M\)</span></td>
+</tr>
+<tr>
+<td>Expansion by <span class="arithmatex">\(L\)</span></td>
+<td><span class="arithmatex">\(x[n/L]\)</span> when <span class="arithmatex">\(L \mid n\)</span>, else 0</td>
+<td><span class="arithmatex">\(Lk\)</span></td>
+<td>no: inserts <span class="arithmatex">\(L - 1\)</span> zeros between samples</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Shifts and reversal keep every sample, so they keep the energy (L7 p.2).</li>
+<li><strong>Decimation generally loses information</strong> (L7 p.3). Unlike continuous time, <span class="arithmatex">\(x[2n]\)</span> is not a compression you can undo, because the odd-indexed samples are gone.</li>
+<li>Expansion keeps every value: <span class="arithmatex">\(z[Lk] = x[k]\)</span>. Decimating an expanded sequence by the same factor gives the original back.</li>
+<li><strong>Combined operations.</strong> Read <span class="arithmatex">\(x[1 - n]\)</span> as <span class="arithmatex">\(x[-(n - 1)]\)</span>: reverse, then delay by 1. Or find each output sample directly: <span class="arithmatex">\(w[n] = x[1 - n]\)</span> means <span class="arithmatex">\(w\)</span> at <span class="arithmatex">\(n\)</span> is <span class="arithmatex">\(x\)</span> at <span class="arithmatex">\(1 - n\)</span>.</li>
+</ul>
+<div class="admonition exam">
+<p class="admonition-title">On the exam</p>
+<p>A Midterm 2 short answer defined a sequence by keeping every second sample of <span class="arithmatex">\(x\)</span> and then putting zeros back in between, and asked whether the result always equals <span class="arithmatex">\(x\)</span>. Answer true or false, then give one sequence that shows it.</p>
+</div>
+<p><strong>Example 2.</strong> Let <span class="arithmatex">\(x[-1] = 1\)</span>, <span class="arithmatex">\(x[0] = 3\)</span>, <span class="arithmatex">\(x[1] = 2\)</span>, <span class="arithmatex">\(x[2] = -1\)</span>, <span class="arithmatex">\(x[3] = 2\)</span>, and <span class="arithmatex">\(x[n] = 0\)</span> elsewhere.</p>
+<p>(a) List the nonzero samples of <span class="arithmatex">\(w[n] = x[1 - n]\)</span>.</p>
+<p>(b) Let <span class="arithmatex">\(d[n] = x[2n]\)</span>. List its nonzero samples and compare <span class="arithmatex">\(E_d\)</span> with <span class="arithmatex">\(E_x\)</span>.</p>
+<p>(c) Expand <span class="arithmatex">\(d\)</span> by 2 to get <span class="arithmatex">\(z[n]\)</span>. Is <span class="arithmatex">\(z[n] = x[n]\)</span>?</p>
+<p>(d) If instead you expand <span class="arithmatex">\(x\)</span> by 3 and then decimate the result by 3, what do you get?</p>
+<details class="success">
+<summary>Solution</summary>
+<p>(a) <span class="arithmatex">\(w[n] = x[1 - n]\)</span>: the sample of <span class="arithmatex">\(x\)</span> at <span class="arithmatex">\(k\)</span> lands at <span class="arithmatex">\(n = 1 - k\)</span>.</p>
+<table>
+<thead>
+<tr>
+<th><span class="arithmatex">\(n\)</span></th>
+<th><span class="arithmatex">\(-2\)</span></th>
+<th><span class="arithmatex">\(-1\)</span></th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(w[n]\)</span></td>
+<td><span class="arithmatex">\(x[3] = 2\)</span></td>
+<td><span class="arithmatex">\(x[2] = -1\)</span></td>
+<td><span class="arithmatex">\(x[1] = 2\)</span></td>
+<td><span class="arithmatex">\(x[0] = 3\)</span></td>
+<td><span class="arithmatex">\(x[-1] = 1\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Check: <span class="arithmatex">\(x[-n]\)</span> puts the peak 3 at <span class="arithmatex">\(n = 0\)</span>; the delay by 1 moves it to <span class="arithmatex">\(n = 1\)</span>. ✓ <span class="arithmatex">\(E_w = E_x = 1 + 9 + 4 + 1 + 4 = 19\)</span>.</p>
+<p>(b) <span class="arithmatex">\(d[n] = x[2n]\)</span>: <span class="arithmatex">\(d[0] = x[0] = 3\)</span>, <span class="arithmatex">\(d[1] = x[2] = -1\)</span>, <span class="arithmatex">\(d[-1] = x[-2] = 0\)</span>, <span class="arithmatex">\(d[2] = x[4] = 0\)</span>. So <span class="arithmatex">\(d\)</span> has only two nonzero samples, and <span class="arithmatex">\(E_d = 9 + 1 = 10 &lt; 19\)</span>. The samples at odd <span class="arithmatex">\(n\)</span> (<span class="arithmatex">\(1\)</span>, <span class="arithmatex">\(2\)</span>, <span class="arithmatex">\(2\)</span>) were discarded.</p>
+<p>(c) <span class="arithmatex">\(z[2k] = d[k]\)</span> and <span class="arithmatex">\(z\)</span> is 0 at odd <span class="arithmatex">\(n\)</span>: <span class="arithmatex">\(z[0] = 3\)</span>, <span class="arithmatex">\(z[2] = -1\)</span>, all else 0. But <span class="arithmatex">\(x[-1] = 1\)</span>, <span class="arithmatex">\(x[1] = 2\)</span>, <span class="arithmatex">\(x[3] = 2\)</span> are not 0, so <span class="arithmatex">\(z \ne x\)</span>. The two agree only for a sequence that is already 0 at every odd index.</p>
+<p>(d) Expanding by 3 puts <span class="arithmatex">\(x[k]\)</span> at <span class="arithmatex">\(3k\)</span>. Decimating by 3 keeps exactly the samples at multiples of 3 and moves the one at <span class="arithmatex">\(3k\)</span> back to <span class="arithmatex">\(k\)</span>. The result is <span class="arithmatex">\(x[n]\)</span> again: expansion first loses nothing.</p>
+</details>
+<p><img alt="Four stem plots on n from -5 to 7. The first, x, has values 1, 3, 2, -1, 2 at n = -1 to 3. The second, x reversed and delayed by 1, has 2, -1, 2, 3, 1 at n = -2 to 2. The third, x decimated by 2, has 3 at n = 0 and -1 at n = 1. The fourth, that result expanded by 2, has 3 at n = 0 and -1 at n = 2, with orange open circles at n = -1, 1, 3 marking the samples of x that were lost" src="../img/s06-ops.svg" />
+<em>Example 2. Reversal and shifts keep all five samples; decimation keeps two, and expansion cannot bring the other three back.</em></p>
+<h2 id="the-unit-impulse-and-the-unit-step">The unit impulse and the unit step</h2>
+<p>The discrete-time <strong>unit impulse</strong> is an ordinary sequence (L7 p.5):</p>
+<div class="arithmatex">\[
+\delta[n] = \begin{cases} 1, &amp; n = 0, \\ 0, &amp; n \ne 0. \end{cases}
+\]</div>
+<p>It needs no limit or area argument, unlike <span class="arithmatex">\(\delta(t)\)</span> in <a href="../s02-operations-impulse/">S2</a>. <span class="arithmatex">\(A\delta[n - k]\)</span> is a single sample of value <span class="arithmatex">\(A\)</span> at <span class="arithmatex">\(n = k\)</span>, so <strong>every sequence is a sum of weighted, shifted impulses</strong>:</p>
+<div class="arithmatex">\[
+x[n] = \sum_{k=-\infty}^{\infty} x[k]\,\delta[n - k] .
+\]</div>
+<p>For example, <span class="arithmatex">\(\delta[n] + 2\delta[n - 1] - \delta[n - 2]\)</span> is the sequence <span class="arithmatex">\(1, 2, -1\)</span> at <span class="arithmatex">\(n = 0, 1, 2\)</span>. Writing a short sequence this way is the fastest route to its energy, its DTFT and its convolutions.</p>
+<p>The <strong>unit step</strong> is <span class="arithmatex">\(u[n] = 1\)</span> for <span class="arithmatex">\(n \ge 0\)</span> and 0 for <span class="arithmatex">\(n &lt; 0\)</span>; in particular <span class="arithmatex">\(u[0] = 1\)</span> (L7 p.6). The two are linked by a difference and a running sum:</p>
+<div class="arithmatex">\[
+\delta[n] = u[n] - u[n - 1], \qquad u[n] = \sum_{k=-\infty}^{n}\delta[k] .
+\]</div>
+<p>A <strong>pulse from two steps:</strong> <span class="arithmatex">\(u[n] - u[n - K] = 1\)</span> for <span class="arithmatex">\(n = 0, 1, \dots, K - 1\)</span> and 0 elsewhere. It has <span class="arithmatex">\(K\)</span> samples, energy <span class="arithmatex">\(K\)</span> and power 0. Generalising L7 p.6, <span class="arithmatex">\(u[n - a] - u[n - b]\)</span> with <span class="arithmatex">\(a &lt; b\)</span> is 1 for <span class="arithmatex">\(a \le n \le b - 1\)</span>: the second step switches off at <span class="arithmatex">\(b\)</span>, so <span class="arithmatex">\(b\)</span> itself is excluded.</p>
+<h2 id="discrete-time-convolution">Discrete-time convolution</h2>
+<p>As in continuous time (<a href="../s03-convolution/">S3</a>), the output of an LTI system is the input convolved with the impulse response (L7 p.4):</p>
+<div class="arithmatex">\[
+y[n] = (x * h)[n] = \sum_{k=-\infty}^{\infty} x[k]\,h[n - k] .
+\]</div>
+<p>There are three ways to evaluate it. Use whichever is fastest, and another as a check.</p>
+<ol>
+<li><strong>Flip and shift</strong> (L7 p.4). Keep <span class="arithmatex">\(x[k]\)</span> fixed. Reverse <span class="arithmatex">\(h[k]\)</span> to <span class="arithmatex">\(h[-k]\)</span>, slide it to <span class="arithmatex">\(h[n - k]\)</span>, multiply sample by sample and add. Repeat for each <span class="arithmatex">\(n\)</span>.</li>
+<li><strong>Sum of shifted impulse responses.</strong> Write <span class="arithmatex">\(x[n] = \sum_k x[k]\delta[n - k]\)</span>. Each <span class="arithmatex">\(x[k]\delta[n - k]\)</span> produces <span class="arithmatex">\(x[k]h[n - k]\)</span>, a copy of <span class="arithmatex">\(h\)</span> moved to start at <span class="arithmatex">\(k\)</span> and scaled by <span class="arithmatex">\(x[k]\)</span>. Add the copies in a table, column by column.</li>
+<li><strong>Polynomial multiplication</strong> (L7 p.13). Multiply the two DTFTs as polynomials in <span class="arithmatex">\(e^{-j\Omega}\)</span>; the coefficient of <span class="arithmatex">\(e^{-j\Omega n}\)</span> is <span class="arithmatex">\(y[n]\)</span>. See <a href="#dtft-properties">Properties</a> below.</li>
+</ol>
+<p><strong>Support and length</strong> (generalising L7 p.4). If <span class="arithmatex">\(x\)</span> is nonzero only on <span class="arithmatex">\(a_1 \le n \le b_1\)</span> and <span class="arithmatex">\(h\)</span> only on <span class="arithmatex">\(a_2 \le n \le b_2\)</span>, then <span class="arithmatex">\(y\)</span> can be nonzero only on <span class="arithmatex">\(a_1 + a_2 \le n \le b_1 + b_2\)</span>. A sequence of <span class="arithmatex">\(L_1\)</span> samples convolved with one of <span class="arithmatex">\(L_2\)</span> samples has <span class="arithmatex">\(L_1 + L_2 - 1\)</span> samples. Write the support first; it tells you which <span class="arithmatex">\(n\)</span> to compute.</p>
+<p><strong>Quick checks</strong> (derived from the convolution property below): <span class="arithmatex">\(\sum_n y[n] = \left(\sum_n x[n]\right)\left(\sum_n h[n]\right)\)</span>, which is <span class="arithmatex">\(Y_d(0) = X_d(0)H_d(0)\)</span>. The same holds for the alternating sums <span class="arithmatex">\(\sum_n (-1)^n y[n]\)</span>, which is <span class="arithmatex">\(\Omega = \pi\)</span>.</p>
+<div class="admonition exam">
+<p class="admonition-title">On the exam</p>
+<p>Midterm 2 gave an LTI system at rest with a two-sample impulse response and a two-sample input, and wanted the output written as weighted, shifted unit impulses, with the working shown. Method 2 with a small table is the cleanest presentation.</p>
+</div>
+<p><strong>Example 3.</strong> An LTI system has <span class="arithmatex">\(h[n] = \delta[n + 1] + 2\delta[n] - \delta[n - 1]\)</span>. The input is <span class="arithmatex">\(x[n] = 2\delta[n] - \delta[n - 1] + 3\delta[n - 2]\)</span>.</p>
+<p>(a) Before computing, give the support and the number of samples of <span class="arithmatex">\(y = x * h\)</span>.</p>
+<p>(b) Find <span class="arithmatex">\(y[1]\)</span> by flip and shift.</p>
+<p>(c) Find all of <span class="arithmatex">\(y[n]\)</span> as a sum of shifted impulse responses, and write it with unit impulses.</p>
+<p>(d) Check (c) two ways.</p>
+<details class="success">
+<summary>Solution</summary>
+<p>(a) <span class="arithmatex">\(x\)</span> lives on <span class="arithmatex">\(0 \le n \le 2\)</span> and <span class="arithmatex">\(h\)</span> on <span class="arithmatex">\(-1 \le n \le 1\)</span>, so <span class="arithmatex">\(y\)</span> lives on <span class="arithmatex">\(-1 \le n \le 3\)</span>: <span class="arithmatex">\(3 + 3 - 1 = 5\)</span> samples.</p>
+<p>(b) <span class="arithmatex">\(h[1 - k]\)</span> is <span class="arithmatex">\(h\)</span> reversed and moved so that <span class="arithmatex">\(h[0]\)</span> sits at <span class="arithmatex">\(k = 1\)</span>: it equals <span class="arithmatex">\(h[-1] = 1\)</span> at <span class="arithmatex">\(k = 2\)</span>, <span class="arithmatex">\(h[0] = 2\)</span> at <span class="arithmatex">\(k = 1\)</span> and <span class="arithmatex">\(h[1] = -1\)</span> at <span class="arithmatex">\(k = 0\)</span>. Multiply by <span class="arithmatex">\(x[k]\)</span> and add:</p>
+<div class="arithmatex">\[
+y[1] = x[0]h[1] + x[1]h[0] + x[2]h[-1] = 2(-1) + (-1)(2) + 3(1) = -1 .
+\]</div>
+<p>(c) <span class="arithmatex">\(y[n] = 2h[n] - h[n - 1] + 3h[n - 2]\)</span>. Each row is a scaled copy of <span class="arithmatex">\(h = (1, 2, -1)\)</span> starting one place further right:</p>
+<table>
+<thead>
+<tr>
+<th><span class="arithmatex">\(n\)</span></th>
+<th><span class="arithmatex">\(-1\)</span></th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(2h[n]\)</span></td>
+<td>2</td>
+<td>4</td>
+<td><span class="arithmatex">\(-2\)</span></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(-h[n - 1]\)</span></td>
+<td></td>
+<td><span class="arithmatex">\(-1\)</span></td>
+<td><span class="arithmatex">\(-2\)</span></td>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(3h[n - 2]\)</span></td>
+<td></td>
+<td></td>
+<td>3</td>
+<td>6</td>
+<td><span class="arithmatex">\(-3\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(y[n]\)</span></td>
+<td>2</td>
+<td>3</td>
+<td><span class="arithmatex">\(-1\)</span></td>
+<td>7</td>
+<td><span class="arithmatex">\(-3\)</span></td>
+</tr>
+</tbody>
+</table>
+<div class="arithmatex">\[
+y[n] = 2\delta[n + 1] + 3\delta[n] - \delta[n - 1] + 7\delta[n - 2] - 3\delta[n - 3] .
+\]</div>
+<p>The <span class="arithmatex">\(n = 1\)</span> column agrees with (b). ✓</p>
+<p>(d) Sums: <span class="arithmatex">\(\sum y = 2 + 3 - 1 + 7 - 3 = 8\)</span> and <span class="arithmatex">\(\left(\sum x\right)\left(\sum h\right) = 4 \cdot 2 = 8\)</span>. ✓ Polynomials, with <span class="arithmatex">\(q = e^{-j\Omega}\)</span>:</p>
+<div class="arithmatex">\[
+(2 - q + 3q^2)(q^{-1} + 2 - q) = 2q^{-1} + 3 - q + 7q^2 - 3q^3 ,
+\]</div>
+<p>whose coefficients are <span class="arithmatex">\(y[-1], \dots, y[3]\)</span>. ✓ <code>np.convolve([2, -1, 3], [1, 2, -1])</code> gives <code>[2, 3, -1, 7, -3]</code> as well.</p>
+</details>
+<p><img alt="Top: blue stems of x with values 2, -1, 3 at k = 0, 1, 2, and orange stems of h reversed and shifted to n = 1, with values -1, 2, 1 at k = 0, 1, 2. Bottom: the output y with values 2, 3, -1, 7, -3 at n = -1 to 3" src="../img/s06-conv.svg" />
+<em>Example 3. At <span class="arithmatex">\(n = 1\)</span> the reversed, shifted <span class="arithmatex">\(h\)</span> lines up with all three samples of <span class="arithmatex">\(x\)</span>; the products sum to <span class="arithmatex">\(-1\)</span>.</em></p>
+<h2 id="discrete-time-exponentials">Discrete-time exponentials</h2>
+<p>The discrete-time building block is (L7 p.7)</p>
+<div class="arithmatex">\[
+e^{j\Omega n} = \cos(\Omega n) + j\sin(\Omega n), \qquad \Omega \text{ in rad/sample}.
+\]</div>
+<p>The phase advances by <span class="arithmatex">\(\Omega\)</span> per sample, and <span class="arithmatex">\(|e^{j\Omega n}| = 1\)</span>, so its power is 1 and its energy infinite. Two continuous-time habits fail here.</p>
+<h3 id="frequency-labels-repeat-every-2pi">Frequency labels repeat every <span class="arithmatex">\(2\pi\)</span></h3>
+<p>For any integer <span class="arithmatex">\(m\)</span>, <span class="arithmatex">\(e^{j2\pi mn} = 1\)</span> at every integer <span class="arithmatex">\(n\)</span>, so (L7 p.8)</p>
+<div class="arithmatex">\[
+e^{j(\Omega + 2\pi m)n} = e^{j\Omega n} .
+\]</div>
+<p><span class="arithmatex">\(\Omega\)</span> and <span class="arithmatex">\(\Omega + 2\pi m\)</span> are <strong>the same sequence</strong>. Only one interval of length <span class="arithmatex">\(2\pi\)</span> matters, usually <span class="arithmatex">\([-\pi, \pi)\)</span>, and the largest distinct frequency is <span class="arithmatex">\(|\Omega| = \pi\)</span>:</p>
+<div class="arithmatex">\[
+e^{j\pi n} = (-1)^n ,
+\]</div>
+<p>which flips sign at every sample: the fastest possible discrete-time oscillation. To reduce a frequency, subtract the multiple of <span class="arithmatex">\(2\pi\)</span> that lands it in <span class="arithmatex">\([-\pi, \pi)\)</span>. For example <span class="arithmatex">\(7\pi/4 - 2\pi = -\pi/4\)</span>, so <span class="arithmatex">\(e^{j(7\pi/4)n} = e^{-j(\pi/4)n}\)</span>. For a cosine the sign of the reduced frequency does not matter, since cosine is even: <span class="arithmatex">\(\cos(7\pi n/4) = \cos(\pi n/4)\)</span>. For a sine it flips the sign: <span class="arithmatex">\(\sin(7\pi n/4) = -\sin(\pi n/4)\)</span>.</p>
+<h3 id="periodic-only-if-omega2pi-is-rational">Periodic only if <span class="arithmatex">\(\Omega/2\pi\)</span> is rational</h3>
+<p>A sequence is periodic with period <span class="arithmatex">\(N\)</span> (a positive integer) if <span class="arithmatex">\(x[n + N] = x[n]\)</span> for all <span class="arithmatex">\(n\)</span>; the smallest such <span class="arithmatex">\(N\)</span> is the <strong>fundamental period</strong> (L7 p.9). For an exponential,</p>
+<div class="arithmatex">\[
+e^{j\Omega(n + N)} = e^{j\Omega n} \iff e^{j\Omega N} = 1 \iff \Omega N = 2\pi k \text{ for some integer } k .
+\]</div>
+<p>So <span class="arithmatex">\(e^{j\Omega n}\)</span> is periodic <strong>only if <span class="arithmatex">\(\Omega/2\pi = k/N\)</span> is rational</strong>. Write <span class="arithmatex">\(\Omega/2\pi = p/q\)</span> in lowest terms with <span class="arithmatex">\(q &gt; 0\)</span>; then the fundamental period is <span class="arithmatex">\(N = q\)</span>. A constant has period 1.</p>
+<ul>
+<li><span class="arithmatex">\(\cos(\pi n/3)\)</span>: <span class="arithmatex">\(\Omega/2\pi = 1/6\)</span>, so <span class="arithmatex">\(N = 6\)</span>.</li>
+<li><span class="arithmatex">\(\cos(n)\)</span>: <span class="arithmatex">\(\Omega/2\pi = 1/(2\pi)\)</span> is irrational, so it <strong>never repeats exactly</strong>, even though its stem plot looks nearly periodic (L7 p.9).</li>
+<li>The same test applies to <span class="arithmatex">\(\cos(\Omega n)\)</span> and <span class="arithmatex">\(\sin(\Omega n)\)</span> (generalising L7 p.9): they are periodic exactly when <span class="arithmatex">\(\Omega/2\pi\)</span> is rational, with the same fundamental period <span class="arithmatex">\(q\)</span>. The only exception is a sine that is zero at every sample, such as <span class="arithmatex">\(\sin(\pi n)\)</span>.</li>
+</ul>
+<p><strong>Sums</strong> (L7 p.10). If <span class="arithmatex">\(x_1\)</span> has period <span class="arithmatex">\(N_1\)</span> and <span class="arithmatex">\(x_2\)</span> has period <span class="arithmatex">\(N_2\)</span>, both repeat after <span class="arithmatex">\(\operatorname{lcm}(N_1, N_2)\)</span> samples, so that is a period of <span class="arithmatex">\(x_1 + x_2\)</span>. The lecture shows it is the fundamental period for <span class="arithmatex">\(e^{j(2\pi/3)n} + e^{j(3\pi/4)n}\)</span>, with <span class="arithmatex">\(N = \operatorname{lcm}(3, 8) = 24\)</span>. A periodic sequence plus one non-periodic sinusoid is not periodic.</p>
+<p>Keep two statements apart (L7 p.10). Replacing <span class="arithmatex">\(\Omega\)</span> by <span class="arithmatex">\(\Omega + 2\pi\)</span> never changes the sequence; that is a fact about <strong>frequency</strong>. Replacing <span class="arithmatex">\(n\)</span> by <span class="arithmatex">\(n + N\)</span> leaves it unchanged only when <span class="arithmatex">\(\Omega N\)</span> is a multiple of <span class="arithmatex">\(2\pi\)</span>; that is a fact about <strong>time</strong>.</p>
+<div class="admonition exam">
+<p class="admonition-title">On the exam</p>
+<p>A Midterm 2 short answer asked for the fundamental period of a single discrete-time cosine. Set <span class="arithmatex">\(\Omega N = 2\pi k\)</span>, reduce to integers, and take the smallest positive <span class="arithmatex">\(N\)</span>; state the matching <span class="arithmatex">\(k\)</span>.</p>
+</div>
+<p><strong>Example 4.</strong> Find the fundamental period of each sequence, or show that it is not periodic.</p>
+<p>(a) <span class="arithmatex">\(x_1[n] = \cos(6\pi n/5)\)</span>. Also give the frequency in <span class="arithmatex">\([0, \pi]\)</span> that produces the same sequence.</p>
+<p>(b) <span class="arithmatex">\(x_2[n] = \sin(\pi n/4)\)</span>.</p>
+<p>(c) <span class="arithmatex">\(x_3[n] = x_1[n] + x_2[n]\)</span>.</p>
+<p>(d) <span class="arithmatex">\(x_4[n] = \cos(2n) + x_2[n]\)</span>.</p>
+<details class="success">
+<summary>Solution</summary>
+<p>(a) <span class="arithmatex">\(\dfrac{6\pi}{5}N = 2\pi k \Rightarrow 3N = 5k\)</span>. The smallest positive solution is <span class="arithmatex">\(N_1 = 5\)</span> (with <span class="arithmatex">\(k = 3\)</span>). Equivalently, <span class="arithmatex">\(\Omega/2\pi = 3/5\)</span> in lowest terms, so <span class="arithmatex">\(N = 5\)</span>. Since <span class="arithmatex">\(6\pi/5 - 2\pi = -4\pi/5\)</span> and cosine is even, <span class="arithmatex">\(x_1[n] = \cos(4\pi n/5)\)</span>: frequency <span class="arithmatex">\(4\pi/5\)</span> rad/sample.</p>
+<p>(b) <span class="arithmatex">\(\dfrac{\pi}{4}N = 2\pi k \Rightarrow N = 8k\)</span>, so <span class="arithmatex">\(N_2 = 8\)</span> (<span class="arithmatex">\(\Omega/2\pi = 1/8\)</span>).</p>
+<p>(c) <span class="arithmatex">\(\operatorname{lcm}(5, 8) = 40\)</span>, so <span class="arithmatex">\(x_3\)</span> repeats every 40 samples. It is the fundamental period: a direct check of <span class="arithmatex">\(N = 1, \dots, 39\)</span> finds no smaller period. Intuitively, a period of the sum must also be a period of each tone, because two different frequencies (frequencies distinct after reduction to <span class="arithmatex">\([0, \pi]\)</span>) cannot cancel each other's change.</p>
+<p>(d) <span class="arithmatex">\(\Omega/2\pi = 1/\pi\)</span> is irrational, so <span class="arithmatex">\(\cos(2n)\)</span> never repeats, and neither does <span class="arithmatex">\(x_4\)</span>. Not periodic.</p>
+<p>Check (a) at one sample: <span class="arithmatex">\(x_1[5] = \cos(6\pi) = 1 = x_1[0]\)</span> ✓, while <span class="arithmatex">\(x_1[1] = \cos(6\pi/5) \approx -0.809 \ne 1\)</span>.</p>
+</details>
+<h2 id="the-discrete-time-fourier-transform">The discrete-time Fourier transform</h2>
+<p>The <strong>DTFT pair</strong> (L7 p.11), written <span class="arithmatex">\(x[n] \overset{\text{DTFT}}{\longleftrightarrow} X_d(\Omega)\)</span>:</p>
+<div class="arithmatex">\[
+X_d(\Omega) = \sum_{n=-\infty}^{\infty} x[n]\,e^{-j\Omega n} \quad \text{(analysis)}, \qquad x[n] = \frac{1}{2\pi}\int_{-\pi}^{\pi} X_d(\Omega)\,e^{j\Omega n}\,d\Omega \quad \text{(synthesis)} .
+\]</div>
+<ul>
+<li>The time index is an integer, but <span class="arithmatex">\(\Omega\)</span> is <strong>continuous</strong>, in rad/sample. The subscript <span class="arithmatex">\(d\)</span> separates it from the continuous-time <span class="arithmatex">\(X(\omega)\)</span> of <a href="../s05-fourier-transform/">S5</a>, whose <span class="arithmatex">\(\omega\)</span> is in rad/s.</li>
+<li>Analysis has the minus sign and a sum; synthesis has the plus sign, <span class="arithmatex">\(1/2\pi\)</span>, and an integral over <strong>one</strong> interval of length <span class="arithmatex">\(2\pi\)</span>, because frequencies outside it repeat the same building blocks.</li>
+<li><strong>Every DTFT is <span class="arithmatex">\(2\pi\)</span>-periodic</strong> (L7 p.11): <span class="arithmatex">\(e^{-j(\Omega + 2\pi)n} = e^{-j\Omega n}\)</span> at integer <span class="arithmatex">\(n\)</span>, so <span class="arithmatex">\(X_d(\Omega + 2\pi) = X_d(\Omega)\)</span>. This holds even when <span class="arithmatex">\(x[n]\)</span> does not repeat in time.</li>
+</ul>
+<p><strong>Two evaluations come free</strong> from the analysis sum:</p>
+<div class="arithmatex">\[
+X_d(0) = \sum_n x[n], \qquad X_d(\pi) = \sum_n (-1)^n x[n] ,
+\]</div>
+<p>the second because <span class="arithmatex">\(e^{-j\pi n} = (-1)^n\)</span> (L7 pp.8, 12). Use them to check every DTFT you compute.</p>
+<h3 id="a-finite-sequence">A finite sequence</h3>
+<p>Only the nonzero samples contribute, so the DTFT is a short sum of exponentials (L7 p.12). For <span class="arithmatex">\(x[n] = \delta[n] + 2\delta[n - 1] - \delta[n - 2]\)</span>:</p>
+<div class="arithmatex">\[
+X_d(\Omega) = 1 + 2e^{-j\Omega} - e^{-j2\Omega}, \qquad X_d(0) = 2, \quad X_d(\pi) = 1 - 2 - 1 = -2 .
+\]</div>
+<p>A sample at <span class="arithmatex">\(n = n_0\)</span> contributes <span class="arithmatex">\(x[n_0]e^{-j\Omega n_0}\)</span>, so a sample at negative <span class="arithmatex">\(n\)</span> gives a positive exponent. When the samples are symmetric about <span class="arithmatex">\(n = 0\)</span>, pair <span class="arithmatex">\(e^{j\Omega k} + e^{-j\Omega k} = 2\cos(\Omega k)\)</span> and the DTFT is real.</p>
+<h3 id="the-causal-geometric-sequence">The causal geometric sequence</h3>
+<p>For <span class="arithmatex">\(|a| &lt; 1\)</span> (L7 p.12):</p>
+<div class="arithmatex">\[
+a^n u[n] \overset{\text{DTFT}}{\longleftrightarrow} \sum_{n=0}^{\infty}\left(ae^{-j\Omega}\right)^n = \frac{1}{1 - ae^{-j\Omega}} .
+\]</div>
+<p>The geometric series <span class="arithmatex">\(\sum_{n\ge0} r^n = 1/(1 - r)\)</span> converges because <span class="arithmatex">\(|ae^{-j\Omega}| = |a| &lt; 1\)</span>. For real <span class="arithmatex">\(a\)</span>, the magnitude is largest where the denominator is smallest:</p>
+<ul>
+<li><span class="arithmatex">\(a &gt; 0\)</span>: peak <span class="arithmatex">\(1/(1 - a)\)</span> at <span class="arithmatex">\(\Omega = 0, \pm2\pi, \dots\)</span> and minimum <span class="arithmatex">\(1/(1 + a)\)</span> at <span class="arithmatex">\(\Omega = \pm\pi\)</span> (L7 p.12 shows <span class="arithmatex">\(a = 1/2\)</span>: peak 2, minimum <span class="arithmatex">\(2/3\)</span>). The sequence is smooth, so its content is at low frequency.</li>
+<li><span class="arithmatex">\(a &lt; 0\)</span>: the samples alternate in sign, and the peak <span class="arithmatex">\(1/(1 - |a|)\)</span> moves to <span class="arithmatex">\(\Omega = \pm\pi\)</span>.</li>
+</ul>
+<div class="admonition exam">
+<p class="admonition-title">On the exam</p>
+<p>Midterm 2 defined a short rectangular sequence with two steps, asked for its DTFT written as a real cosine expression and for its zeros in <span class="arithmatex">\([-\pi, \pi)\)</span>, then built a new sequence from shifted and reversed copies and asked for its DTFT in terms of the first one, evaluated at one frequency. Count the samples of the step pulse carefully before you write the sum.</p>
+</div>
+<p><strong>Example 5.</strong> Let <span class="arithmatex">\(g[n] = u[n + 2] - u[n - 3]\)</span>.</p>
+<p>(a) Find <span class="arithmatex">\(G_d(\Omega)\)</span> from the analysis sum and write it as a real expression in cosines.</p>
+<p>(b) Check <span class="arithmatex">\(G_d(0)\)</span> and <span class="arithmatex">\(G_d(\pi)\)</span>, and find every zero of <span class="arithmatex">\(G_d\)</span> in <span class="arithmatex">\([-\pi, \pi)\)</span>.</p>
+<p>(c) Let <span class="arithmatex">\(v[n] = g[n - 2] - g[-n - 2]\)</span>. Using properties only, write <span class="arithmatex">\(V_d(\Omega)\)</span> in terms of <span class="arithmatex">\(G_d\)</span> and simplify.</p>
+<p>(d) Evaluate <span class="arithmatex">\(|V_d(\pi/4)|\)</span> and <span class="arithmatex">\(\angle V_d(\pi/4)\)</span> in <span class="arithmatex">\((-\pi, \pi]\)</span>, and check <span class="arithmatex">\(V_d(0)\)</span>.</p>
+<details class="success">
+<summary>Solution</summary>
+<p>(a) The first step turns on at <span class="arithmatex">\(n = -2\)</span> and the second turns off at <span class="arithmatex">\(n = 3\)</span>, so <span class="arithmatex">\(g[n] = 1\)</span> for <span class="arithmatex">\(n = -2, \dots, 2\)</span>: five samples. Pair the symmetric terms:</p>
+<div class="arithmatex">\[
+G_d(\Omega) = \sum_{n=-2}^{2} e^{-j\Omega n} = 1 + \left(e^{j\Omega} + e^{-j\Omega}\right) + \left(e^{j2\Omega} + e^{-j2\Omega}\right) = 1 + 2\cos\Omega + 2\cos 2\Omega .
+\]</div>
+<p>(b) <span class="arithmatex">\(G_d(0) = 5\)</span>, the number of samples. ✓ <span class="arithmatex">\(G_d(\pi) = 1 - 2 + 2 = 1\)</span>, and <span class="arithmatex">\(\sum(-1)^n g[n] = 1 - 1 + 1 - 1 + 1 = 1\)</span>. ✓</p>
+<p>Zeros: with <span class="arithmatex">\(c = \cos\Omega\)</span> and <span class="arithmatex">\(\cos 2\Omega = 2c^2 - 1\)</span>, the condition <span class="arithmatex">\(G_d = 0\)</span> becomes <span class="arithmatex">\(4c^2 + 2c - 1 = 0\)</span>, so <span class="arithmatex">\(c = \dfrac{-1 \pm \sqrt5}{4}\)</span>, that is <span class="arithmatex">\(c \approx 0.309\)</span> or <span class="arithmatex">\(c \approx -0.809\)</span>. These are <span class="arithmatex">\(\cos(2\pi/5)\)</span> and <span class="arithmatex">\(\cos(4\pi/5)\)</span>, so the zeros are</p>
+<div class="arithmatex">\[
+\Omega = \pm\frac{2\pi}{5}, \ \pm\frac{4\pi}{5} .
+\]</div>
+<p>A direct sum <span class="arithmatex">\(\sum_{n=-2}^{2}e^{-j\Omega n}\)</span> at these four frequencies gives 0 to machine precision. ✓</p>
+<p>(c) First term: a delay by 2 gives <span class="arithmatex">\(e^{-j2\Omega}G_d(\Omega)\)</span>. Second term: <span class="arithmatex">\(g[-n - 2] = r[-n]\)</span> with <span class="arithmatex">\(r[n] = g[n - 2]\)</span>. Since <span class="arithmatex">\(r \leftrightarrow e^{-j2\Omega}G_d(\Omega)\)</span>, reversal gives <span class="arithmatex">\(r[-n] \leftrightarrow e^{j2\Omega}G_d(-\Omega)\)</span>. <span class="arithmatex">\(G_d\)</span> is even (it is a sum of cosines), so <span class="arithmatex">\(G_d(-\Omega) = G_d(\Omega)\)</span> and</p>
+<div class="arithmatex">\[
+V_d(\Omega) = \left(e^{-j2\Omega} - e^{j2\Omega}\right)G_d(\Omega) = -2j\sin(2\Omega)\,\left(1 + 2\cos\Omega + 2\cos 2\Omega\right) .
+\]</div>
+<p>(d) <span class="arithmatex">\(\sin(\pi/2) = 1\)</span> and <span class="arithmatex">\(G_d(\pi/4) = 1 + \sqrt2 + 0\)</span>, so <span class="arithmatex">\(V_d(\pi/4) = -2j(1 + \sqrt2)\)</span>: magnitude <span class="arithmatex">\(2 + 2\sqrt2 \approx 4.828\)</span>, phase <span class="arithmatex">\(-\pi/2\)</span>.</p>
+<p>Check: <span class="arithmatex">\(v[n] = -1\)</span> for <span class="arithmatex">\(n = -4, \dots, -1\)</span> and <span class="arithmatex">\(+1\)</span> for <span class="arithmatex">\(n = 1, \dots, 4\)</span>, so <span class="arithmatex">\(\sum v = 0 = V_d(0)\)</span>. ✓ <span class="arithmatex">\(v\)</span> is real and odd, so <span class="arithmatex">\(V_d\)</span> is purely imaginary. ✓ The direct sum over those eight samples at <span class="arithmatex">\(\Omega = \pi/4\)</span> also gives <span class="arithmatex">\(-4.828j\)</span>.</p>
+</details>
+<p><strong>Example 6.</strong> Let <span class="arithmatex">\(x[n] = (-0.6)^n u[n]\)</span>.</p>
+<p>(a) Find <span class="arithmatex">\(X_d(\Omega)\)</span> and say why the sum converges.</p>
+<p>(b) Find the largest and smallest values of <span class="arithmatex">\(|X_d(\Omega)|\)</span> and where they occur.</p>
+<p>(c) Evaluate <span class="arithmatex">\(|X_d(\pi/2)|\)</span> and <span class="arithmatex">\(\angle X_d(\pi/2)\)</span> in <span class="arithmatex">\((-\pi, \pi]\)</span>.</p>
+<p>(d) Let <span class="arithmatex">\(w[n] = x[-n]\)</span>. Find <span class="arithmatex">\(W_d(\Omega)\)</span> and <span class="arithmatex">\(W_d(\pi/2)\)</span> without a new sum.</p>
+<p>(e) Let <span class="arithmatex">\(h[n] = (-0.6)^n u[n - 1]\)</span>. Find <span class="arithmatex">\(H_d(\Omega)\)</span> two ways, and check <span class="arithmatex">\(H_d(0)\)</span>.</p>
+<details class="success">
+<summary>Solution</summary>
+<p>(a) With <span class="arithmatex">\(a = -0.6\)</span>:</p>
+<div class="arithmatex">\[
+X_d(\Omega) = \sum_{n=0}^{\infty}\left(-0.6\,e^{-j\Omega}\right)^n = \frac{1}{1 + 0.6e^{-j\Omega}} .
+\]</div>
+<p>The ratio has magnitude <span class="arithmatex">\(0.6 &lt; 1\)</span>, so the geometric series converges.</p>
+<p>(b) <span class="arithmatex">\(|1 + 0.6e^{-j\Omega}|^2 = (1 + 0.6\cos\Omega)^2 + (0.6\sin\Omega)^2 = 1.36 + 1.2\cos\Omega\)</span>, so</p>
+<div class="arithmatex">\[
+|X_d(\Omega)| = \frac{1}{\sqrt{1.36 + 1.2\cos\Omega}} .
+\]</div>
+<p>Largest at <span class="arithmatex">\(\cos\Omega = -1\)</span>, that is <span class="arithmatex">\(\Omega = \pm\pi\)</span>: <span class="arithmatex">\(1/\sqrt{0.16} = 2.5\)</span>. Smallest at <span class="arithmatex">\(\Omega = 0\)</span>: <span class="arithmatex">\(1/\sqrt{2.56} = 0.625\)</span>. Both repeat every <span class="arithmatex">\(2\pi\)</span>. Check: <span class="arithmatex">\(X_d(0) = \sum(-0.6)^n = 1/1.6 = 0.625\)</span> and <span class="arithmatex">\(X_d(\pi) = \sum(0.6)^n = 1/0.4 = 2.5\)</span>. ✓</p>
+<p>(c) <span class="arithmatex">\(X_d(\pi/2) = \dfrac{1}{1 + 0.6(-j)} = \dfrac{1}{1 - 0.6j}\)</span>. Magnitude <span class="arithmatex">\(1/\sqrt{1.36} \approx 0.857\)</span>; phase <span class="arithmatex">\(0 - \angle(1 - 0.6j) = \tan^{-1}(0.6) \approx 0.540\)</span> rad.</p>
+<p>(d) Reversal: <span class="arithmatex">\(W_d(\Omega) = X_d(-\Omega) = \dfrac{1}{1 + 0.6e^{j\Omega}}\)</span>. So <span class="arithmatex">\(W_d(\pi/2) = X_d(-\pi/2) = 1/(1 + 0.6j)\)</span>: magnitude <span class="arithmatex">\(0.857\)</span>, phase <span class="arithmatex">\(-0.540\)</span> rad. Same magnitude, opposite phase, as expected for a real sequence reversed.</p>
+<p>(e) Route 1: <span class="arithmatex">\(h\)</span> is <span class="arithmatex">\(x\)</span> without its <span class="arithmatex">\(n = 0\)</span> sample, so <span class="arithmatex">\(h[n] = x[n] - \delta[n]\)</span> and <span class="arithmatex">\(H_d = X_d - 1\)</span>. Route 2: <span class="arithmatex">\(h[n] = -0.6\,(-0.6)^{n - 1}u[n - 1] = -0.6\,x[n - 1]\)</span>, so <span class="arithmatex">\(H_d = -0.6e^{-j\Omega}X_d\)</span>. Both give</p>
+<div class="arithmatex">\[
+H_d(\Omega) = \frac{-0.6e^{-j\Omega}}{1 + 0.6e^{-j\Omega}} .
+\]</div>
+<p><span class="arithmatex">\(H_d(0) = -0.6/1.6 = -0.375\)</span>, and <span class="arithmatex">\(\sum_{n\ge1}(-0.6)^n = -0.6 + 0.36 - 0.216 + \dots = -0.375\)</span>. ✓ Direct sums of 400 terms match (a) and (e) at <span class="arithmatex">\(\Omega = 0, 1, \pi/2, \pi\)</span>.</p>
+</details>
+<p><img alt="Magnitude of 1 over 1 plus 0.6 e to the minus j Omega for Omega from -2 pi to 2 pi: peaks of 2.5 at plus and minus pi, minima of 0.625 at 0 and plus and minus 2 pi, with the interval from -pi to pi shaded as one period" src="../img/s06-dtft-mag.svg" />
+<em>Example 6. The sequence never repeats in time, but <span class="arithmatex">\(|X_d(\Omega)|\)</span> repeats every <span class="arithmatex">\(2\pi\)</span>. Alternating signs put the peak at <span class="arithmatex">\(\Omega = \pi\)</span>, the highest discrete-time frequency.</em></p>
+<h2 id="dtft-properties">DTFT properties</h2>
+<p>Assume <span class="arithmatex">\(x[n] \overset{\text{DTFT}}{\longleftrightarrow} X_d(\Omega)\)</span> and <span class="arithmatex">\(h[n] \overset{\text{DTFT}}{\longleftrightarrow} H_d(\Omega)\)</span> (L7 p.13).</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Sequence</th>
+<th>DTFT</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linearity</td>
+<td><span class="arithmatex">\(Ax[n] + Ch[n]\)</span></td>
+<td><span class="arithmatex">\(AX_d(\Omega) + CH_d(\Omega)\)</span></td>
+</tr>
+<tr>
+<td>Shift, integer <span class="arithmatex">\(n_0\)</span></td>
+<td><span class="arithmatex">\(x[n - n_0]\)</span></td>
+<td><span class="arithmatex">\(e^{-j\Omega n_0}X_d(\Omega)\)</span></td>
+</tr>
+<tr>
+<td>Reversal</td>
+<td><span class="arithmatex">\(x[-n]\)</span></td>
+<td><span class="arithmatex">\(X_d(-\Omega)\)</span></td>
+</tr>
+<tr>
+<td>Convolution</td>
+<td><span class="arithmatex">\((x * h)[n]\)</span></td>
+<td><span class="arithmatex">\(X_d(\Omega)H_d(\Omega)\)</span></td>
+</tr>
+<tr>
+<td>Multiplication</td>
+<td><span class="arithmatex">\(x[n]h[n]\)</span></td>
+<td><span class="arithmatex">\(\dfrac{1}{2\pi}\displaystyle\int_{-\pi}^{\pi}X_d(\theta)H_d(\Omega - \theta)\,d\theta\)</span></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Shift.</strong> A delay (<span class="arithmatex">\(n_0 &gt; 0\)</span>) multiplies by <span class="arithmatex">\(e^{-j\Omega n_0}\)</span>, an advance by <span class="arithmatex">\(e^{+j\Omega |n_0|}\)</span>. The magnitude is unchanged; only the phase moves. In particular <span class="arithmatex">\(\delta[n - n_0] \leftrightarrow e^{-j\Omega n_0}\)</span>.</li>
+<li><strong>Shift and reverse together.</strong> For <span class="arithmatex">\(x[c - n]\)</span>, reverse first and then shift, or name the shifted sequence and reverse it, as in Example 5. Either way, <span class="arithmatex">\(x[c - n] \leftrightarrow e^{-j\Omega c}X_d(-\Omega)\)</span> (derived: substitute <span class="arithmatex">\(m = c - n\)</span> in the analysis sum).</li>
+<li><strong>Convolution → product.</strong> This is why the polynomial method works: <span class="arithmatex">\(X_d\)</span> and <span class="arithmatex">\(H_d\)</span> are polynomials in <span class="arithmatex">\(e^{-j\Omega}\)</span> for finite sequences, and multiplying polynomials convolves their coefficient lists (L7 p.13).</li>
+<li><strong>Multiplication → periodic convolution.</strong> The integral runs over one period only, and <span class="arithmatex">\(H_d(\Omega - \theta)\)</span> is read from its periodic repetition. The <span class="arithmatex">\(1/2\pi\)</span> comes from synthesis, as in continuous time.</li>
+</ul>
+<div class="admonition offslides">
+<p class="admonition-title">Not on the slides</p>
+<p>The Midterm 2 formula sheet also lists <strong>modulation</strong>, <span class="arithmatex">\(e^{j\Omega_0 n}x[n] \overset{\text{DTFT}}{\longleftrightarrow} X_d(\Omega - \Omega_0)\)</span>, which Lecture 7 does not state. It follows from the analysis sum: <span class="arithmatex">\(\sum_n x[n]e^{j\Omega_0 n}e^{-j\Omega n} = X_d(\Omega - \Omega_0)\)</span>. With <span class="arithmatex">\(\Omega_0 = \pi\)</span> it says <span class="arithmatex">\((-1)^n x[n] \leftrightarrow X_d(\Omega - \pi)\)</span>: alternating the signs moves the spectrum by half a period. For instance <span class="arithmatex">\((-0.6)^n u[n] = (-1)^n(0.6)^n u[n]\)</span>, and shifting <span class="arithmatex">\(1/(1 - 0.6e^{-j\Omega})\)</span> by <span class="arithmatex">\(\pi\)</span> gives <span class="arithmatex">\(1/(1 + 0.6e^{-j\Omega})\)</span>, as in Example 6.</p>
+</div>
+<p><strong>Standard pairs</strong></p>
+<table>
+<thead>
+<tr>
+<th><span class="arithmatex">\(x[n]\)</span></th>
+<th><span class="arithmatex">\(X_d(\Omega)\)</span></th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(\delta[n]\)</span></td>
+<td><span class="arithmatex">\(1\)</span></td>
+<td>analysis sum with one term (derived)</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\delta[n - n_0]\)</span></td>
+<td><span class="arithmatex">\(e^{-j\Omega n_0}\)</span></td>
+<td>shift property, L7 p.13</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(a^n u[n]\)</span>, <span class="arithmatex">\(\lvert a \rvert &lt; 1\)</span></td>
+<td><span class="arithmatex">\(\dfrac{1}{1 - ae^{-j\Omega}}\)</span></td>
+<td>L7 p.12</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(u[n + K] - u[n - K - 1]\)</span> (<span class="arithmatex">\(2K + 1\)</span> ones)</td>
+<td><span class="arithmatex">\(1 + 2\sum_{k=1}^{K}\cos(k\Omega)\)</span></td>
+<td>derived as in Example 5</td>
+</tr>
+</tbody>
+</table>
+<h2 id="quiz">Quiz</h2>
+<script type="application/json" class="quiz">
+[
+  {"type":"tf","q":"Let \\(d[n] = x[2n]\\), and let \\(z[n] = d[n/2]\\) for even \\(n\\) and 0 for odd \\(n\\). If \\(x[n] = 0\\) at every odd \\(n\\), then \\(z[n] = x[n]\\) for all \\(n\\). Decide, and write a one-sentence justification or counterexample before checking.","answer":true,"why":"Decimation by 2 only discards the odd-indexed samples, which are already 0 here, and expansion puts each even sample back at its own index and zeros at odd \\(n\\), so nothing is lost; for a general \\(x\\) the statement fails (derived from the definitions on L7 p.3)."},
+  {"type":"tf","q":"The sequence \\((0.5)^n u[n]\\) does not repeat in time, so its DTFT is not periodic in \\(\\Omega\\). Decide, and write a one-sentence justification or counterexample before checking.","answer":false,"why":"Every DTFT satisfies \\(X_d(\\Omega + 2\\pi) = X_d(\\Omega)\\) because \\(e^{-j2\\pi n} = 1\\) at integer \\(n\\); periodicity in frequency has nothing to do with periodicity in time (L7 pp.11–12)."},
+  {"type":"num","q":"\\(x[n]\\) has samples \\(3, -1, 2, 4\\) at \\(n = 0, 1, 2, 3\\) and is 0 elsewhere. Find \\(X_d(\\pi)\\).","answer":2,"why":"\\(e^{-j\\pi n} = (-1)^n\\), so \\(X_d(\\pi) = \\sum (-1)^n x[n] = 3 + 1 + 2 - 4 = 2\\) (L7 pp.8, 12)."},
+  {"type":"num","q":"How many samples long is the fundamental period of \\(x[n] = \\cos(4\\pi n/9) + \\sin(\\pi n/6)\\)?","answer":36,"rtol":0,"atol":0.5,"why":"\\(\\Omega/2\\pi = 2/9\\) gives \\(N_1 = 9\\) and \\(\\Omega/2\\pi = 1/12\\) gives \\(N_2 = 12\\); the sum repeats after \\(\\mathrm{lcm}(9, 12) = 36\\) samples, and no smaller \\(N\\) works (L7 pp.9–10)."},
+  {"type":"num","q":"Find the energy \\(E_x\\) of \\(x[n] = (-0.5)^n u[n]\\).","answer":1.3333333333333333,"why":"\\(|x[n]|^2 = 0.25^n\\) for \\(n \\ge 0\\), a geometric series: \\(E_x = 1/(1 - 0.25) = 4/3\\) (L7 pp.1, 12)."},
+  {"type":"mcq","q":"Which sequence is identical to \\(e^{j(5\\pi/3)n}\\) at every integer \\(n\\)?","options":["\\(e^{j(\\pi/3)n}\\)","\\(e^{-j(\\pi/3)n}\\)","\\(e^{j(2\\pi/3)n}\\)","None: \\(5\\pi/3\\) rad/sample oscillates faster than any frequency in \\([-\\pi, \\pi)\\)"],"answer":1,"why":"Labels repeat every \\(2\\pi\\): \\(5\\pi/3 - 2\\pi = -\\pi/3\\), so the sequence is \\(e^{-j(\\pi/3)n}\\); dropping the sign would be right for a cosine but not for a complex exponential (L7 p.8)."},
+  {"type":"num","q":"\\(x[n] = \\delta[n] - 2\\delta[n-1] + 3\\delta[n-2]\\) and \\(h[n] = 2\\delta[n+1] + \\delta[n]\\). Find \\(y[1]\\) for \\(y = x * h\\).","answer":4,"why":"\\(y[1] = x[0]h[1] + x[1]h[0] + x[2]h[-1] = 1(0) + (-2)(1) + 3(2) = 4\\); the full output is \\(2, -3, 4, 3\\) at \\(n = -1, \\dots, 2\\) (L7 p.4)."},
+  {"type":"open","q":"Explain why the DTFT of any sequence is \\(2\\pi\\)-periodic in \\(\\Omega\\), while \\(e^{j\\Omega n}\\) is periodic in \\(n\\) only for some \\(\\Omega\\). Give one frequency for which the exponential is not periodic in time.","model":"Replacing \\(\\Omega\\) by \\(\\Omega + 2\\pi\\) multiplies each term of the analysis sum by \\(e^{-j2\\pi n} = 1\\) at integer \\(n\\), so \\(X_d(\\Omega + 2\\pi) = X_d(\\Omega)\\) for every sequence. Periodicity in time asks for an integer \\(N\\) with \\(e^{j\\Omega N} = 1\\), i.e. \\(\\Omega N = 2\\pi k\\), which needs \\(\\Omega/2\\pi\\) rational. For \\(\\Omega = 1\\) rad/sample the ratio \\(1/2\\pi\\) is irrational, so \\(e^{jn}\\) never repeats (L7 pp.9–11)."},
+  {"type":"open","q":"Explain how multiplying two DTFTs checks a discrete-time convolution of two short sequences.","model":"For finite sequences, \\(X_d\\) and \\(H_d\\) are polynomials in \\(e^{-j\\Omega}\\) whose coefficients are the samples. Convolution in time is multiplication of DTFTs, so the coefficient of \\(e^{-j\\Omega n}\\) in \\(X_dH_d\\) is \\(y[n]\\). Expanding the product and reading the coefficients must reproduce the convolution; at \\(\\Omega = 0\\) this also says that the sum of \\(y\\) equals the product of the sums (L7 p.13)."}
+]
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../s05-fourier-transform/" class="md-footer__link md-footer__link--prev" aria-label="Previous: S5. Fourier transform">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                S5. Fourier transform
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../s07-sampling/" class="md-footer__link md-footer__link--next" aria-label="Next: S7. Sampling, aliasing and reconstruction">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                S7. Sampling, aliasing and reconstruction
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.footer", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0.19.1/dist/katex.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0.19.1/dist/contrib/auto-render.min.js"></script>
+      
+        <script src="../../js/quiz.js"></script>
+      
+        <script src="../../js/math.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,2513 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Study guides for ECSE 326 and ECSE 316.">
+      
+      
+      
+        <link rel="canonical" href="https://rampex1.github.io/study/ecse316/n05-p2p-video-sockets/">
+      
+      
+        <link rel="prev" href="../n04-email-dns/">
+      
+      
+        <link rel="next" href="../n06-transport-udp/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>N5. P2P distribution, video streaming and sockets - McGill Study Guides</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../css/quiz.css">
+    
+      <link rel="stylesheet" href="https://unpkg.com/katex@0.19.1/dist/katex.min.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#n5-p2p-distribution-video-streaming-and-sockets" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="McGill Study Guides" class="md-header__button md-logo" aria-label="McGill Study Guides" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            McGill Study Guides
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              N5. P2P distribution, video streaming and sockets
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../ecse326/" class="md-tabs__link">
+          
+  
+  
+  ECSE 326
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+  ECSE 316
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="McGill Study Guides" class="md-nav__button md-logo" aria-label="McGill Study Guides" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    McGill Study Guides
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ECSE 326
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ECSE 326
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sections
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Sections
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s01-fundamentals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Fundamentals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s02-inception/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Inception
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s03-elicitation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Elicitation basics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s04-elicitation-techniques/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Elicitation techniques
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s05-use-cases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Use cases, user stories, misuse cases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s06-existing-systems-prototyping/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Existing systems, prototyping, usage data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s07-specification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Specification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s08-urn-feature-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. URN overview and feature models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s09-grl-ucm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. GRL and UCM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s10-uml/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. UML for requirements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s11-nfr-measures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. NFRs and quality measures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s12-traceability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Management and traceability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s13-vv/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Verification and validation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s14-negotiation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Negotiation and prioritization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s15-guest-talks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Guest talks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/final-exam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Final exam
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ECSE 316
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ECSE 316
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Signals
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Signals
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s01-signals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S1. Signals, energy and power
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s02-operations-impulse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S2. Operations, steps and the impulse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s03-convolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S3. Convolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s04-fourier-series/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S4. Fourier series
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s05-fourier-transform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S5. Fourier transform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s06-dt-dtft/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S6. Discrete-time signals and the DTFT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s07-sampling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S7. Sampling, aliasing and reconstruction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s08-systems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S8. Systems: properties, LTI, filters and interconnection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s09-laplace/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S9. The Laplace transform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networks
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Networks
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n01-internet-overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N1. Internet overview, edge, core and switching
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n02-delay-throughput/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N2. Delay, loss, throughput and layering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n03-http/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N3. Applications, the Web and HTTP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n04-email-dns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N4. Email and DNS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N5. P2P distribution, video streaming and sockets
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N5. P2P distribution, video streaming and sockets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#p2p-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P2P architecture
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-file-distribution-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The file distribution model
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The file distribution model">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#client-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Client-server
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p2p" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P2P
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#video-encoding-and-streaming" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Video: encoding and streaming
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#playout-buffering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Playout buffering
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dash" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DASH
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#content-distribution-networks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Content distribution networks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#socket-programming" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Socket programming
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Socket programming">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#udp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        UDP
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tcp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TCP
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quiz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quiz
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n06-transport-udp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N6. Transport services, multiplexing and UDP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n07-rdt-gbn-sr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N7. Reliable data transfer: rdt, Go-Back-N and Selective Repeat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n08-tcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N8. TCP: segments, sequence numbers, timeouts and connections
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n09-congestion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N9. Congestion control
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n10-router/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N10. The network layer: data plane and router architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n11-ip/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N11. IP: datagrams, addressing, DHCP and NAT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../final-exam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practice final
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#p2p-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P2P architecture
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-file-distribution-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The file distribution model
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The file distribution model">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#client-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Client-server
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#p2p" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P2P
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#video-encoding-and-streaming" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Video: encoding and streaming
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#playout-buffering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Playout buffering
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dash" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DASH
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#content-distribution-networks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Content distribution networks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#socket-programming" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Socket programming
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Socket programming">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#udp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        UDP
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tcp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TCP
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quiz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quiz
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="n5-p2p-distribution-video-streaming-and-sockets">N5. P2P distribution, video streaming and sockets</h1>
+<p><em>Lecture 2 (L02), Network applications, pp. 73–102</em></p>
+<p>This page finishes the application layer. It starts with the one calculation from this lecture that Midterm 1 tested: the minimum time to distribute a file to <span class="arithmatex">\(N\)</span> peers, client-server against peer-to-peer, and how each bound grows with <span class="arithmatex">\(N\)</span>. Then it covers video streaming (encoding, playout buffering, DASH and CDNs) and the socket calls that a UDP or TCP client and server make. The architectures and the TCP/UDP services are those of <a href="../n03-http/">N3</a>; the rates and times are the transmission-time ideas of <a href="../n02-delay-throughput/">N2</a>.</p>
+<h2 id="p2p-architecture">P2P architecture</h2>
+<p>A <strong>pure P2P</strong> architecture has <strong>no always-on server</strong> (L02 p.74). Arbitrary end systems communicate directly, and peers are connected only intermittently and change IP addresses. The slide's examples are file distribution (BitTorrent), streaming (KanKan) and VoIP (Skype). The comparison with client-server is in <a href="../n03-http/#application-architectures">N3</a>; the key property is <strong>self-scalability</strong>: every new peer brings demand, but it also brings upload capacity.</p>
+<h2 id="the-file-distribution-model">The file distribution model</h2>
+<p>How long does it take to get a file of <span class="arithmatex">\(F\)</span> bits from one server to <span class="arithmatex">\(N\)</span> peers, so that every peer has a full copy? The model of L02 p.75 is:</p>
+<ul>
+<li>the server holds the file and has <strong>upload rate <span class="arithmatex">\(u_s\)</span></strong>;</li>
+<li>peer <span class="arithmatex">\(i\)</span> has <strong>upload rate <span class="arithmatex">\(u_i\)</span></strong> and <strong>download rate <span class="arithmatex">\(d_i\)</span></strong>;</li>
+<li>the <strong>network core has abundant bandwidth</strong>, so only the access rates limit the transfer.</li>
+</ul>
+<pre class="mermaid"><code>flowchart LR
+    S["server&lt;br/&gt;file of F bits&lt;br/&gt;upload us"] --&gt;|"rate us"| NET(("network core&lt;br/&gt;abundant bandwidth"))
+    NET &lt;--&gt;|"up u1, down d1"| P1["peer 1"]
+    NET &lt;--&gt;|"up u2, down d2"| P2["peer 2"]
+    NET &lt;--&gt;|"up ui, down di"| PI["peer i"]
+    NET &lt;--&gt;|"up uN, down dN"| PN["peer N"]</code></pre>
+<p><em>The server-plus-<span class="arithmatex">\(N\)</span>-peers model, redrawn after L02 p.75. Every rate is an access-link capacity in bits/s; nothing inside the cloud is a bottleneck.</em></p>
+<p>Each bound below is a <strong>lower bound</strong>: some resource must move a certain number of bits at a certain rate, and the distribution cannot finish faster than (bits)/(rate). In this ideal model the <strong>largest</strong> bound is taken as the minimum distribution time (derived; Midterm 1 uses the same convention), and the largest bound is the one that <strong>binds</strong>. Write <span class="arithmatex">\(d_{\min} = \min_i d_i\)</span>, the slowest peer's download rate.</p>
+<h3 id="client-server">Client-server</h3>
+<p>Only the server uploads (L02 p.76):</p>
+<ul>
+<li><strong>Server upload.</strong> The server must send <span class="arithmatex">\(N\)</span> copies of the file one after another. One copy takes <span class="arithmatex">\(F/u_s\)</span>, so <span class="arithmatex">\(N\)</span> copies take <span class="arithmatex">\(NF/u_s\)</span>.</li>
+<li><strong>Client download.</strong> Every client must download a full copy, and the slowest takes at least <span class="arithmatex">\(F/d_{\min}\)</span>.</li>
+</ul>
+<div class="arithmatex">\[
+D_{\text{c-s}} \ge \max\left\{ \frac{NF}{u_s},\ \frac{F}{d_{\min}} \right\}
+\]</div>
+<p>The first term <strong>increases linearly in <span class="arithmatex">\(N\)</span></strong>, so for large <span class="arithmatex">\(N\)</span> the server's upload capacity always binds. (The slide prints the bound with a stray comma; the inequality is <span class="arithmatex">\(\ge\)</span>.)</p>
+<h3 id="p2p">P2P</h3>
+<p>Now peers upload to each other the parts they have received (L02 p.77):</p>
+<ul>
+<li><strong>Server upload.</strong> The server must still upload <strong>at least one</strong> copy: <span class="arithmatex">\(F/u_s\)</span>.</li>
+<li><strong>Client download.</strong> Each client still downloads a full copy: <span class="arithmatex">\(F/d_{\min}\)</span>.</li>
+<li><strong>Aggregate upload.</strong> Together the clients must receive <span class="arithmatex">\(NF\)</span> bits. The most that can be uploaded per second is everything the server and all peers can upload, <span class="arithmatex">\(u_s + \sum_i u_i\)</span>, which limits the total download rate.</li>
+</ul>
+<div class="arithmatex">\[
+D_{\text{P2P}} \ge \max\left\{ \frac{F}{u_s},\ \frac{F}{d_{\min}},\ \frac{NF}{u_s + \sum_{i=1}^{N} u_i} \right\}
+\]</div>
+<p>The numerator of the third term increases linearly in <span class="arithmatex">\(N\)</span>, <strong>but so does the denominator</strong>, because each peer adds its upload capacity: this is self-scalability in a formula. (The slide again prints stray commas.)</p>
+<p><strong>Identical peers</strong> (derived). If every peer has the same upload rate <span class="arithmatex">\(u\)</span>, then <span class="arithmatex">\(\sum u_i = Nu\)</span> and the third term is <span class="arithmatex">\(NF/(u_s + Nu)\)</span>. As <span class="arithmatex">\(N \to \infty\)</span> this approaches <span class="arithmatex">\(F/u\)</span>, the time for <strong>one peer</strong> to upload one copy: the P2P bound levels off, while the client-server bound keeps growing linearly. And if the aggregate term binds at both <span class="arithmatex">\(N\)</span> and <span class="arithmatex">\(2N\)</span>, doubling the number of peers multiplies the bound by</p>
+<div class="arithmatex">\[
+\frac{2N F / (u_s + 2Nu)}{N F / (u_s + Nu)} = \frac{2\,(u_s + Nu)}{u_s + 2Nu} &lt; 2 ,
+\]</div>
+<p>because the data doubles but the total upload rate grows too. For client-server, the same doubling exactly doubles <span class="arithmatex">\(NF/u_s\)</span>.</p>
+<p><strong>Which term binds</strong> (derived). For client-server, <span class="arithmatex">\(NF/u_s \ge F/d_{\min}\)</span> exactly when <span class="arithmatex">\(N \ge u_s/d_{\min}\)</span>: few clients means the download rate binds, and many clients means the server binds. For P2P with identical peers, the aggregate term is at least <span class="arithmatex">\(F/d_{\min}\)</span> when <span class="arithmatex">\(N(d_{\min} - u) \ge u_s\)</span> (requires <span class="arithmatex">\(d_{\min} &gt; u\)</span>). The server term <span class="arithmatex">\(F/u_s\)</span> binds only for a slow server: it needs <span class="arithmatex">\(u_s \le d_{\min}\)</span> and <span class="arithmatex">\(u_s \le Nu/(N-1)\)</span>, so the server uploads no faster than about one peer.</p>
+<p>L02 p.78 plots both bounds against <span class="arithmatex">\(N\)</span> for one set of rates: the client-server bound is a straight line, and the P2P curve bends over and flattens. The plot below shows the same shapes for the rates of Example 1.</p>
+<p><img alt="Minimum distribution time against N: the client-server bound stays at 75 s for N up to 2 and then rises linearly to 900 s at N = 30, while the P2P bound rises slowly and flattens below the dashed line F/u = 360 s" src="../img/n05-distribution-time.svg" />
+<em>Minimum distribution time against <span class="arithmatex">\(N\)</span> for <span class="arithmatex">\(F = 900\)</span> Mbit, <span class="arithmatex">\(u_s = 30\)</span> Mb/s, <span class="arithmatex">\(d_{\min} = 12\)</span> Mb/s, <span class="arithmatex">\(u = 2.5\)</span> Mb/s. For <span class="arithmatex">\(N \le 2\)</span> both bounds equal <span class="arithmatex">\(F/d_{\min} = 75\)</span> s. From <span class="arithmatex">\(N = 3\)</span> the client-server bound grows by <span class="arithmatex">\(F/u_s = 30\)</span> s per peer; the P2P bound stays at 75 s up to <span class="arithmatex">\(N = 3\)</span> and then levels off toward <span class="arithmatex">\(F/u = 360\)</span> s.</em></p>
+<div class="admonition exam">
+<p class="admonition-title">On the exam</p>
+<p>Midterm 1 Q3 gave a file size, a server upload rate, and one download rate and one upload rate shared by all peers. Q3(a) asked for the two client-server bounds, the minimum time they give and which constraint sets it. Q3(b) asked for the three P2P bounds, each written as data over rate, then the largest one and the constraint behind it. Q3(c) doubled the peer count and asked to recompute all three P2P bounds and their maximum, then for the ratio of the new bound to the old one and why it is below 2, using the total upload rate before and after. Write each bound as (bits to move)/(rate) before you evaluate it.</p>
+</div>
+<p><strong>Example 1.</strong> A server holds a 900 Mbit file to be distributed to <span class="arithmatex">\(N\)</span> peers. The server uploads at 30 Mb/s. Every peer downloads at 12 Mb/s and uploads at 2.5 Mb/s (1 Mb/s <span class="arithmatex">\(= 10^6\)</span> b/s). The network core has no bottleneck, peers stay connected and can upload while they download, and protocol overhead and propagation delay are ignored. Give times in seconds.</p>
+<p>(a) Let <span class="arithmatex">\(N = 6\)</span>. With client-server distribution, find the bound set by the server's upload rate and the bound set by a peer's download rate. State the minimum distribution time and which constraint sets it.</p>
+<p>(b) Still with <span class="arithmatex">\(N = 6\)</span>, peers now also upload what they have received. Find the three P2P bounds, the minimum distribution time, and which constraint sets it.</p>
+<p>(c) Six more identical peers join, so <span class="arithmatex">\(N = 12\)</span>. Recompute both minimum times. By what factor did the P2P bound grow compared with (b), and by what factor did the client-server bound grow? Explain the difference.</p>
+<p>(d) For which <span class="arithmatex">\(N\)</span> does the server's upload set the client-server bound? For which <span class="arithmatex">\(N\)</span> does the aggregate upload term set the P2P bound? What sets the P2P bound when <span class="arithmatex">\(N = 3\)</span>?</p>
+<p>(e) What does the P2P bound approach as <span class="arithmatex">\(N\)</span> grows without limit? What happens to the client-server bound?</p>
+<details class="success">
+<summary>Solution</summary>
+<p>(a) Server: <span class="arithmatex">\(NF/u_s = 6 \times 900 / 30 = 180\)</span> s. Download: <span class="arithmatex">\(F/d_{\min} = 900/12 = 75\)</span> s. The larger bound is the minimum time in this ideal model: <span class="arithmatex">\(D_{\text{c-s}} = 180\)</span> s, set by the <strong>server's upload rate</strong> (L02 p.76).</p>
+<p>(b) The three bounds (L02 p.77):</p>
+<div class="arithmatex">\[
+\frac{F}{u_s} = \frac{900}{30} = 30 \text{ s}, \qquad
+\frac{F}{d_{\min}} = \frac{900}{12} = 75 \text{ s}, \qquad
+\frac{NF}{u_s + Nu} = \frac{6 \times 900}{30 + 6 \times 2.5} = \frac{5400}{45} = 120 \text{ s}.
+\]</div>
+<p>The largest bound is the minimum time in this ideal model: <span class="arithmatex">\(D_{\text{P2P}} = 120\)</span> s, set by the <strong>aggregate upload rate</strong> of the server and the peers.</p>
+<p>(c) Client-server: <span class="arithmatex">\(12 \times 900/30 = 360\)</span> s, still the server's upload (the download bound is still 75 s). P2P:</p>
+<div class="arithmatex">\[
+\frac{12 \times 900}{30 + 12 \times 2.5} = \frac{10800}{60} = 180 \text{ s},
+\]</div>
+<p>with the other two bounds unchanged at 30 s and 75 s, so the aggregate term still binds. The ratios are <span class="arithmatex">\(360/180 = 2\)</span> for client-server and <span class="arithmatex">\(180/120 = 1.5\)</span> for P2P. The data to deliver doubles in both cases, from 5400 to 10800 Mbit. Client-server still has only the server's 30 Mb/s to deliver it, so the time doubles. In P2P, the total upload rate rises from 45 to 60 Mb/s, a factor of <span class="arithmatex">\(4/3\)</span>, so the time grows by only <span class="arithmatex">\(2/(4/3) = 1.5\)</span>.</p>
+<p>(d) Client-server: <span class="arithmatex">\(NF/u_s \ge F/d_{\min}\)</span> when <span class="arithmatex">\(N \ge u_s/d_{\min} = 30/12 = 2.5\)</span>, so for <span class="arithmatex">\(N \ge 3\)</span>. P2P: the aggregate term is at least 75 s when <span class="arithmatex">\(N(d_{\min} - u) \ge u_s\)</span>, i.e. <span class="arithmatex">\(N \ge 30/9.5 \approx 3.16\)</span>, so for <span class="arithmatex">\(N \ge 4\)</span>. At <span class="arithmatex">\(N = 3\)</span> the P2P bounds are 30 s, 75 s and <span class="arithmatex">\(2700/37.5 = 72\)</span> s, so the <strong>download rate</strong> sets the minimum, 75 s.</p>
+<p>(e) <span class="arithmatex">\(NF/(u_s + Nu) \to F/u = 900/2.5 = 360\)</span> s. The P2P bound never exceeds 360 s, however many peers join. The client-server bound <span class="arithmatex">\(NF/u_s\)</span> grows without limit, by 30 s per extra peer (the plot above).</p>
+<p>Check: at <span class="arithmatex">\(N = 4\)</span>, the aggregate term is <span class="arithmatex">\(3600/40 = 90\)</span> s <span class="arithmatex">\(&gt; 75\)</span> s, and at <span class="arithmatex">\(N = 3\)</span> it is <span class="arithmatex">\(72\)</span> s <span class="arithmatex">\(&lt; 75\)</span> s, which agrees with the switch-over at <span class="arithmatex">\(N \approx 3.16\)</span> in (d). ✓</p>
+</details>
+<h2 id="video-encoding-and-streaming">Video: encoding and streaming</h2>
+<p>Streaming video is the largest consumer of Internet bandwidth: the slide puts Netflix, YouTube and Amazon Prime at 80% of residential ISP traffic in 2020. The two challenges are <strong>scale</strong> (reaching about a billion users) and <strong>heterogeneity</strong> (wired against mobile, bandwidth-rich against bandwidth-poor). The solution is a distributed, application-level infrastructure (L02 p.80).</p>
+<p><strong>Encoding</strong> (L02 pp.81–82). A video is a sequence of images displayed at a constant rate, e.g. 24 images/s. Each image is an array of pixels, and each pixel is represented by bits. Coding uses redundancy to cut the number of bits:</p>
+<ul>
+<li><strong>spatial</strong> coding, within one image: instead of <span class="arithmatex">\(N\)</span> identical purple pixels, send the colour once and the count <span class="arithmatex">\(N\)</span>;</li>
+<li><strong>temporal</strong> coding, between images: instead of all of frame <span class="arithmatex">\(i+1\)</span>, send only its differences from frame <span class="arithmatex">\(i\)</span>.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Encoding rate</th>
+<th>Examples (L02 p.82)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CBR</strong> (constant bit rate)</td>
+<td>fixed</td>
+<td>MPEG-1 (CD-ROM) 1.5 Mb/s</td>
+</tr>
+<tr>
+<td><strong>VBR</strong> (variable bit rate)</td>
+<td>changes as the amount of spatial and temporal coding changes</td>
+<td>MPEG-2 (DVD) 3–6 Mb/s; MPEG-4 (common on the Internet) 64 kb/s–12 Mb/s</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Streaming stored video</strong> (L02 pp.83–84). The video is recorded (e.g. at 30 frames/s), sent by the server, and received and played out at the client at the same 30 frames/s. <strong>Streaming</strong> means the client is already playing the early part while the server is still sending the later part. The main challenges are that the server-to-client bandwidth varies as congestion changes (in the house, the access network, the core or the server), and that loss and delay from congestion delay the playout or lower the quality.</p>
+<p><strong>The continuous playout constraint</strong> (L02 p.85). Once playout starts, its timing must match the original timing. But network delays vary (<strong>jitter</strong>), so the client needs a <strong>buffer</strong>. Other challenges are interactivity (pause, fast-forward, rewind) and lost or retransmitted packets.</p>
+<h2 id="playout-buffering">Playout buffering</h2>
+<p>L02 p.86 draws three cumulative-data staircases against time:</p>
+<ol>
+<li><strong>CBR transmission</strong> at the server: one chunk per chunk period.</li>
+<li><strong>Client reception</strong>: the same chunks, each shifted by a <strong>variable</strong> network delay.</li>
+<li><strong>CBR playout</strong> at the client: one chunk per period again, but starting only after a <strong>client playout delay</strong>.</li>
+</ol>
+<p>At any time, the <strong>buffered video</strong> is the vertical gap between the reception and playout curves: chunks received minus chunks played out. (The slide's example: at <span class="arithmatex">\(t_0\)</span>, 6 chunks have arrived and 2 have been played, so 4 are in the buffer.) The playout delay and the buffer compensate for the network-added delay and its jitter.</p>
+<p><img alt="Three cumulative staircases against time: chunks sent at 0 to 5 s, received between 1.2 and 6.4 s, and played from 2 s at one per second; at 4.5 s the gap between received (5) and played (3) is 2 chunks" src="../img/n05-playout-buffer.svg" />
+<em>Playout buffering with new numbers, redrawn after L02 p.86. Six one-second chunks are sent at <span class="arithmatex">\(t = 0, 1, \dots, 5\)</span> s and arrive at 1.2, 1.9, 3.6, 4.0, 4.3 and 6.4 s. Playout starts at 2.0 s. At <span class="arithmatex">\(t = 4.5\)</span> s, 5 chunks have arrived and 3 have started playing, so 2 are buffered.</em></p>
+<p><strong>When does playout stall?</strong> (derived). Number the chunks <span class="arithmatex">\(k = 0, 1, 2, \dots\)</span>, let chunk <span class="arithmatex">\(k\)</span> arrive at <span class="arithmatex">\(a_k\)</span>, and let the client play one chunk every <span class="arithmatex">\(\Delta\)</span> seconds, starting at <span class="arithmatex">\(t_p\)</span>. Chunk <span class="arithmatex">\(k\)</span> is due at <span class="arithmatex">\(t_p + k\Delta\)</span>. It is on time if <span class="arithmatex">\(a_k \le t_p + k\Delta\)</span>, so playout never stalls exactly when</p>
+<div class="arithmatex">\[
+t_p \ge \max_k \left( a_k - k\Delta \right) .
+\]</div>
+<p>The chunk with the largest lateness relative to the schedule sets the start time. A longer playout delay tolerates more jitter, but the user waits longer before the video starts.</p>
+<p><strong>Example 2.</strong> A server sends eight chunks, each holding 1 s of video, at <span class="arithmatex">\(t = 0, 1, 2, \dots, 7\)</span> s. They arrive at the client at 0.8, 1.6, 3.5, 4.1, 4.4, 6.9, 7.2 and 7.6 s. The client plays one chunk per second, without gaps, once it starts. A chunk counts as played out from the moment its playout begins.</p>
+<p>(a) Find each chunk's network delay. What is the spread (jitter) between the smallest and the largest?</p>
+<p>(b) What is the earliest playout start time with no stall? What playout delay is that, measured from the first chunk's arrival?</p>
+<p>(c) With that start time, how many chunks are in the buffer at <span class="arithmatex">\(t = 5.5\)</span> s?</p>
+<p>(d) A more impatient client starts playout 1.0 s after the first chunk arrives. Which chunk is late, and by how much?</p>
+<details class="success">
+<summary>Solution</summary>
+<p>(a) Delay <span class="arithmatex">\(= a_k - k\)</span>: 0.8, 0.6, 1.5, 1.1, 0.4, 1.9, 1.2, 0.6 s. The smallest is 0.4 s (chunk 4) and the largest 1.9 s (chunk 5), so the spread is <span class="arithmatex">\(1.5\)</span> s.</p>
+<p>(b) With <span class="arithmatex">\(\Delta = 1\)</span> s, <span class="arithmatex">\(t_p \ge \max_k (a_k - k) = 1.9\)</span> s, set by chunk 5. The first chunk arrived at 0.8 s, so the playout delay is <span class="arithmatex">\(1.9 - 0.8 = 1.1\)</span> s.</p>
+<p>(c) By 5.5 s, the chunks that arrived at 0.8, 1.6, 3.5, 4.1 and 4.4 s are in: 5 received (chunk 5 arrives at 6.9 s). Playout started at 1.9, 2.9, 3.9 and 4.9 s: 4 played. The buffer holds <span class="arithmatex">\(5 - 4 = 1\)</span> chunk (the counting of L02 p.86).</p>
+<p>(d) The start time is <span class="arithmatex">\(0.8 + 1.0 = 1.8\)</span> s, so chunk <span class="arithmatex">\(k\)</span> is due at <span class="arithmatex">\(1.8 + k\)</span>. Chunk 5 is due at 6.8 s but arrives at 6.9 s: it is <strong>0.1 s late</strong>, so playout freezes ("buffering") for 0.1 s. Every other chunk is on time, since all the others have <span class="arithmatex">\(a_k - k \le 1.5\)</span> s <span class="arithmatex">\(\le 1.8\)</span> s.</p>
+<p>Check: in (b), chunk 5 arrives at 6.9 s and is due at <span class="arithmatex">\(1.9 + 5 = 6.9\)</span> s, just in time, as the one chunk that sets the bound should be. ✓</p>
+</details>
+<h2 id="dash">DASH</h2>
+<p><strong>DASH</strong> is Dynamic, Adaptive Streaming over HTTP (L02 pp.87–88).</p>
+<p><strong>Server:</strong></p>
+<ul>
+<li>divides the video file into <strong>chunks</strong>;</li>
+<li>encodes each chunk at several different rates, storing each rate's encoding in a different file;</li>
+<li>replicates the files on various CDN nodes;</li>
+<li>publishes a <strong>manifest file</strong> that gives the URLs of the different chunks.</li>
+</ul>
+<p><strong>Client:</strong></p>
+<ul>
+<li>periodically <strong>estimates</strong> the server-to-client bandwidth;</li>
+<li>consults the manifest and requests <strong>one chunk at a time</strong>, choosing the <strong>highest coding rate sustainable</strong> at the current bandwidth;</li>
+<li>can choose different rates at different times, and different servers.</li>
+</ul>
+<p>The "intelligence" is at the <strong>client</strong>, which decides:</p>
+<ul>
+<li><strong>when</strong> to request a chunk, so that the buffer neither starves nor overflows;</li>
+<li><strong>what encoding rate</strong> to request, with higher quality when more bandwidth is available;</li>
+<li><strong>where</strong> to request it from: a URL on a server that is close or has high available bandwidth.</li>
+</ul>
+<p>The slide sums it up as: streaming video = encoding + DASH + playout buffering.</p>
+<p>A chunk encoded at rate <span class="arithmatex">\(r\)</span> holds <span class="arithmatex">\(\tau\)</span> seconds of video and takes <span class="arithmatex">\(r\tau/b\)</span> to download at bandwidth <span class="arithmatex">\(b\)</span>, so the buffer grows while <span class="arithmatex">\(r \lt b\)</span> and drains while <span class="arithmatex">\(r &gt; b\)</span> (derived). That is why the client asks for the highest rate it can <strong>sustain</strong>, not the highest it can get.</p>
+<h2 id="content-distribution-networks">Content distribution networks</h2>
+<p>How do you stream content, chosen from millions of videos, to hundreds of thousands of <strong>simultaneous</strong> users (L02 pp.89–90)?</p>
+<ul>
+<li><strong>Option 1, a single large "mega-server":</strong> a single point of failure, a point of network congestion, and a long, possibly congested path to distant clients. It doesn't scale.</li>
+<li><strong>Option 2, a CDN:</strong> store and serve multiple copies of the videos at many geographically distributed sites.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>CDN strategy</th>
+<th>Where the servers go</th>
+<th>Slide's example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Enter deep</strong></td>
+<td>many CDN servers pushed deep into many <strong>access networks</strong>, close to users</td>
+<td>Akamai: 240,000 servers in more than 120 countries (2015)</td>
+</tr>
+<tr>
+<td><strong>Bring home</strong></td>
+<td>a smaller number (tens) of <strong>larger clusters</strong> in POPs near access networks</td>
+<td>Limelight</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Netflix</strong> (L02 p.91) stores copies of its content at its worldwide OpenConnect CDN nodes. When a subscriber asks for a title, the provider returns a <strong>manifest</strong>. Using it, the client retrieves the content at the highest rate it can support, and it may switch to a different rate or a different copy if the network path is congested. This is DASH and CDNs working together.</p>
+<h2 id="socket-programming">Socket programming</h2>
+<p>A <strong>socket</strong> is the door between an application process and the end-to-end transport protocol. The application developer controls everything above it; the OS controls the transport layer and below (L02 p.93). There are two socket types for the two transport services (L02 p.94):</p>
+<ul>
+<li><strong>UDP</strong>: unreliable datagrams;</li>
+<li><strong>TCP</strong>: reliable, byte-stream-oriented.</li>
+</ul>
+<p>The slides' running example has four steps: the client reads a line from the keyboard and sends it; the server converts it to upper case; the server sends it back; the client displays it.</p>
+<h3 id="udp">UDP</h3>
+<p>UDP has <strong>no connection</strong> (L02 p.95):</p>
+<ul>
+<li>there is no handshaking before data is sent;</li>
+<li>the sender <strong>explicitly attaches</strong> the destination IP address and port number to <strong>each</strong> packet;</li>
+<li>the receiver <strong>extracts</strong> the sender's IP address and port number from each received packet;</li>
+<li>data may be lost or arrive out of order. To the application, UDP is unreliable transfer of groups of bytes ("datagrams").</li>
+</ul>
+<pre class="mermaid"><code>sequenceDiagram
+    participant S as UDP server
+    participant C as UDP client
+    Note over S: socket(AF_INET, SOCK_DGRAM)
+    Note over S: bind(('', 12000))
+    Note over C: socket(AF_INET, SOCK_DGRAM)
+    C-&gt;&gt;S: sendto(msg, (serverName, 12000))
+    Note over S: recvfrom(2048): data + client addr
+    S-&gt;&gt;C: sendto(modified, clientAddress)
+    Note over C: recvfrom(2048): data + server addr
+    Note over C: close()</code></pre>
+<p><em>UDP socket calls, after L02 pp.96–98. The server's socket is <code>serverSocket</code> and the client's is <code>clientSocket</code>; each <code>recvfrom</code> returns the data and the sender's address as a pair. Every send names the destination, and every receive returns the sender's address, which is how the server knows where to reply. The server loops forever on recvfrom.</em></p>
+<h3 id="tcp">TCP</h3>
+<p>TCP needs a <strong>connection</strong> first (L02 p.99):</p>
+<ul>
+<li>The server process must already be running, and it must have created a <strong>welcoming socket</strong> for clients to contact.</li>
+<li>The client contacts the server by creating a TCP socket that names the server's IP address and port. When it does, the client's TCP <strong>establishes a connection</strong> to the server's TCP.</li>
+<li>When contacted, the server's TCP <strong>creates a new socket</strong> for this client. This lets the server talk to many clients at once; clients are told apart by their source IP addresses and port numbers (more in <a href="../n06-transport-udp/#connection-oriented-demultiplexing-tcp">N6</a>).</li>
+<li>To the application, TCP is a reliable, in-order <strong>byte-stream "pipe"</strong> between the two processes.</li>
+</ul>
+<pre class="mermaid"><code>sequenceDiagram
+    participant S as TCP server
+    participant C as TCP client
+    Note over S: socket(AF_INET, SOCK_STREAM)
+    Note over S: bind(('', 12000)), listen(1)
+    Note over S: accept() waits for a client
+    Note over C: socket(AF_INET, SOCK_STREAM)
+    C-&gt;&gt;S: connect((serverName, 12000))
+    Note over S: accept() returns a new socket
+    C-&gt;&gt;S: send(sentence)
+    Note over S: recv(1024) on the new socket
+    S-&gt;&gt;C: send(capitalized)
+    Note over C: recv(1024)
+    Note over S: close() conn socket only
+    Note over C: close()</code></pre>
+<p><em>TCP socket calls, after L02 pp.100–102. <code>connect()</code> starts TCP connection setup, and the server's waiting <code>accept()</code> then returns a new connection socket for this client. The server's <code>close()</code> closes only that connection socket; the welcoming socket <code>serverSocket</code> stays open for the next client. After connect and accept, send and recv carry no address: the connection already fixes both ends.</em></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>UDP</th>
+<th>TCP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Socket type</td>
+<td><code>SOCK_DGRAM</code></td>
+<td><code>SOCK_STREAM</code></td>
+</tr>
+<tr>
+<td>Before data</td>
+<td>nothing: no handshake</td>
+<td>server: <code>bind</code>, <code>listen</code>, <code>accept</code>; client: <code>connect</code> (TCP connection setup)</td>
+</tr>
+<tr>
+<td>Server sockets</td>
+<td>one socket for all clients</td>
+<td>one welcoming socket plus a <strong>new connection socket per client</strong>, returned by <code>accept()</code></td>
+</tr>
+<tr>
+<td>Sending</td>
+<td><code>sendto(data, (host, port))</code>: the address goes with every datagram</td>
+<td><code>send(data)</code>: no address, the connection fixes it</td>
+</tr>
+<tr>
+<td>Receiving</td>
+<td><code>recvfrom(n)</code> returns the data <strong>and</strong> the sender's address</td>
+<td><code>recv(n)</code> returns bytes only</td>
+</tr>
+<tr>
+<td>What the application sees</td>
+<td>datagrams, possibly lost or out of order</td>
+<td>a reliable, in-order byte stream</td>
+</tr>
+</tbody>
+</table>
+<h2 id="quiz">Quiz</h2>
+<script type="application/json" class="quiz">
+[
+  {"type":"num","q":"A server must distribute a 500 Mbit file to 20 clients using client-server distribution. The server uploads at 50 Mb/s and the slowest client downloads at 20 Mb/s. Ignore overhead and propagation, and treat the network core as bottleneck-free. What is the minimum distribution time, in seconds?","answer":200,"unit":"s","rtol":0,"atol":0.5,"why":"\\(D_{\\text{c-s}} \\ge \\max\\{NF/u_s, F/d_{\\min}\\} = \\max\\{20 \\times 500/50, 500/20\\} = \\max\\{200, 25\\} = 200\\) s, set by the server's upload rate (L02 p.76)."},
+  {"type":"num","q":"Same file and rates (500 Mbit, 20 peers, server upload 50 Mb/s, slowest download 20 Mb/s), but now with P2P, and every peer uploads at 4 Mb/s. Peers can upload while they download; ignore overhead and propagation. What is the minimum distribution time, in seconds?","answer":76.9,"unit":"s","why":"The bounds are \\(F/u_s = 10\\) s, \\(F/d_{\\min} = 25\\) s and \\(NF/(u_s + Nu) = 10000/(50 + 80) \\approx 76.9\\) s; the aggregate upload term is the largest (L02 p.77)."},
+  {"type":"tf","q":"With P2P distribution and identical peers, if the aggregate-upload bound sets the minimum time, doubling the number of peers doubles the minimum distribution time. Decide, and write a one-sentence justification or counterexample before checking.","answer":false,"why":"The data to deliver doubles, but each new peer also adds upload rate, so the bound NF/(u_s + Nu) grows by 2(u_s + Nu)/(u_s + 2Nu), which is less than 2 (self-scalability, derived from L02 p.77)."},
+  {"type":"mcq","q":"In DASH, who decides which encoding rate is used for the next chunk?","options":["The video server, based on its current load","The CDN node closest to the client","The client, using its bandwidth estimate and the manifest file","The local DNS server, when it resolves the CDN's name"],"answer":2,"why":"The intelligence is at the client: it estimates the bandwidth, consults the manifest and requests each chunk at the highest sustainable rate (L02 pp.87–88)."},
+  {"type":"mcq","q":"A CDN deploys a few tens of large server clusters at points of presence near access networks, rather than many small servers inside the access networks. What is this strategy called?","options":["Bring home","Enter deep","A single mega-server","Adaptive streaming"],"answer":0,"why":"Bring home uses a smaller number of larger clusters in POPs near access networks (Limelight); enter deep pushes servers into many access networks close to users (Akamai) (L02 p.90)."},
+  {"type":"mcq","q":"In the TCP server program, which call waits for a client and returns a new socket dedicated to that client?","options":["bind()","listen()","recvfrom()","accept()"],"answer":3,"why":"The server waits on accept() for incoming requests, and a new socket is created on its return; the welcoming socket stays open for other clients (L02 p.102)."},
+  {"type":"tf","q":"A UDP client must set up a connection with the server before it can send its first datagram. Decide, and write a one-sentence justification or counterexample before checking.","answer":false,"why":"UDP has no connection and no handshaking: the sender just attaches the destination IP address and port to each datagram, as with sendto(message, (serverName, serverPort)) (L02 pp.95, 97)."},
+  {"type":"num","q":"One-second video chunks arrive at a client at 0.5, 1.7, 2.2 and 3.9 s. Playout starts at 2.0 s and plays one chunk per second without gaps, and a chunk counts as played from the moment its playout begins. How many chunks are in the buffer at t = 3.5 s?","answer":1,"unit":"chunks","rtol":0,"atol":0.5,"why":"By 3.5 s, 3 chunks have arrived (0.5, 1.7, 2.2 s) and 2 have started playing (2.0 and 3.0 s), so 3 − 2 = 1 chunk is buffered: received minus played out, as on L02 p.86."},
+  {"type":"open","q":"Explain why the minimum distribution time grows without limit under client-server distribution but levels off under P2P as the number of identical peers N grows. What value does the P2P bound approach?","model":"Under client-server, the server alone must upload N copies, so the bound NF/u_s grows linearly in N (L02 p.76). Under P2P, the clients together must receive NF bits, but the total upload rate is u_s + Nu, which also grows with N because every peer brings upload capacity (L02 p.77). The aggregate term NF/(u_s + Nu) therefore approaches F/u as N grows (derived), the time for one peer to upload one copy, and the P2P curve flattens, as in the plot on L02 p.78."},
+  {"type":"open","q":"Why does a video client need a playout buffer, and what does DASH let the client do about changing bandwidth?","model":"Playout must keep the original timing (the continuous playout constraint), but network delay varies (jitter), so the client waits a playout delay and buffers received chunks; the buffer, chunks received minus chunks played, absorbs the variation (L02 pp.85–86). With DASH, the server stores each chunk at several rates and lists them in a manifest. The client estimates its bandwidth and requests one chunk at a time at the highest sustainable rate, deciding when to request so the buffer neither starves nor overflows, and where to fetch from, such as a nearby CDN server (L02 pp.87–88)."}
+]
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../n04-email-dns/" class="md-footer__link md-footer__link--prev" aria-label="Previous: N4. Email and DNS">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                N4. Email and DNS
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../n06-transport-udp/" class="md-footer__link md-footer__link--next" aria-label="Next: N6. Transport services, multiplexing and UDP">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                N6. Transport services, multiplexing and UDP
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.footer", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0.19.1/dist/katex.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0.19.1/dist/contrib/auto-render.min.js"></script>
+      
+        <script src="../../js/quiz.js"></script>
+      
+        <script src="../../js/math.js"></script>
+      
+    
+  </body>
+</html>

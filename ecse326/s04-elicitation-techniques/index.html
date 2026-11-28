@@ -1,0 +1,2597 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Study guides for ECSE 326 and ECSE 316.">
+      
+      
+      
+        <link rel="canonical" href="https://rampex1.github.io/study/ecse326/s04-elicitation-techniques/">
+      
+      
+        <link rel="prev" href="../s03-elicitation/">
+      
+      
+        <link rel="next" href="../s05-use-cases/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>4. Elicitation techniques - McGill Study Guides</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../css/quiz.css">
+    
+      <link rel="stylesheet" href="https://unpkg.com/katex@0.19.1/dist/katex.min.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#4-elicitation-techniques" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="McGill Study Guides" class="md-header__button md-logo" aria-label="McGill Study Guides" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            McGill Study Guides
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              4. Elicitation techniques
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+  ECSE 326
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../ecse316/" class="md-tabs__link">
+          
+  
+  
+  ECSE 316
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="McGill Study Guides" class="md-nav__button md-logo" aria-label="McGill Study Guides" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    McGill Study Guides
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ECSE 326
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ECSE 326
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sections
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Sections
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s01-fundamentals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Fundamentals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s02-inception/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Inception
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s03-elicitation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Elicitation basics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Elicitation techniques
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Elicitation techniques
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-five-groups-of-techniques" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The five groups of techniques
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#brainstorming" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Brainstorming
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Brainstorming">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#objectives-and-roles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objectives and roles
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-storm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The storm
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-calm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The calm
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#eliminating-and-voting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Eliminating and voting
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tools-design-thinking-and-challenges" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tools, design thinking and challenges
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#interviews" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interviews
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Interviews">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#process" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Process
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#common-mistakes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common mistakes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kinds-of-questions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kinds of questions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#questionnaires" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Questionnaires
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Questionnaires">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#interview-versus-questionnaire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interview versus questionnaire
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#advantages-and-disadvantages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Advantages and disadvantages
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#typical-errors-in-survey-questions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Typical errors in survey questions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quiz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quiz
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s05-use-cases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Use cases, user stories, misuse cases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s06-existing-systems-prototyping/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Existing systems, prototyping, usage data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s07-specification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Specification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s08-urn-feature-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. URN overview and feature models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s09-grl-ucm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. GRL and UCM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s10-uml/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. UML for requirements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s11-nfr-measures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. NFRs and quality measures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s12-traceability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Management and traceability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s13-vv/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Verification and validation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s14-negotiation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Negotiation and prioritization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s15-guest-talks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Guest talks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../final-exam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Final exam
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ECSE 316
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ECSE 316
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Signals
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Signals
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/s01-signals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S1. Signals, energy and power
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/s02-operations-impulse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S2. Operations, steps and the impulse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/s03-convolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S3. Convolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/s04-fourier-series/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S4. Fourier series
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/s05-fourier-transform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S5. Fourier transform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/s06-dt-dtft/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S6. Discrete-time signals and the DTFT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/s07-sampling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S7. Sampling, aliasing and reconstruction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/s08-systems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S8. Systems: properties, LTI, filters and interconnection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/s09-laplace/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S9. The Laplace transform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networks
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Networks
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/n01-internet-overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N1. Internet overview, edge, core and switching
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/n02-delay-throughput/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N2. Delay, loss, throughput and layering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/n03-http/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N3. Applications, the Web and HTTP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/n04-email-dns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N4. Email and DNS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/n05-p2p-video-sockets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N5. P2P distribution, video streaming and sockets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/n06-transport-udp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N6. Transport services, multiplexing and UDP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/n07-rdt-gbn-sr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N7. Reliable data transfer: rdt, Go-Back-N and Selective Repeat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/n08-tcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N8. TCP: segments, sequence numbers, timeouts and connections
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/n09-congestion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N9. Congestion control
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/n10-router/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N10. The network layer: data plane and router architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/n11-ip/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N11. IP: datagrams, addressing, DHCP and NAT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/final-exam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practice final
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-five-groups-of-techniques" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The five groups of techniques
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#brainstorming" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Brainstorming
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Brainstorming">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#objectives-and-roles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objectives and roles
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-storm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The storm
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-calm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The calm
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#eliminating-and-voting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Eliminating and voting
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tools-design-thinking-and-challenges" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tools, design thinking and challenges
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#interviews" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interviews
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Interviews">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#process" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Process
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#common-mistakes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common mistakes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kinds-of-questions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kinds of questions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#questionnaires" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Questionnaires
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Questionnaires">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#interview-versus-questionnaire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interview versus questionnaire
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#advantages-and-disadvantages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Advantages and disadvantages
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#typical-errors-in-survey-questions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Typical errors in survey questions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quiz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quiz
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="4-elicitation-techniques">4. Elicitation techniques</h1>
+<p><em>Lecture 04 — Elicitation Techniques (Part 1)</em></p>
+<h2 id="the-five-groups-of-techniques">The five groups of techniques</h2>
+<p>The lecture lists many techniques: brainstorming and design thinking, workshops, interviewing, questionnaires, use cases/scenarios/user stories, analysis of existing systems (documentation, task observation, ethnography), prototyping (including a pilot system) and usage data analysis (04 Elicitation Techniques Part 1 p.4). It then sorts one master list into five groups, each with its own central idea (pp.5-9).</p>
+<pre class="mermaid"><code>flowchart TD
+    T["Elicitation techniques"] --&gt; A["Artifact-based"]
+    T --&gt; S["Stakeholder-based"]
+    T --&gt; M["Model-based"]
+    T --&gt; C["Creativity-based"]
+    T --&gt; D["Data-based"]</code></pre>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Central idea</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Artifact-based</td>
+<td>Learn as much as possible from documents, systems and other artifacts before spending stakeholders' time</td>
+<td>Document studies, similar companies, domain analysis, requirements taxonomies</td>
+</tr>
+<tr>
+<td>Stakeholder-based</td>
+<td>Get detailed information that is specific to the problem or to a stakeholder</td>
+<td>Questionnaires and interviews, observation, task demo, personas</td>
+</tr>
+<tr>
+<td>Model-based</td>
+<td>Restate requirements in a different language, which can raise new questions</td>
+<td>Modeling, scenarios and stories, mockups and prototyping</td>
+</tr>
+<tr>
+<td>Creativity-based</td>
+<td>Invent requirements nobody has dreamed of, for innovation and competitive advantage</td>
+<td>Brainstorming, design thinking, creativity workshop, constraint relaxation</td>
+</tr>
+<tr>
+<td>Data-based</td>
+<td>Let data drive which requirements or features matter to stakeholders</td>
+<td>Usage data analysis</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition exam">
+<p class="admonition-title">On the exam</p>
+<p>"What are the five major groups of elicitation techniques?" is a Review study question (Review p.14). Answer: artifact-based, stakeholder-based, model-based, creativity-based and data-based, each with its idea and an example from the table (04 Elicitation Techniques Part 1 pp.5-9).</p>
+</div>
+<h2 id="brainstorming">Brainstorming</h2>
+<p>Brainstorming is used to invent new ways of doing things, or when much is unknown. It suits early project stages, especially when there is little expertise with this kind of application, the terrain is uncertain, or innovation matters (p.11). It has two main activities, the storm and the calm, and three kinds of role: scribe, moderator and participants.</p>
+<pre class="mermaid"><code>flowchart TD
+    P["Prepare: provocative project name and problem statement, distraction-free room, props"] --&gt; ST["The storm (diverge): collect as many ideas as possible, no criticism"]
+    ST --&gt; CA["The calm (converge): clarify, combine, eliminate, rank, vote"]
+    CA --&gt; W["Winning idea or ideas"]</code></pre>
+<h3 id="objectives-and-roles">Objectives and roles</h3>
+<p>The aim is to hear ideas from everyone, especially unconventional ones, in an informal and non-judgemental tone. If there are too many participants, a playoff-style filter can be used and the most creative invited back to several sessions. To encourage creativity, pick a provocative project name and problem statement, a room without distractions but with whiteboards, coloured pens and good acoustics, and suitable props or mock-ups (p.12).</p>
+<ul>
+<li><strong>Scribe:</strong> writes every idea down, may contribute, and may ask clarifying questions in the first phase without criticizing (p.13).</li>
+<li><strong>Moderator or leader:</strong> cannot also be the scribe. There are two schools. The traffic cop only enforces the rules of order. The agent provocateur does that too but takes more of a leadership role, arriving with wild ideas to throw in when discussion dries up and looking for variations and combinations of others' ideas (p.13).</li>
+<li><strong>Participants:</strong> virtually any stakeholder, such as domain experts, end-users, clients and developers (p.14).</li>
+</ul>
+<h3 id="the-storm">The storm</h3>
+<p>The goal is quantity, not quality. Participants look to combine or vary ideas already given. No criticism or debate is allowed, so nobody is inhibited, and everyone knows nothing said will be held against them later. The scribe writes all ideas where everyone can see them, and ideas do not leave the room. Wild is good: participants should not censor themselves or spend long judging practicality (p.15).</p>
+<h3 id="the-calm">The calm</h3>
+<p>The group walks through the list, clarifying each idea, then labels ideas "maybe" or "no" with a consensus method fixed beforehand (informal consensus, 50% plus one versus a clear majority, a possible veto holder, or a Dutch auction). Watch the clock and the people: creative or technical meetings tend to lose focus after 90 to 120 minutes, so break or reconvene later, and avoid offending participants. The surviving ideas are consolidated, combined, clarified and improved, ranked by priority, and the winner or winners chosen (p.16).</p>
+<div class="admonition exam">
+<p class="admonition-title">On the exam</p>
+<p>"What are the characteristics of the two main parts of a brainstorming session?" is a Review study question (Review p.14). The storm is the divergent phase: maximize the number of ideas, wild is good, no criticism or debate, everything written down visibly. The calm is the convergent phase: explain, filter, combine, clarify, prioritize and vote to keep the best idea or ideas, mindful of time and of offending people (04 Elicitation Techniques Part 1 pp.11, 15-16).</p>
+</div>
+<h3 id="eliminating-and-voting">Eliminating and voting</h3>
+<p>Common ways to cut ideas (p.17):</p>
+<ul>
+<li>Blend similar ideas, without forcing everything into one.</li>
+<li>Apply acceptance criteria prepared before the meeting and drop ideas that fail them.</li>
+<li>Score ideas with points per criterion met, possibly with a weighted formula.</li>
+<li>Vote with a threshold, or with campaign speeches, perhaps on only the top k ideas.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Voting method (p.18)</th>
+<th>How it works</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Threshold</td>
+<td>Each person votes up to n times; keep ideas with more than m votes; repeat with smaller n and m</td>
+</tr>
+<tr>
+<td>Campaign speeches</td>
+<td>Each person votes up to j (less than n) times; keep ideas with at least one vote; a voter defends each idea for the next round; repeat with smaller j</td>
+</tr>
+</tbody>
+</table>
+<h3 id="tools-design-thinking-and-challenges">Tools, design thinking and challenges</h3>
+<p>Brainstorming can run by email, but then a good moderator is needed to keep flamers and trolls out, avoid race conditions from asynchronous communication and prevent over-detailed discussion. Wikis, shared documents, IdeaFisher and Miro are possible tools (p.19). Design thinking is a user-centered creative strategy for solving problems that uses divergent and then convergent thinking (p.20). Challenges of brainstorming and its variants are uncomfortable clusters of participants, groupthink (the pull toward harmony and conformity), superficial answers to technical issues, and bias and dominance (p.22).</p>
+<h2 id="interviews">Interviews</h2>
+<p>Interviews suit targeted, stakeholder-specific questions: needs and opinions, details only that person can supply, and isolating conflicts. Questions should be open (who, what, when, where, why) to draw out detail, and the interviewer should listen and give time to answer (p.24). Interview many stakeholders, not only clients and users, and ask problem-oriented questions. Solution-specific questions can mislead: ask whether the person wants word processing, computation or both, rather than which named product (p.25).</p>
+<h3 id="process">Process</h3>
+<p>The interview has three objectives: record input for analysis and modeling, discover information accurately and efficiently, and reassure the interviewee that their understanding was heard and valued. It has four steps: planning and preparation, the session, consolidation of information, and follow-up (p.26).</p>
+<ul>
+<li><strong>Planning (p.27):</strong> set goals, learn about the domain and the interviewee, prepare questions by subject, tailor the interview, decide how notes are taken and get permission to record because of privacy, limit the duration, and send the agenda and attendee list beforehand.</li>
+<li><strong>Session (p.28):</strong> put the interviewee at ease, be polite, introduce everyone and their roles, be persistent but flexible, and consider interviewing several people at once for synergy.</li>
+<li><strong>Consolidation and follow-up (p.29):</strong> revise the notes soon, resolve inconsistencies in a follow-up, keep diagrams made during the talk, use the interviewee's terminology and build a glossary if needed, then thank participants and keep the door open.</li>
+</ul>
+<h3 id="common-mistakes">Common mistakes</h3>
+<ol>
+<li>Not interviewing all the right people, so some viewpoints are missed (p.30).</li>
+<li>Asking direct questions too early. Asking how much horsepower is needed is direct; asking how many passengers, how far and how fast is indirect and better (p.30).</li>
+<li>Interviewing one at a time instead of in small groups. Groups produce synergy, recall more requirements, reduce the spotlight on individuals and reveal conflicts, but one person must not dominate (p.31).</li>
+<li>Assuming stated needs are exactly right. Users often do not know what they want and "order what he is eating", so the request must be narrowed to the real need (p.31).</li>
+<li>Trying to look smart. Show empathy instead: reply to "my elevators are too slow" with "tell me why you feel that", not with a lecture about throughput (p.32).</li>
+</ol>
+<h3 id="kinds-of-questions">Kinds of questions</h3>
+<table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Purpose and examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Context-free start-up</td>
+<td>Narrow the scope: who is behind the request, who will use it, what business problem and objective, how success is judged, what pre-existing solutions exist (p.33)</td>
+</tr>
+<tr>
+<td>Constraints and schedule</td>
+<td>Deadline, priorities, time, budget, resources, milestones (p.34)</td>
+</tr>
+<tr>
+<td>Problem and solution</td>
+<td>What a good solution is, the usage environment, what matters most, what might change (p.35)</td>
+</tr>
+<tr>
+<td>Calibration and tracking</td>
+<td>Are you the right person, are your answers official, who else should I talk to, is there anything I should have asked (p.36)</td>
+</tr>
+<tr>
+<td>Indirect only</td>
+<td>Sensitive motives, such as whether the person feels threatened by the system or wants to obstruct it (p.37)</td>
+</tr>
+<tr>
+<td>Specific</td>
+<td>By topic: functional behaviour, design constraints (environment, interfaces, standards, laws), performance, usability, security, reliability and availability, maintainability, precision and accuracy (pp.38-46)</td>
+</tr>
+</tbody>
+</table>
+<p>Unanswerable questions, such as how you tie your shoelaces, should be watched for (p.47). The slides also warn about trusting participant answers: a quote attributed to Henry Ford about a faster horse is flagged as never actually said, and a Steve Jobs quote says customers will want something new by the time you build what they asked for (pp.49-50).</p>
+<h2 id="questionnaires">Questionnaires</h2>
+<p>Benefits: a questionnaire can be cheap, asynchronous and distributed, reach a large number of people (possibly anonymously), and be quick to answer. Challenges: preparation time; open questions (suggestions) versus closed ones (opinions); answer choices and scales (nominal, interval, Likert) without central or left-choice tendencies; questions concrete enough to yield data but not insights; statistical significance in analysis; validity (bias, ambiguity); repetition and order of questions; inviting suitable participants despite risks of bias and fraud; and keeping people answering to the end (p.52).</p>
+<p>Question types to consider (p.53): demography questions, which classify respondents but risk re-identification in a supposedly anonymous survey; attitudinal questions ("Do you agree with...?"), using a scale of 4-6 values without a centre or 5-7 with a neutral value; supplementary open questions, instructive but qualitative; optional or alternative questions per population; and redundant questions to add robustness. Decide the analysis in advance, including whether the survey will be repeated for before/after comparison, and run a pilot study on a small group (p.54).</p>
+<h3 id="interview-versus-questionnaire">Interview versus questionnaire</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Interview</th>
+<th>Questionnaire</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Strength</td>
+<td>Suited to in-depth discussion</td>
+<td>Easy to scale</td>
+</tr>
+<tr>
+<td>Weakness</td>
+<td>Hard to scale</td>
+<td>Poor for open-ended answers</td>
+</tr>
+</tbody>
+</table>
+<p>(p.55)</p>
+<h3 id="advantages-and-disadvantages">Advantages and disadvantages</h3>
+<table>
+<thead>
+<tr>
+<th>Technique</th>
+<th>Advantage</th>
+<th>Disadvantage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Questionnaire</td>
+<td>Reaches many people cheaply, possibly anonymously (p.52)</td>
+<td>Questions must be concrete, so it yields data but not insights; bias and ambiguity threaten validity (p.52)</td>
+</tr>
+<tr>
+<td>Interview</td>
+<td>Rich information, can probe in depth, follow up and read nonverbal clues (p.48)</td>
+<td>Qualitative answers are hard to analyze and compare; depends on a skilled interviewer (p.48)</td>
+</tr>
+<tr>
+<td>Observation</td>
+<td>Reveals work people cannot articulate; details in <a href="../s06-existing-systems-prototyping/">Section 6</a></td>
+<td>People may act differently when watched; see <a href="../s06-existing-systems-prototyping/">Section 6</a></td>
+</tr>
+<tr>
+<td>Studying documentation</td>
+<td>Artifact-based: learn before using stakeholders' time (p.5); a good starting point; details in <a href="../s06-existing-systems-prototyping/">Section 6</a></td>
+<td>Often outdated, poorly written or wrong; see <a href="../s06-existing-systems-prototyping/">Section 6</a></td>
+</tr>
+</tbody>
+</table>
+<p>Observation and ethnography, and analysis of existing documentation, are taught in Part 3 and treated in <a href="../s06-existing-systems-prototyping/">Section 6</a>.</p>
+<div class="admonition exam">
+<p class="admonition-title">On the exam</p>
+<p>The Review asks for an advantage and a disadvantage of questionnaires and of interviews (Review p.14). Questionnaires: cheap and scalable, but only suited to concrete questions and prone to bias. Interviews: deep and adaptable, but hard to analyze and dependent on the interviewer's skill (04 Elicitation Techniques Part 1 pp.48, 52, 55). The same Review asks this for observation and for studying documentation; those answers are in <a href="../s06-existing-systems-prototyping/">Section 6</a>.</p>
+</div>
+<h2 id="typical-errors-in-survey-questions">Typical errors in survey questions</h2>
+<p>Exercise #2 gave bad questions and asked which mistake each makes (04 Lecture Exercises Part 1 pp.2-8).</p>
+<table>
+<thead>
+<tr>
+<th>Error</th>
+<th>Bad question</th>
+<th>Why it fails and the fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Leading</td>
+<td>Why is your product the best in the market?</td>
+<td>Sways the answer. Ask the respondent to describe the product's features (p.2)</td>
+</tr>
+<tr>
+<td>Loaded</td>
+<td>Where do you like to drink beer?</td>
+<td>Assumes the respondent drinks beer. Add a screening question and skip logic (p.3)</td>
+</tr>
+<tr>
+<td>Double-barreled</td>
+<td>How happy are you with tuition fees and with your curriculum?</td>
+<td>Asks about two things at once. Split into two questions (p.4)</td>
+</tr>
+<tr>
+<td>Absolute</td>
+<td>Do you always shower before bed?</td>
+<td>Corners the respondent, who can always answer no. Ask how many nights a week (p.5)</td>
+</tr>
+<tr>
+<td>Overlapping answers</td>
+<td>How many nights a week do you shower before bed: Every day, 5-6 days, 3-4 days, 1-3 days, 0-1 days?</td>
+<td>The ranges 1-3 and 0-1 share 1, and "Every day" overlaps "5-6 days", so a respondent can fit two options. Choices must be mutually exclusive, for example 0-1, 2-3, 4-5, 6-7 days, plus "prefer not to answer" for sensitive topics. People tend to pick the left option, more so when it is positive, so put the most negative one on the left (p.6)</td>
+</tr>
+<tr>
+<td>Unbalanced scale</td>
+<td>Fair, Good, Very Good, Excellent</td>
+<td>No negative option. Use Poor, Mediocre, Good, Excellent (p.7)</td>
+</tr>
+<tr>
+<td>Incomplete scale</td>
+<td>Van, Sedan or SUV</td>
+<td>Omits other options and non-owners. Add "Other" and a screening question (p.8)</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition exam">
+<p class="admonition-title">On the exam</p>
+<p>"What are typical problems with questions in a survey/questionnaire?" is a Review study question (Review p.14). Name leading, loaded, double-barreled and absolute questions, overlapping answers, and unbalanced or incomplete scales, each with its fix (04 Lecture Exercises Part 1 pp.2-8).</p>
+</div>
+<h2 id="quiz">Quiz</h2>
+<script type="application/json" class="quiz">
+[
+  {"type": "mcq", "q": "Which group of elicitation techniques aims to invent undreamed-of requirements that give competitive advantage?", "options": ["Creativity-based", "Model-based", "Artifact-based", "Stakeholder-based"], "answer": 0, "why": "Creativity-based elicitation targets innovative requirements and includes brainstorming and design thinking (04 Elicitation Techniques Part 1 p.8)."},
+  {"type": "mcq", "q": "Which technique belongs to the data-based group?", "options": ["Personas", "Usage data analysis", "Domain analysis", "Mockups and prototyping"], "answer": 1, "why": "Usage data analysis is the one technique highlighted as data-based (04 Elicitation Techniques Part 1 p.9)."},
+  {"type": "mcq", "q": "In the storm phase of brainstorming, what is the goal?", "options": ["Rank ideas by priority", "Eliminate impractical ideas", "Produce many ideas without criticism", "Reach consensus on the winner"], "answer": 2, "why": "The storm values quantity over quality and forbids criticism or debate (04 Elicitation Techniques Part 1 p.15)."},
+  {"type": "mcq", "q": "Which brainstorming moderator style comes prepared with wild ideas to throw out when discussion saturates?", "options": ["Scribe", "Traffic cop", "Participant", "Agent provocateur"], "answer": 3, "why": "The agent provocateur is a traffic cop who also leads and injects wild ideas (04 Elicitation Techniques Part 1 p.13)."},
+  {"type": "mcq", "q": "Which is an advantage of interviews over questionnaires?", "options": ["They are easier to scale", "They suit in-depth discussion", "They are easier to analyze", "They are cheaper to distribute"], "answer": 1, "why": "Interviews suit in-depth discussion but are hard to scale (04 Elicitation Techniques Part 1 p.55)."},
+  {"type": "tf", "q": "In the storm phase, participants should avoid wild ideas until their practicality is checked.", "answer": false, "why": "Wild is good in the storm; participants should not censor themselves (04 Elicitation Techniques Part 1 p.15)."},
+  {"type": "tf", "q": "Interviewing stakeholders in small groups can produce synergy and recall more requirements than one-at-a-time interviews.", "answer": true, "why": "Group interviews let people recall needs when they hear others, though one person must not dominate (04 Elicitation Techniques Part 1 p.31)."},
+  {"type": "tf", "q": "The question 'Do you always shower before bed?' is an example of an absolute question.", "answer": true, "why": "It corners the respondent, who can always answer no; better to ask how many nights a week (04 Lecture Exercises Part 1 p.5)."},
+  {"type": "open", "q": "Fix this survey question and name its error: 'How happy are you with the tuition fees and with your course curriculum?'", "model": "It is double-barreled because it asks about two different things at once. Split it into two questions: how happy are you with the tuition fees, and how happy are you with your course curriculum (04 Lecture Exercises Part 1 p.4)."},
+  {"type": "open", "q": "Describe the storm and the calm in a brainstorming session.", "model": "The storm is the divergent phase that generates as many ideas as possible, with no criticism and wild ideas welcome. The calm is the convergent phase that clarifies, combines, prioritizes and votes to keep the best ideas (04 Elicitation Techniques Part 1 pp.15-16)."}
+]
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../s03-elicitation/" class="md-footer__link md-footer__link--prev" aria-label="Previous: 3. Elicitation basics">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                3. Elicitation basics
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../s05-use-cases/" class="md-footer__link md-footer__link--next" aria-label="Next: 5. Use cases, user stories, misuse cases">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                5. Use cases, user stories, misuse cases
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.footer", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0.19.1/dist/katex.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0.19.1/dist/contrib/auto-render.min.js"></script>
+      
+        <script src="../../js/quiz.js"></script>
+      
+        <script src="../../js/math.js"></script>
+      
+    
+  </body>
+</html>

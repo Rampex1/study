@@ -1,0 +1,2447 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Study guides for ECSE 326 and ECSE 316.">
+      
+      
+      
+        <link rel="canonical" href="https://rampex1.github.io/study/ecse326/s11-nfr-measures/">
+      
+      
+        <link rel="prev" href="../s10-uml/">
+      
+      
+        <link rel="next" href="../s12-traceability/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>11. NFRs and quality measures - McGill Study Guides</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../css/quiz.css">
+    
+      <link rel="stylesheet" href="https://unpkg.com/katex@0.19.1/dist/katex.min.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#11-non-functional-requirements-and-quality-measures" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="McGill Study Guides" class="md-header__button md-logo" aria-label="McGill Study Guides" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            McGill Study Guides
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              11. NFRs and quality measures
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+  ECSE 326
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../ecse316/" class="md-tabs__link">
+          
+  
+  
+  ECSE 316
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="McGill Study Guides" class="md-nav__button md-logo" aria-label="McGill Study Guides" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    McGill Study Guides
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ECSE 326
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ECSE 326
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sections
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Sections
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s01-fundamentals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Fundamentals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s02-inception/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Inception
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s03-elicitation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Elicitation basics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s04-elicitation-techniques/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Elicitation techniques
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s05-use-cases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Use cases, user stories, misuse cases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s06-existing-systems-prototyping/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Existing systems, prototyping, usage data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s07-specification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Specification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s08-urn-feature-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. URN overview and feature models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s09-grl-ucm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. GRL and UCM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s10-uml/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. UML for requirements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. NFRs and quality measures
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. NFRs and quality measures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#why-quality-needs-numbers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why quality needs numbers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#iso-9126-quality-characteristics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ISO 9126 quality characteristics
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#confusion-matrix-precision-recall-accuracy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Confusion matrix: precision, recall, accuracy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#measures-by-quality-attribute" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Measures by quality attribute
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reliability-and-availability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reliability and availability
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#writing-measurable-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Writing measurable requirements
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#when-quality-cannot-be-tested-before-delivery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When quality cannot be tested before delivery
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#conflicts-and-other-quality-attributes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conflicts and other quality attributes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quiz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quiz
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s12-traceability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Management and traceability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s13-vv/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Verification and validation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s14-negotiation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Negotiation and prioritization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s15-guest-talks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Guest talks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../final-exam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Final exam
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ECSE 316
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ECSE 316
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Signals
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Signals
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/s01-signals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S1. Signals, energy and power
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/s02-operations-impulse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S2. Operations, steps and the impulse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/s03-convolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S3. Convolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/s04-fourier-series/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S4. Fourier series
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/s05-fourier-transform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S5. Fourier transform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/s06-dt-dtft/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S6. Discrete-time signals and the DTFT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/s07-sampling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S7. Sampling, aliasing and reconstruction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/s08-systems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S8. Systems: properties, LTI, filters and interconnection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/s09-laplace/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S9. The Laplace transform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networks
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Networks
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/n01-internet-overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N1. Internet overview, edge, core and switching
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/n02-delay-throughput/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N2. Delay, loss, throughput and layering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/n03-http/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N3. Applications, the Web and HTTP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/n04-email-dns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N4. Email and DNS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/n05-p2p-video-sockets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N5. P2P distribution, video streaming and sockets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/n06-transport-udp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N6. Transport services, multiplexing and UDP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/n07-rdt-gbn-sr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N7. Reliable data transfer: rdt, Go-Back-N and Selective Repeat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/n08-tcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N8. TCP: segments, sequence numbers, timeouts and connections
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/n09-congestion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N9. Congestion control
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/n10-router/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N10. The network layer: data plane and router architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/n11-ip/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N11. IP: datagrams, addressing, DHCP and NAT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/final-exam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practice final
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#why-quality-needs-numbers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why quality needs numbers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#iso-9126-quality-characteristics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ISO 9126 quality characteristics
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#confusion-matrix-precision-recall-accuracy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Confusion matrix: precision, recall, accuracy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#measures-by-quality-attribute" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Measures by quality attribute
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reliability-and-availability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reliability and availability
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#writing-measurable-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Writing measurable requirements
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#when-quality-cannot-be-tested-before-delivery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When quality cannot be tested before delivery
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#conflicts-and-other-quality-attributes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conflicts and other quality attributes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quiz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quiz
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="11-non-functional-requirements-and-quality-measures">11. Non-functional requirements and quality measures</h1>
+<p><em>Lecture 10 — Non-Functional Requirements and Quality Measures (with the lecture exercises handout)</em></p>
+<h2 id="why-quality-needs-numbers">Why quality needs numbers</h2>
+<p>Section 11 builds on the NFR taxonomy from <a href="../s01-fundamentals/">Section 1</a>. The lecture repeats the Kotonya and Sommerville classification (10 NFRs p.7): product requirements (efficiency, with performance and space; usability; reliability; portability), organizational requirements (delivery, implementation, standards) and external requirements (interoperability, ethical, legislative, with privacy and safety). The lecture then asks how to turn such categories into something a team can verify.</p>
+<p>The answer is quantification. An NFR must be measurable, so subjective words such as "good", "optimal" or "better" are not acceptable. A <strong>fit criterion</strong> states how far a quality requirement must be met. Richer fit criteria give three levels rather than one number (p.11):</p>
+<table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Outstanding</th>
+<th>Target</th>
+<th>Minimum</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Response time</td>
+<td>0.1 s</td>
+<td>0.5 s</td>
+<td>1 s</td>
+</tr>
+<tr>
+<td>CPU utilization</td>
+<td>20%</td>
+<td>25%</td>
+<td>30%</td>
+</tr>
+<tr>
+<td>Usability</td>
+<td>40 tasks/hr</td>
+<td>30 tasks/hr</td>
+<td>20 tasks/hr</td>
+</tr>
+</tbody>
+</table>
+<p>Three cautions apply to the numbers (p.12):</p>
+<ul>
+<li>A value is never picked at random. It needs a rationale, and stakeholders must understand the trade-offs, so requirements should be ranked and prioritized.</li>
+<li>Exact numbers are rarely known at the start. Do not slow down early elicitation: make sure the quality attributes are identified, and negotiate precise values later.</li>
+<li>A <strong>measure</strong> and a <strong>metric</strong> differ (p.13). For availability, the metric is mean time between failures, while the measure is a specific observation such as 23 days between failures.</li>
+</ul>
+<pre class="mermaid"><code>flowchart TD
+    G["Quality goal (e.g. easy to use)"] --&gt; A["Pick the attribute (usability)"]
+    A --&gt; M["Choose a measure (task time, error rate)"]
+    M --&gt; T["Set fit criterion (outstanding / target / minimum)"]
+    T --&gt; R["Record rationale and trade-offs"]
+    R --&gt; V["Plan verification (test, prototype, estimate)"]
+    V -.-&gt;|"cannot test before delivery"| S["Secondary indicators or penalty clause"]</code></pre>
+<div class="admonition exam">
+<p class="admonition-title">On the exam</p>
+<p>"Why should requirements engineers explicitly quantify requirements?" (Review p.20). Quality requirements must be measurable and verifiable. A fit criterion says how much of a quality is needed, and levels such as outstanding, target and minimum make the trade-offs explicit (10 NFRs pp.11-12). Vague words cannot be tested, and the values need a rationale and are negotiated as the process proceeds.</p>
+</div>
+<h2 id="iso-9126-quality-characteristics">ISO 9126 quality characteristics</h2>
+<p>The lecture shows the ISO/IEC 9126 internal and external quality model (p.9), noting that it has been replaced by ISO/IEC 25002, 25010 and 25019, which add compatibility and security as main characteristics. The six characteristics and their subcharacteristics are:</p>
+<table>
+<thead>
+<tr>
+<th>Characteristic</th>
+<th>Subcharacteristics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Functionality</td>
+<td>Suitability, accuracy, interoperability, security</td>
+</tr>
+<tr>
+<td>Reliability</td>
+<td>Maturity, fault tolerance, recoverability</td>
+</tr>
+<tr>
+<td>Usability</td>
+<td>Understandability, learnability, operability, attractiveness</td>
+</tr>
+<tr>
+<td>Efficiency</td>
+<td>Time behavior, resource utilization</td>
+</tr>
+<tr>
+<td>Maintainability</td>
+<td>Analyzability, changeability, stability, testability</td>
+</tr>
+<tr>
+<td>Portability</td>
+<td>Adaptability, installability, co-existence, replaceability</td>
+</tr>
+</tbody>
+</table>
+<p>Each characteristic also has a compliance subcharacteristic.</p>
+<h2 id="confusion-matrix-precision-recall-accuracy">Confusion matrix: precision, recall, accuracy</h2>
+<p>Some quality measures come from comparing a test's outcome with a gold standard that says what the condition really is. The 2-by-2 confusion matrix has four cells (p.14):</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Condition positive</th>
+<th>Condition negative</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Test outcome positive</strong></td>
+<td>True positive (TP)</td>
+<td>False positive (FP, type I error)</td>
+</tr>
+<tr>
+<td><strong>Test outcome negative</strong></td>
+<td>False negative (FN, type II error)</td>
+<td>True negative (TN)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Precision</strong> = TP / (all positive test outcomes) = TP / (TP + FP).</li>
+<li><strong>Recall</strong> = TP / (all condition positives) = TP / (TP + FN).</li>
+<li><strong>Accuracy</strong> = (TP + TN) / total population.</li>
+</ul>
+<p><strong>Worked example.</strong> A defect detector is run on 200 modules. It flags 50 of them, and 40 of those really are defective, so TP = 40 and FP = 10. Of the 150 modules not flagged, 20 are defective (FN = 20) and 130 are fine (TN = 130). Then 60 modules are truly defective.</p>
+<ul>
+<li>Precision = 40 / 50 = 0.80.</li>
+<li>Recall = 40 / 60 = 0.667 (about 67%).</li>
+<li>Accuracy = (40 + 130) / 200 = 0.85.</li>
+</ul>
+<p>Precision asks how many flagged items were right. Recall asks how many real items were found.</p>
+<div class="admonition exam">
+<p class="admonition-title">On the exam</p>
+<p>"What is meant with the precision, recall, and accuracy of a test?" (Review p.20). Give the three formulas above, defined on the confusion matrix of true and false positives and negatives (10 NFRs p.14).</p>
+</div>
+<h2 id="measures-by-quality-attribute">Measures by quality attribute</h2>
+<p>Each attribute has its own measures, and the lecture ends with a summary of common quality requirements. The table collects the measures given for every attribute in the deck.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Example measures</th>
+<th>Page</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Performance</td>
+<td>Response time, events processed or denied per interval, throughput, capacity, usage ratio, information loss, latency</td>
+<td>15</td>
+</tr>
+<tr>
+<td>Reliability</td>
+<td>Defect rate, precision of computations, mean time to failure</td>
+<td>20, 34</td>
+</tr>
+<tr>
+<td>Availability</td>
+<td>Percentage of uptime, MTBF and MTTR</td>
+<td>21-22</td>
+</tr>
+<tr>
+<td>Security</td>
+<td>Authentication success rate, resistance to known attacks, effort to find a key, detection probability and time, share of services kept during an attack, share of successful attacks, password or session lifespan, encryption level</td>
+<td>23</td>
+</tr>
+<tr>
+<td>Usability</td>
+<td>Learnability (tasks mastered after training), efficiency (task time, tasks per hour, clicks), memorability, error avoidance (errors per period and user class, support calls), user satisfaction</td>
+<td>25-26</td>
+</tr>
+<tr>
+<td>Maintainability</td>
+<td>Coupling and cohesion, anti-patterns, cyclomatic complexity, mean time to fix a defect or add a function, documentation quality</td>
+<td>27</td>
+</tr>
+<tr>
+<td>Testability</td>
+<td>Test run time, test-environment setup time, probability a defect shows as a failure, test coverage</td>
+<td>29</td>
+</tr>
+<tr>
+<td>Portability</td>
+<td>Number of targeted platforms, share of platform-specific code, mean time to port</td>
+<td>30</td>
+</tr>
+<tr>
+<td>Integrability</td>
+<td>Mean time to integrate with a new interfacing system</td>
+<td>31</td>
+</tr>
+<tr>
+<td>Reusability</td>
+<td>Percentage of reused requirements, design, code and tests; coupling; use of frameworks</td>
+<td>31</td>
+</tr>
+<tr>
+<td>Robustness</td>
+<td>Percentage of failures on invalid input, degree of degradation, minimum performance under extreme load, active services during faults, time managing stress</td>
+<td>32</td>
+</tr>
+</tbody>
+</table>
+<p>The summary slides also list scalability (workload, number of users, data size, peak use), accuracy and precision (tolerance of computation errors), and adaptability (ease of adding functions, reuse elsewhere, self-optimizing, self-healing) (pp.38-39). Other constraints include design constraints (interfaces, COTS, language), operating constraints (location, size, power, temperature), product-family requirements, process requirements (cost, schedule, documentation) and standards compliance (p.40).</p>
+<p>Three further points apply across attributes:</p>
+<ul>
+<li>Measures depend on the domain. Performance is requests per second for a web system and 3D images per second for a video game. Accessibility is WCAG compliance for the web and age or content ratings for games (p.33).</li>
+<li>Performance requirements are incomplete without context. The lecture lists cross-cutting items to state: load, measurement location, measurement period, platform, scope (what is included or excluded) and assumptions (p.19).</li>
+<li>Performance can be predicted early by modelling and simulation, such as queueing models using arrival rates and service-request distributions, plus sensitivity and scalability analysis (p.15).</li>
+</ul>
+<h2 id="reliability-and-availability">Reliability and availability</h2>
+<p><strong>Reliability</strong> is the ability to perform a required function under stated conditions for a specified time. It matters most for critical, continuous or scientific systems. The slides measure it with the defect rate and the degree of precision of computations (p.20). The slides' examples are a precision of at least 1/10^6 and fewer than 1 failure per 1000 hours of operation. Mean time to failure also appears as a measure, for example at least 1 year (pp.34, 38). The deck does not define further reliability metrics.</p>
+<p><strong>Availability</strong> is the percentage of time the system is up and running correctly, or the probability that it is up when needed. It is computed from the two means below (p.21):</p>
+<ul>
+<li>MTBF is the length of time between failures.</li>
+<li>MTTR is the time needed to resume operation after a failure.</li>
+<li>Availability = MTBF / (MTBF + MTTR).</li>
+</ul>
+<p><strong>Worked example.</strong> If failures occur on average every 99 hours (MTBF) and each repair takes 1 hour (MTTR), availability = 99 / (99 + 1) = 0.99, or 99%. That corresponds to about 3.65 days of downtime a year (p.22).</p>
+<p>Redundant components raise MTBF, and modifiable components lower MTTR. Self-diagnostic components are another architectural consequence (p.21). The slide's downtime table (p.22):</p>
+<table>
+<thead>
+<tr>
+<th>Availability</th>
+<th>Downtime per year</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>90%</td>
+<td>36.5 days</td>
+</tr>
+<tr>
+<td>99%</td>
+<td>3.65 days</td>
+</tr>
+<tr>
+<td>99.9%</td>
+<td>8.76 hours</td>
+</tr>
+<tr>
+<td>99.99%</td>
+<td>52 minutes</td>
+</tr>
+<tr>
+<td>99.999%</td>
+<td>5 minutes</td>
+</tr>
+<tr>
+<td>99.9999%</td>
+<td>31 seconds</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition exam">
+<p class="admonition-title">On the exam</p>
+<p>"How can reliability and availability be measured?" (Review p.20). Reliability uses defect or failure rate (for example fewer than 1 failure per 1000 hours), computation precision, and mean time to failure (10 NFRs pp.20, 34). Availability is MTBF / (MTBF + MTTR), the share of time the system is up, and it is stated as an uptime percentage (pp.21-22).</p>
+</div>
+<h2 id="writing-measurable-requirements">Writing measurable requirements</h2>
+<p>Each requirement below names the measure, the target value and the condition. They follow the slides' patterns (pp.16, 24, 26-30, 32).</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Usability</td>
+<td>At least 90% of first-time users shall complete a ticket purchase within 3 minutes after a 30-minute introduction.</td>
+</tr>
+<tr>
+<td>Security</td>
+<td>The system shall detect at least 97% of simulated credential-stuffing attacks within 30 seconds.</td>
+</tr>
+<tr>
+<td>Maintainability</td>
+<td>No function shall have a cyclomatic complexity above 15, and a developer new to the code shall fix a typical defect in under 4 hours on average.</td>
+</tr>
+<tr>
+<td>Availability</td>
+<td>The system shall be up at least 99.5% of the time in each calendar month. After a failure, it shall resume operation within 5 minutes in at least 90% of cases.</td>
+</tr>
+<tr>
+<td>Testability</td>
+<td>The automated tests shall cover at least 85% of statements, and setting up the test environment from scratch shall take under 30 minutes.</td>
+</tr>
+<tr>
+<td>Performance</td>
+<td>With 500 concurrent users, the search page shall return results within 2 seconds for at least 90% of queries.</td>
+</tr>
+<tr>
+<td>Portability</td>
+<td>No more than 12% of the source files shall contain code specific to one operating system, and porting to a new operating system shall take under 3 person-weeks on average.</td>
+</tr>
+<tr>
+<td>Robustness</td>
+<td>The service shall reject at least 99.5% of malformed requests with an error response and no crash, and keep checkout running at up to three times the normal peak load.</td>
+</tr>
+</tbody>
+</table>
+<p>Each one is verifiable: someone can run a test, a user study or a code analysis tool and say pass or fail.</p>
+<div class="admonition exam">
+<p class="admonition-title">On the exam</p>
+<p>"Write a usability/security/maintainability/availability/testability/performance requirement" (Review p.20). Use the pattern attribute, measure, threshold, condition, as in the table above. The key topic is to name the key NFR categories and write NFRs with meaningful measures (Review p.7).</p>
+</div>
+<h2 id="when-quality-cannot-be-tested-before-delivery">When quality cannot be tested before delivery</h2>
+<p>Some criteria cannot be checked before the product is delivered, such as no more than 3 minutes of cumulative unavailability per 365 days, or an MTTF of at least a year. The slides suggest four approaches (p.34): measure a prototype, measure secondary indicators (such as user errors to judge usability), estimate the quality attributes, or deliver and pay a penalty if the requirement is missed.</p>
+<p><strong>Monte Carlo estimation</strong> uses a known quantity to estimate an unknown one (p.35). For reliability, a team plants a known number of seeded errors without telling testers, then compares how many seeded errors the testers detect with the total they detect to estimate the number of bugs (p.36):</p>
+<p>detected seeded / seeded ≈ detected total / total bugs.</p>
+<p>For example, 20 errors are seeded. Testers find 15 of the seeded ones and detect 60 errors in total, including those 15 seeded ones, so the estimate is 60 × 20 / 15 = 80 bugs in the program.</p>
+<h2 id="conflicts-and-other-quality-attributes">Conflicts and other quality attributes</h2>
+<p>Quality requirements often conflict, so they must be prioritized (p.37). Maintainability conflicts with robustness (a simple design against one that monitors run time and recovers). Performance conflicts with security, reuse and portability. Quality can also conflict with functional requirements, such as performance against unlimited undo.</p>
+<p>The existing attribute lists are not complete. Qualities like fun, cool, beautiful or exciting matter in some domains. Often it is better to let customers brainstorm first, then refine such goals into measurable requirements (handout p.2).</p>
+<h2 id="quiz">Quiz</h2>
+<script type="application/json" class="quiz">
+[
+  {"type": "mcq", "q": "What does a fit criterion do for a quality requirement?", "options": ["It quantifies how far the requirement must be met", "It lists the tests that must be written", "It names the stakeholder who owns the requirement", "It describes the design that will satisfy it"], "answer": 0, "why": "A fit criterion quantifies the extent to which a quality requirement must be met, often as outstanding, target and minimum values (10 NFRs p.11)."},
+  {"type": "mcq", "q": "A test flags 50 items, 40 of which are truly positive, and 60 items are truly positive in total. What are its precision and recall?", "options": ["Precision 0.67, recall 0.80", "Precision 0.80, recall 0.67", "Precision 0.80, recall 0.80", "Precision 0.67, recall 0.67"], "answer": 1, "why": "Precision = TP / test-positive = 40/50 = 0.80. Recall = TP / condition-positive = 40/60 = 0.67 (10 NFRs p.14)."},
+  {"type": "mcq", "q": "A system has an MTBF of 99 hours and an MTTR of 1 hour. What is its availability?", "options": ["90%", "98%", "99%", "99.9%"], "answer": 2, "why": "Availability = MTBF / (MTBF + MTTR) = 99 / 100 = 99% (10 NFRs p.21)."},
+  {"type": "tf", "q": "Accuracy is defined as true positives divided by the number of condition positives.", "answer": false, "why": "That is recall. Accuracy is (true positives + true negatives) divided by the total population (10 NFRs p.14)."},
+  {"type": "mcq", "q": "Which statement correctly separates a metric from a measure?", "options": ["A metric is a specific observation, such as 23 days between failures", "Metric and measure are two words for the numeric threshold in a fit criterion", "A metric is MTBF, a measure is an observed value", "A metric applies to usability and a measure to reliability"], "answer": 2, "why": "The slides give MTBF as the metric and 23 days between failures as the measure, a specific observation (10 NFRs p.13)."},
+  {"type": "mcq", "q": "40 errors are seeded into a program. Testers find 16 of the seeded errors and detect 50 errors in total, including the seeded ones. What is the Monte Carlo estimate of the total number of bugs?", "options": ["20", "125", "13", "200"], "answer": 1, "why": "detected seeded / seeded = detected total / total bugs, so total = 50 x 40 / 16 = 125 (10 NFRs p.36)."},
+  {"type": "mcq", "q": "Which is a security measure named in the lecture?", "options": ["Percentage of successful attacks", "Cyclomatic complexity", "Mean time to port", "Number of mouse clicks to a function"], "answer": 0, "why": "Percentage of successful attacks is listed with other security measures; the others belong to maintainability, portability and usability (10 NFRs pp.23, 25, 27, 30)."},
+  {"type": "tf", "q": "Redundant components improve availability by lowering the MTTR.", "answer": false, "why": "Redundant components improve MTBF; modifiability of components is what improves MTTR (10 NFRs p.21)."},
+  {"type": "open", "q": "Rewrite the vague requirement \"the system shall be fast and user friendly\" as measurable requirements.", "model": "Performance: with 500 concurrent users, the search page shall return results within 2 seconds for at least 90% of queries (p.16), stating load, platform and scope (p.19). Usability: at least 90% of first-time users shall complete a ticket purchase within 3 minutes after a 30-minute introduction (p.26). Each has a measure, a threshold and a condition, so it can be tested, and the values should be negotiated with a rationale (pp.11-12)."}
+]
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../s10-uml/" class="md-footer__link md-footer__link--prev" aria-label="Previous: 10. UML for requirements">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                10. UML for requirements
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../s12-traceability/" class="md-footer__link md-footer__link--next" aria-label="Next: 12. Management and traceability">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                12. Management and traceability
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.footer", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0.19.1/dist/katex.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0.19.1/dist/contrib/auto-render.min.js"></script>
+      
+        <script src="../../js/quiz.js"></script>
+      
+        <script src="../../js/math.js"></script>
+      
+    
+  </body>
+</html>

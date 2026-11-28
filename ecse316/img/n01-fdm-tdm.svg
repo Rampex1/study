@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 310" width="860" height="310">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<title>FDM versus TDM for four users on one link</title>
+<text x="240" y="36" font-size="16" style="font-size: 16px" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="bold">FDM: a narrow band, all the time</text>
+<rect x="70" y="60.0" width="340" height="50.0" fill="#1f5fbf" fill-opacity="0.35" stroke="#ffffff"/>
+<text x="240" y="90" font-size="14" style="font-size: 14px" text-anchor="middle" font-family="system-ui, sans-serif" >user A</text>
+<rect x="70" y="110.0" width="340" height="50.0" fill="#d9480f" fill-opacity="0.35" stroke="#ffffff"/>
+<text x="240" y="140" font-size="14" style="font-size: 14px" text-anchor="middle" font-family="system-ui, sans-serif" >user B</text>
+<rect x="70" y="160.0" width="340" height="50.0" fill="#2b8a3e" fill-opacity="0.35" stroke="#ffffff"/>
+<text x="240" y="190" font-size="14" style="font-size: 14px" text-anchor="middle" font-family="system-ui, sans-serif" >user C</text>
+<rect x="70" y="210.0" width="340" height="50.0" fill="#868e96" fill-opacity="0.35" stroke="#ffffff"/>
+<text x="240" y="240" font-size="14" style="font-size: 14px" text-anchor="middle" font-family="system-ui, sans-serif" >user D</text>
+<line x1="70" y1="260" x2="422" y2="260" stroke="#212529" stroke-width="1.5"/>
+<line x1="70" y1="260" x2="70" y2="48" stroke="#212529" stroke-width="1.5"/>
+<text x="410" y="296" font-size="14" style="font-size: 14px" text-anchor="end" font-family="system-ui, sans-serif" >time</text>
+<text x="58" y="160" font-size="14" style="font-size: 14px" text-anchor="middle" font-family="system-ui, sans-serif" transform="rotate(-90 58 160.0)">frequency</text>
+<text x="650" y="36" font-size="16" style="font-size: 16px" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="bold">TDM: the whole band, in a slot</text>
+<rect x="480" y="60" width="28.3333" height="200" fill="#1f5fbf" fill-opacity="0.35" stroke="#ffffff"/>
+<text x="494.167" y="165" font-size="14" style="font-size: 14px" text-anchor="middle" font-family="system-ui, sans-serif" >A</text>
+<rect x="508.333" y="60" width="28.3333" height="200" fill="#d9480f" fill-opacity="0.35" stroke="#ffffff"/>
+<text x="522.5" y="165" font-size="14" style="font-size: 14px" text-anchor="middle" font-family="system-ui, sans-serif" >B</text>
+<rect x="536.667" y="60" width="28.3333" height="200" fill="#2b8a3e" fill-opacity="0.35" stroke="#ffffff"/>
+<text x="550.833" y="165" font-size="14" style="font-size: 14px" text-anchor="middle" font-family="system-ui, sans-serif" >C</text>
+<rect x="565" y="60" width="28.3333" height="200" fill="#868e96" fill-opacity="0.35" stroke="#ffffff"/>
+<text x="579.167" y="165" font-size="14" style="font-size: 14px" text-anchor="middle" font-family="system-ui, sans-serif" >D</text>
+<rect x="593.333" y="60" width="28.3333" height="200" fill="#1f5fbf" fill-opacity="0.35" stroke="#ffffff"/>
+<text x="607.5" y="165" font-size="14" style="font-size: 14px" text-anchor="middle" font-family="system-ui, sans-serif" >A</text>
+<rect x="621.667" y="60" width="28.3333" height="200" fill="#d9480f" fill-opacity="0.35" stroke="#ffffff"/>
+<text x="635.833" y="165" font-size="14" style="font-size: 14px" text-anchor="middle" font-family="system-ui, sans-serif" >B</text>
+<rect x="650" y="60" width="28.3333" height="200" fill="#2b8a3e" fill-opacity="0.35" stroke="#ffffff"/>
+<text x="664.167" y="165" font-size="14" style="font-size: 14px" text-anchor="middle" font-family="system-ui, sans-serif" >C</text>
+<rect x="678.333" y="60" width="28.3333" height="200" fill="#868e96" fill-opacity="0.35" stroke="#ffffff"/>
+<text x="692.5" y="165" font-size="14" style="font-size: 14px" text-anchor="middle" font-family="system-ui, sans-serif" >D</text>
+<rect x="706.667" y="60" width="28.3333" height="200" fill="#1f5fbf" fill-opacity="0.35" stroke="#ffffff"/>
+<text x="720.833" y="165" font-size="14" style="font-size: 14px" text-anchor="middle" font-family="system-ui, sans-serif" >A</text>
+<rect x="735" y="60" width="28.3333" height="200" fill="#d9480f" fill-opacity="0.35" stroke="#ffffff"/>
+<text x="749.167" y="165" font-size="14" style="font-size: 14px" text-anchor="middle" font-family="system-ui, sans-serif" >B</text>
+<rect x="763.333" y="60" width="28.3333" height="200" fill="#2b8a3e" fill-opacity="0.35" stroke="#ffffff"/>
+<text x="777.5" y="165" font-size="14" style="font-size: 14px" text-anchor="middle" font-family="system-ui, sans-serif" >C</text>
+<rect x="791.667" y="60" width="28.3333" height="200" fill="#868e96" fill-opacity="0.35" stroke="#ffffff"/>
+<text x="805.833" y="165" font-size="14" style="font-size: 14px" text-anchor="middle" font-family="system-ui, sans-serif" >D</text>
+<path d="M480,272 v6 h113.333 v-6" fill="none" stroke="#212529"/>
+<text x="536.667" y="296" font-size="14" style="font-size: 14px" text-anchor="middle" font-family="system-ui, sans-serif" >one frame</text>
+<line x1="480" y1="260" x2="832" y2="260" stroke="#212529" stroke-width="1.5"/>
+<line x1="480" y1="260" x2="480" y2="48" stroke="#212529" stroke-width="1.5"/>
+<text x="820" y="296" font-size="14" style="font-size: 14px" text-anchor="end" font-family="system-ui, sans-serif" >time</text>
+<text x="468" y="160" font-size="14" style="font-size: 14px" text-anchor="middle" font-family="system-ui, sans-serif" transform="rotate(-90 468 160.0)">frequency</text>
+</svg>

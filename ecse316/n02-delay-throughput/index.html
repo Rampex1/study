@@ -1,0 +1,2546 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Study guides for ECSE 326 and ECSE 316.">
+      
+      
+      
+        <link rel="canonical" href="https://rampex1.github.io/study/ecse316/n02-delay-throughput/">
+      
+      
+        <link rel="prev" href="../n01-internet-overview/">
+      
+      
+        <link rel="next" href="../n03-http/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>N2. Delay, loss, throughput and layering - McGill Study Guides</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../css/quiz.css">
+    
+      <link rel="stylesheet" href="https://unpkg.com/katex@0.19.1/dist/katex.min.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#n2-delay-loss-throughput-and-layering" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="McGill Study Guides" class="md-header__button md-logo" aria-label="McGill Study Guides" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            McGill Study Guides
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              N2. Delay, loss, throughput and layering
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../ecse326/" class="md-tabs__link">
+          
+  
+  
+  ECSE 326
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+  ECSE 316
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="McGill Study Guides" class="md-nav__button md-logo" aria-label="McGill Study Guides" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    McGill Study Guides
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ECSE 326
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ECSE 326
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sections
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Sections
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s01-fundamentals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Fundamentals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s02-inception/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Inception
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s03-elicitation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Elicitation basics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s04-elicitation-techniques/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Elicitation techniques
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s05-use-cases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Use cases, user stories, misuse cases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s06-existing-systems-prototyping/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Existing systems, prototyping, usage data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s07-specification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Specification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s08-urn-feature-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. URN overview and feature models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s09-grl-ucm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. GRL and UCM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s10-uml/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. UML for requirements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s11-nfr-measures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. NFRs and quality measures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s12-traceability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Management and traceability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s13-vv/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Verification and validation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s14-negotiation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Negotiation and prioritization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s15-guest-talks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Guest talks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/final-exam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Final exam
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ECSE 316
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ECSE 316
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Signals
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Signals
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s01-signals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S1. Signals, energy and power
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s02-operations-impulse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S2. Operations, steps and the impulse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s03-convolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S3. Convolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s04-fourier-series/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S4. Fourier series
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s05-fourier-transform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S5. Fourier transform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s06-dt-dtft/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S6. Discrete-time signals and the DTFT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s07-sampling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S7. Sampling, aliasing and reconstruction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s08-systems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S8. Systems: properties, LTI, filters and interconnection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s09-laplace/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S9. The Laplace transform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networks
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Networks
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n01-internet-overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N1. Internet overview, edge, core and switching
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N2. Delay, loss, throughput and layering
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N2. Delay, loss, throughput and layering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#how-delay-and-loss-occur" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How delay and loss occur
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#four-sources-of-delay" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Four sources of delay
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-caravan-analogy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The caravan analogy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#queueing-delay-and-traffic-intensity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Queueing delay and traffic intensity
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#several-packets-through-a-router-the-timing-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Several packets through a router: the timing table
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#throughput" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Throughput
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#protocol-layers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Protocol layers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#encapsulation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Encapsulation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quiz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quiz
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n03-http/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N3. Applications, the Web and HTTP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n04-email-dns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N4. Email and DNS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n05-p2p-video-sockets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N5. P2P distribution, video streaming and sockets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n06-transport-udp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N6. Transport services, multiplexing and UDP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n07-rdt-gbn-sr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N7. Reliable data transfer: rdt, Go-Back-N and Selective Repeat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n08-tcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N8. TCP: segments, sequence numbers, timeouts and connections
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n09-congestion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N9. Congestion control
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n10-router/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N10. The network layer: data plane and router architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n11-ip/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N11. IP: datagrams, addressing, DHCP and NAT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../final-exam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practice final
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#how-delay-and-loss-occur" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How delay and loss occur
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#four-sources-of-delay" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Four sources of delay
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-caravan-analogy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The caravan analogy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#queueing-delay-and-traffic-intensity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Queueing delay and traffic intensity
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#several-packets-through-a-router-the-timing-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Several packets through a router: the timing table
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#throughput" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Throughput
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#protocol-layers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Protocol layers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#encapsulation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Encapsulation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quiz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quiz
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="n2-delay-loss-throughput-and-layering">N2. Delay, loss, throughput and layering</h1>
+<p><em>Lecture 1 (L01), Introduction, pp. 37–56</em></p>
+<p>How long does a packet take to cross a network, how fast can a file get through, and which layer of the protocol stack does what? This page works the delay calculations that Midterm 1 spent 12 marks on: one packet over two links, several packets through a router with a timing table, and throughput before and after a link upgrade. It ends with the five-layer stack and encapsulation. No networking formulas were on the midterm formula sheets, so learn the ones here.</p>
+<h2 id="how-delay-and-loss-occur">How delay and loss occur</h2>
+<p>Packets wait in router buffers for their turn on the output link. The queue grows whenever the arrival rate to a link temporarily exceeds the link's capacity. The buffer is finite: when it is full, an arriving packet is <strong>dropped</strong> (lost) (L01 p.37).</p>
+<h2 id="four-sources-of-delay">Four sources of delay</h2>
+<p>At each node (router) a packet meets four delays (L01 pp.38–39):</p>
+<div class="arithmatex">\[
+d_{\text{nodal}} = d_{\text{proc}} + d_{\text{queue}} + d_{\text{trans}} + d_{\text{prop}} .
+\]</div>
+<pre class="mermaid"><code>flowchart LR
+    IN["packet arrives&lt;br/&gt;at router A"] --&gt; P["processing&lt;br/&gt;check bit errors,&lt;br/&gt;choose output link"]
+    P --&gt; Q["queueing&lt;br/&gt;wait in the buffer&lt;br/&gt;for the output link"]
+    Q --&gt; T["transmission&lt;br/&gt;push L bits onto&lt;br/&gt;the link: L/R"]
+    T --&gt; PR["propagation&lt;br/&gt;travel the link:&lt;br/&gt;d/s"]
+    PR --&gt; OUT["reaches&lt;br/&gt;router B"]</code></pre>
+<p><em>The four delays of one hop, in the order a packet meets them (the picture on L01 p.38, redrawn). The first three happen inside router A; propagation happens on the link.</em></p>
+<table>
+<thead>
+<tr>
+<th>Delay</th>
+<th>What it is</th>
+<th>Size</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(d_{\text{proc}}\)</span>, processing</td>
+<td>check bit errors, choose the output link</td>
+<td>typically microseconds or less</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(d_{\text{queue}}\)</span>, queueing</td>
+<td>wait at the output link until it is free</td>
+<td>depends on congestion; from 0 to large</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(d_{\text{trans}}\)</span>, transmission</td>
+<td>push all <span class="arithmatex">\(L\)</span> bits onto a link of rate <span class="arithmatex">\(R\)</span> bits/s: <span class="arithmatex">\(d_{\text{trans}} = L/R\)</span></td>
+<td>depends on packet length and link rate</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(d_{\text{prop}}\)</span>, propagation</td>
+<td>one bit travels the link's length <span class="arithmatex">\(d\)</span> at speed <span class="arithmatex">\(s\)</span>: <span class="arithmatex">\(d_{\text{prop}} = d/s\)</span>, with <span class="arithmatex">\(s \approx 2 \times 10^8\)</span> m/s</td>
+<td>depends on distance only</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Transmission and propagation are very different</strong> (L01 p.39):</p>
+<ul>
+<li><span class="arithmatex">\(d_{\text{trans}} = L/R\)</span> is about the <strong>packet and the link rate</strong>. It has nothing to do with distance.</li>
+<li><span class="arithmatex">\(d_{\text{prop}} = d/s\)</span> is about <strong>distance</strong>. It has nothing to do with the packet length or the rate.</li>
+</ul>
+<p>For a path of several links, add the delays of each hop. With store-and-forward (see <a href="../n01-internet-overview/">N1</a>), each router waits for the whole packet, so the packet pays <span class="arithmatex">\(L/R\)</span> on <strong>every</strong> link.</p>
+<p><strong>One packet over two links</strong>, with no queueing and no processing: the last bit reaches the destination at</p>
+<div class="arithmatex">\[
+t = \frac{L}{R_1} + d_{\text{prop},1} + \frac{L}{R_2} + d_{\text{prop},2} .
+\]</div>
+<p>The first term is the time to push the packet out; the router has all of it once its last bit has propagated across link 1; then the router pushes it onto link 2, and its last bit propagates to the destination.</p>
+<div class="admonition exam">
+<p class="admonition-title">On the exam</p>
+<p>Midterm 1 question 2 opened with exactly this: the time the last bit of the first packet reaches the receiver over a two-link path with unequal rates, written as a sum of the four transmission and propagation terms before evaluating it.</p>
+</div>
+<p><strong>Example 1.</strong> A 12,000-bit packet goes from host A through one router to host B. Link A–router: 20 Mb/s, 600 km long. Link router–B: 4 Mb/s, 1,000 km long. Signals propagate at <span class="arithmatex">\(2 \times 10^8\)</span> m/s. Take 1 Mb/s <span class="arithmatex">\(= 10^6\)</span> b/s, no processing delay, and no other traffic. Times are in ms from the moment A starts sending.</p>
+<p>(a) Find the transmission and propagation delay on each link.</p>
+<p>(b) When does the first bit reach the router? When does the last bit? When can the router start sending on the second link, and why not earlier?</p>
+<p>(c) Write an expression for the time the last bit reaches B, and evaluate it.</p>
+<p>(d) Which delay dominates the total?</p>
+<details class="success">
+<summary>Solution</summary>
+<p>(a) Transmission: <span class="arithmatex">\(L/R_1 = 12000 / (20 \times 10^6) = 0.6\)</span> ms and <span class="arithmatex">\(L/R_2 = 12000 / (4 \times 10^6) = 3\)</span> ms. Propagation: <span class="arithmatex">\(d_1/s = 6 \times 10^5 / (2 \times 10^8) = 3\)</span> ms and <span class="arithmatex">\(d_2/s = 10^6 / (2 \times 10^8) = 5\)</span> ms.</p>
+<p>(b) The first bit leaves A at <span class="arithmatex">\(t = 0\)</span> and arrives after one propagation delay: <span class="arithmatex">\(3\)</span> ms. The last bit leaves A at <span class="arithmatex">\(0.6\)</span> ms and arrives at <span class="arithmatex">\(0.6 + 3 = 3.6\)</span> ms. The router is store-and-forward, so it starts on link 2 only when the whole packet is in: <span class="arithmatex">\(3.6\)</span> ms.</p>
+<p>(c)</p>
+<div class="arithmatex">\[
+t = \frac{L}{R_1} + d_{\text{prop},1} + \frac{L}{R_2} + d_{\text{prop},2} = 0.6 + 3 + 3 + 5 = 11.6 \text{ ms}.
+\]</div>
+<p>(d) Propagation: <span class="arithmatex">\(3 + 5 = 8\)</span> ms of the <span class="arithmatex">\(11.6\)</span> ms. Transmission adds <span class="arithmatex">\(3.6\)</span> ms.</p>
+<p>Check: on link 2 the last bit leaves the router at <span class="arithmatex">\(3.6 + 3 = 6.6\)</span> ms and arrives <span class="arithmatex">\(5\)</span> ms later, at <span class="arithmatex">\(11.6\)</span> ms. ✓</p>
+</details>
+<h2 id="the-caravan-analogy">The caravan analogy</h2>
+<p>L01 pp.40–41 pictures a packet as a caravan of cars:</p>
+<table>
+<thead>
+<tr>
+<th>Caravan</th>
+<th>Network</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a car</td>
+<td>a bit</td>
+</tr>
+<tr>
+<td>the caravan</td>
+<td>a packet</td>
+</tr>
+<tr>
+<td>a toll booth serving one car</td>
+<td>the link transmitting one bit</td>
+</tr>
+<tr>
+<td>driving between booths</td>
+<td>propagation</td>
+</tr>
+</tbody>
+</table>
+<p>On L01 p.40, ten cars, a booth takes 12 s per car, and the booths are 100 km apart at 100 km/h. The whole caravan is pushed through the first booth in <span class="arithmatex">\(10 \times 12 = 120\)</span> s, and the last car then needs 1 hour to reach the second booth: the caravan is lined up there after 62 minutes. On L01 p.41 the cars drive at 1000 km/h and a booth takes one minute per car. The first car reaches the second booth after 7 minutes, while three cars are still at the first booth.</p>
+<p>The lesson of p.41: <strong>bits of a packet can reach the next router before the sender has finished transmitting the packet.</strong> That happens whenever <span class="arithmatex">\(d_{\text{prop}} &lt; d_{\text{trans}}\)</span>. Store-and-forward still holds: the router can't forward until the last bit arrives.</p>
+<p><strong>Example 2.</strong> An 8-car caravan drives through toll booths 60 km apart. Measure time from when the first car starts service at booth 1.</p>
+<p>(a) Each booth takes 15 s per car and the cars drive at 90 km/h. When is the whole caravan lined up in front of booth 2?</p>
+<p>(b) Now cars drive at 600 km/h and each booth takes 2.5 min per car. When does the first car reach booth 2? How many cars have not yet left booth 1 at that moment?</p>
+<p>(c) Translate (b) into packets: which is larger here, the transmission delay or the propagation delay?</p>
+<pre class="mermaid"><code>flowchart LR
+    C["caravan&lt;br/&gt;8 cars"] --&gt; B1["toll booth 1&lt;br/&gt;15 s per car&lt;br/&gt;(transmission)"]
+    B1 --&gt;|"60 km at 90 km/h&lt;br/&gt;(propagation)"| B2["toll booth 2"]</code></pre>
+<p><em>Example 2(a) as on L01 p.40: the booth serves one car at a time, like a link sending one bit at a time, and the drive between booths is propagation.</em></p>
+<details class="success">
+<summary>Solution</summary>
+<p>(a) Pushing the caravan through booth 1 takes <span class="arithmatex">\(8 \times 15 = 120\)</span> s <span class="arithmatex">\(= 2\)</span> min (transmission). The last car then drives <span class="arithmatex">\(60 / 90\)</span> h <span class="arithmatex">\(= 40\)</span> min (propagation). Total: <span class="arithmatex">\(2 + 40 = 42\)</span> min.</p>
+<p>(b) The first car leaves booth 1 after its 2.5 min of service and drives <span class="arithmatex">\(60/600\)</span> h <span class="arithmatex">\(= 6\)</span> min, so it reaches booth 2 at <span class="arithmatex">\(2.5 + 6 = 8.5\)</span> min. By then booth 1 has finished cars at 2.5, 5 and 7.5 min: 3 cars have left, and <span class="arithmatex">\(8 - 3 = 5\)</span> cars (one in service, four waiting) are still at booth 1.</p>
+<p>(c) The "transmission delay" of the caravan is <span class="arithmatex">\(8 \times 2.5 = 20\)</span> min, and the "propagation delay" is 6 min. Since <span class="arithmatex">\(d_{\text{prop}} &lt; d_{\text{trans}}\)</span>, the first bits reach the next node long before the last bit has left.</p>
+<p>Check: with the slide's numbers the same method gives <span class="arithmatex">\(120\text{ s} + 1\text{ h} = 62\)</span> min, and <span class="arithmatex">\(1 + 6 = 7\)</span> min with <span class="arithmatex">\(10 - 7 = 3\)</span> cars left, matching L01 pp.40–41. ✓</p>
+</details>
+<h2 id="queueing-delay-and-traffic-intensity">Queueing delay and traffic intensity</h2>
+<p>Let <span class="arithmatex">\(a\)</span> be the average packet arrival rate (packets/s), <span class="arithmatex">\(L\)</span> the packet length (bits) and <span class="arithmatex">\(R\)</span> the link rate (bits/s). The <strong>traffic intensity</strong> is (L01 p.42)</p>
+<div class="arithmatex">\[
+\frac{La}{R} = \frac{\text{arrival rate of bits}}{\text{service rate of bits}} .
+\]</div>
+<ul>
+<li><span class="arithmatex">\(La/R \approx 0\)</span>: the average queueing delay is small.</li>
+<li><span class="arithmatex">\(La/R \to 1\)</span>: the average queueing delay becomes large.</li>
+<li><span class="arithmatex">\(La/R &gt; 1\)</span>: more work arrives than the link can serve. The queue grows without bound and the average delay is infinite; in a real router the buffer fills and packets are lost.</li>
+</ul>
+<p>The delay blows up <strong>before</strong> the intensity reaches 1 (L01 p.42 shows the curve). The reason is not on the slides: arrivals are random and bunch up (derived; KR 7e §1.4.2). Design for <span class="arithmatex">\(La/R\)</span> comfortably below 1.</p>
+<p><img alt="Average queueing delay against traffic intensity La/R: almost flat near 0, about 1 at 0.5, 3 at 0.75, then rising steeply toward infinity as La/R approaches 1; a dashed line at 1 marks where the queue grows without bound" src="../img/n02-traffic-intensity.svg" />
+<em>The shape on L01 p.42. The lecture gives no formula for the curve; this one is drawn as <span class="arithmatex">\(I/(1 - I)\)</span> times <span class="arithmatex">\(L/R\)</span> with <span class="arithmatex">\(I = La/R\)</span> (the average wait of the standard M/M/1 queue), only to show the shape. You are not expected to use it.</em></p>
+<p><strong>Example 3.</strong> A router's output link runs at 24 Mb/s. Packets of 1,500 bytes (1 byte = 8 bits) arrive for it at an average of 1,500 packets/s.</p>
+<p>(a) Find the traffic intensity.</p>
+<p>(b) What average arrival rate, in packets/s, would make the intensity exactly 1?</p>
+<p>(c) A second flow of 500-byte packets at 400 packets/s joins the same link. Find the new intensity.</p>
+<p>(d) Suppose instead that the 1,500-byte packets arrive steadily at 2,200 packets/s, and the buffer holds 6 MB (1 MB <span class="arithmatex">\(= 10^6\)</span> bytes, so <span class="arithmatex">\(48 \times 10^6\)</span> bits) and starts empty. Treating the traffic as a steady flow, how long until the buffer is full, and what happens next?</p>
+<details class="success">
+<summary>Solution</summary>
+<p>(a) <span class="arithmatex">\(L = 1500 \times 8 = 12000\)</span> bits.</p>
+<div class="arithmatex">\[
+\frac{La}{R} = \frac{12000 \times 1500}{24 \times 10^6} = \frac{18 \times 10^6}{24 \times 10^6} = 0.75 .
+\]</div>
+<p>(b) <span class="arithmatex">\(a = R/L = 24 \times 10^6 / 12000 = 2000\)</span> packets/s.</p>
+<p>(c) Add the bit rates: <span class="arithmatex">\(18 \times 10^6 + (500 \times 8)(400) = 18 \times 10^6 + 1.6 \times 10^6 = 19.6 \times 10^6\)</span> b/s. Intensity <span class="arithmatex">\(19.6/24 \approx 0.817\)</span>. The average queueing delay rises, since the intensity has moved further up the curve.</p>
+<p>(d) Arrivals bring <span class="arithmatex">\(12000 \times 2200 = 26.4\)</span> Mb/s and the link removes 24 Mb/s, so the backlog grows at <span class="arithmatex">\(2.4\)</span> Mb/s (intensity <span class="arithmatex">\(1.1 &gt; 1\)</span>). The buffer fills after <span class="arithmatex">\(48 \times 10^6 / (2.4 \times 10^6) = 20\)</span> s. After that, the excess packets are dropped: about <span class="arithmatex">\(2.4 \times 10^6 / 12000 = 200\)</span> packets/s are lost.</p>
+<p>Check: in (b), <span class="arithmatex">\(La/R = 12000 \times 2000 / (24 \times 10^6) = 1\)</span>. ✓</p>
+</details>
+<h2 id="several-packets-through-a-router-the-timing-table">Several packets through a router: the timing table</h2>
+<p>When a message is split into packets and the second link is slower than the first, packets reach the router faster than it can send them. They queue, and each waits longer than the one before. The lecture gives the single-packet case; the multi-packet bookkeeping below is what the midterm used.</p>
+<div class="admonition offslides">
+<p class="admonition-title">Not on the slides</p>
+<p>The rule for several packets is not in Lecture 1; it generalises the method of the Midterm 1 solutions (MT1 solutions p.1). Packets <span class="arithmatex">\(k = 1, 2, \dots\)</span> cross a store-and-forward router R that serves them first-come first-served, one at a time on its output link, while it keeps receiving on its input link. Let</p>
+<ul>
+<li><span class="arithmatex">\(a_k\)</span> = time the <strong>last bit</strong> of packet <span class="arithmatex">\(k\)</span> reaches R;</li>
+<li><span class="arithmatex">\(s_k\)</span> = time R <strong>starts</strong> sending packet <span class="arithmatex">\(k\)</span> on link 2.</li>
+</ul>
+<p>Then</p>
+<div class="arithmatex">\[
+s_1 = a_1, \qquad s_k = \max\!\left(a_k,\ s_{k-1} + \frac{L}{R_2}\right) .
+\]</div>
+<p>R starts packet <span class="arithmatex">\(k\)</span> when two things are true: the packet has fully arrived (<span class="arithmatex">\(a_k\)</span>), and link 2 has finished the previous packet (<span class="arithmatex">\(s_{k-1} + L/R_2\)</span>). The packet then waits</p>
+<div class="arithmatex">\[
+d_{\text{queue},k} = s_k - a_k ,
+\]</div>
+<p>and its last bit reaches the destination at <span class="arithmatex">\(s_k + L/R_2 + d_{\text{prop},2}\)</span>.</p>
+</div>
+<p>For back-to-back packets of equal length <span class="arithmatex">\(L\)</span> sent from <span class="arithmatex">\(t = 0\)</span>, <span class="arithmatex">\(a_k = kL/R_1 + d_{\text{prop},1}\)</span>. Two cases follow from the recurrence:</p>
+<ul>
+<li><strong><span class="arithmatex">\(R_2 &lt; R_1\)</span></strong> (link 2 slower): the second term wins from packet 2 on, link 2 is never idle, and each packet waits <span class="arithmatex">\(L/R_2 - L/R_1\)</span> longer than the one before.</li>
+<li><strong><span class="arithmatex">\(R_2 \ge R_1\)</span></strong>: <span class="arithmatex">\(a_k\)</span> wins every time, and no packet waits.</li>
+</ul>
+<p>Either way, the last of <span class="arithmatex">\(P\)</span> packets reaches the destination at (derived from the recurrence)</p>
+<div class="arithmatex">\[
+t_P = d_{\text{prop},1} + d_{\text{prop},2} + \frac{L}{R_1} + \frac{L}{R_2} + (P - 1)\frac{L}{\min(R_1, R_2)} .
+\]</div>
+<p>With equal rates and no propagation this is the <span class="arithmatex">\((P + 1)L/R\)</span> of the store-and-forward timeline in <a href="../n01-internet-overview/">N1</a>.</p>
+<div class="admonition exam">
+<p class="admonition-title">On the exam</p>
+<p>Midterm 1 question 2 asked, for the last of three packets on a two-link path with a slower second link: when its last bit reaches the router, when the router starts sending it, when its last bit reaches the receiver, and its queueing delay, all entered in a table. The next part sent the whole message as one packet, asked for its arrival time, and asked why splitting lets the router start sooner, counting how much of the message the router has to hold before it can send anything in each case. A last part asked for the highest steady end-to-end rate before and after the faster link was upgraded, naming the link that sets it each time.</p>
+</div>
+<p><strong>Example 4.</strong> Host S sends an 18,000-bit message to host D through one router R.</p>
+<ul>
+<li>Link S–R: 9 Mb/s, propagation 1 ms. Link R–D: 3 Mb/s, propagation 2 ms. 1 Mb/s <span class="arithmatex">\(= 10^6\)</span> b/s.</li>
+<li>S splits the message into four 4,500-bit packets, P1 to P4, and sends them back to back starting at <span class="arithmatex">\(t = 0\)</span>.</li>
+<li>No other traffic, no processing delay, no loss, enough buffer; ignore headers.</li>
+<li>R is store-and-forward, serves packets in arrival order, sends one packet at a time on each link, and can keep receiving from S while it sends to D.</li>
+<li>Give all times in ms from <span class="arithmatex">\(t = 0\)</span>.</li>
+</ul>
+<p>(a) Find the transmission delay of one packet on each link.</p>
+<p>(b) Complete a table for P1 to P4: when the last bit reaches R, when R starts sending to D, when the last bit reaches D, and the queueing delay at R.</p>
+<p>(c) S instead sends the whole message as one 18,000-bit packet. When does its last bit reach D? How much of the message must R hold before it sends its first bit to D, in each case, and why is the four-packet version faster?</p>
+<p>(d) Back in the four-packet case, link R–D is upgraded to 18 Mb/s. Find each packet's queueing delay and when P4 reaches D.</p>
+<p>(e) S now has an endless supply of 4,500-bit packets (original rates). What is the long-run end-to-end throughput, and which link limits it?</p>
+<details class="success">
+<summary>Solution</summary>
+<p>(a) <span class="arithmatex">\(L/R_1 = 4500 / (9 \times 10^6) = 0.5\)</span> ms. <span class="arithmatex">\(L/R_2 = 4500 / (3 \times 10^6) = 1.5\)</span> ms.</p>
+<p>(b) Last bit of P<span class="arithmatex">\(k\)</span> leaves S at <span class="arithmatex">\(0.5k\)</span> ms and reaches R 1 ms later: <span class="arithmatex">\(a_k = 0.5k + 1\)</span>. Then <span class="arithmatex">\(s_k = \max(a_k,\ s_{k-1} + 1.5)\)</span>, arrival at D <span class="arithmatex">\(= s_k + 1.5 + 2\)</span>, and queueing <span class="arithmatex">\(= s_k - a_k\)</span>.</p>
+<table>
+<thead>
+<tr>
+<th>Packet</th>
+<th>Last bit reaches R, <span class="arithmatex">\(a_k\)</span></th>
+<th>R starts sending to D, <span class="arithmatex">\(s_k\)</span></th>
+<th>Last bit reaches D</th>
+<th>Queueing delay at R</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1</td>
+<td><span class="arithmatex">\(0.5 + 1 = 1.5\)</span></td>
+<td><span class="arithmatex">\(1.5\)</span></td>
+<td><span class="arithmatex">\(1.5 + 1.5 + 2 = 5\)</span></td>
+<td><span class="arithmatex">\(0\)</span></td>
+</tr>
+<tr>
+<td>P2</td>
+<td><span class="arithmatex">\(1 + 1 = 2\)</span></td>
+<td><span class="arithmatex">\(\max(2,\ 1.5 + 1.5) = 3\)</span></td>
+<td><span class="arithmatex">\(3 + 3.5 = 6.5\)</span></td>
+<td><span class="arithmatex">\(3 - 2 = 1\)</span></td>
+</tr>
+<tr>
+<td>P3</td>
+<td><span class="arithmatex">\(1.5 + 1 = 2.5\)</span></td>
+<td><span class="arithmatex">\(\max(2.5,\ 3 + 1.5) = 4.5\)</span></td>
+<td><span class="arithmatex">\(4.5 + 3.5 = 8\)</span></td>
+<td><span class="arithmatex">\(4.5 - 2.5 = 2\)</span></td>
+</tr>
+<tr>
+<td>P4</td>
+<td><span class="arithmatex">\(2 + 1 = 3\)</span></td>
+<td><span class="arithmatex">\(\max(3,\ 4.5 + 1.5) = 6\)</span></td>
+<td><span class="arithmatex">\(6 + 3.5 = 9.5\)</span></td>
+<td><span class="arithmatex">\(6 - 3 = 3\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>From P2 on, link 2 is busy without a break, and each packet waits <span class="arithmatex">\(1.5 - 0.5 = 1\)</span> ms longer than the one before. The closed form agrees: <span class="arithmatex">\(1 + 2 + 0.5 + 1.5 + 3(1.5) = 9.5\)</span> ms.</p>
+<p><img alt="Space-time diagram. Three vertical lines S, R and D with time running down from 0 to 10 ms. Four thin slanted bands cross from S to R between 0 and 3 ms. Four thick slanted bands cross from R to D back to back, finishing at D at 5, 6.5, 8 and 9.5 ms. Orange bars at R show P2, P3 and P4 waiting 1, 2 and 3 ms" src="../img/n02-timing.svg" />
+<em>Example 4 as a space-time diagram. Each band is one packet: its top edge is the first bit and its bottom edge the last bit, so the band's height at a node is the transmission time there and its slant is the propagation delay. Orange: time spent in R's queue.</em></p>
+<p>(c) One 18,000-bit packet: <span class="arithmatex">\(18000 / (9 \times 10^6) = 2\)</span> ms on link 1, <span class="arithmatex">\(18000 / (3 \times 10^6) = 6\)</span> ms on link 2.</p>
+<div class="arithmatex">\[
+t = 2 + 1 + 6 + 2 = 11 \text{ ms}.
+\]</div>
+<p>R must receive all 18,000 bits before its first transmission (at <span class="arithmatex">\(2 + 1 = 3\)</span> ms). With four packets it needs only the first 4,500 bits, so it starts at <span class="arithmatex">\(1.5\)</span> ms, and link 2 works on P1 while link 1 is still carrying P2 to P4. The links run in parallel: the message arrives at <span class="arithmatex">\(9.5\)</span> ms instead of 11 ms.</p>
+<p>(d) <span class="arithmatex">\(L/R_2 = 4500 / (18 \times 10^6) = 0.25\)</span> ms. Now <span class="arithmatex">\(s_{k-1} + 0.25 \le a_k\)</span> every time, so <span class="arithmatex">\(s_k = a_k\)</span> and every queueing delay is 0. P4 reaches D at <span class="arithmatex">\(3 + 0.25 + 2 = 5.25\)</span> ms.</p>
+<p>(e) <span class="arithmatex">\(\min(9, 3) = 3\)</span> Mb/s, limited by link R–D. In (b) the growing queue shows the same thing: R receives a packet every 0.5 ms but can send one only every 1.5 ms.</p>
+<p>Check: P4 leaves R at <span class="arithmatex">\(6 + 1.5 = 7.5\)</span> ms. Link 2 was busy from 1.5 to 7.5 ms, which is <span class="arithmatex">\(4 \times 1.5 = 6\)</span> ms, exactly four transmissions with no gap. ✓</p>
+</details>
+<h2 id="throughput">Throughput</h2>
+<p><strong>Throughput</strong> is the rate (bits per unit time) at which bits travel from sender to receiver (L01 p.43):</p>
+<ul>
+<li><strong>instantaneous</strong>: the rate at a given moment;</li>
+<li><strong>average</strong>: the rate over a longer period.</li>
+</ul>
+<p>Picture each link as a pipe that carries fluid at its rate. For a server sending through a link of rate <span class="arithmatex">\(R_s\)</span> and then a link of rate <span class="arithmatex">\(R_c\)</span> (L01 p.44):</p>
+<div class="arithmatex">\[
+\text{throughput} = \min(R_s, R_c) .
+\]</div>
+<pre class="mermaid"><code>flowchart LR
+    S["server"] --&gt;|"pipe of rate Rs"| RT["router"]
+    RT --&gt;|"pipe of rate Rc"| C["client"]</code></pre>
+<p><em>The two-pipe picture of L01 p.44: fluid can't flow faster than the narrower pipe allows.</em></p>
+<p>The <strong>bottleneck link</strong> is the link on the path that limits the end-to-end throughput. Upgrading any other link changes nothing. For a path of several links, the throughput is the minimum of all the link rates (generalising L01 p.44).</p>
+<p><strong>Shared links</strong> (L01 p.45). When 10 connections share a backbone link of rate <span class="arithmatex">\(R\)</span> fairly, each gets <span class="arithmatex">\(R/10\)</span> of it, so each connection's throughput is</p>
+<div class="arithmatex">\[
+\min\left(R_c,\ R_s,\ \frac{R}{10}\right) .
+\]</div>
+<p>In general (generalising L01 p.45), <span class="arithmatex">\(n\)</span> connections sharing <span class="arithmatex">\(R\)</span> fairly each get <span class="arithmatex">\(\min(R_c, R_s, R/n)\)</span>. In practice the access links <span class="arithmatex">\(R_c\)</span> or <span class="arithmatex">\(R_s\)</span> are often the bottleneck.</p>
+<p><strong>Example 5.</strong> A server sends a large file to a client through one router. The server's link runs at 30 Mb/s and the client's link at 12 Mb/s. Ignore propagation, headers and other traffic.</p>
+<p>(a) What is the end-to-end throughput, and which link is the bottleneck?</p>
+<p>(b) The server's link is upgraded to 60 Mb/s. What is the throughput now?</p>
+<p>(c) Instead, with the server's link back at 30 Mb/s, the client's link is upgraded to 50 Mb/s. Throughput and bottleneck?</p>
+<p>(d) With the links of (c), eight such server–client pairs now also share one 160 Mb/s backbone link, fairly. What is each connection's throughput, and where is the bottleneck?</p>
+<p>(e) In (d), roughly how long does a 40 MB file (1 MB <span class="arithmatex">\(= 10^6\)</span> bytes) take?</p>
+<details class="success">
+<summary>Solution</summary>
+<p>(a) <span class="arithmatex">\(\min(30, 12) = 12\)</span> Mb/s. The client link is the bottleneck.</p>
+<p>(b) <span class="arithmatex">\(\min(60, 12) = 12\)</span> Mb/s. Unchanged: the upgrade was not on the bottleneck.</p>
+<p>(c) <span class="arithmatex">\(\min(30, 50) = 30\)</span> Mb/s. The bottleneck has moved to the server link.</p>
+<p>(d) Each connection gets <span class="arithmatex">\(160/8 = 20\)</span> Mb/s of the backbone: <span class="arithmatex">\(\min(50, 30, 20) = 20\)</span> Mb/s. The shared backbone is now the bottleneck.</p>
+<p>(e) <span class="arithmatex">\(40 \times 10^6 \times 8 = 320 \times 10^6\)</span> bits at <span class="arithmatex">\(20 \times 10^6\)</span> b/s: <span class="arithmatex">\(16\)</span> s.</p>
+<p>Check: in every part, the answer equals the smallest rate on the path and never exceeds any single link's rate. ✓</p>
+</details>
+<h2 id="protocol-layers">Protocol layers</h2>
+<p>A network has many pieces: hosts, routers, links of various media, applications, protocols, hardware and software (L01 p.46). <strong>Layering</strong> organises them. L01 pp.47–48 uses air travel: ticketing, baggage, gates, runway, airplane routing. Each layer implements a service through its own actions, and relies on the service of the layer below.</p>
+<p><strong>Why layer</strong> (L01 p.49):</p>
+<ul>
+<li>explicit structure lets you identify the pieces and how they relate (a reference model);</li>
+<li>modularity eases maintenance and updates: changing how one layer implements its service is invisible to the rest, as a new gate procedure does not affect the rest of air travel.</li>
+</ul>
+<p><strong>The Internet protocol stack</strong> has five layers (L01 p.50). The data-unit names come from L01 pp.51–55.</p>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Job</th>
+<th>Protocols</th>
+<th>Data unit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Application</strong></td>
+<td>support network applications</td>
+<td>HTTP, IMAP, SMTP, DNS</td>
+<td>message</td>
+</tr>
+<tr>
+<td><strong>Transport</strong></td>
+<td>process-to-process data transfer</td>
+<td>TCP, UDP</td>
+<td>segment</td>
+</tr>
+<tr>
+<td><strong>Network</strong></td>
+<td>route datagrams from source host to destination host</td>
+<td>IP, routing protocols</td>
+<td>datagram</td>
+</tr>
+<tr>
+<td><strong>Link</strong></td>
+<td>transfer data between neighbouring network elements</td>
+<td>Ethernet, 802.11 (WiFi), PPP</td>
+<td>frame</td>
+</tr>
+<tr>
+<td><strong>Physical</strong></td>
+<td>bits "on the wire"</td>
+<td>—</td>
+<td>bits</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Which layer does a task?</strong> Ask <em>between whom</em> the task works:</p>
+<ul>
+<li>between two <strong>processes</strong> (applications) on two hosts: transport; the application layer is the processes' own exchange (HTTP, DNS);</li>
+<li>between two <strong>hosts</strong>, across many routers: network;</li>
+<li>between two <strong>neighbours</strong> on one link: link;</li>
+<li>individual bits on a medium: physical.</li>
+</ul>
+<p>Devices implement different parts of the stack (L01 p.56): hosts all five layers; a <strong>router</strong> network, link and physical; a link-layer <strong>switch</strong> only link and physical. So anything a router does to an IP datagram, such as forwarding it, is a network-layer task.</p>
+<div class="admonition exam">
+<p class="admonition-title">On the exam</p>
+<p>Midterm 1 question 1(a) gave two tasks, one done at a destination host and one at a router, and asked which of the five layers is responsible for each.</p>
+</div>
+<h2 id="encapsulation">Encapsulation</h2>
+<p>On the way down at the source, each layer takes the unit from the layer above and adds its own <strong>header</strong> (L01 pp.51–55):</p>
+<ul>
+<li>the application produces a <strong>message</strong> <span class="arithmatex">\(M\)</span>;</li>
+<li>transport adds <span class="arithmatex">\(H_t\)</span>: <strong>segment</strong> <span class="arithmatex">\([H_t \mid M]\)</span>;</li>
+<li>network adds <span class="arithmatex">\(H_n\)</span>: <strong>datagram</strong> <span class="arithmatex">\([H_n \mid H_t \mid M]\)</span>;</li>
+<li>link adds <span class="arithmatex">\(H_l\)</span>: <strong>frame</strong> <span class="arithmatex">\([H_l \mid H_n \mid H_t \mid M]\)</span>.</li>
+</ul>
+<p>Each header carries what that layer's protocol needs to provide its service. On the way up at the destination, each layer strips its header and passes the rest up. Like nested dolls (L01 p.54): message inside segment inside datagram inside frame.</p>
+<pre class="mermaid"><code>flowchart LR
+    subgraph S["source host"]
+        direction TB
+        sa["application: message M"] --&gt; st["transport: segment Ht + M"]
+        st --&gt; sn["network: datagram Hn + Ht + M"]
+        sn --&gt; sl["link: frame Hl + Hn + Ht + M"]
+        sl --&gt; sp["physical: bits"]
+    end
+    subgraph W["switch"]
+        direction BT
+        wp["physical"] --&gt; wl["link: reads Hl"]
+    end
+    subgraph R["router"]
+        direction BT
+        rp["physical: bits in and out"] --&gt; rl["link: strips Hl,&lt;br/&gt;adds a new Hl going out"]
+        rl --&gt; rn["network: reads Hn, forwards"]
+    end
+    subgraph D["destination host"]
+        direction BT
+        dp["physical"] --&gt; dl["link: strips Hl"]
+        dl --&gt; dn["network: strips Hn"]
+        dn --&gt; dt["transport: strips Ht"]
+        dt --&gt; da["application: M"]
+    end
+    S --&gt; W
+    W --&gt; R
+    R --&gt; D</code></pre>
+<p><em>The end-to-end view on L01 p.56, simplified. Each box is one device's stack, application at the top; arrows inside a box show the frame climbing up or down that stack. The router goes up to the network layer to read <span class="arithmatex">\(H_n\)</span>, then comes back down, adding a new link header for the next link; the switch only goes up to the link layer.</em></p>
+<p><strong>Example 6.</strong> An application passes a 1,200-byte message to TCP. Assume a 20-byte transport header, a 20-byte network header and 18 bytes of link-layer header (these sizes are given, not from the slides).</p>
+<p>(a) Name the unit at each layer and give its size in bytes.</p>
+<p>(b) What fraction of the frame is application data?</p>
+<p>(c) What is the frame's transmission delay on a 10 Mb/s link?</p>
+<p>(d) The frame passes through a router. Which headers does the router remove and add, and which does it leave alone?</p>
+<details class="success">
+<summary>Solution</summary>
+<p>(a) Message <span class="arithmatex">\(M\)</span>: 1,200 bytes. Segment <span class="arithmatex">\([H_t \mid M]\)</span>: <span class="arithmatex">\(1200 + 20 = 1220\)</span> bytes. Datagram <span class="arithmatex">\([H_n \mid H_t \mid M]\)</span>: <span class="arithmatex">\(1220 + 20 = 1240\)</span> bytes. Frame <span class="arithmatex">\([H_l \mid H_n \mid H_t \mid M]\)</span>: <span class="arithmatex">\(1240 + 18 = 1258\)</span> bytes.</p>
+<p>(b) <span class="arithmatex">\(1200 / 1258 \approx 0.954\)</span>: about 95% data, 5% headers.</p>
+<p>(c) <span class="arithmatex">\(d_{\text{trans}} = L/R = (1258 \times 8) / 10^7 = 1.0064\)</span> ms. Transmission counts every bit on the link, headers included.</p>
+<p>(d) The router removes <span class="arithmatex">\(H_l\)</span>, reads <span class="arithmatex">\(H_n\)</span> to choose the output link, and adds a new link header for the next link. <span class="arithmatex">\(H_t\)</span> and <span class="arithmatex">\(M\)</span> pass through untouched: the router does not implement the transport or application layer (L01 p.56).</p>
+<p>Check: the three headers add <span class="arithmatex">\(20 + 20 + 18 = 58\)</span> bytes, and <span class="arithmatex">\(1200 + 58 = 1258\)</span>. ✓</p>
+</details>
+<h2 id="quiz">Quiz</h2>
+<script type="application/json" class="quiz">
+[
+  {"type":"mcq","q":"In the Internet protocol stack, which layer moves a frame from a laptop to the WiFi access point it is associated with?","options":["Network","Transport","Link","Physical"],"answer":2,"why":"Moving a frame between neighbouring network elements over one link is the link layer's job; 802.11 (WiFi) is a link-layer protocol (L01 p.50)."},
+  {"type":"mcq","q":"What is the unit \\([H_n \\mid H_t \\mid M]\\) called?","options":["A segment","A datagram","A frame","A message"],"answer":1,"why":"The network layer adds \\(H_n\\) to the transport-layer segment \\([H_t \\mid M]\\) to make a network-layer datagram (L01 p.52)."},
+  {"type":"num","q":"How long does it take to transmit a 1,500-byte packet (1 byte = 8 bits) onto a 100 Mb/s link (1 Mb/s = \\(10^6\\) b/s)? Answer in ms.","answer":0.12,"unit":"ms","why":"\\(d_{\\text{trans}} = L/R = 12000 / 10^8\\) s \\(= 0.12\\) ms (L01 p.39)."},
+  {"type":"num","q":"A link is 2,400 km long and signals travel at \\(2 \\times 10^8\\) m/s. What is its propagation delay, in ms?","answer":12,"unit":"ms","why":"\\(d_{\\text{prop}} = d/s = 2.4 \\times 10^6 / (2 \\times 10^8)\\) s \\(= 12\\) ms, whatever the packet length or link rate (L01 p.39)."},
+  {"type":"num","q":"Three 10,000-bit packets leave a host back to back from t = 0 on a 10 Mb/s link (propagation 1 ms) to a store-and-forward router, whose output link runs at 5 Mb/s. The router serves packets in arrival order (FIFO), can receive while it sends, and has no processing delay. There is no other traffic and no loss; ignore headers; 1 Mb/s = \\(10^6\\) b/s. What is the third packet's queueing delay at the router, in ms?","answer":2,"unit":"ms","why":"Transmission: 1 ms on link 1, 2 ms on link 2. Last bits arrive at \\(a_k = k + 1\\): 2, 3, 4 ms. Starts: \\(s_1 = 2\\), \\(s_2 = \\max(3, 4) = 4\\), \\(s_3 = \\max(4, 6) = 6\\). Queueing \\(s_3 - a_3 = 2\\) ms (the method of MT1 solutions p.1)."},
+  {"type":"num","q":"Packets of 8,000 bits arrive at a 10 Mb/s link (1 Mb/s = \\(10^6\\) b/s) at an average of 900 packets/s. What is the traffic intensity?","answer":0.72,"why":"\\(La/R = 8000 \\times 900 / 10^7 = 0.72\\): below 1, so the queue is stable (L01 p.42)."},
+  {"type":"tf","q":"On a two-link path, upgrading the faster of the two links always raises the end-to-end throughput. Decide, and write a one-sentence justification or counterexample before checking.","answer":false,"why":"Throughput is the minimum of the link rates, set by the bottleneck: with links of 12 and 3 Mb/s, raising the 12 to 24 leaves the throughput at 3 Mb/s (L01 p.44)."},
+  {"type":"num","q":"Four connections share a 100 Mb/s backbone link fairly. Each server's access link runs at 20 Mb/s and each client's at 15 Mb/s. What is each connection's end-to-end throughput, in Mb/s?","answer":15,"unit":"Mb/s","why":"Each connection gets 100/4 = 25 Mb/s of the backbone, so its throughput is \\(\\min(R_c, R_s, R/4) = \\min(15, 20, 25) = 15\\) Mb/s: the client link is the bottleneck (generalising the R/10 of L01 p.45)."},
+  {"type":"open","q":"A message crosses one store-and-forward router. Explain why splitting it into several packets can make the last bit arrive sooner than sending it as one packet.","model":"With store-and-forward the router must receive a whole packet before it can send any of it (L01 p.20). As one big packet, link 2 stays idle until every bit of the message has crossed link 1, so the two transmission times add in full. Split into packets, the router starts forwarding as soon as the first small packet is in, and link 2 carries early packets while link 1 is still carrying later ones: the links work in parallel. Only one small packet's transmission time on the faster link is not overlapped, so the total drops (L01 p.20, derived)."},
+  {"type":"open","q":"Describe how the average queueing delay at a router's output link depends on the traffic intensity La/R, and what happens when La/R exceeds 1.","model":"La/R is the ratio of the bit arrival rate to the link's service rate (L01 p.42). Near 0 the average queueing delay is small. As La/R approaches 1 it grows steeply (L01 p.42); the reason, derived rather than on the slide, is that random arrivals bunch up and the link has little spare capacity to clear them. Above 1 more work arrives than the link can serve, so the queue grows without bound and the average delay is infinite; with a finite buffer, the buffer fills and packets are dropped (loss, L01 p.37)."}
+]
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../n01-internet-overview/" class="md-footer__link md-footer__link--prev" aria-label="Previous: N1. Internet overview, edge, core and switching">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                N1. Internet overview, edge, core and switching
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../n03-http/" class="md-footer__link md-footer__link--next" aria-label="Next: N3. Applications, the Web and HTTP">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                N3. Applications, the Web and HTTP
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.footer", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0.19.1/dist/katex.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0.19.1/dist/contrib/auto-render.min.js"></script>
+      
+        <script src="../../js/quiz.js"></script>
+      
+        <script src="../../js/math.js"></script>
+      
+    
+  </body>
+</html>

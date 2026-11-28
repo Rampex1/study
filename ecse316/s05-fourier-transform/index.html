@@ -1,0 +1,2566 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Study guides for ECSE 326 and ECSE 316.">
+      
+      
+      
+        <link rel="canonical" href="https://rampex1.github.io/study/ecse316/s05-fourier-transform/">
+      
+      
+        <link rel="prev" href="../s04-fourier-series/">
+      
+      
+        <link rel="next" href="../s06-dt-dtft/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>S5. Fourier transform - McGill Study Guides</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../css/quiz.css">
+    
+      <link rel="stylesheet" href="https://unpkg.com/katex@0.19.1/dist/katex.min.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#s5-fourier-transform" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="McGill Study Guides" class="md-header__button md-logo" aria-label="McGill Study Guides" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            McGill Study Guides
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              S5. Fourier transform
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../ecse326/" class="md-tabs__link">
+          
+  
+  
+  ECSE 326
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+  ECSE 316
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="McGill Study Guides" class="md-nav__button md-logo" aria-label="McGill Study Guides" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    McGill Study Guides
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ECSE 326
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ECSE 326
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sections
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Sections
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s01-fundamentals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Fundamentals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s02-inception/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Inception
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s03-elicitation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Elicitation basics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s04-elicitation-techniques/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Elicitation techniques
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s05-use-cases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Use cases, user stories, misuse cases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s06-existing-systems-prototyping/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Existing systems, prototyping, usage data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s07-specification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Specification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s08-urn-feature-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. URN overview and feature models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s09-grl-ucm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. GRL and UCM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s10-uml/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. UML for requirements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s11-nfr-measures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. NFRs and quality measures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s12-traceability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Management and traceability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s13-vv/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Verification and validation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s14-negotiation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Negotiation and prioritization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s15-guest-talks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Guest talks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/final-exam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Final exam
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ECSE 316
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ECSE 316
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Signals
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Signals
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s01-signals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S1. Signals, energy and power
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s02-operations-impulse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S2. Operations, steps and the impulse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s03-convolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S3. Convolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s04-fourier-series/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S4. Fourier series
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S5. Fourier transform
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S5. Fourier transform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#from-fourier-series-to-the-transform" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From Fourier series to the transform
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#transforms-from-the-definition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Transforms from the definition
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#magnitude-phase-and-bandwidth" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Magnitude, phase and bandwidth
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#impulses-in-frequency" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Impulses in frequency
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#properties" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Properties
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#modulation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modulation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-transform-of-a-periodic-signal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The transform of a periodic signal
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quiz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quiz
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s06-dt-dtft/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S6. Discrete-time signals and the DTFT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s07-sampling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S7. Sampling, aliasing and reconstruction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s08-systems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S8. Systems: properties, LTI, filters and interconnection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s09-laplace/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S9. The Laplace transform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networks
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Networks
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n01-internet-overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N1. Internet overview, edge, core and switching
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n02-delay-throughput/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N2. Delay, loss, throughput and layering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n03-http/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N3. Applications, the Web and HTTP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n04-email-dns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N4. Email and DNS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n05-p2p-video-sockets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N5. P2P distribution, video streaming and sockets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n06-transport-udp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N6. Transport services, multiplexing and UDP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n07-rdt-gbn-sr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N7. Reliable data transfer: rdt, Go-Back-N and Selective Repeat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n08-tcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N8. TCP: segments, sequence numbers, timeouts and connections
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n09-congestion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N9. Congestion control
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n10-router/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N10. The network layer: data plane and router architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n11-ip/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N11. IP: datagrams, addressing, DHCP and NAT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../final-exam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practice final
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#from-fourier-series-to-the-transform" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From Fourier series to the transform
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#transforms-from-the-definition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Transforms from the definition
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#magnitude-phase-and-bandwidth" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Magnitude, phase and bandwidth
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#impulses-in-frequency" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Impulses in frequency
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#properties" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Properties
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#modulation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modulation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-transform-of-a-periodic-signal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The transform of a periodic signal
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quiz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quiz
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="s5-fourier-transform">S5. Fourier transform</h1>
+<p><em>Lecture 6, Fourier transforms, pp. 1–11</em></p>
+<p>The Fourier transform extends the Fourier series of <a href="../s04-fourier-series/">S4</a> to signals that do not repeat: discrete harmonics become a continuous frequency variable <span class="arithmatex">\(\omega\)</span>, and the coefficients <span class="arithmatex">\(D_n\)</span> become a function <span class="arithmatex">\(X(\omega)\)</span>. With a handful of pairs and properties you can transform most exam signals without a new integral. Midterm 1 spent a 15-mark question on it, and the modulation spectrum appeared in the short answers.</p>
+<h2 id="from-fourier-series-to-the-transform">From Fourier series to the transform</h2>
+<p>Take an isolated pulse <span class="arithmatex">\(x(t)\)</span> that is zero outside <span class="arithmatex">\([-\tau, \tau]\)</span>, and repeat it every <span class="arithmatex">\(T_0 &gt; 2\tau\)</span> to make the <strong>periodic extension</strong> <span class="arithmatex">\(x_{T_0}(t) = \sum_k x(t - kT_0)\)</span> (L6 p.1). On the centred period it equals <span class="arithmatex">\(x\)</span>, so its coefficients are</p>
+<div class="arithmatex">\[
+D_n = \frac{1}{T_0}\int_{-T_0/2}^{T_0/2} x(t)\,e^{-jn\omega_0 t}\,dt .
+\]</div>
+<p>The integral is the same calculation at each frequency <span class="arithmatex">\(n\omega_0\)</span>. Let the frequency vary continuously and name the result (L6 p.2):</p>
+<div class="arithmatex">\[
+X(\omega) = \int_{-\infty}^{\infty} x(t)\,e^{-j\omega t}\,dt , \qquad D_n = \frac{1}{T_0}X(n\omega_0) .
+\]</div>
+<p><span class="arithmatex">\(X(\omega)\)</span> depends only on the isolated pulse, not on <span class="arithmatex">\(T_0\)</span>. <strong>The coefficients of any periodic extension are samples of <span class="arithmatex">\(X\)</span>, spaced <span class="arithmatex">\(\omega_0\)</span> apart and scaled by <span class="arithmatex">\(1/T_0\)</span>.</strong></p>
+<p>Now let <span class="arithmatex">\(T_0 \to \infty\)</span>. The spacing <span class="arithmatex">\(\Delta\omega = \omega_0 = 2\pi/T_0\)</span> shrinks, <span class="arithmatex">\(1/T_0 = \Delta\omega/2\pi\)</span>, and the series becomes a Riemann sum (L6 pp.2–3):</p>
+<div class="arithmatex">\[
+x_{T_0}(t) = \frac{1}{2\pi}\sum_{n} X(n\Delta\omega)\,e^{jn\Delta\omega t}\,\Delta\omega \;\longrightarrow\; x(t) = \frac{1}{2\pi}\int_{-\infty}^{\infty} X(\omega)\,e^{j\omega t}\,d\omega .
+\]</div>
+<p><strong>The transform pair</strong> (L6 p.3), written <span class="arithmatex">\(x(t) \overset{\text{FT}}{\longleftrightarrow} X(\omega)\)</span>, with <span class="arithmatex">\(\omega\)</span> in rad/s:</p>
+<div class="arithmatex">\[
+X(\omega) = \int_{-\infty}^{\infty} x(t)\,e^{-j\omega t}\,dt \quad \text{(analysis)}, \qquad x(t) = \frac{1}{2\pi}\int_{-\infty}^{\infty} X(\omega)\,e^{j\omega t}\,d\omega \quad \text{(synthesis)} .
+\]</div>
+<p>Analysis has the minus sign; synthesis has the plus sign and the <span class="arithmatex">\(1/2\pi\)</span>. The course writes <span class="arithmatex">\(X(\omega)\)</span>, not <span class="arithmatex">\(X(j\omega)\)</span>.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Fourier series</th>
+<th>Fourier transform</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Frequencies</td>
+<td>harmonics <span class="arithmatex">\(n\omega_0\)</span></td>
+<td>every real <span class="arithmatex">\(\omega\)</span></td>
+</tr>
+<tr>
+<td>Description</td>
+<td>coefficients <span class="arithmatex">\(D_n\)</span></td>
+<td>function <span class="arithmatex">\(X(\omega)\)</span>, a spectral density</td>
+</tr>
+<tr>
+<td>Rebuild</td>
+<td>sum over <span class="arithmatex">\(n\)</span></td>
+<td>integral over <span class="arithmatex">\(\omega\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Existence.</strong> If <span class="arithmatex">\(\int |x(t)|\,dt &lt; \infty\)</span> the analysis integral exists. At a jump, synthesis gives the midpoint, as for the series. Constants and sinusoids are not absolutely integrable; they get transforms with impulses (below).</p>
+<h2 id="transforms-from-the-definition">Transforms from the definition</h2>
+<p><strong>Causal exponential</strong> (L6 p.4). For <span class="arithmatex">\(a &gt; 0\)</span>:</p>
+<div class="arithmatex">\[
+e^{-at}u(t) \overset{\text{FT}}{\longleftrightarrow} \int_0^\infty e^{-(a + j\omega)t}\,dt = \left[\frac{-e^{-(a + j\omega)t}}{a + j\omega}\right]_0^\infty = \frac{1}{a + j\omega} .
+\]</div>
+<p>The upper limit vanishes because <span class="arithmatex">\(|e^{-(a + j\omega)t}| = e^{-at} \to 0\)</span>; that is where <span class="arithmatex">\(a &gt; 0\)</span> is needed.</p>
+<p><strong>Rectangular pulse</strong> (derived here; L6 p.11 practice 2). For <span class="arithmatex">\(p(t) = 1\)</span> on <span class="arithmatex">\(|t| &lt; P/2\)</span> and 0 elsewhere:</p>
+<div class="arithmatex">\[
+P(\omega) = \int_{-P/2}^{P/2} e^{-j\omega t}\,dt = \frac{e^{-j\omega P/2} - e^{j\omega P/2}}{-j\omega} = \frac{2\sin(\omega P/2)}{\omega} = P\operatorname{sinc}\!\left(\frac{\omega P}{2}\right) .
+\]</div>
+<ul>
+<li><span class="arithmatex">\(P(0) = P\)</span>, the area of the pulse. Evaluate <span class="arithmatex">\(\omega = 0\)</span> directly in the integral, or use <span class="arithmatex">\(\operatorname{sinc}(0) = 1\)</span>.</li>
+<li>Zeros where <span class="arithmatex">\(\omega P/2 = k\pi\)</span>: at <span class="arithmatex">\(\omega = 2\pi k/P\)</span>, <span class="arithmatex">\(k \ne 0\)</span>. The first positive zero is <span class="arithmatex">\(2\pi/P\)</span>. A <strong>wider pulse has a narrower spectrum</strong>.</li>
+<li><span class="arithmatex">\(P(\omega)\)</span> is real and changes sign; where it is negative, its phase is <span class="arithmatex">\(\pi\)</span> (phase taken in <span class="arithmatex">\((-\pi, \pi]\)</span>).</li>
+</ul>
+<p><strong>Two-sided exponential</strong> (derived here; L6 p.11 practice 1). Split the integral at <span class="arithmatex">\(t = 0\)</span>:</p>
+<div class="arithmatex">\[
+e^{-a|t|} \overset{\text{FT}}{\longleftrightarrow} \int_{-\infty}^{0} e^{(a - j\omega)t}\,dt + \int_0^\infty e^{-(a + j\omega)t}\,dt = \frac{1}{a - j\omega} + \frac{1}{a + j\omega} = \frac{2a}{a^2 + \omega^2} .
+\]</div>
+<p>The signal is real and even, and so is its transform.</p>
+<div class="admonition exam">
+<p class="admonition-title">On the exam</p>
+<p>Midterm 1 asked for the transform of a rectangular pulse working only from the defining integral, with the answer written with sinc and its value at <span class="arithmatex">\(\omega = 0\)</span> stated. Show the integral with its limits, the antiderivative, and the step that turns the difference of exponentials into a sine.</p>
+</div>
+<p><strong>Example 1.</strong> Let <span class="arithmatex">\(x(t) = 2\)</span> for <span class="arithmatex">\(0 &lt; t &lt; 1\)</span> and <span class="arithmatex">\(x(t) = 0\)</span> otherwise.</p>
+<p>(a) Find <span class="arithmatex">\(X(\omega)\)</span> from the analysis integral, and write it as a sinc times a phase factor.</p>
+<p>(b) Give <span class="arithmatex">\(X(0)\)</span> and check it.</p>
+<p>(c) Find the zeros of <span class="arithmatex">\(|X(\omega)|\)</span>.</p>
+<p>(d) Evaluate <span class="arithmatex">\(|X(\pi)|\)</span> and <span class="arithmatex">\(\angle X(\pi)\)</span> in <span class="arithmatex">\((-\pi, \pi]\)</span>.</p>
+<details class="success">
+<summary>Solution</summary>
+<p>(a) For <span class="arithmatex">\(\omega \ne 0\)</span>:</p>
+<div class="arithmatex">\[
+X(\omega) = \int_0^1 2e^{-j\omega t}\,dt = 2\left[\frac{e^{-j\omega t}}{-j\omega}\right]_0^1 = \frac{2\left(1 - e^{-j\omega}\right)}{j\omega} .
+\]</div>
+<p>Factor out the half-way phase: <span class="arithmatex">\(1 - e^{-j\omega} = e^{-j\omega/2}\left(e^{j\omega/2} - e^{-j\omega/2}\right) = e^{-j\omega/2}\,2j\sin(\omega/2)\)</span>. Then</p>
+<div class="arithmatex">\[
+X(\omega) = \frac{2 \cdot 2j\sin(\omega/2)}{j\omega}\,e^{-j\omega/2} = 2\operatorname{sinc}\!\left(\frac{\omega}{2}\right)e^{-j\omega/2} .
+\]</div>
+<p>(b) <span class="arithmatex">\(X(0) = \int_0^1 2\,dt = 2\)</span>, the area, and <span class="arithmatex">\(2\operatorname{sinc}(0) = 2\)</span>. ✓</p>
+<p>(c) <span class="arithmatex">\(|X(\omega)| = 2|\operatorname{sinc}(\omega/2)|\)</span> is zero where <span class="arithmatex">\(\sin(\omega/2) = 0\)</span> with <span class="arithmatex">\(\omega \ne 0\)</span>: <span class="arithmatex">\(\omega = 2\pi k\)</span> rad/s, <span class="arithmatex">\(k = \pm1, \pm2, \dots\)</span> The first positive zero is <span class="arithmatex">\(2\pi\)</span> rad/s.</p>
+<p>(d) <span class="arithmatex">\(X(\pi) = 2\operatorname{sinc}(\pi/2)e^{-j\pi/2} = \frac{4}{\pi}e^{-j\pi/2}\)</span>. So <span class="arithmatex">\(|X(\pi)| = 4/\pi \approx 1.273\)</span> and <span class="arithmatex">\(\angle X(\pi) = -\pi/2\)</span>.</p>
+<p>Check: <span class="arithmatex">\(x\)</span> is a centred pulse of width 1 and height 2, delayed by <span class="arithmatex">\(\tfrac12\)</span>. The rect pair and the delay rule give <span class="arithmatex">\(2 \cdot 1 \cdot \operatorname{sinc}(\omega/2)\,e^{-j\omega/2}\)</span>, the same. ✓ A numerical integration at <span class="arithmatex">\(\omega = 1.3\)</span> gives <span class="arithmatex">\(1.482 - 1.127j\)</span>, matching the formula.</p>
+</details>
+<p><strong>Example 2.</strong> Let <span class="arithmatex">\(g(t) = e^{-3|t|}\)</span>.</p>
+<p>(a) Find <span class="arithmatex">\(G(\omega)\)</span> by splitting the analysis integral at <span class="arithmatex">\(t = 0\)</span>.</p>
+<p>(b) Give <span class="arithmatex">\(G(0)\)</span> and the frequency where <span class="arithmatex">\(G\)</span> falls to half of <span class="arithmatex">\(G(0)\)</span>.</p>
+<p>(c) Without a new integral, find the transform of <span class="arithmatex">\(g(t - 2)\)</span> and say what happens to its magnitude.</p>
+<details class="success">
+<summary>Solution</summary>
+<p>(a) For <span class="arithmatex">\(t &lt; 0\)</span>, <span class="arithmatex">\(|t| = -t\)</span>:</p>
+<div class="arithmatex">\[
+G(\omega) = \int_{-\infty}^{0} e^{(3 - j\omega)t}\,dt + \int_0^\infty e^{-(3 + j\omega)t}\,dt = \frac{1}{3 - j\omega} + \frac{1}{3 + j\omega} = \frac{6}{9 + \omega^2} .
+\]</div>
+<p>Both limits at infinity vanish because the real part of each exponent has the right sign. <span class="arithmatex">\(G\)</span> is real and even, like <span class="arithmatex">\(g\)</span>.</p>
+<p>(b) <span class="arithmatex">\(G(0) = 6/9 = 2/3\)</span>. Check: the area of <span class="arithmatex">\(g\)</span> is <span class="arithmatex">\(2\int_0^\infty e^{-3t}\,dt = 2/3\)</span>. ✓ Half of it: <span class="arithmatex">\(6/(9 + \omega^2) = 1/3\)</span> gives <span class="arithmatex">\(\omega^2 = 9\)</span>, so <span class="arithmatex">\(\omega = 3\)</span> rad/s.</p>
+<p>(c) Delay by 2: <span class="arithmatex">\(g(t - 2) \overset{\text{FT}}{\longleftrightarrow} \dfrac{6e^{-j2\omega}}{9 + \omega^2}\)</span>. The magnitude is unchanged; only the phase gains <span class="arithmatex">\(-2\omega\)</span>.</p>
+</details>
+<h2 id="magnitude-phase-and-bandwidth">Magnitude, phase and bandwidth</h2>
+<p><span class="arithmatex">\(X(\omega)\)</span> is usually complex, so you plot two things: the <strong>magnitude spectrum</strong> <span class="arithmatex">\(|X(\omega)|\)</span> and the <strong>phase spectrum</strong> <span class="arithmatex">\(\angle X(\omega)\)</span> (L6 p.5). The magnitude alone does not fix the waveform; a delay, for instance, changes only the phase.</p>
+<p>For <span class="arithmatex">\(X(\omega) = 1/(a + j\omega)\)</span> (L6 p.4):</p>
+<div class="arithmatex">\[
+|X(\omega)| = \frac{1}{\sqrt{a^2 + \omega^2}}, \qquad \angle X(\omega) = -\tan^{-1}\!\left(\frac{\omega}{a}\right) .
+\]</div>
+<ul>
+<li><strong>Phase rule:</strong> angle of the numerator minus angle of the denominator. Since <span class="arithmatex">\(a &gt; 0\)</span>, <span class="arithmatex">\(a + j\omega\)</span> is in the right half-plane, so <span class="arithmatex">\(\tan^{-1}\)</span> gives its angle directly and the phase stays in <span class="arithmatex">\((-\pi/2, \pi/2)\)</span>.</li>
+<li><strong>Checks:</strong> <span class="arithmatex">\(X(0) = 1/a\)</span> is the area of <span class="arithmatex">\(e^{-at}u(t)\)</span>. The magnitude is even and the phase is odd. At <span class="arithmatex">\(\omega = a\)</span>: <span class="arithmatex">\(|X| = 1/(a\sqrt2)\)</span> and <span class="arithmatex">\(\angle X = -\pi/4\)</span>.</li>
+</ul>
+<p><strong>Where the spectrum sits.</strong> Content at higher <span class="arithmatex">\(|\omega|\)</span> means faster oscillation in time (L6 p.5).</p>
+<p><strong>Bandwidth</strong> is the extent of significant content at <strong>positive</strong> frequencies (L6 p.5):</p>
+<ul>
+<li><strong>Baseband</strong> (content from DC up to <span class="arithmatex">\(\omega_B\)</span>): <span class="arithmatex">\(B = \omega_B\)</span>.</li>
+<li><strong>Bandpass</strong> (content on <span class="arithmatex">\([\omega_L, \omega_H]\)</span>): <span class="arithmatex">\(B = \omega_H - \omega_L\)</span>. The centre frequency is not the bandwidth.</li>
+<li>These are in rad/s; divide by <span class="arithmatex">\(2\pi\)</span> for Hz.</li>
+</ul>
+<p>The spectrum <span class="arithmatex">\(1/\sqrt{a^2 + \omega^2}\)</span> never reaches zero, so its strict bandwidth is infinite. An <strong>effective bandwidth</strong> needs a stated threshold. The usual one is the <strong>−3 dB point</strong>, where the magnitude is <span class="arithmatex">\(1/\sqrt2\)</span> of its DC value: <span class="arithmatex">\(20\log_{10}(1/\sqrt2) \approx -3.01\)</span> dB. For <span class="arithmatex">\(1/(a + j\omega)\)</span> that happens exactly at <span class="arithmatex">\(\omega = a\)</span>.</p>
+<p><strong>Example 3.</strong> Let <span class="arithmatex">\(x(t) = 5e^{-2t}u(t)\)</span>, with <span class="arithmatex">\(t\)</span> in seconds.</p>
+<p>(a) Write <span class="arithmatex">\(X(\omega)\)</span>, <span class="arithmatex">\(|X(\omega)|\)</span> and <span class="arithmatex">\(\angle X(\omega)\)</span>.</p>
+<p>(b) Evaluate the magnitude and phase (in <span class="arithmatex">\((-\pi, \pi]\)</span>) at <span class="arithmatex">\(\omega = 0\)</span>, <span class="arithmatex">\(2\)</span>, <span class="arithmatex">\(6\)</span> and <span class="arithmatex">\(-6\)</span> rad/s.</p>
+<p>(c) Find the −3 dB bandwidth in rad/s and in Hz.</p>
+<p>(d) At what frequency does <span class="arithmatex">\(|X|\)</span> fall to 10% of its DC value? What does this say about "the" bandwidth?</p>
+<details class="success">
+<summary>Solution</summary>
+<p>(a) By linearity from the causal exponential pair with <span class="arithmatex">\(a = 2\)</span>:</p>
+<div class="arithmatex">\[
+X(\omega) = \frac{5}{2 + j\omega}, \qquad |X(\omega)| = \frac{5}{\sqrt{4 + \omega^2}}, \qquad \angle X(\omega) = -\tan^{-1}\!\left(\frac{\omega}{2}\right) .
+\]</div>
+<p>(b)</p>
+<table>
+<thead>
+<tr>
+<th><span class="arithmatex">\(\omega\)</span> (rad/s)</th>
+<th><span class="arithmatex">\(\lvert X \rvert\)</span></th>
+<th><span class="arithmatex">\(\angle X\)</span> (rad)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>2.5</td>
+<td>0</td>
+</tr>
+<tr>
+<td>2</td>
+<td><span class="arithmatex">\(5/(2\sqrt2) \approx 1.768\)</span></td>
+<td><span class="arithmatex">\(-\pi/4 \approx -0.785\)</span></td>
+</tr>
+<tr>
+<td>6</td>
+<td><span class="arithmatex">\(5/\sqrt{40} \approx 0.791\)</span></td>
+<td><span class="arithmatex">\(-\tan^{-1}3 \approx -1.249\)</span></td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(-6\)</span></td>
+<td><span class="arithmatex">\(\approx 0.791\)</span></td>
+<td><span class="arithmatex">\(+1.249\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>The magnitude is even and the phase is odd. ✓ Direct numerical integration of <span class="arithmatex">\(\int_0^\infty 5e^{-2t}e^{-j\omega t}\,dt\)</span> at <span class="arithmatex">\(\omega = 6\)</span> gives <span class="arithmatex">\(0.25 - 0.75j\)</span>, which has these values.</p>
+<p>(c) <span class="arithmatex">\(|X| = 2.5/\sqrt2\)</span> when <span class="arithmatex">\(4 + \omega^2 = 8\)</span>, so <span class="arithmatex">\(\omega = 2\)</span> rad/s, which is <span class="arithmatex">\(2/(2\pi) \approx 0.318\)</span> Hz.</p>
+<p>(d) <span class="arithmatex">\(5/\sqrt{4 + \omega^2} = 0.25\)</span> gives <span class="arithmatex">\(\sqrt{4 + \omega^2} = 20\)</span>, <span class="arithmatex">\(\omega = \sqrt{396} \approx 19.90\)</span> rad/s. A different threshold gives a bandwidth about ten times larger, so an effective bandwidth means nothing without its threshold. Check: <span class="arithmatex">\(X(0) = 5/2\)</span> equals the area <span class="arithmatex">\(\int_0^\infty 5e^{-2t}\,dt = 5/2\)</span>. ✓</p>
+</details>
+<p><img alt="Top: magnitude 5 over the square root of 4 plus omega squared, peaking at 2.5 at omega = 0, with the -3 dB level 1.77 marked at omega = plus and minus 2. Bottom: phase falling from near pi/2 to near -pi/2, passing through pi/4 at omega = -2 and -pi/4 at omega = 2" src="../img/s05-mag-phase.svg" />
+<em>Magnitude and phase of Example 3. The −3 dB points sit at <span class="arithmatex">\(\omega = \pm a = \pm2\)</span> rad/s, where the phase is <span class="arithmatex">\(\mp\pi/4\)</span>.</em></p>
+<h2 id="impulses-in-frequency">Impulses in frequency</h2>
+<p>Constants and sinusoids have <strong>generalized transforms</strong> containing impulses; read an impulse by its weight (area) and its sifting action (L6 p.6).</p>
+<ul>
+<li><span class="arithmatex">\(\delta(t) \overset{\text{FT}}{\longleftrightarrow} 1\)</span>: sift the analysis integral at <span class="arithmatex">\(t = 0\)</span>. An impulse contains every frequency equally.</li>
+<li><span class="arithmatex">\(1 \overset{\text{FT}}{\longleftrightarrow} 2\pi\delta(\omega)\)</span>: synthesis of <span class="arithmatex">\(\delta(\omega)\)</span> gives <span class="arithmatex">\(1/2\pi\)</span>, so scale by <span class="arithmatex">\(2\pi\)</span>. A constant has only DC.</li>
+<li><span class="arithmatex">\(e^{j\omega_0 t} \overset{\text{FT}}{\longleftrightarrow} 2\pi\delta(\omega - \omega_0)\)</span>: synthesis sifts at <span class="arithmatex">\(\omega_0\)</span>.</li>
+<li><span class="arithmatex">\(\cos(\omega_c t) \overset{\text{FT}}{\longleftrightarrow} \pi\left[\delta(\omega - \omega_c) + \delta(\omega + \omega_c)\right]\)</span>: Euler plus linearity.</li>
+<li>By the same route, <span class="arithmatex">\(\sin(\omega_c t) = \frac{1}{2j}\left(e^{j\omega_c t} - e^{-j\omega_c t}\right) \overset{\text{FT}}{\longleftrightarrow} \frac{\pi}{j}\left[\delta(\omega - \omega_c) - \delta(\omega + \omega_c)\right]\)</span>.</li>
+</ul>
+<p>The weight of the impulse is <span class="arithmatex">\(2\pi\)</span> times the coefficient of the exponential. That rule is all you need for periodic signals (below).</p>
+<h2 id="properties">Properties</h2>
+<p>Assume <span class="arithmatex">\(x(t) \overset{\text{FT}}{\longleftrightarrow} X(\omega)\)</span> and <span class="arithmatex">\(h(t) \overset{\text{FT}}{\longleftrightarrow} H(\omega)\)</span> (L6 pp.7–9).</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Time</th>
+<th>Frequency</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linearity</td>
+<td><span class="arithmatex">\(Ax(t) + Bh(t)\)</span></td>
+<td><span class="arithmatex">\(AX(\omega) + BH(\omega)\)</span></td>
+</tr>
+<tr>
+<td>Delay</td>
+<td><span class="arithmatex">\(x(t - t_d)\)</span></td>
+<td><span class="arithmatex">\(e^{-j\omega t_d}X(\omega)\)</span></td>
+</tr>
+<tr>
+<td>Scaling, <span class="arithmatex">\(b \ne 0\)</span></td>
+<td><span class="arithmatex">\(x(bt)\)</span></td>
+<td><span class="arithmatex">\(\dfrac{1}{\lvert b \rvert}X\!\left(\dfrac{\omega}{b}\right)\)</span></td>
+</tr>
+<tr>
+<td>Reversal</td>
+<td><span class="arithmatex">\(x(-t)\)</span></td>
+<td><span class="arithmatex">\(X(-\omega)\)</span></td>
+</tr>
+<tr>
+<td>Convolution</td>
+<td><span class="arithmatex">\((x * h)(t)\)</span></td>
+<td><span class="arithmatex">\(X(\omega)H(\omega)\)</span></td>
+</tr>
+<tr>
+<td>Multiplication</td>
+<td><span class="arithmatex">\(x(t)h(t)\)</span></td>
+<td><span class="arithmatex">\(\dfrac{1}{2\pi}(X * H)(\omega)\)</span></td>
+</tr>
+<tr>
+<td>Modulation</td>
+<td><span class="arithmatex">\(x(t)\cos(\omega_c t)\)</span></td>
+<td><span class="arithmatex">\(\tfrac12\left[X(\omega - \omega_c) + X(\omega + \omega_c)\right]\)</span></td>
+</tr>
+<tr>
+<td>Frequency shift</td>
+<td><span class="arithmatex">\(x(t)e^{j\omega_c t}\)</span></td>
+<td><span class="arithmatex">\(X(\omega - \omega_c)\)</span></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Delay</strong> (substitute <span class="arithmatex">\(v = t - t_d\)</span>): the magnitude is unchanged and the phase gains <span class="arithmatex">\(-\omega t_d\)</span>.</li>
+<li><strong>Scaling</strong> (substitute <span class="arithmatex">\(v = bt\)</span>): compressing in time (<span class="arithmatex">\(|b| &gt; 1\)</span>) stretches the spectrum and lowers it by <span class="arithmatex">\(1/|b|\)</span>. For <span class="arithmatex">\(b &lt; 0\)</span> the limits flip, hence <span class="arithmatex">\(|b|\)</span>. Reversal is the case <span class="arithmatex">\(b = -1\)</span>.</li>
+<li><strong>Shift and scale together.</strong> For <span class="arithmatex">\(x(bt - c)\)</span>, write <span class="arithmatex">\(x\big(b(t - c/b)\big)\)</span>: scale first, then delay by <span class="arithmatex">\(c/b\)</span>, not by <span class="arithmatex">\(c\)</span>.</li>
+<li><strong>Convolution ↔ product.</strong> Substitute the convolution integral of <a href="../s03-convolution/">S3</a> into the analysis integral and swap the order. For an LTI system, <span class="arithmatex">\(Y(\omega) = X(\omega)H(\omega)\)</span>: a convolution becomes a multiplication.</li>
+<li><strong>Multiplication ↔ convolution</strong>, with the factor <span class="arithmatex">\(1/2\pi\)</span> from the synthesis formula. Do not mix the two up: convolution in time is a product in frequency, and a product in time is a convolution in frequency.</li>
+</ul>
+<div class="admonition offslides">
+<p class="admonition-title">Not on the slides</p>
+<p>The frequency-shift row <span class="arithmatex">\(x(t)e^{j\omega_c t} \leftrightarrow X(\omega - \omega_c)\)</span> is from the Midterm 1 formula sheet. Lecture 6 does not state it; its modulation example (L6 p.9) goes through the multiplication property instead. It follows from the definition: <span class="arithmatex">\(\int x(t)e^{j\omega_c t}e^{-j\omega t}\,dt = X(\omega - \omega_c)\)</span>. Modulation is then this rule applied to the two halves of <span class="arithmatex">\(\cos(\omega_c t)\)</span>.</p>
+</div>
+<p><strong>Standard pairs.</strong> With <span class="arithmatex">\(a &gt; 0\)</span>, <span class="arithmatex">\(P &gt; 0\)</span>, <span class="arithmatex">\(\tau &gt; 0\)</span>:</p>
+<table>
+<thead>
+<tr>
+<th><span class="arithmatex">\(x(t)\)</span></th>
+<th><span class="arithmatex">\(X(\omega)\)</span></th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(\delta(t)\)</span></td>
+<td><span class="arithmatex">\(1\)</span></td>
+<td>L6 p.6</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(1\)</span></td>
+<td><span class="arithmatex">\(2\pi\delta(\omega)\)</span></td>
+<td>L6 p.6</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(e^{j\omega_0 t}\)</span></td>
+<td><span class="arithmatex">\(2\pi\delta(\omega - \omega_0)\)</span></td>
+<td>L6 p.6</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\cos(\omega_c t)\)</span></td>
+<td><span class="arithmatex">\(\pi\left[\delta(\omega - \omega_c) + \delta(\omega + \omega_c)\right]\)</span></td>
+<td>L6 p.6</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(e^{-at}u(t)\)</span></td>
+<td><span class="arithmatex">\(\dfrac{1}{a + j\omega}\)</span></td>
+<td>L6 p.4</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(e^{-a\lvert t \rvert}\)</span></td>
+<td><span class="arithmatex">\(\dfrac{2a}{a^2 + \omega^2}\)</span></td>
+<td>derived above; L6 p.11 practice 1</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(1\)</span> for <span class="arithmatex">\(\lvert t \rvert &lt; P/2\)</span>, else 0</td>
+<td><span class="arithmatex">\(P\operatorname{sinc}(\omega P/2)\)</span></td>
+<td>derived above; L6 p.11 practice 2; MT1 formula sheet</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(1 - \lvert t \rvert/\tau\)</span> for <span class="arithmatex">\(\lvert t \rvert \le \tau\)</span>, else 0</td>
+<td><span class="arithmatex">\(\tau\operatorname{sinc}^2(\omega\tau/2)\)</span></td>
+<td>derived below; L6 p.11 practice 4</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The triangle as a convolution</strong> (derived here; L6 p.11 practice 4). Let <span class="arithmatex">\(r(t) = 1\)</span> for <span class="arithmatex">\(|t| &lt; \tau/2\)</span>. Convolving two equal rectangles gives a triangle (<a href="../s03-convolution/">S3</a>): <span class="arithmatex">\((r * r)(t)\)</span> is the overlap length <span class="arithmatex">\(\tau - |t|\)</span> for <span class="arithmatex">\(|t| \le \tau\)</span>. So the unit-height triangle of half-width <span class="arithmatex">\(\tau\)</span> is</p>
+<div class="arithmatex">\[
+x(t) = \frac{(r * r)(t)}{\tau} \overset{\text{FT}}{\longleftrightarrow} \frac{R(\omega)^2}{\tau} = \frac{\left[\tau\operatorname{sinc}(\omega\tau/2)\right]^2}{\tau} = \tau\operatorname{sinc}^2\!\left(\frac{\omega\tau}{2}\right) .
+\]</div>
+<p>Check: <span class="arithmatex">\(X(0) = \tau\)</span>, the area of a triangle with base <span class="arithmatex">\(2\tau\)</span> and height 1. The transform is never negative and its zeros are at <span class="arithmatex">\(\omega = 2\pi k/\tau\)</span>.</p>
+<div class="admonition exam">
+<p class="admonition-title">On the exam</p>
+<p>Midterm 1 followed the from-the-definition part with a signal built from shifted copies of the same pulse, to be transformed with properties only and no fresh integral. Write the new transform in terms of the old one first, then substitute.</p>
+</div>
+<p><strong>Example 4.</strong> Continue Example 1: <span class="arithmatex">\(x(t) = 2\)</span> on <span class="arithmatex">\(0 &lt; t &lt; 1\)</span>, with <span class="arithmatex">\(X(\omega) = 2\operatorname{sinc}(\omega/2)e^{-j\omega/2}\)</span>. Use properties only, no new integral.</p>
+<p>(a) <span class="arithmatex">\(w(t) = x(t) + x(-t)\)</span>. Find <span class="arithmatex">\(W(\omega)\)</span> and check it against the rect pair.</p>
+<p>(b) <span class="arithmatex">\(v(t) = x(t) - x(-t)\)</span>. Find <span class="arithmatex">\(V(\omega)\)</span>, then <span class="arithmatex">\(V(0)\)</span> and <span class="arithmatex">\(|V(\pi)|\)</span>.</p>
+<p>(c) <span class="arithmatex">\(z(t) = x(3t - 1)\)</span>. Find <span class="arithmatex">\(Z(\omega)\)</span>.</p>
+<p>(d) Check (c) by describing <span class="arithmatex">\(z(t)\)</span> directly.</p>
+<details class="success">
+<summary>Solution</summary>
+<p>(a) Reversal gives <span class="arithmatex">\(x(-t) \leftrightarrow X(-\omega) = 2\operatorname{sinc}(\omega/2)e^{j\omega/2}\)</span> (sinc is even). Add:</p>
+<div class="arithmatex">\[
+W(\omega) = 2\operatorname{sinc}\!\left(\tfrac{\omega}{2}\right)\left(e^{-j\omega/2} + e^{j\omega/2}\right) = 4\operatorname{sinc}\!\left(\tfrac{\omega}{2}\right)\cos\!\left(\tfrac{\omega}{2}\right) = \frac{4\sin(\omega/2)\cos(\omega/2)}{\omega/2} = 4\operatorname{sinc}(\omega) .
+\]</div>
+<p><span class="arithmatex">\(w(t) = 2\)</span> on <span class="arithmatex">\(|t| &lt; 1\)</span> (the single point <span class="arithmatex">\(t = 0\)</span> does not matter): a pulse of width <span class="arithmatex">\(P = 2\)</span> and height 2, so the rect pair gives <span class="arithmatex">\(2 \cdot 2\operatorname{sinc}(\omega) = 4\operatorname{sinc}(\omega)\)</span>. ✓ <span class="arithmatex">\(W(0) = 4\)</span>, the area.</p>
+<p>(b) Subtract:</p>
+<div class="arithmatex">\[
+V(\omega) = 2\operatorname{sinc}\!\left(\tfrac{\omega}{2}\right)\left(e^{-j\omega/2} - e^{j\omega/2}\right) = -4j\sin\!\left(\tfrac{\omega}{2}\right)\operatorname{sinc}\!\left(\tfrac{\omega}{2}\right) .
+\]</div>
+<p><span class="arithmatex">\(V(0) = 0\)</span>: <span class="arithmatex">\(v\)</span> is <span class="arithmatex">\(+2\)</span> on <span class="arithmatex">\((0, 1)\)</span> and <span class="arithmatex">\(-2\)</span> on <span class="arithmatex">\((-1, 0)\)</span>, so its area is 0. ✓ <span class="arithmatex">\(V(\pi) = -4j \cdot 1 \cdot \tfrac{2}{\pi} = -\tfrac{8}{\pi}j\)</span>, so <span class="arithmatex">\(|V(\pi)| = 8/\pi \approx 2.546\)</span>. <span class="arithmatex">\(V\)</span> is purely imaginary because <span class="arithmatex">\(v\)</span> is real and odd.</p>
+<p>(c) Write <span class="arithmatex">\(x(3t - 1) = x\big(3(t - \tfrac13)\big)\)</span>. Scaling: <span class="arithmatex">\(x(3t) \leftrightarrow \tfrac13 X(\omega/3) = \tfrac23\operatorname{sinc}(\omega/6)e^{-j\omega/6}\)</span>. Then delay by <span class="arithmatex">\(\tfrac13\)</span>, not 1:</p>
+<div class="arithmatex">\[
+Z(\omega) = e^{-j\omega/3}\cdot\tfrac23\operatorname{sinc}\!\left(\tfrac{\omega}{6}\right)e^{-j\omega/6} = \tfrac23\operatorname{sinc}\!\left(\tfrac{\omega}{6}\right)e^{-j\omega/2} .
+\]</div>
+<p>(d) <span class="arithmatex">\(z(t) = 2\)</span> when <span class="arithmatex">\(0 &lt; 3t - 1 &lt; 1\)</span>, that is <span class="arithmatex">\(\tfrac13 &lt; t &lt; \tfrac23\)</span>: height 2, width <span class="arithmatex">\(\tfrac13\)</span>, centred at <span class="arithmatex">\(\tfrac12\)</span>. The rect pair and a delay of <span class="arithmatex">\(\tfrac12\)</span> give <span class="arithmatex">\(2 \cdot \tfrac13\operatorname{sinc}(\omega/6)e^{-j\omega/2}\)</span>. ✓ Its area <span class="arithmatex">\(\tfrac23\)</span> equals <span class="arithmatex">\(Z(0)\)</span>. The three results also match numerical integration at <span class="arithmatex">\(\omega = 0.7, 2, 4.4\)</span>.</p>
+</details>
+<h2 id="modulation">Modulation</h2>
+<p>Multiplying a message <span class="arithmatex">\(m(t)\)</span> by a carrier <span class="arithmatex">\(\cos(\omega_c t)\)</span>, <span class="arithmatex">\(\omega_c &gt; 0\)</span>, is a product in time, so it is a convolution in frequency with <span class="arithmatex">\(\pi[\delta(\omega - \omega_c) + \delta(\omega + \omega_c)]\)</span> (L6 p.9). Convolving with a shifted impulse shifts:</p>
+<div class="arithmatex">\[
+y(t) = m(t)\cos(\omega_c t) \overset{\text{FT}}{\longleftrightarrow} Y(\omega) = \frac12 M(\omega - \omega_c) + \frac12 M(\omega + \omega_c) .
+\]</div>
+<p>Two half-height copies of <span class="arithmatex">\(M\)</span>, centred at <span class="arithmatex">\(\pm\omega_c\)</span>. If <span class="arithmatex">\(M(\omega)\)</span> is zero for <span class="arithmatex">\(|\omega| &gt; W\)</span> and <span class="arithmatex">\(\omega_c &gt; W\)</span>:</p>
+<ul>
+<li>the positive-frequency band is <span class="arithmatex">\([\omega_c - W,\ \omega_c + W]\)</span>;</li>
+<li>the bandwidth is <span class="arithmatex">\(2W\)</span>, twice the message's baseband bandwidth <span class="arithmatex">\(W\)</span>;</li>
+<li>the copies do not overlap. If <span class="arithmatex">\(\omega_c &lt; W\)</span> they would overlap near <span class="arithmatex">\(\omega = 0\)</span> and add.</li>
+</ul>
+<p>This is <strong>double-sideband suppressed-carrier</strong> (DSB-SC) amplitude modulation: no carrier impulse appears in <span class="arithmatex">\(Y\)</span>, only the shifted message.</p>
+<div class="admonition exam">
+<p class="admonition-title">On the exam</p>
+<p>A Midterm 1 short answer gave a band-limited message multiplied by a cosine and asked for the output transform in terms of the message transform, plus where the positive-frequency band starts and ends. Two marks: the formula and the two edges.</p>
+</div>
+<p><strong>Example 5.</strong> A real message <span class="arithmatex">\(m(t)\)</span> has <span class="arithmatex">\(M(\omega) = 1 - |\omega|/2000\)</span> for <span class="arithmatex">\(|\omega| &lt; 2000\)</span> rad/s and <span class="arithmatex">\(M(\omega) = 0\)</span> otherwise. Let <span class="arithmatex">\(y(t) = m(t)\cos(10^4 t)\)</span>.</p>
+<p>(a) Write <span class="arithmatex">\(Y(\omega)\)</span> in terms of <span class="arithmatex">\(M\)</span>.</p>
+<p>(b) Give the band edges at positive frequency, and the bandwidths of <span class="arithmatex">\(m\)</span> and <span class="arithmatex">\(y\)</span> in rad/s and Hz.</p>
+<p>(c) Evaluate <span class="arithmatex">\(Y(10^4)\)</span>, <span class="arithmatex">\(Y(9000)\)</span> and <span class="arithmatex">\(Y(0)\)</span>.</p>
+<p>(d) Now let <span class="arithmatex">\(q(t) = y(t)\cos(10^4 t)\)</span>. Find <span class="arithmatex">\(Q(\omega)\)</span> in terms of <span class="arithmatex">\(M\)</span>, and say which part a low-pass filter would keep.</p>
+<details class="success">
+<summary>Solution</summary>
+<p>(a) <span class="arithmatex">\(Y(\omega) = \tfrac12 M(\omega - 10^4) + \tfrac12 M(\omega + 10^4)\)</span>.</p>
+<p>(b) The copy at <span class="arithmatex">\(+10^4\)</span> occupies <span class="arithmatex">\([10^4 - 2000,\ 10^4 + 2000] = [8000, 12000]\)</span> rad/s. Bandwidths:</p>
+<ul>
+<li>message (baseband): <span class="arithmatex">\(B_m = 2000\)</span> rad/s <span class="arithmatex">\(\approx 318.3\)</span> Hz;</li>
+<li>modulated (bandpass): <span class="arithmatex">\(B_y = 12000 - 8000 = 4000\)</span> rad/s <span class="arithmatex">\(\approx 636.6\)</span> Hz, twice <span class="arithmatex">\(B_m\)</span>.</li>
+</ul>
+<p><span class="arithmatex">\(\omega_c = 10^4 &gt; 2000\)</span>, so the copies do not overlap.</p>
+<p>(c) <span class="arithmatex">\(Y(10^4) = \tfrac12 M(0) + \tfrac12 M(2 \times 10^4) = 0.5\)</span>. <span class="arithmatex">\(Y(9000) = \tfrac12 M(-1000) = \tfrac12(0.5) = 0.25\)</span>. <span class="arithmatex">\(Y(0) = \tfrac12 M(-10^4) + \tfrac12 M(10^4) = 0\)</span>.</p>
+<p>(d) Apply the same rule to <span class="arithmatex">\(y\)</span>:</p>
+<div class="arithmatex">\[
+Q(\omega) = \tfrac12 Y(\omega - 10^4) + \tfrac12 Y(\omega + 10^4) = \tfrac12 M(\omega) + \tfrac14 M(\omega - 2 \times 10^4) + \tfrac14 M(\omega + 2 \times 10^4) .
+\]</div>
+<p>A low-pass filter with cutoff between 2000 and 18000 rad/s keeps <span class="arithmatex">\(\tfrac12 M(\omega)\)</span>, that is <span class="arithmatex">\(\tfrac12 m(t)\)</span>. Check: <span class="arithmatex">\(\cos^2\theta = \tfrac12 + \tfrac12\cos 2\theta\)</span>, so <span class="arithmatex">\(q = \tfrac12 m + \tfrac12 m\cos(2 \times 10^4 t)\)</span>, and modulating at <span class="arithmatex">\(2 \times 10^4\)</span> gives the two quarter-height copies. ✓</p>
+</details>
+<p><img alt="Top: a triangular message spectrum of height 1 between -2000 and 2000 rad/s. Bottom: two triangles of height 0.5 centred at -10000 and 10000 rad/s, the positive one spanning 8000 to 12000 with the width B = 4000 marked" src="../img/s05-modulation.svg" />
+<em>Example 5. Modulation moves half-height copies of <span class="arithmatex">\(M\)</span> to <span class="arithmatex">\(\pm\omega_c\)</span>. Read the band edges as <span class="arithmatex">\(\omega_c \pm W\)</span>.</em></p>
+<h2 id="the-transform-of-a-periodic-signal">The transform of a periodic signal</h2>
+<p>A periodic signal is a sum of exponentials <span class="arithmatex">\(D_n e^{jn\omega_0 t}\)</span>, and each has the transform <span class="arithmatex">\(2\pi D_n\delta(\omega - n\omega_0)\)</span>. By linearity (L6 p.10):</p>
+<div class="arithmatex">\[
+x(t) = \sum_n D_n e^{jn\omega_0 t} \overset{\text{FT}}{\longleftrightarrow} X(\omega) = 2\pi\sum_{n=-\infty}^{\infty} D_n\,\delta(\omega - n\omega_0) .
+\]</div>
+<p>The spectrum is a row of impulses at the harmonics, with <strong>weights <span class="arithmatex">\(2\pi D_n\)</span></strong>. For example, <span class="arithmatex">\(3 + 4\cos(2t)\)</span> has <span class="arithmatex">\(D_0 = 3\)</span> and <span class="arithmatex">\(D_{\pm1} = 2\)</span> with <span class="arithmatex">\(\omega_0 = 2\)</span>, so its transform is <span class="arithmatex">\(6\pi\delta(\omega) + 4\pi\delta(\omega - 2) + 4\pi\delta(\omega + 2)\)</span>.</p>
+<p><strong>Periodic extension.</strong> If the signal is a pulse with transform <span class="arithmatex">\(X_p(\omega)\)</span> repeated every <span class="arithmatex">\(T_0\)</span>, then <span class="arithmatex">\(D_n = X_p(n\omega_0)/T_0\)</span> (L6 p.2). Keep three objects apart (L6 p.10):</p>
+<table>
+<thead>
+<tr>
+<th>Object</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(X_p(\omega)\)</span></td>
+<td>transform of the isolated pulse, a continuous function</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(D_n = X_p(n\omega_0)/T_0\)</span></td>
+<td>series coefficients of the periodic extension</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(2\pi\sum_n D_n\delta(\omega - n\omega_0)\)</span></td>
+<td>transform of the periodic extension: impulses</td>
+</tr>
+</tbody>
+</table>
+<p>The impulse weights are <span class="arithmatex">\(\omega_0 X_p(n\omega_0)\)</span>: samples of the pulse spectrum, scaled by <span class="arithmatex">\(\omega_0\)</span>. Wherever <span class="arithmatex">\(X_p\)</span> is zero at a harmonic, that harmonic is missing from the periodic signal.</p>
+<div class="admonition exam">
+<p class="admonition-title">On the exam</p>
+<p>Midterm 1 repeated its two-pulse waveform with a given period and asked for <span class="arithmatex">\(\omega_0\)</span>, <span class="arithmatex">\(D_0\)</span>, the relation between <span class="arithmatex">\(D_n\)</span> and the pulse transform, and a closed form for <span class="arithmatex">\(D_n\)</span> in sinc. A final part asked which harmonics vanish (see <a href="../s04-fourier-series/">S4</a>, Example 4).</p>
+</div>
+<p><strong>Example 6.</strong> Repeat <span class="arithmatex">\(w(t)\)</span> from Example 4 (height 2 on <span class="arithmatex">\(|t| &lt; 1\)</span>, <span class="arithmatex">\(W(\omega) = 4\operatorname{sinc}\omega\)</span>) every 3 s: <span class="arithmatex">\(r(t) = \sum_k w(t - 3k)\)</span>.</p>
+<p>(a) Give <span class="arithmatex">\(\omega_0\)</span> and <span class="arithmatex">\(D_0\)</span>.</p>
+<p>(b) Use <span class="arithmatex">\(W\)</span> to find <span class="arithmatex">\(D_n\)</span>, and evaluate <span class="arithmatex">\(D_1\)</span>, <span class="arithmatex">\(D_2\)</span>, <span class="arithmatex">\(D_3\)</span>.</p>
+<p>(c) Which harmonics vanish, and why?</p>
+<p>(d) Write <span class="arithmatex">\(R(\omega)\)</span> and give the impulse weights at <span class="arithmatex">\(\omega = 0\)</span>, <span class="arithmatex">\(\pm 2\pi/3\)</span>, <span class="arithmatex">\(\pm 4\pi/3\)</span> and <span class="arithmatex">\(\pm 2\pi\)</span>.</p>
+<p>(e) Check <span class="arithmatex">\(D_n\)</span> with the pulse-train formula from S4, and check the series at <span class="arithmatex">\(t = 1\)</span>.</p>
+<details class="success">
+<summary>Solution</summary>
+<p>(a) <span class="arithmatex">\(\omega_0 = 2\pi/3\)</span> rad/s. <span class="arithmatex">\(D_0 = W(0)/3 = 4/3\)</span>: area 4 per 3 s.</p>
+<p>(b)</p>
+<div class="arithmatex">\[
+D_n = \frac{W(n\omega_0)}{T_0} = \frac43\operatorname{sinc}\!\left(\frac{2\pi n}{3}\right) .
+\]</div>
+<p><span class="arithmatex">\(D_1 = \tfrac43 \cdot \dfrac{\sin(2\pi/3)}{2\pi/3} = \dfrac{\sqrt3}{\pi} \approx 0.551\)</span>, <span class="arithmatex">\(\ D_2 = \tfrac43 \cdot \dfrac{\sin(4\pi/3)}{4\pi/3} = -\dfrac{\sqrt3}{2\pi} \approx -0.276\)</span>, <span class="arithmatex">\(\ D_3 = 0\)</span>.</p>
+<p>(c) <span class="arithmatex">\(D_n = 0\)</span> for <span class="arithmatex">\(n = \pm3, \pm6, \dots\)</span>: the numerator <span class="arithmatex">\(\sin(2\pi n/3)\)</span> of the sinc is zero when <span class="arithmatex">\(n\)</span> is a multiple of 3. These harmonics sit exactly on zeros of <span class="arithmatex">\(W(\omega)\)</span>, at <span class="arithmatex">\(\omega = 2\pi\)</span>, <span class="arithmatex">\(4\pi\)</span>, …</p>
+<p>(d) <span class="arithmatex">\(R(\omega) = 2\pi\sum_n D_n\,\delta(\omega - 2\pi n/3)\)</span>, with weights <span class="arithmatex">\(2\pi D_n\)</span>:</p>
+<table>
+<thead>
+<tr>
+<th><span class="arithmatex">\(\omega\)</span></th>
+<th>0</th>
+<th><span class="arithmatex">\(\pm2\pi/3\)</span></th>
+<th><span class="arithmatex">\(\pm4\pi/3\)</span></th>
+<th><span class="arithmatex">\(\pm2\pi\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>weight</td>
+<td><span class="arithmatex">\(8\pi/3 \approx 8.378\)</span></td>
+<td><span class="arithmatex">\(2\sqrt3 \approx 3.464\)</span></td>
+<td><span class="arithmatex">\(-\sqrt3 \approx -1.732\)</span></td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>(e) S4 formula with height 2, <span class="arithmatex">\(P = 2\)</span>, <span class="arithmatex">\(T_0 = 3\)</span>: <span class="arithmatex">\(D_n = 2 \cdot \tfrac23\operatorname{sinc}(2\pi n/3)\)</span>, the same. ✓ The duty ratio <span class="arithmatex">\(2/3\)</span> makes <span class="arithmatex">\(nP/T_0\)</span> an integer exactly when <span class="arithmatex">\(3 \mid n\)</span>, matching (c). At <span class="arithmatex">\(t = 1\)</span>, <span class="arithmatex">\(r\)</span> jumps from 2 to 0, so the series gives 1; summing 20,000 harmonics numerically gives 1.00001. ✓</p>
+</details>
+<p><img alt="Impulse spectrum: arrows every 2 pi/3 rad/s with weights 8 pi/3 at 0, 2 root 3 at plus and minus 2 pi/3, negative arrows at plus and minus 4 pi/3, orange dots marking zero weight at multiples of 2 pi, all under a dashed envelope omega_0 W(omega)" src="../img/s05-periodic-ft.svg" />
+<em>Transform of the periodic signal in Example 6. The impulse weights <span class="arithmatex">\(2\pi D_n\)</span> are samples of <span class="arithmatex">\(\omega_0 W(\omega)\)</span>; the samples at <span class="arithmatex">\(\omega = 2\pi k\)</span> land on zeros of the envelope.</em></p>
+<h2 id="quiz">Quiz</h2>
+<script type="application/json" class="quiz">
+[
+  {"type":"num","q":"\\(x(t) = 1 - |t|/2\\) for \\(|t| \\le 2\\) and 0 otherwise. Find \\(X(\\pi/2)\\).","answer":0.8105694691387022,"why":"The triangle pair with \\(\\tau = 2\\) gives \\(X(\\omega) = 2\\,\\mathrm{sinc}^2(\\omega)\\), so \\(X(\\pi/2) = 2(2/\\pi)^2 = 8/\\pi^2 \\approx 0.811\\) (L6 p.11 practice 4)."},
+  {"type":"tf","q":"Compressing a signal in time, replacing \\(x(t)\\) by \\(x(2t)\\), makes its spectrum narrower. Decide, and write a one-sentence justification or counterexample before checking.","answer":false,"why":"\\(x(2t) \\leftrightarrow \\tfrac12 X(\\omega/2)\\): every feature of the spectrum moves to twice the frequency, so it gets wider (and lower) (L6 p.7)."},
+  {"type":"num","q":"Find \\(|X(4)|\\) for \\(x(t) = 6e^{-3t}u(t)\\).","answer":1.2,"why":"\\(X(\\omega) = 6/(3 + j\\omega)\\), so \\(|X(4)| = 6/\\sqrt{9 + 16} = 1.2\\) (L6 p.4)."},
+  {"type":"num","q":"For \\(X(\\omega) = 1/(2 + j\\omega)\\), give \\(\\angle X(\\omega)\\) at \\(\\omega = -2\\sqrt{3}\\) rad/s, in \\((-\\pi, \\pi]\\).","answer":1.0471975511965976,"unit":"rad","why":"\\(\\angle X = -\\tan^{-1}(\\omega/2) = -\\tan^{-1}(-\\sqrt3) = \\pi/3 \\approx 1.047\\) rad; the phase is odd, so negative frequencies get positive phase (L6 p.4)."},
+  {"type":"mcq","q":"If \\(x(t) \\leftrightarrow X(\\omega)\\) and \\(h(t) \\leftrightarrow H(\\omega)\\), what is the transform of the product \\(x(t)h(t)\\)?","options":["\\(X(\\omega)H(\\omega)\\)","\\((X \\ast H)(\\omega)\\)","\\(2\\pi X(\\omega)H(\\omega)\\)","\\(\\frac{1}{2\\pi}(X \\ast H)(\\omega)\\)"],"answer":3,"why":"A product in time is a convolution in frequency, with \\(1/2\\pi\\) from the synthesis formula; \\(X(\\omega)H(\\omega)\\) belongs to a convolution in time (L6 p.8)."},
+  {"type":"num","q":"What is the weight of the impulse at \\(\\omega = 5\\) rad/s in the transform of \\(x(t) = 4 + 3\\cos(5t)\\)?","answer":9.42477796076938,"why":"\\(D_1 = 3/2\\), and a periodic signal's transform has weights \\(2\\pi D_n\\), so \\(2\\pi \\cdot 1.5 = 3\\pi \\approx 9.42\\); equivalently \\(3 \\cdot \\pi\\) from the cosine pair (L6 pp.6, 10)."},
+  {"type":"num","q":"\\(M(\\omega)\\) is zero for \\(|\\omega| \\gt 300\\) rad/s. What is the upper edge of the positive-frequency band of \\(m(t)\\cos(5000t)\\), with \\(t\\) in seconds?","answer":5300,"rtol":0,"atol":0.5,"unit":"rad/s","why":"\\(Y(\\omega) = \\tfrac12 M(\\omega - 5000) + \\tfrac12 M(\\omega + 5000)\\); the copy at 5000 spans \\([4700, 5300]\\) rad/s, bandwidth 600 rad/s (L6 p.9)."},
+  {"type":"tf","q":"The −3 dB point of \\(X(\\omega) = 1/(a + j\\omega)\\), \\(a \\gt 0\\), is at \\(\\omega = a/\\sqrt{2}\\). Decide, and write a one-sentence justification or counterexample before checking.","answer":false,"why":"\\(|X(a)| = 1/\\sqrt{2a^2} = |X(0)|/\\sqrt2\\), so the −3 dB point is at \\(\\omega = a\\) (L6 p.5)."},
+  {"type":"open","q":"An isolated pulse \\(x(t)\\) has transform \\(X(\\omega)\\). Explain how the Fourier-series coefficients of its periodic extension with period \\(T_0\\) relate to \\(X\\), and why the transform of that periodic signal has impulses of weight \\(2\\pi D_n\\).","model":"On one centred period the extension equals \\(x\\), so \\(D_n = \\frac{1}{T_0}\\int x(t)e^{-jn\\omega_0 t}dt = X(n\\omega_0)/T_0\\): samples of \\(X\\) every \\(\\omega_0\\), scaled by \\(1/T_0\\). The periodic signal is \\(\\sum_n D_n e^{jn\\omega_0 t}\\), and each exponential transforms to \\(2\\pi\\delta(\\omega - n\\omega_0)\\), so by linearity its transform is \\(2\\pi\\sum_n D_n\\delta(\\omega - n\\omega_0)\\) (L6 pp.2, 10)."},
+  {"type":"open","q":"For \\(p(t) = 1\\) on \\(|t| \\lt P/2\\), explain which of \\(p(2t)\\) and \\(p(t - t_d)\\) moves the zeros of the magnitude spectrum, and why.","model":"\\(P(\\omega) = P\\,\\mathrm{sinc}(\\omega P/2)\\) has zeros at \\(2\\pi k/P\\). Scaling gives \\(p(2t) \\leftrightarrow \\tfrac12 P(\\omega/2) = \\tfrac{P}{2}\\mathrm{sinc}(\\omega P/4)\\), whose zeros move out to \\(4\\pi k/P\\) because the pulse is half as wide. A delay only multiplies by \\(e^{-j\\omega t_d}\\), which has magnitude 1, so \\(|P(\\omega)|\\) and its zeros are unchanged; only the phase changes (L6 p.7; L6 p.11 practice 2)."}
+]
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../s04-fourier-series/" class="md-footer__link md-footer__link--prev" aria-label="Previous: S4. Fourier series">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                S4. Fourier series
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../s06-dt-dtft/" class="md-footer__link md-footer__link--next" aria-label="Next: S6. Discrete-time signals and the DTFT">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                S6. Discrete-time signals and the DTFT
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.footer", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0.19.1/dist/katex.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0.19.1/dist/contrib/auto-render.min.js"></script>
+      
+        <script src="../../js/quiz.js"></script>
+      
+        <script src="../../js/math.js"></script>
+      
+    
+  </body>
+</html>

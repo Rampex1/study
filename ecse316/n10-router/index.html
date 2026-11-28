@@ -1,0 +1,2638 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Study guides for ECSE 326 and ECSE 316.">
+      
+      
+      
+        <link rel="canonical" href="https://rampex1.github.io/study/ecse316/n10-router/">
+      
+      
+        <link rel="prev" href="../n09-congestion/">
+      
+      
+        <link rel="next" href="../n11-ip/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>N10. The network layer: data plane and router architecture - McGill Study Guides</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../css/quiz.css">
+    
+      <link rel="stylesheet" href="https://unpkg.com/katex@0.19.1/dist/katex.min.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#n10-the-network-layer-data-plane-and-router-architecture" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="McGill Study Guides" class="md-header__button md-logo" aria-label="McGill Study Guides" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            McGill Study Guides
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              N10. The network layer: data plane and router architecture
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../ecse326/" class="md-tabs__link">
+          
+  
+  
+  ECSE 326
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+  ECSE 316
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="McGill Study Guides" class="md-nav__button md-logo" aria-label="McGill Study Guides" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    McGill Study Guides
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ECSE 326
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ECSE 326
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sections
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Sections
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s01-fundamentals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Fundamentals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s02-inception/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Inception
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s03-elicitation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Elicitation basics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s04-elicitation-techniques/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Elicitation techniques
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s05-use-cases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Use cases, user stories, misuse cases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s06-existing-systems-prototyping/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Existing systems, prototyping, usage data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s07-specification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Specification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s08-urn-feature-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. URN overview and feature models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s09-grl-ucm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. GRL and UCM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s10-uml/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. UML for requirements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s11-nfr-measures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. NFRs and quality measures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s12-traceability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Management and traceability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s13-vv/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Verification and validation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s14-negotiation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Negotiation and prioritization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s15-guest-talks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Guest talks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/final-exam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Final exam
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ECSE 316
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ECSE 316
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Signals
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Signals
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s01-signals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S1. Signals, energy and power
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s02-operations-impulse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S2. Operations, steps and the impulse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s03-convolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S3. Convolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s04-fourier-series/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S4. Fourier series
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s05-fourier-transform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S5. Fourier transform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s06-dt-dtft/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S6. Discrete-time signals and the DTFT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s07-sampling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S7. Sampling, aliasing and reconstruction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s08-systems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S8. Systems: properties, LTI, filters and interconnection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s09-laplace/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S9. The Laplace transform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networks
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Networks
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n01-internet-overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N1. Internet overview, edge, core and switching
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n02-delay-throughput/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N2. Delay, loss, throughput and layering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n03-http/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N3. Applications, the Web and HTTP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n04-email-dns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N4. Email and DNS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n05-p2p-video-sockets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N5. P2P distribution, video streaming and sockets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n06-transport-udp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N6. Transport services, multiplexing and UDP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n07-rdt-gbn-sr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N7. Reliable data transfer: rdt, Go-Back-N and Selective Repeat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n08-tcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N8. TCP: segments, sequence numbers, timeouts and connections
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n09-congestion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N9. Congestion control
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N10. The network layer: data plane and router architecture
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N10. The network layer: data plane and router architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#forwarding-routing-and-the-two-planes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Forwarding, routing and the two planes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#inside-a-router" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inside a router
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Inside a router">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#input-ports" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Input ports
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#destination-based-forwarding-and-longest-prefix-match" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Destination-based forwarding and longest prefix match
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#switching-fabrics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Switching fabrics
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#input-and-output-queueing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Input and output queueing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#buffer-management" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Buffer management
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#packet-scheduling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Packet scheduling
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#network-neutrality" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Network neutrality
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quiz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quiz
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n11-ip/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N11. IP: datagrams, addressing, DHCP and NAT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../final-exam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practice final
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#forwarding-routing-and-the-two-planes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Forwarding, routing and the two planes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#inside-a-router" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inside a router
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Inside a router">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#input-ports" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Input ports
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#destination-based-forwarding-and-longest-prefix-match" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Destination-based forwarding and longest prefix match
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#switching-fabrics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Switching fabrics
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#input-and-output-queueing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Input and output queueing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#buffer-management" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Buffer management
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#packet-scheduling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Packet scheduling
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#network-neutrality" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Network neutrality
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quiz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quiz
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="n10-the-network-layer-data-plane-and-router-architecture">N10. The network layer: data plane and router architecture</h1>
+<p><em>Lecture 10 (L10), Network layer: data plane, pp. 1–29</em></p>
+<p>The network layer carries a segment from the sending host to the receiving host, and every router on the way takes part. This page looks inside one router: how it splits work between the data plane and the control plane, how an input port picks the output with a longest-prefix-match lookup, how the switching fabric moves packets, where queues build up, and how the output port decides what to drop and what to send next. IP itself, its datagram format and its addresses, is <a href="../n11-ip/">N11</a>.</p>
+<h2 id="forwarding-routing-and-the-two-planes">Forwarding, routing and the two planes</h2>
+<p>The network layer runs in <strong>every host and router</strong>, unlike the transport layer (L10 p.2):</p>
+<ul>
+<li>the <strong>sender</strong> encapsulates segments into datagrams and passes them to the link layer;</li>
+<li>the <strong>receiver</strong> delivers the segments to the transport layer;</li>
+<li>a <strong>router</strong> examines the header fields of every IP datagram passing through it, and moves each datagram from an input port to an output port along the end-to-end path.</li>
+</ul>
+<p>The two key functions (L10 p.3), first met in <a href="../n01-internet-overview/#the-network-core-forwarding-and-routing">N1</a>:</p>
+<ul>
+<li><strong>forwarding:</strong> move a packet from a router's input link to the right output link. In the trip analogy, getting through one interchange.</li>
+<li><strong>routing:</strong> determine the route packets take from source to destination, using <strong>routing algorithms</strong>. In the analogy, planning the whole trip.</li>
+</ul>
+<p>They map onto two planes (L10 p.4):</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Data plane</th>
+<th>Control plane</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scope</td>
+<td><strong>local</strong>, per router</td>
+<td><strong>network-wide</strong> logic</td>
+</tr>
+<tr>
+<td>Decides</td>
+<td>how a datagram arriving on an input port is forwarded to an output port</td>
+<td>how a datagram is routed among routers along the end-to-end path</td>
+</tr>
+<tr>
+<td>Works from</td>
+<td>values in the arriving packet's header</td>
+<td>routing algorithms</td>
+</tr>
+<tr>
+<td>Time scale (L10 p.7)</td>
+<td>nanoseconds, in hardware</td>
+<td>milliseconds, in software</td>
+</tr>
+</tbody>
+</table>
+<p>There are two ways to build the control plane (L10 pp.4–6):</p>
+<ul>
+<li><strong>Per-router control plane</strong> (traditional): a routing-algorithm component runs in each and every router, and these components talk to each other to compute each router's forwarding table (L10 p.5).</li>
+<li><strong>Software-defined networking (SDN):</strong> a <strong>remote controller</strong>, running on servers, computes the forwarding tables and installs them in the routers. Each router keeps only a small control agent (CA) that talks to the controller (L10 p.6).</li>
+</ul>
+<p>Either way, the data plane is the same: look up the header, follow the table.</p>
+<h2 id="inside-a-router">Inside a router</h2>
+<p><img alt="Router architecture: N input ports, each with line termination, link-layer receive and lookup with queueing, feed a switching fabric that delivers to N output ports, each with queueing, link-layer send and line termination; a routing processor above a dashed line forms the control plane and installs forwarding tables in the input ports" src="../img/n10-router.svg" />
+<em>Generic router architecture, redrawn after L10 pp.7–8 and 23. The routing processor (control plane) fills the forwarding tables; everything below the dashed line is the data plane.</em></p>
+<p>A router has four parts (L10 p.7): <strong>input ports</strong>, a high-speed <strong>switching fabric</strong>, <strong>output ports</strong>, and a <strong>routing processor</strong> that runs the routing and management control plane.</p>
+<h3 id="input-ports">Input ports</h3>
+<p>Each input port does three jobs in sequence (L10 p.8):</p>
+<pre class="mermaid"><code>flowchart LR
+    A["line termination&lt;br/&gt;physical: receive bits"] --&gt; B["link layer receive&lt;br/&gt;e.g. Ethernet"]
+    B --&gt; C["lookup and forwarding&lt;br/&gt;match plus action"]
+    C --&gt; D[("input queue")]
+    D --&gt; F["switch fabric"]</code></pre>
+<p><em>Input-port pipeline, after L10 p.8. The lookup happens in the input port itself, so switching is decentralised.</em></p>
+<ul>
+<li><strong>Decentralised switching:</strong> the port uses header field values to look up the output port in a <strong>forwarding table held in the input port's memory</strong>. The slides call this "match plus action": match the header against a table entry, then do the entry's action, here "send to output <span class="arithmatex">\(k\)</span>" (L10 p.8).</li>
+<li><strong>Goal:</strong> finish the input-port processing at <strong>line speed</strong>, as fast as bits arrive.</li>
+<li><strong>Input port queueing</strong> happens if datagrams arrive faster than the forwarding rate into the switch fabric.</li>
+</ul>
+<p>Two kinds of forwarding (L10 p.9):</p>
+<ul>
+<li><strong>destination-based forwarding:</strong> forward based <strong>only on the destination IP address</strong>. This is the traditional kind and the rest of this page uses it.</li>
+<li><strong>generalised forwarding:</strong> forward based on <strong>any set of header field values</strong>.</li>
+</ul>
+<h2 id="destination-based-forwarding-and-longest-prefix-match">Destination-based forwarding and longest prefix match</h2>
+<p>A forwarding table could list ranges of destination addresses, one range per output link (L10 p.10). That is fine if the ranges divide up nicely, but the slide's table shows the problem: one small range carved out of the middle of a larger range has to go to a different link, so the big range has to be split around it.</p>
+<p>The fix is to store <strong>prefixes</strong> and apply one rule (L10 p.11):</p>
+<blockquote>
+<p><strong>Longest prefix match:</strong> when looking for the forwarding table entry for a destination address, use the <strong>longest</strong> address prefix that matches the destination address.</p>
+</blockquote>
+<p>A prefix matches if the destination's leading bits equal the prefix bits; the <code>*</code> bits match anything. Here is a forwarding table with four prefixes plus a default, all in 151.64.0.0 (first two bytes <code>10010111 01000000</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Entry</th>
+<th>Destination address range</th>
+<th>Prefix</th>
+<th>Link interface</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a</td>
+<td><code>10010111 01000000 001***** ********</code></td>
+<td>151.64.32.0/19</td>
+<td>0</td>
+</tr>
+<tr>
+<td>b</td>
+<td><code>10010111 01000000 00101*** ********</code></td>
+<td>151.64.40.0/21</td>
+<td>1</td>
+</tr>
+<tr>
+<td>c</td>
+<td><code>10010111 01000000 00101000 ********</code></td>
+<td>151.64.40.0/24</td>
+<td>2</td>
+</tr>
+<tr>
+<td>d</td>
+<td><code>10010111 01000000 0011**** ********</code></td>
+<td>151.64.48.0/20</td>
+<td>3</td>
+</tr>
+<tr>
+<td>—</td>
+<td>otherwise</td>
+<td></td>
+<td>4</td>
+</tr>
+</tbody>
+</table>
+<p><em>A forwarding table in the style of L10 p.11, with new prefixes. The /x after each prefix is the number of fixed bits (<a href="../n11-ip/#cidr-addresses-and-blocks">CIDR notation</a>).</em></p>
+<p>Entries b, c and d all sit inside entry a, so many addresses match more than one row; the longest match decides. The slide's two examples (L10 pp.12–14) have one address that matches a single row and one that matches two, where the longer prefix wins.</p>
+<p><strong>Example 1.</strong> A router has the forwarding table above. Which link interface does it use for datagrams addressed to each of these?</p>
+<p>(a) 151.64.36.200 (b) 151.64.43.9 (c) 151.64.40.77 (d) 151.64.50.1 (e) 151.64.64.1</p>
+<details class="success">
+<summary>Solution</summary>
+<p>Write the third byte in binary and compare it with each prefix; the first two bytes match every entry.</p>
+<table>
+<thead>
+<tr>
+<th>Destination</th>
+<th>Third byte</th>
+<th>Matching entries (prefix length)</th>
+<th>Longest</th>
+<th>Interface</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(a) 151.64.36.200</td>
+<td>36 = <code>00100100</code></td>
+<td>a (19)</td>
+<td>a</td>
+<td><strong>0</strong></td>
+</tr>
+<tr>
+<td>(b) 151.64.43.9</td>
+<td>43 = <code>00101011</code></td>
+<td>a (19), b (21)</td>
+<td>b</td>
+<td><strong>1</strong></td>
+</tr>
+<tr>
+<td>(c) 151.64.40.77</td>
+<td>40 = <code>00101000</code></td>
+<td>a (19), b (21), c (24)</td>
+<td>c</td>
+<td><strong>2</strong></td>
+</tr>
+<tr>
+<td>(d) 151.64.50.1</td>
+<td>50 = <code>00110010</code></td>
+<td>a (19), d (20)</td>
+<td>d</td>
+<td><strong>3</strong></td>
+</tr>
+<tr>
+<td>(e) 151.64.64.1</td>
+<td>64 = <code>01000000</code></td>
+<td>none</td>
+<td>—</td>
+<td><strong>4</strong> (otherwise)</td>
+</tr>
+</tbody>
+</table>
+<p>In (b), the bits <code>00101</code> match both a's <code>001</code> and b's <code>00101</code>; b is longer. In (c), the full third byte <code>00101000</code> matches c as well, and c's 24 bits beat b's 21. In (e), the third byte starts <code>010</code>, which fails a, b, c and d, so the default applies.</p>
+<p>Check with ranges: entry b covers 151.64.40.0 to 151.64.47.255 (<span class="arithmatex">\(2^{11} = 2048\)</span> addresses), so 151.64.43.9 is inside it, and entry c covers only 151.64.40.0 to 151.64.40.255, so 151.64.43.9 is not. ✓</p>
+</details>
+<p><strong>Why longest prefix?</strong> It lets an organisation's small block be routed differently from the large block it sits in; <a href="../n11-ip/#route-aggregation-and-more-specific-routes">N11</a> shows where this comes from (L10 p.15 promises that explanation for the addressing part of the lecture).</p>
+<p><strong>TCAMs.</strong> Routers often do longest prefix matching with <strong>ternary content addressable memories</strong> (L10 p.15). Content addressable means you present the address to the TCAM and it <strong>retrieves the matching entry in one clock cycle, regardless of the table size</strong>. A Cisco Catalyst holds about 1M routing table entries in TCAM.</p>
+<h2 id="switching-fabrics">Switching fabrics</h2>
+<p>The fabric transfers each packet from its input link to the right output link (L10 p.16). Its <strong>switching rate</strong> is the rate at which it can transfer packets from inputs to outputs, often measured as a multiple of the line rate.</p>
+<ul>
+<li>With <span class="arithmatex">\(N\)</span> inputs each at rate <span class="arithmatex">\(R\)</span>, a switching rate of <span class="arithmatex">\(N\)</span> times the line rate, <span class="arithmatex">\(NR\)</span>, is <strong>desirable</strong> (L10 p.16). Then the fabric can keep up even if every input is busy at once.</li>
+</ul>
+<p>There are three major types (L10 p.17):</p>
+<table>
+<thead>
+<tr>
+<th>Fabric</th>
+<th>How a packet crosses</th>
+<th>Limit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Memory</strong> (first-generation routers, L10 p.18)</td>
+<td>the CPU copies the packet into system memory, then out to the output port</td>
+<td>memory bandwidth: <strong>2 bus crossings per datagram</strong></td>
+</tr>
+<tr>
+<td><strong>Bus</strong> (L10 p.19)</td>
+<td>from input-port memory to output-port memory over one <strong>shared bus</strong></td>
+<td><strong>bus contention</strong>: one packet at a time, so the bus bandwidth caps the switching speed. A 32 Gb/s bus (Cisco 5600) suffices for access routers.</td>
+</tr>
+<tr>
+<td><strong>Interconnection network</strong> (L10 pp.20–21)</td>
+<td>a crossbar, Clos network or multistage switch with many paths</td>
+<td>can move packets in parallel when they go to different outputs</td>
+</tr>
+</tbody>
+</table>
+<pre class="mermaid"><code>flowchart LR
+    subgraph M["memory"]
+        direction TB
+        mi["input port"] --&gt;|"crossing 1"| mm[("CPU memory")]
+        mm --&gt;|"crossing 2"| mo["output port"]
+    end
+    subgraph B["bus"]
+        direction TB
+        bi["inputs 1..N"] --&gt;|"one at a time"| bb["shared bus"]
+        bb --&gt; bo["outputs 1..N"]
+    end
+    subgraph X["crossbar"]
+        direction TB
+        xi["inputs 1..N"] --&gt;|"many at once"| xx["grid of crosspoints"]
+        xx --&gt; xo["outputs 1..N"]
+    end
+    M ~~~ B ~~~ X</code></pre>
+<p><em>The three fabric types, after L10 pp.17–20. A memory fabric copies each packet twice over the system bus; a bus fabric carries one packet at a time; a crossbar connects different input-output pairs simultaneously.</em></p>
+<p><strong>Interconnection networks</strong> were first built to connect processors in multiprocessors (L10 p.20). A <strong>multistage switch</strong> builds an <span class="arithmatex">\(n \times n\)</span> switch from several stages of smaller switches. To exploit parallelism, the switch fragments each datagram into <strong>fixed-length cells</strong> on entry, switches the cells through the fabric, and reassembles the datagram at the exit. For more speed, routers run several switching <strong>planes</strong> in parallel: the Cisco CRS uses 8 planes, each a 3-stage interconnection network, for up to hundreds of Tb/s (L10 p.21).</p>
+<p><strong>Example 2.</strong> A router has 8 input and 8 output ports, each at 1 Gb/s.</p>
+<p>(a) What switching rate is needed so the fabric never holds packets back, even with all inputs busy?</p>
+<p>(b) The router switches via memory, and its memory bandwidth is 12 Gb/s (total bits per second across the system bus, reads plus writes). What is the highest rate at which it can forward datagrams? Is it enough?</p>
+<p>(c) What memory bandwidth would make the memory fabric keep up?</p>
+<p>(d) With 1500-byte datagrams, how many datagrams per second can the 12 Gb/s design forward?</p>
+<details class="success">
+<summary>Solution</summary>
+<p>(a) $NR = 8 \times 1\ \text{Gb/s} = $ <strong>8 Gb/s</strong> (L10 p.16).</p>
+<p>(b) Each datagram crosses the bus twice, once into memory and once out (L10 p.18), so every forwarded bit uses 2 bits of memory bandwidth (derived). The forwarding rate is at most $12/2 = $ <strong>6 Gb/s</strong>, less than the 8 Gb/s offered, so <strong>no</strong>: at full load, packets queue at the inputs.</p>
+<p>(c) $2 \times NR = 2 \times 8 = $ <strong>16 Gb/s</strong> (derived).</p>
+<p>(d) $6 \times 10^9 / (1500 \times 8) = 6 \times 10^9 / 12\,000 = $ <strong>500,000 datagrams/s</strong>.</p>
+<p>Check: at 16 Gb/s of memory bandwidth, the forwarding limit is <span class="arithmatex">\(16/2 = 8\)</span> Gb/s <span class="arithmatex">\(= NR\)</span>, exactly the offered load. ✓</p>
+</details>
+<h2 id="input-and-output-queueing">Input and output queueing</h2>
+<p>Queues can form on both sides of the fabric.</p>
+<p><strong>Input port queueing</strong> (L10 p.22). If the fabric is slower than the input ports combined, packets queue at the inputs, with queueing delay and <strong>loss</strong> when an input buffer overflows. A second problem is <strong>head-of-the-line (HOL) blocking</strong>: the datagram at the front of an input queue can stop the others behind it from moving forward. It happens when two inputs' head packets want the same output in the same slot: only one can cross, and the loser blocks everything behind it, even packets bound for an output that is idle.</p>
+<p><strong>Output port queueing</strong> (L10 pp.23–24), which the slide flags as "a really important slide". Buffering is needed when datagrams arrive <strong>from the fabric faster than the link transmission rate</strong>. Even a fabric running at <span class="arithmatex">\(NR\)</span> can deliver packets from several inputs to one output in the same slot, and that output can send only one at a time at rate <span class="arithmatex">\(R\)</span>. So output queues bring <strong>queueing delay and loss from output buffer overflow</strong> (L10 p.24). This is the router queue of <a href="../n02-delay-throughput/#queueing-delay-and-traffic-intensity">N2</a>. Two decisions follow (L10 p.23):</p>
+<ul>
+<li>a <strong>drop policy</strong>: which datagrams to drop when no buffers are free, so datagrams can be lost to congestion;</li>
+<li>a <strong>scheduling discipline</strong>: which queued datagram to send next, which decides who gets the best performance and raises the question of network neutrality.</li>
+</ul>
+<p><img alt="Three panels with three inputs and outputs A, B, C. (a) Input queueing, slot 1: inputs 1 and 2 both have an A packet at the head; input 1 wins, input 2 is blocked, and its C packet waits behind although output C is idle. (b) Slot 2: input 1 sends B and input 2 sends A. (c) Output queueing with a fabric at N times R: all head packets cross in slot 1 and two A packets queue at output A" src="../img/n10-hol.svg" />
+<em>Input queueing with HOL blocking (a, b) and output queueing (c), with the queues of Example 3. Redrawn in the style of L10 pp.22 and 24. Letters name each packet's output.</em></p>
+<p><strong>Example 3.</strong> A router has 3 inputs and 3 outputs, A, B and C. Each input queue is FCFS. In each time slot, each input can send its head packet across the fabric, but each output can accept <strong>only one packet per slot</strong>; if two head packets want the same output, the lower-numbered input wins. At the start the queues hold, head first:</p>
+<table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Queue (head first)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>A, B</td>
+</tr>
+<tr>
+<td>2</td>
+<td>A, C</td>
+</tr>
+<tr>
+<td>3</td>
+<td>B</td>
+</tr>
+</tbody>
+</table>
+<p>No other packets arrive.</p>
+<p>(a) Give the slot in which each packet crosses the fabric. How many slots until all input queues are empty?</p>
+<p>(b) Which packet suffers HOL blocking, and in which slot?</p>
+<p>(c) Now suppose the fabric runs at <span class="arithmatex">\(NR\)</span>, so several packets can reach the same output in one slot (each input still sends one packet per slot). When does each packet cross, and where does the queueing happen instead?</p>
+<details class="success">
+<summary>Solution</summary>
+<p>(a) Slot by slot:</p>
+<table>
+<thead>
+<tr>
+<th>Slot</th>
+<th>Head packets</th>
+<th>Crosses</th>
+<th>Blocked</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>in 1: A, in 2: A, in 3: B</td>
+<td>in 1's A, in 3's B</td>
+<td>in 2's A (lost to in 1)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>in 1: B, in 2: A</td>
+<td>in 1's B, in 2's A</td>
+<td>—</td>
+</tr>
+<tr>
+<td>3</td>
+<td>in 2: C</td>
+<td>in 2's C</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>All queues are empty after <strong>3 slots</strong>.</p>
+<p>(b) <strong>Input 2's C packet</strong>, in slot 1 (L10 p.22). Output C is idle in slots 1 and 2, but the C packet sits behind input 2's A packet, which lost the contention for output A. It only crosses in slot 3.</p>
+<p>(c) Slot 1: all three head packets cross (in 1's A, in 2's A, in 3's B). Slot 2: in 1's B and in 2's C cross. Everything has crossed after <strong>2 slots</strong>, and C's packet crosses one slot earlier. But output A received two packets in slot 1 and can send only one per slot, so <strong>one A packet waits in output A's buffer</strong> (L10 p.24). The queueing has moved from the input to the output.</p>
+<p>Check: 5 packets in total; in (a), 2 + 2 + 1 = 5 crossings; in (c), 3 + 2 = 5. ✓</p>
+</details>
+<h2 id="buffer-management">Buffer management</h2>
+<p>Abstractly, the output port is a <strong>queue</strong> (the waiting area) in front of a <strong>link</strong> (the server) of rate <span class="arithmatex">\(R\)</span> (L10 p.25). Buffer management makes two kinds of decision:</p>
+<ul>
+<li><strong>drop:</strong> which packet to add, and which to drop, when buffers are full:<ul>
+<li><strong>tail drop:</strong> drop the arriving packet;</li>
+<li><strong>priority:</strong> drop or remove packets on a priority basis;</li>
+</ul>
+</li>
+<li><strong>marking:</strong> which packets to mark to signal congestion, as in <strong>ECN</strong> and <strong>RED</strong>. Routers mark the ECN bits of the IP header (<a href="../n11-ip/#the-ipv4-datagram">N11</a>, L10 p.31); the TCP header's C and E bits carry the feedback back to the sender (<a href="../n09-congestion/#two-approaches">N9</a>).</li>
+</ul>
+<h2 id="packet-scheduling">Packet scheduling</h2>
+<p><strong>Packet scheduling</strong> decides which packet to send next on the link (L10 p.26). The slides list first come first served, priority, round robin and weighted fair queueing, and describe the first two.</p>
+<ul>
+<li><strong>FCFS</strong> (first come, first served), also called <strong>FIFO</strong>: packets are transmitted in order of arrival at the output port (L10 p.26).</li>
+<li><strong>Priority</strong> (L10 p.27):<ul>
+<li>arriving traffic is <strong>classified</strong> and queued by class; <strong>any header fields</strong> can be used to classify;</li>
+<li>the link sends a packet from the <strong>highest-priority queue that has buffered packets</strong>;</li>
+<li>within a priority class, packets go <strong>FCFS</strong>.</li>
+</ul>
+</li>
+</ul>
+<p>In the slide's timeline (L10 p.27), a packet that has started transmission finishes before the next choice is made: a high-priority arrival waits for the low-priority packet in service, but jumps ahead of low-priority packets still waiting.</p>
+<p><strong>Example 4.</strong> An output link sends one packet per time unit. Six packets arrive at these times; H is high priority, L is low. A packet in service is never interrupted, and the link is idle at <span class="arithmatex">\(t = 0\)</span>.</p>
+<table>
+<thead>
+<tr>
+<th>Packet</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arrival time</td>
+<td>0</td>
+<td>0.5</td>
+<td>1.2</td>
+<td>1.5</td>
+<td>2.5</td>
+<td>5.5</td>
+</tr>
+<tr>
+<td>Class</td>
+<td>H</td>
+<td>L</td>
+<td>L</td>
+<td>H</td>
+<td>H</td>
+<td>L</td>
+</tr>
+</tbody>
+</table>
+<p>(a) Give the departure order and each packet's departure time (end of transmission) under FCFS.</p>
+<p>(b) The same under priority scheduling.</p>
+<p>(c) Compare the average delay (departure minus arrival) of the H packets under the two disciplines.</p>
+<details class="success">
+<summary>Solution</summary>
+<p>At each moment the link becomes free, look at the packets already waiting.</p>
+<table>
+<thead>
+<tr>
+<th>Packet</th>
+<th>Class</th>
+<th>Arrival</th>
+<th>FCFS start → departure</th>
+<th>Priority start → departure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>H</td>
+<td>0</td>
+<td>0 → 1</td>
+<td>0 → 1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>L</td>
+<td>0.5</td>
+<td>1 → 2</td>
+<td>1 → 2</td>
+</tr>
+<tr>
+<td>3</td>
+<td>L</td>
+<td>1.2</td>
+<td>2 → 3</td>
+<td>4 → 5</td>
+</tr>
+<tr>
+<td>4</td>
+<td>H</td>
+<td>1.5</td>
+<td>3 → 4</td>
+<td>2 → 3</td>
+</tr>
+<tr>
+<td>5</td>
+<td>H</td>
+<td>2.5</td>
+<td>4 → 5</td>
+<td>3 → 4</td>
+</tr>
+<tr>
+<td>6</td>
+<td>L</td>
+<td>5.5</td>
+<td>5.5 → 6.5</td>
+<td>5.5 → 6.5</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Timeline of Example 4: arrival arrows for packets 1 to 6 at times 0, 0.5, 1.2, 1.5, 2.5 and 5.5, with packets 1, 4 and 5 high priority and 2, 3 and 6 low; below, the FCFS row serves 1, 2, 3, 4, 5 from t = 0 to 5 and 6 from 5.5 to 6.5, and the priority row serves 1, 2, 4, 5, 3 from 0 to 5 and 6 from 5.5 to 6.5" src="../img/n10-priority.svg" />
+<em>Arrivals and packets in service under FCFS and non-preemptive priority, in the style of L10 p.27. Red is high priority, green low.</em></p>
+<p>(a) FCFS sends in arrival order: <strong>1, 2, 3, 4, 5, 6</strong>, departing at 1, 2, 3, 4, 5 and 6.5.</p>
+<p>(b) Priority: at <span class="arithmatex">\(t = 1\)</span> only packet 2 is waiting (3 arrives at 1.2 and 4 at 1.5), so the L packet 2 goes. At <span class="arithmatex">\(t = 2\)</span>, packets 3 (L) and 4 (H) wait: 4 goes. At <span class="arithmatex">\(t = 3\)</span>, packets 3 and 5 (H, arrived 2.5) wait: 5 goes. Packet 3 finally goes at <span class="arithmatex">\(t = 4\)</span>. Order <strong>1, 2, 4, 5, 3, 6</strong>, departing at 1, 2, 3, 4, 5 and 6.5.</p>
+<p>(c) H delays under FCFS: <span class="arithmatex">\(1 - 0 = 1\)</span>, <span class="arithmatex">\(4 - 1.5 = 2.5\)</span>, <span class="arithmatex">\(5 - 2.5 = 2.5\)</span>, average <strong>2</strong> time units. Under priority: <span class="arithmatex">\(1\)</span>, <span class="arithmatex">\(3 - 1.5 = 1.5\)</span>, <span class="arithmatex">\(4 - 2.5 = 1.5\)</span>, average <span class="arithmatex">\(4/3 \approx\)</span> <strong>1.33</strong> time units. Packet 3 pays: its delay grows from 1.8 to 3.8.</p>
+<p>Check: both schedules keep the link busy from 0 to 5 and send packet 6 from 5.5, so the set of departure times is the same (1, 2, 3, 4, 5, 6.5); priority only changes which packet gets which slot. ✓</p>
+</details>
+<h2 id="network-neutrality">Network neutrality</h2>
+<p>Packet scheduling and buffer management are the <strong>mechanisms</strong> behind network neutrality (L10 p.28). The question has three sides:</p>
+<ul>
+<li><strong>technical:</strong> how an ISP should share and allocate its resources;</li>
+<li><strong>social and economic:</strong> protecting free speech, and encouraging innovation and competition;</li>
+<li><strong>legal:</strong> rules and policies that are enforced, and different countries take different positions.</li>
+</ul>
+<p>The 2015 US FCC <em>Open Internet</em> order set three "bright line" rules (L10 p.29):</p>
+<ul>
+<li><strong>no blocking</strong> of lawful content, applications, services or non-harmful devices;</li>
+<li><strong>no throttling:</strong> no impairing or degrading lawful traffic based on its content, application or service;</li>
+<li><strong>no paid prioritisation.</strong></li>
+</ul>
+<p>The first two are subject to "reasonable network management". The order was rolled back in 2017, the rollback was reversed in 2024, and that reversal was itself rolled back in 2025 (L10 p.29).</p>
+<h2 id="quiz">Quiz</h2>
+<script type="application/json" class="quiz">
+[
+  {"type":"num","q":"A router's forwarding table has these entries: 88.17.0.0/16 to interface 0, 88.17.64.0/18 to interface 1, 88.17.96.0/19 to interface 2, and otherwise interface 3. A datagram arrives for 88.17.100.5. Which interface does the router use? (Destination-based forwarding with longest prefix match.)","answer":2,"rtol":0,"atol":0.5,"why":"The third byte 100 = 01100100. It matches 88.17/16, the /18 (third byte 01xxxxxx, 64 to 127) and the /19 (011xxxxx, 96 to 127). The longest matching prefix, /19, wins, so interface 2 (L10 p.11)."},
+  {"type":"tf","q":"Forwarding is a network-wide function that determines the end-to-end path a datagram takes from source host to destination host. Decide, and write a one-sentence justification or counterexample before checking.","answer":false,"why":"Forwarding is the local, per-router data-plane function of moving a datagram from an input port to the right output port; choosing the end-to-end path is routing, done in the network-wide control plane (L10 pp.3–4)."},
+  {"type":"mcq","q":"The input port does its lookup by \"match plus action\". What is matched, and against what?","options":["The destination address, against a forwarding table that the routing processor consults for every arriving datagram","The datagram's header field values, against a forwarding table held in the input port's own memory; the matching entry's action picks the output port","The datagram's header, against routing messages from neighbouring routers; the action recomputes the end-to-end path","The transport-layer port numbers, against the open sockets; the action delivers the segment to the right process"],"answer":1,"why":"Decentralised switching: using header field values, the input port looks up the output port in a forwarding table in its own memory, match plus action (L10 p.8). Computing paths is the control plane's job (L10 p.4), and socket demultiplexing happens in the receiving host's transport layer."},
+  {"type":"num","q":"A first-generation router switches via memory. Its memory bandwidth, counting every bit read or written over the system bus, is 20 Gb/s. What is the highest rate, in Gb/s, at which it can forward datagrams? (Ignore all other overheads.)","answer":10,"unit":"Gb/s","rtol":0,"atol":0.05,"why":"Switching via memory costs 2 bus crossings per datagram, into memory and out again (L10 p.18), so each forwarded bit uses 2 bits of memory bandwidth: 20 / 2 = 10 Gb/s (derived)."},
+  {"type":"mcq","q":"At a router with input queueing, the head packet of input 2 loses the contention for output 1 to another input. The packet behind it in input 2's queue is for output 3, which is idle. What is happening to that second packet?","options":["It suffers head-of-the-line blocking: it cannot move until the packet in front of it crosses","It crosses the fabric at once, because output 3 is idle","It is dropped by tail drop, because the output buffer is full","It waits in output 3's buffer because the link is slower than the fabric"],"answer":0,"why":"Head-of-the-line blocking: a queued datagram at the front of an input queue prevents the others in the queue from moving forward, even ones bound for idle outputs (L10 p.22). Output-buffer waiting is output queueing (L10 p.24)."},
+  {"type":"tf","q":"If a router's switching fabric runs at N times the line rate, packets never queue inside the router. Decide, and write a one-sentence justification or counterexample before checking.","answer":false,"why":"Packets from several inputs can reach the same output in one slot, and the output link sends at only R, so they buffer at the output port, with queueing delay and loss if the buffer overflows (L10 pp.23–24)."},
+  {"type":"mcq","q":"An output link uses non-preemptive priority scheduling and sends one packet per time unit. At t = 0 it starts sending low-priority packet P (P arrived at t = 0). Low-priority Q arrives at t = 0.2 and high-priority R at t = 0.6. In what order do they leave?","options":["P, Q, R","R, P, Q","P, R, Q","Q, R, P"],"answer":2,"why":"P is already in service and finishes at t = 1. At t = 1 the link sends from the highest-priority queue with buffered packets, so R goes before Q, which arrived earlier but is low priority (L10 p.27). FCFS would give P, Q, R (L10 p.26)."},
+  {"type":"tf","q":"With a TCAM, the time to find the longest matching prefix grows with the number of entries in the forwarding table. Decide, and write a one-sentence justification or counterexample before checking.","answer":false,"why":"A TCAM is content addressable: present the address and it retrieves the entry in one clock cycle, regardless of the table size (L10 p.15)."},
+  {"type":"open","q":"Explain the difference between the data plane and the control plane of the network layer, and describe the two ways of implementing the control plane.","model":"The data plane is a local, per-router function: it decides how a datagram arriving on an input port is forwarded to an output port, using values in its header, in hardware on a nanosecond time scale (L10 pp.4, 7). The control plane is network-wide logic: it decides how datagrams are routed among routers along the end-to-end path, in software on a millisecond time scale (L10 pp.4, 7). Traditionally, a routing-algorithm component runs in every router and they interact to build each forwarding table (L10 p.5); with software-defined networking, a remote controller computes the forwarding tables and installs them through a control agent in each router (L10 p.6)."},
+  {"type":"open","q":"A router's output buffer is full. Describe the buffer-management choices it can make, and explain how packet scheduling relates to network neutrality.","model":"Buffer management decides which packets to drop when buffers are full: tail drop discards the arriving packet, while priority dropping removes packets on a priority basis; it can also mark packets to signal congestion, as ECN and RED do (L10 p.25). Scheduling decides which queued packet is sent next, e.g. FCFS or priority (L10 pp.26–27). Scheduling and buffer management are the mechanisms by which an ISP shares its resources, so they decide who gets the best performance; network neutrality asks how they may be used, and the 2015 FCC order banned blocking, throttling and paid prioritisation (L10 pp.23, 28–29)."}
+]
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../n09-congestion/" class="md-footer__link md-footer__link--prev" aria-label="Previous: N9. Congestion control">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                N9. Congestion control
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../n11-ip/" class="md-footer__link md-footer__link--next" aria-label="Next: N11. IP: datagrams, addressing, DHCP and NAT">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                N11. IP: datagrams, addressing, DHCP and NAT
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.footer", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0.19.1/dist/katex.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0.19.1/dist/contrib/auto-render.min.js"></script>
+      
+        <script src="../../js/quiz.js"></script>
+      
+        <script src="../../js/math.js"></script>
+      
+    
+  </body>
+</html>

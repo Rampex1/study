@@ -1,0 +1,2554 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Study guides for ECSE 326 and ECSE 316.">
+      
+      
+      
+        <link rel="canonical" href="https://rampex1.github.io/study/ecse316/s08-systems/">
+      
+      
+        <link rel="prev" href="../s07-sampling/">
+      
+      
+        <link rel="next" href="../s09-laplace/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>S8. Systems: properties, LTI, filters and interconnection - McGill Study Guides</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../css/quiz.css">
+    
+      <link rel="stylesheet" href="https://unpkg.com/katex@0.19.1/dist/katex.min.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#s8-systems-properties-lti-filters-and-interconnection" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="McGill Study Guides" class="md-header__button md-logo" aria-label="McGill Study Guides" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            McGill Study Guides
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              S8. Systems: properties, LTI, filters and interconnection
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../ecse326/" class="md-tabs__link">
+          
+  
+  
+  ECSE 326
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+  ECSE 316
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="McGill Study Guides" class="md-nav__button md-logo" aria-label="McGill Study Guides" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    McGill Study Guides
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ECSE 326
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ECSE 326
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sections
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Sections
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s01-fundamentals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Fundamentals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s02-inception/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Inception
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s03-elicitation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Elicitation basics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s04-elicitation-techniques/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Elicitation techniques
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s05-use-cases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Use cases, user stories, misuse cases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s06-existing-systems-prototyping/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Existing systems, prototyping, usage data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s07-specification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Specification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s08-urn-feature-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. URN overview and feature models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s09-grl-ucm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. GRL and UCM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s10-uml/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. UML for requirements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s11-nfr-measures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. NFRs and quality measures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s12-traceability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Management and traceability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s13-vv/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Verification and validation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s14-negotiation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Negotiation and prioritization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s15-guest-talks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Guest talks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/final-exam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Final exam
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ECSE 316
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ECSE 316
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Signals
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Signals
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s01-signals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S1. Signals, energy and power
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s02-operations-impulse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S2. Operations, steps and the impulse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s03-convolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S3. Convolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s04-fourier-series/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S4. Fourier series
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s05-fourier-transform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S5. Fourier transform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s06-dt-dtft/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S6. Discrete-time signals and the DTFT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s07-sampling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S7. Sampling, aliasing and reconstruction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S8. Systems: properties, LTI, filters and interconnection
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S8. Systems: properties, LTI, filters and interconnection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#systems-and-state" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Systems and state
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#six-system-properties" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Six system properties
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#zero-input-and-zero-state-response" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zero-input and zero-state response
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lti-systems-impulse-response-and-frequency-response" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LTI systems: impulse response and frequency response
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ideal-filters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ideal filters
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#interconnection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interconnection
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#properties-from-the-impulse-response" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Properties from the impulse response
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quiz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quiz
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s09-laplace/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S9. The Laplace transform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networks
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Networks
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n01-internet-overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N1. Internet overview, edge, core and switching
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n02-delay-throughput/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N2. Delay, loss, throughput and layering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n03-http/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N3. Applications, the Web and HTTP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n04-email-dns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N4. Email and DNS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n05-p2p-video-sockets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N5. P2P distribution, video streaming and sockets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n06-transport-udp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N6. Transport services, multiplexing and UDP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n07-rdt-gbn-sr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N7. Reliable data transfer: rdt, Go-Back-N and Selective Repeat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n08-tcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N8. TCP: segments, sequence numbers, timeouts and connections
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n09-congestion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N9. Congestion control
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n10-router/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N10. The network layer: data plane and router architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n11-ip/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N11. IP: datagrams, addressing, DHCP and NAT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../final-exam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practice final
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#systems-and-state" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Systems and state
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#six-system-properties" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Six system properties
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#zero-input-and-zero-state-response" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Zero-input and zero-state response
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lti-systems-impulse-response-and-frequency-response" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LTI systems: impulse response and frequency response
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ideal-filters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ideal filters
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#interconnection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interconnection
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#properties-from-the-impulse-response" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Properties from the impulse response
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quiz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quiz
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="s8-systems-properties-lti-filters-and-interconnection">S8. Systems: properties, LTI, filters and interconnection</h1>
+<p><em>Lecture 9, Systems, pp. 1–8</em></p>
+<p>A system maps an input signal to an output signal. Six yes/no properties describe how it behaves, and the most useful class, linear and time-invariant (LTI) systems, is described completely by its impulse response <span class="arithmatex">\(h\)</span>: the output is a convolution in time and a product in frequency. Midterm 2 asked you to test properties of a system and to read causality and stability off an impulse response.</p>
+<h2 id="systems-and-state">Systems and state</h2>
+<p>A <strong>system</strong> <span class="arithmatex">\(\mathcal{H}\)</span> maps an input <span class="arithmatex">\(x\)</span> to an output <span class="arithmatex">\(y = \mathcal{H}[x]\)</span>, in continuous or discrete time (L9 p.1). Three examples from the lecture:</p>
+<ul>
+<li><strong>Ideal amplifier:</strong> <span class="arithmatex">\(y(t) = Gx(t)\)</span>. With <span class="arithmatex">\(G = 100\)</span>, the input <span class="arithmatex">\(0.02\cos 5t\)</span> becomes <span class="arithmatex">\(2\cos 5t\)</span>.</li>
+<li><strong>Mass on a spring</strong> (no damping): Newton's law gives <span class="arithmatex">\(m\ddot y + ky = f(t)\)</span>, where <span class="arithmatex">\(f\)</span> is the applied force and <span class="arithmatex">\(y\)</span> the displacement. The input alone does not fix the output: you also need the <strong>state</strong>, the initial position and velocity, because earlier forces may have left the mass displaced or moving.</li>
+<li>
+<p><strong>Thermostat:</strong> a controller compares the set point <span class="arithmatex">\(r(t)\)</span> with the measured temperature <span class="arithmatex">\(T(t)\)</span> and acts on the error <span class="arithmatex">\(e = r - T\)</span>. Using the measured output to choose the input is <strong>feedback</strong>; see <a href="#interconnection">Interconnection</a> below.</p>
+<pre class="mermaid"><code>flowchart LR
+  R["set point r(t)"] --&gt;|+| S(("Σ"))
+  S --&gt;|"error e"| C["controller"]
+  C --&gt;|"heater power"| P["heater and room"]
+  P --&gt; T["temperature T(t)"]
+  T --&gt;|"− measured"| S</code></pre>
+</li>
+</ul>
+<p>For a system with state, <span class="arithmatex">\(\mathcal{H}[x]\)</span> is only defined once the initial state is given (L9 p.1).</p>
+<h2 id="six-system-properties">Six system properties</h2>
+<p>The definitions are the same in continuous and discrete time (L9 pp.2–4). To show a property <strong>holds</strong>, prove it for every input. To show it <strong>fails</strong>, one concrete counterexample is enough, and it is usually faster.</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Definition</th>
+<th>Typical counterexample when it fails</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Memoryless</td>
+<td><span class="arithmatex">\(y\)</span> at each time depends only on <span class="arithmatex">\(x\)</span> at that same time</td>
+<td>an output sample that uses <span class="arithmatex">\(x\)</span> at another time, e.g. <span class="arithmatex">\(x[n - 1]\)</span></td>
+</tr>
+<tr>
+<td>Causal</td>
+<td><span class="arithmatex">\(y\)</span> never depends on future inputs: inputs that agree up to <span class="arithmatex">\(t_0\)</span> give outputs that agree up to <span class="arithmatex">\(t_0\)</span></td>
+<td>two inputs equal up to <span class="arithmatex">\(t_0\)</span> whose outputs differ at <span class="arithmatex">\(t_0\)</span></td>
+</tr>
+<tr>
+<td>Linear</td>
+<td><span class="arithmatex">\(\mathcal{H}[ax_1 + bx_2] = a\mathcal{H}[x_1] + b\mathcal{H}[x_2]\)</span> for all inputs and scalars</td>
+<td>the zero input giving a nonzero output; doubling the input not doubling the output</td>
+</tr>
+<tr>
+<td>Time invariant (TI)</td>
+<td>if <span class="arithmatex">\(x(t) \mapsto y(t)\)</span> then <span class="arithmatex">\(x(t - t_0) \mapsto y(t - t_0)\)</span> for every <span class="arithmatex">\(t_0\)</span></td>
+<td>one input and one shift where "shift then apply" differs from "apply then shift"</td>
+</tr>
+<tr>
+<td>BIBO stable</td>
+<td>every bounded input, <span class="arithmatex">\(\lvert x \rvert \le M_x\)</span>, gives a bounded output, <span class="arithmatex">\(\lvert y \rvert \le M_y\)</span></td>
+<td>one bounded input whose output grows without bound</td>
+</tr>
+<tr>
+<td>Invertible</td>
+<td>distinct inputs give distinct outputs, so <span class="arithmatex">\(\mathcal{H}^{-1}[\mathcal{H}[x]] = x\)</span></td>
+<td>two different inputs with the same output</td>
+</tr>
+</tbody>
+</table>
+<p><strong>How to run each test</strong> (L9 pp.2–4):</p>
+<ul>
+<li><strong>Linear.</strong> Feed <span class="arithmatex">\(x_3 = ax_1 + bx_2\)</span>, write <span class="arithmatex">\(\mathcal{H}[x_3]\)</span> and compare with <span class="arithmatex">\(ay_1 + by_2\)</span>. The echo <span class="arithmatex">\(y[n] = x[n] + \tfrac12 x[n - 2]\)</span> passes; squaring fails because <span class="arithmatex">\(\mathcal{H}[2x] = 4x^2 \ne 2x^2\)</span>. <strong>Quick screen:</strong> with <span class="arithmatex">\(a = b = 0\)</span>, a linear system must map the zero input to the zero output, so any added constant, as in <span class="arithmatex">\(y = x + 2\)</span>, breaks linearity.</li>
+<li>
+<p><strong>Time invariant.</strong> Compute both sides of the definition. Let <span class="arithmatex">\(x_s(t) = x(t - t_0)\)</span>.</p>
+<ul>
+<li>Shift then apply: replace <strong>every</strong> <span class="arithmatex">\(x(\cdot)\)</span> in the rule by <span class="arithmatex">\(x_s(\cdot)\)</span>, leaving <span class="arithmatex">\(t\)</span> outside <span class="arithmatex">\(x\)</span> alone.</li>
+<li>Apply then shift: replace <strong>every</strong> <span class="arithmatex">\(t\)</span> in <span class="arithmatex">\(y(t)\)</span>, including any <span class="arithmatex">\(t\)</span> outside <span class="arithmatex">\(x\)</span>, by <span class="arithmatex">\(t - t_0\)</span>.</li>
+</ul>
+<p>A fixed delay <span class="arithmatex">\(y = x(t - \tau)\)</span> passes. Reversal <span class="arithmatex">\(y = x(-t)\)</span> fails: shift then apply gives <span class="arithmatex">\(x(-t - t_0)\)</span>, apply then shift gives <span class="arithmatex">\(x(-t + t_0)\)</span> (L9 p.3). <strong>Red flags</strong> (generalising L9 p.3): a coefficient that depends on <span class="arithmatex">\(t\)</span> or <span class="arithmatex">\(n\)</span> (such as <span class="arithmatex">\(t\,x(t)\)</span> or <span class="arithmatex">\(\cos(5t)\,x(t)\)</span>), reversal, and time scaling <span class="arithmatex">\(x(2t)\)</span>.</p>
+</li>
+<li>
+<p><strong>Causal.</strong> Look at every argument of <span class="arithmatex">\(x\)</span>: anything later than the present (<span class="arithmatex">\(x[n + 1]\)</span>, <span class="arithmatex">\(x(2t)\)</span> for <span class="arithmatex">\(t &gt; 0\)</span>) makes the system noncausal. A system can have memory and still be causal: <span class="arithmatex">\(x[n - 1]\)</span> looks back, not ahead (L9 p.2).</p>
+</li>
+<li><strong>BIBO.</strong> Bound <span class="arithmatex">\(\lvert y \rvert\)</span> with the triangle inequality, as for the echo: <span class="arithmatex">\(\lvert y[n] \rvert \le M_x + \tfrac12 M_x = \tfrac32 M_x\)</span>. To disprove it, try <span class="arithmatex">\(x = 1\)</span> or a step: the accumulator <span class="arithmatex">\(y[n] = \sum_{k \le n} x[k]\)</span> turns <span class="arithmatex">\(u[n]\)</span> into <span class="arithmatex">\((n + 1)u[n]\)</span>, which grows without bound (L9 p.3).</li>
+<li><strong>Invertible.</strong> Solve for <span class="arithmatex">\(x\)</span> in terms of <span class="arithmatex">\(y\)</span> (<span class="arithmatex">\(y = 2x\)</span> gives <span class="arithmatex">\(x = y/2\)</span>), or find two inputs with the same output (<span class="arithmatex">\(y = x^2\)</span> sends both <span class="arithmatex">\(1\)</span> and <span class="arithmatex">\(-1\)</span> to <span class="arithmatex">\(1\)</span>) (L9 p.4).</li>
+</ul>
+<div class="admonition exam">
+<p class="admonition-title">On the exam</p>
+<p>Midterm 2 gave a discrete-time rule that multiplies a delayed input by a gain depending on <span class="arithmatex">\(n\)</span>, and asked whether it is linear and whether it is time invariant. Each verdict needed either a short algebraic check or one specific input that breaks the property. A gain that depends on time keeps linearity but breaks time invariance.</p>
+</div>
+<p><strong>Example 1.</strong> For each system, decide whether it is memoryless, causal, linear, time invariant, BIBO stable and invertible. Back every "no" with a concrete counterexample.</p>
+<p>(a) <span class="arithmatex">\(y[n] = (n - 1)\,x[n + 1]\)</span>.</p>
+<p>(b) <span class="arithmatex">\(y(t) = x(t) + 2\)</span>.</p>
+<p>(c) <span class="arithmatex">\(y[n] = x[n] - x[n - 1]\)</span>.</p>
+<p>(d) <span class="arithmatex">\(y(t) = x(2t)\)</span>.</p>
+<details class="success">
+<summary>Solution</summary>
+<p>(a) <strong>Memory:</strong> yes, <span class="arithmatex">\(y[n]\)</span> uses <span class="arithmatex">\(x[n + 1]\)</span>, not <span class="arithmatex">\(x[n]\)</span>. <strong>Causal: no.</strong> <span class="arithmatex">\(x_1 = 0\)</span> and <span class="arithmatex">\(x_2 = \delta[n - 1]\)</span> agree for <span class="arithmatex">\(n \le 0\)</span>, but <span class="arithmatex">\(y_2[0] = (0 - 1)x_2[1] = -1 \ne 0 = y_1[0]\)</span>.</p>
+<p><strong>Linear: yes.</strong> <span class="arithmatex">\(\mathcal{H}[ax_1 + bx_2] = (n - 1)\left(ax_1[n + 1] + bx_2[n + 1]\right) = ay_1[n] + by_2[n]\)</span>.</p>
+<p><strong>TI: no.</strong> Take <span class="arithmatex">\(x = \delta[n]\)</span>: <span class="arithmatex">\(y[n] = (n - 1)\delta[n + 1] = -2\delta[n + 1]\)</span>, since the impulse sits at <span class="arithmatex">\(n = -1\)</span>. Shift the input by 1: <span class="arithmatex">\(\mathcal{H}[\delta[n - 1]] = (n - 1)\delta[n] = -\delta[n]\)</span>. But the shifted output is <span class="arithmatex">\(y[n - 1] = -2\delta[n]\)</span>. Different, because the gain <span class="arithmatex">\((n - 1)\)</span> is read at a different <span class="arithmatex">\(n\)</span>.</p>
+<p><strong>BIBO: no.</strong> <span class="arithmatex">\(x[n] = 1\)</span> is bounded by 1, but <span class="arithmatex">\(y[n] = n - 1\)</span> is not bounded.</p>
+<p><strong>Invertible: no.</strong> <span class="arithmatex">\(x = \delta[n - 2]\)</span> gives <span class="arithmatex">\((n - 1)\delta[n - 1] = 0\)</span> for every <span class="arithmatex">\(n\)</span> (the gain is 0 exactly where the impulse lands), the same output as <span class="arithmatex">\(x = 0\)</span>.</p>
+<p>(b) <strong>Memoryless, causal, TI</strong> (a shifted input gives <span class="arithmatex">\(x(t - t_0) + 2 = y(t - t_0)\)</span>), <strong>BIBO</strong> (<span class="arithmatex">\(\lvert y \rvert \le M_x + 2\)</span>) and <strong>invertible</strong> (<span class="arithmatex">\(x = y - 2\)</span>). <strong>Linear: no.</strong> <span class="arithmatex">\(x = 0\)</span> gives <span class="arithmatex">\(y = 2 \ne 0\)</span>.</p>
+<p>(c) <strong>Causal, linear, TI.</strong> <strong>Memory:</strong> uses <span class="arithmatex">\(x[n - 1]\)</span>. <strong>BIBO:</strong> <span class="arithmatex">\(\lvert y[n] \rvert \le \lvert x[n] \rvert + \lvert x[n - 1] \rvert \le 2M_x\)</span>. <strong>Invertible: no.</strong> <span class="arithmatex">\(x = 0\)</span> and <span class="arithmatex">\(x = 1\)</span> (a constant) both give <span class="arithmatex">\(y = 0\)</span>: the difference loses the constant level.</p>
+<p>(d) <strong>Linear:</strong> <span class="arithmatex">\(\mathcal{H}[ax_1 + bx_2] = ax_1(2t) + bx_2(2t)\)</span>. <strong>BIBO:</strong> <span class="arithmatex">\(\lvert y \rvert \le M_x\)</span>. <strong>Invertible:</strong> <span class="arithmatex">\(x(t) = y(t/2)\)</span>.</p>
+<p><strong>Memory, and causal: no.</strong> <span class="arithmatex">\(y(1) = x(2)\)</span>. With <span class="arithmatex">\(x_1 = 0\)</span> and <span class="arithmatex">\(x_2 = u(t - 1.5)\)</span>, the inputs agree for <span class="arithmatex">\(t \le 1\)</span> but <span class="arithmatex">\(y_2(1) = x_2(2) = 1 \ne 0\)</span>.</p>
+<p><strong>TI: no.</strong> Take <span class="arithmatex">\(x = u(t)\)</span> and <span class="arithmatex">\(t_0 = 1\)</span>. Shift then apply: <span class="arithmatex">\(\mathcal{H}[u(t - 1)] = u(2t - 1)\)</span> switches on at <span class="arithmatex">\(t = 0.5\)</span>. Apply then shift: <span class="arithmatex">\(y(t - 1) = u(2t - 2)\)</span> switches on at <span class="arithmatex">\(t = 1\)</span>.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Memoryless</th>
+<th>Causal</th>
+<th>Linear</th>
+<th>TI</th>
+<th>BIBO</th>
+<th>Invertible</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(a) <span class="arithmatex">\((n - 1)x[n + 1]\)</span></td>
+<td>no</td>
+<td>no</td>
+<td>yes</td>
+<td>no</td>
+<td>no</td>
+<td>no</td>
+</tr>
+<tr>
+<td>(b) <span class="arithmatex">\(x(t) + 2\)</span></td>
+<td>yes</td>
+<td>yes</td>
+<td>no</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>(c) <span class="arithmatex">\(x[n] - x[n - 1]\)</span></td>
+<td>no</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>no</td>
+</tr>
+<tr>
+<td>(d) <span class="arithmatex">\(x(2t)\)</span></td>
+<td>no</td>
+<td>no</td>
+<td>yes</td>
+<td>no</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table>
+<p>Check: only (c) is LTI. Its impulse response is <span class="arithmatex">\(\delta[n] - \delta[n - 1]\)</span>, which is causal with <span class="arithmatex">\(\sum\lvert h \rvert = 2\)</span>, matching the bound <span class="arithmatex">\(2M_x\)</span> above (see <a href="#properties-from-the-impulse-response">Properties from h</a>).</p>
+</details>
+<h2 id="zero-input-and-zero-state-response">Zero-input and zero-state response</h2>
+<p>When the system is governed by linear equations, superposition applies to the input and the initial state <strong>together</strong> (L9 p.4). The output splits into two parts:</p>
+<div class="arithmatex">\[
+y(t) = y_{zi}(t) + y_{zs}(t) .
+\]</div>
+<ul>
+<li><strong>Zero-input response</strong> <span class="arithmatex">\(y_{zi}\)</span>: keep the initial state, set the input to 0. For the spring, <span class="arithmatex">\(m\ddot y_{zi} + ky_{zi} = 0\)</span> with <span class="arithmatex">\(y_{zi}(0) = y_0\)</span>, <span class="arithmatex">\(\dot y_{zi}(0) = v_0\)</span>. With <span class="arithmatex">\(v_0 = 0\)</span> the mass oscillates as <span class="arithmatex">\(y_{zi} = y_0\cos(\omega_n t)\)</span>, <span class="arithmatex">\(\omega_n = \sqrt{k/m}\)</span>: <strong>zero input does not mean zero output.</strong></li>
+<li><strong>Zero-state response</strong> <span class="arithmatex">\(y_{zs}\)</span>: set the initial state to 0 (here zero displacement and zero velocity), keep the input. It is due entirely to the input.</li>
+</ul>
+<p>Adding the two equations gives the forced equation, and adding the initial conditions gives <span class="arithmatex">\(y_0, v_0\)</span>, so the sum is the full response (L9 p.4). Consequences:</p>
+<ul>
+<li>Doubling the input doubles <span class="arithmatex">\(y_{zs}\)</span> only; <span class="arithmatex">\(y_{zi}\)</span> stays the same, so the total does <strong>not</strong> double unless the state is zero.</li>
+<li>The zero-state part is the linear input-output map. From here on, unless a state is given, "the output of an LTI system" means <span class="arithmatex">\(y_{zs}\)</span> (L9 p.5).</li>
+</ul>
+<p><a href="../s09-laplace/#solving-a-differential-equation">S9</a> computes both parts with the Laplace transform.</p>
+<h2 id="lti-systems-impulse-response-and-frequency-response">LTI systems: impulse response and frequency response</h2>
+<p>Let <span class="arithmatex">\(h(t) = \mathcal{H}[\delta(t)]\)</span> with zero initial state. For an LTI system every zero-state output is a convolution (L9 p.5), worked in detail in <a href="../s03-convolution/">S3</a> and, for sequences, <a href="../s06-dt-dtft/#discrete-time-convolution">S6</a>:</p>
+<div class="arithmatex">\[
+y(t) = (x * h)(t) = \int_{-\infty}^{\infty} x(\tau)\,h(t - \tau)\,d\tau , \qquad y[n] = (x * h)[n] = \sum_{k=-\infty}^{\infty} x[k]\,h[n - k] .
+\]</div>
+<div class="admonition exam">
+<p class="admonition-title">On the exam</p>
+<p>Midterm 2 gave a two-sample impulse response and a two-sample input and wanted the output as a sum of weighted, shifted unit impulses, with the working shown. Write <span class="arithmatex">\(y[n] = \sum_k x[k]h[n - k]\)</span> as a sum of shifted copies of <span class="arithmatex">\(h\)</span> in a small table, as in <a href="../s06-dt-dtft/#discrete-time-convolution">S6 Example 3</a>.</p>
+</div>
+<p><strong>A system is a filter.</strong> Convolution in time is multiplication in frequency (<a href="../s05-fourier-transform/#properties">S5</a>, <a href="../s06-dt-dtft/#dtft-properties">S6</a>), so (L9 p.5)</p>
+<div class="arithmatex">\[
+Y(\omega) = X(\omega)H(\omega), \qquad Y_d(\Omega) = X_d(\Omega)H_d(\Omega), \quad H_d(\Omega + 2\pi) = H_d(\Omega) .
+\]</div>
+<p><span class="arithmatex">\(H\)</span> is the <strong>frequency response</strong>. At each frequency, <span class="arithmatex">\(\lvert H \rvert\)</span> scales the amplitude, <span class="arithmatex">\(\angle H\)</span> shifts the phase, and <span class="arithmatex">\(H = 0\)</span> removes the component. Because the product acts frequency by frequency,</p>
+<div class="arithmatex">\[
+X(\omega) = 0 \implies Y(\omega) = 0 :
+\]</div>
+<p><strong>an LTI system creates no new frequencies</strong> (L9 p.5). For a single tone, <span class="arithmatex">\(\cos(\omega_0 t) \mapsto \lvert H(\omega_0) \rvert\cos\left(\omega_0 t + \angle H(\omega_0)\right)\)</span> for a real <span class="arithmatex">\(h\)</span> (derived from the product rule, since <span class="arithmatex">\(H(-\omega_0) = H^*(\omega_0)\)</span>). A <strong>nonlinear</strong> system can create new ones: squaring <span class="arithmatex">\(\cos(\omega_0 t)\)</span> gives <span class="arithmatex">\(\tfrac12 + \tfrac12\cos(2\omega_0 t)\)</span> (derived), with components at 0 and <span class="arithmatex">\(2\omega_0\)</span>. So can a <strong>time-varying</strong> one, such as the modulator of <a href="../s05-fourier-transform/#modulation">S5</a>.</p>
+<h2 id="ideal-filters">Ideal filters</h2>
+<p>An ideal filter has gain 1 in its <strong>passband</strong> and 0 in its <strong>stopband</strong> (L9 p.6).</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Continuous time <span class="arithmatex">\(H(\omega)\)</span></th>
+<th>Discrete time <span class="arithmatex">\(H_d(\Omega)\)</span> on <span class="arithmatex">\([-\pi, \pi]\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Low-pass</td>
+<td>1 for <span class="arithmatex">\(\lvert\omega\rvert \le \omega_c\)</span>, 0 for <span class="arithmatex">\(\lvert\omega\rvert &gt; \omega_c\)</span></td>
+<td>1 for <span class="arithmatex">\(\lvert\Omega\rvert \le \Omega_c\)</span>, 0 for <span class="arithmatex">\(\Omega_c &lt; \lvert\Omega\rvert \le \pi\)</span></td>
+</tr>
+<tr>
+<td>High-pass</td>
+<td>0 for <span class="arithmatex">\(\lvert\omega\rvert \le \omega_c\)</span>, 1 for <span class="arithmatex">\(\lvert\omega\rvert &gt; \omega_c\)</span></td>
+<td>0 for <span class="arithmatex">\(\lvert\Omega\rvert \le \Omega_c\)</span>, 1 for <span class="arithmatex">\(\Omega_c &lt; \lvert\Omega\rvert \le \pi\)</span></td>
+</tr>
+<tr>
+<td>Band-pass</td>
+<td>1 for <span class="arithmatex">\(\omega_1 &lt; \lvert\omega\rvert &lt; \omega_2\)</span>, else 0</td>
+<td>1 for <span class="arithmatex">\(\Omega_1 &lt; \lvert\Omega\rvert &lt; \Omega_2\)</span>, else 0</td>
+</tr>
+</tbody>
+</table>
+<p>In discrete time the formula gives <strong>one period</strong>, <span class="arithmatex">\(-\pi \le \Omega \le \pi\)</span>, with <span class="arithmatex">\(0 &lt; \Omega_c &lt; \pi\)</span> or <span class="arithmatex">\(0 &lt; \Omega_1 &lt; \Omega_2 &lt; \pi\)</span>; <span class="arithmatex">\(H_d\)</span> repeats every <span class="arithmatex">\(2\pi\)</span> (L9 p.6). Two consequences:</p>
+<ul>
+<li>A discrete-time <strong>low-pass</strong> filter also passes everything near <span class="arithmatex">\(\pm 2\pi, \pm 4\pi, \dots\)</span>, since those labels name the same low-frequency sequences (<a href="../s06-dt-dtft/#frequency-labels-repeat-every-2pi">S6</a>).</li>
+<li>A discrete-time <strong>high-pass</strong> filter passes a band around <span class="arithmatex">\(\Omega = \pi\)</span>, the fastest possible oscillation <span class="arithmatex">\((-1)^n\)</span>, and its passband ends at <span class="arithmatex">\(\pi\)</span>. In continuous time the high-pass band runs on to infinity.</li>
+</ul>
+<p><img alt="Six panels. Left column, continuous time: a low-pass rectangle of height 1 between minus omega c and omega c; a high-pass that is 1 outside that interval; a band-pass with rectangles between omega 1 and omega 2 on each side. Right column, discrete time from minus 2 pi to 2 pi: the same three shapes drawn in blue on the shaded period from minus pi to pi, with grey dashed copies repeating every 2 pi outside it" src="../img/s08-ideal-filters.svg" />
+<em>Ideal filters (L9 p.6). In discrete time only the shaded period is specified; the dashed copies follow from <span class="arithmatex">\(H_d(\Omega + 2\pi) = H_d(\Omega)\)</span>.</em></p>
+<p><strong>Filtering a sum of tones in discrete time.</strong> Process one tone at a time:</p>
+<ol>
+<li>Reduce each frequency into <span class="arithmatex">\([-\pi, \pi]\)</span> by subtracting a multiple of <span class="arithmatex">\(2\pi\)</span> (<a href="../s06-dt-dtft/#frequency-labels-repeat-every-2pi">S6</a>). For a cosine, drop the sign of the reduced frequency. For a sine, a negative reduced frequency flips the amplitude's sign.</li>
+<li>Compare <span class="arithmatex">\(\lvert\Omega\rvert\)</span> with the passband. An ideal filter keeps the tone unchanged (gain 1, no phase shift) or removes it.</li>
+<li>Add the surviving tones. Write the output with the reduced frequencies.</li>
+</ol>
+<p>The constant term is the tone at <span class="arithmatex">\(\Omega = 0\)</span>.</p>
+<div class="admonition tip">
+<p class="admonition-title">Practice</p>
+<p>L9 p.14 practice 1 filters a four-term input through an ideal band-pass; one of its tones only lands in the passband's range after reduction. Work it after Example 2.</p>
+</div>
+<p><strong>Example 2.</strong> An ideal discrete-time band-pass filter has <span class="arithmatex">\(H_d(\Omega) = 1\)</span> for <span class="arithmatex">\(\pi/3 &lt; \lvert\Omega\rvert &lt; 2\pi/3\)</span> and <span class="arithmatex">\(H_d(\Omega) = 0\)</span> elsewhere in <span class="arithmatex">\([-\pi, \pi]\)</span>. The input is</p>
+<div class="arithmatex">\[
+x[n] = 2 + 4\cos\!\left(\frac{\pi n}{2}\right) - 3\cos\!\left(\frac{5\pi n}{4}\right) + 2\sin\!\left(\frac{8\pi n}{5}\right) + \cos\!\left(\frac{\pi n}{6}\right) .
+\]</div>
+<p>(a) List every passband of <span class="arithmatex">\(H_d\)</span> in <span class="arithmatex">\([-2\pi, 2\pi]\)</span>.</p>
+<p>(b) Write each input frequency in <span class="arithmatex">\([-\pi, \pi]\)</span> and rewrite <span class="arithmatex">\(x[n]\)</span> with those frequencies.</p>
+<p>(c) Find <span class="arithmatex">\(y[n]\)</span>.</p>
+<p>(d) Check (c) without reducing the frequencies.</p>
+<details class="success">
+<summary>Solution</summary>
+<p>(a) One period gives <span class="arithmatex">\((-2\pi/3, -\pi/3)\)</span> and <span class="arithmatex">\((\pi/3, 2\pi/3)\)</span>. Shifting each by <span class="arithmatex">\(\pm 2\pi\)</span> and keeping what lies in <span class="arithmatex">\([-2\pi, 2\pi]\)</span> adds <span class="arithmatex">\((-5\pi/3, -4\pi/3)\)</span> and <span class="arithmatex">\((4\pi/3, 5\pi/3)\)</span>. Four passbands in all.</p>
+<p>(b)</p>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Frequency</th>
+<th>In <span class="arithmatex">\([-\pi, \pi]\)</span></th>
+<th>Rewritten</th>
+<th><span class="arithmatex">\(\lvert\Omega\rvert\)</span> in passband?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(2\)</span></td>
+<td>0</td>
+<td>0</td>
+<td><span class="arithmatex">\(2\)</span></td>
+<td>no</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(4\cos(\pi n/2)\)</span></td>
+<td><span class="arithmatex">\(\pi/2\)</span></td>
+<td><span class="arithmatex">\(\pi/2\)</span></td>
+<td><span class="arithmatex">\(4\cos(\pi n/2)\)</span></td>
+<td>yes (<span class="arithmatex">\(\pi/3 &lt; \pi/2 &lt; 2\pi/3\)</span>)</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(-3\cos(5\pi n/4)\)</span></td>
+<td><span class="arithmatex">\(5\pi/4\)</span></td>
+<td><span class="arithmatex">\(5\pi/4 - 2\pi = -3\pi/4\)</span></td>
+<td><span class="arithmatex">\(-3\cos(3\pi n/4)\)</span></td>
+<td>no (<span class="arithmatex">\(3\pi/4 &gt; 2\pi/3\)</span>)</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(2\sin(8\pi n/5)\)</span></td>
+<td><span class="arithmatex">\(8\pi/5\)</span></td>
+<td><span class="arithmatex">\(8\pi/5 - 2\pi = -2\pi/5\)</span></td>
+<td><span class="arithmatex">\(-2\sin(2\pi n/5)\)</span></td>
+<td>yes (<span class="arithmatex">\(\pi/3 &lt; 2\pi/5 &lt; 2\pi/3\)</span>)</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(\cos(\pi n/6)\)</span></td>
+<td><span class="arithmatex">\(\pi/6\)</span></td>
+<td><span class="arithmatex">\(\pi/6\)</span></td>
+<td><span class="arithmatex">\(\cos(\pi n/6)\)</span></td>
+<td>no</td>
+</tr>
+</tbody>
+</table>
+<p>The sine changes sign because <span class="arithmatex">\(\sin(-2\pi n/5) = -\sin(2\pi n/5)\)</span>; the cosine does not, because cosine is even.</p>
+<p>(c) Only two tones survive, each with gain 1:</p>
+<div class="arithmatex">\[
+y[n] = 4\cos\!\left(\frac{\pi n}{2}\right) - 2\sin\!\left(\frac{2\pi n}{5}\right) .
+\]</div>
+<p>Every output frequency was already in the input. ✓</p>
+<p>(d) Compare the original frequencies with the passbands from (a): <span class="arithmatex">\(5\pi/4 \approx 1.25\pi\)</span> lies in no passband (the nearest is <span class="arithmatex">\(4\pi/3 \approx 1.33\pi\)</span> to <span class="arithmatex">\(5\pi/3\)</span>), while <span class="arithmatex">\(8\pi/5 = 1.6\pi\)</span> lies in <span class="arithmatex">\((4\pi/3, 5\pi/3)\)</span>. Same verdicts. ✓ Numerically, all five tones repeat every <span class="arithmatex">\(\operatorname{lcm}(1, 4, 8, 5, 12) = 120\)</span> samples; zeroing the FFT bins of <span class="arithmatex">\(x\)</span> outside the passband over one period of 120 samples reproduces <span class="arithmatex">\(y[n]\)</span> to <span class="arithmatex">\(10^{-13}\)</span>.</p>
+</details>
+<p><img alt="Two panels over Omega from minus pi to pi with the passbands from pi/3 to 2 pi/3 drawn as dashed orange rectangles. Top, the input: stems of height 2 at 0, 0.5 at plus and minus pi/6, 1 at plus and minus 2 pi/5, 2 at plus and minus pi/2 and 1.5 at plus and minus 3 pi/4. Bottom, the output: only the stems at plus and minus 2 pi/5 and plus and minus pi/2 remain" src="../img/s08-bandpass-tones.svg" />
+<em>Example 2. A tone of amplitude <span class="arithmatex">\(A\)</span> has coefficient <span class="arithmatex">\(A/2\)</span> on each of <span class="arithmatex">\(e^{\pm j\Omega n}\)</span>; the constant has 2 at <span class="arithmatex">\(\Omega = 0\)</span>. Only the tones at <span class="arithmatex">\(2\pi/5\)</span> (the folded <span class="arithmatex">\(8\pi/5\)</span>) and <span class="arithmatex">\(\pi/2\)</span> fall inside the passband.</em></p>
+<h2 id="interconnection">Interconnection</h2>
+<p>LTI systems combine into larger LTI systems; the rules below are for zero-state responses and hold in continuous and discrete time (L9 p.7).</p>
+<p><strong>Parallel.</strong> The same input drives both systems and their outputs add.</p>
+<pre class="mermaid"><code>flowchart LR
+    X["x"] --&gt; H1["h1"]
+    X --&gt; H2["h2"]
+    H1 --&gt; S(("+"))
+    H2 --&gt; S
+    S --&gt; Y["y"]</code></pre>
+<div class="arithmatex">\[
+y = x * h_1 + x * h_2 = x * (h_1 + h_2): \qquad h = h_1 + h_2, \quad H = H_1 + H_2 .
+\]</div>
+<p><strong>Cascade.</strong> The output of the first is the input of the second.</p>
+<pre class="mermaid"><code>flowchart LR
+    X["x"] --&gt; H1["h1"] --&gt;|"y1"| H2["h2"] --&gt; Y["y"]</code></pre>
+<div class="arithmatex">\[
+y = (x * h_1) * h_2 = x * (h_1 * h_2): \qquad h = h_1 * h_2, \quad H = H_1H_2 .
+\]</div>
+<p>Convolution is commutative, so the order of two LTI blocks in cascade does not matter (L9 p.7).</p>
+<p><strong>Negative feedback.</strong> The output, processed by <span class="arithmatex">\(B\)</span>, is subtracted from the input to form the error <span class="arithmatex">\(E\)</span>.</p>
+<pre class="mermaid"><code>flowchart LR
+    X["X(ω)"] --&gt;|"+"| S(("Σ"))
+    S --&gt;|"E(ω)"| G["G(ω)"]
+    G --&gt; Y["Y(ω)"]
+    Y --&gt; B["B(ω)"]
+    B --&gt;|"−"| S</code></pre>
+<p>From <span class="arithmatex">\(E = X - BY\)</span> and <span class="arithmatex">\(Y = GE\)</span>: <span class="arithmatex">\(Y = GX - GBY\)</span>, so (L9 p.7)</p>
+<div class="arithmatex">\[
+H(\omega) = \frac{Y(\omega)}{X(\omega)} = \frac{G(\omega)}{1 + G(\omega)B(\omega)} .
+\]</div>
+<p>With <strong>positive</strong> feedback (<span class="arithmatex">\(E = X + BY\)</span>) the denominator is <span class="arithmatex">\(1 - GB\)</span>. Feedback is best handled in the frequency (or Laplace) domain; in time it would be a convolution equation in <span class="arithmatex">\(y\)</span> (derived; not on the slides).</p>
+<p><strong>Example 3.</strong> Two discrete-time LTI systems have <span class="arithmatex">\(h_1[n] = 2\delta[n] - \delta[n - 1]\)</span> and <span class="arithmatex">\(h_2[n] = \delta[n] + \delta[n - 1]\)</span>.</p>
+<p>(a) Find the overall impulse response <span class="arithmatex">\(h_p\)</span> of the parallel connection and <span class="arithmatex">\(h_c\)</span> of the cascade.</p>
+<p>(b) Which connection is memoryless? Are both causal?</p>
+<p>(c) If <span class="arithmatex">\(\lvert x[n] \rvert \le 1\)</span> for all <span class="arithmatex">\(n\)</span>, bound <span class="arithmatex">\(\lvert y[n] \rvert\)</span> for each connection using its impulse response. For the cascade, give an input that reaches the bound.</p>
+<p>(d) In continuous time, a block <span class="arithmatex">\(G(\omega) = \dfrac{4}{2 + j\omega}\)</span> is placed in negative feedback with a constant <span class="arithmatex">\(B(\omega) = 0.5\)</span>. Find the closed-loop <span class="arithmatex">\(H(\omega)\)</span>, its impulse response, and compare the gain at <span class="arithmatex">\(\omega = 0\)</span> with that of <span class="arithmatex">\(G\)</span> alone.</p>
+<details class="success">
+<summary>Solution</summary>
+<p>(a) Parallel: add the samples.</p>
+<div class="arithmatex">\[
+h_p[n] = (2 + 1)\delta[n] + (-1 + 1)\delta[n - 1] = 3\delta[n] .
+\]</div>
+<p>Cascade: convolve, or multiply polynomials in <span class="arithmatex">\(z = e^{-j\Omega}\)</span>: <span class="arithmatex">\((2 - z)(1 + z) = 2 + z - z^2\)</span>, so</p>
+<div class="arithmatex">\[
+h_c[n] = 2\delta[n] + \delta[n - 1] - \delta[n - 2] .
+\]</div>
+<p>(b) The parallel connection is <span class="arithmatex">\(y[n] = 3x[n]\)</span>, memoryless: its impulse response is <span class="arithmatex">\(G\delta[n]\)</span> with <span class="arithmatex">\(G = 3\)</span> (L9 p.8). Both are causal: <span class="arithmatex">\(h_p\)</span> and <span class="arithmatex">\(h_c\)</span> are zero for <span class="arithmatex">\(n &lt; 0\)</span>.</p>
+<p>(c) <span class="arithmatex">\(\lvert y[n] \rvert = \left\lvert\sum_k h[k]x[n - k]\right\rvert \le \sum_k \lvert h[k] \rvert\)</span> when <span class="arithmatex">\(\lvert x \rvert \le 1\)</span> (L9 p.8). Parallel: <span class="arithmatex">\(\lvert y \rvert \le 3\)</span>. Cascade: <span class="arithmatex">\(\lvert y \rvert \le 2 + 1 + 1 = 4\)</span>.</p>
+<p>The bound is reached when every product <span class="arithmatex">\(h[k]x[n - k]\)</span> is <span class="arithmatex">\(+\lvert h[k] \rvert\)</span>. At <span class="arithmatex">\(n = 2\)</span>, choose <span class="arithmatex">\(x[2] = \operatorname{sign}h_c[0] = 1\)</span>, <span class="arithmatex">\(x[1] = \operatorname{sign}h_c[1] = 1\)</span>, <span class="arithmatex">\(x[0] = \operatorname{sign}h_c[2] = -1\)</span>, and 0 elsewhere:</p>
+<div class="arithmatex">\[
+y[2] = h_c[0]x[2] + h_c[1]x[1] + h_c[2]x[0] = 2 + 1 + 1 = 4 .
+\]</div>
+<p><code>np.convolve([-1, 1, 1], [2, 1, -1])</code> gives <code>[-2, 1, 4, 0, -1]</code>. ✓</p>
+<p>(d)</p>
+<div class="arithmatex">\[
+H(\omega) = \frac{\dfrac{4}{2 + j\omega}}{1 + \dfrac{4}{2 + j\omega}\cdot 0.5} = \frac{4}{2 + j\omega + 2} = \frac{4}{4 + j\omega} .
+\]</div>
+<p>From <span class="arithmatex">\(e^{-at}u(t) \leftrightarrow 1/(a + j\omega)\)</span> (<a href="../s05-fourier-transform/#transforms-from-the-definition">S5</a>), <span class="arithmatex">\(h(t) = 4e^{-4t}u(t)\)</span>. At <span class="arithmatex">\(\omega = 0\)</span>: <span class="arithmatex">\(G(0) = 2\)</span> but <span class="arithmatex">\(H(0) = 1\)</span>. The feedback halves the low-frequency gain and moves the corner of <span class="arithmatex">\(\lvert H \rvert\)</span> from 2 rad/s to 4 rad/s.</p>
+<p>Check at <span class="arithmatex">\(\omega = 3\)</span> rad/s: <span class="arithmatex">\(G(3)/(1 + 0.5G(3))\)</span> and <span class="arithmatex">\(4/(4 + 3j)\)</span> both give <span class="arithmatex">\(0.64 - 0.48j\)</span>. ✓</p>
+</details>
+<div class="admonition tip">
+<p class="admonition-title">Practice</p>
+<p>L9 p.14 practice 2 puts two short impulse responses in parallel and in cascade; one connection turns out memoryless. Work it with the steps of Example 3.</p>
+</div>
+<h2 id="properties-from-the-impulse-response">Properties from the impulse response</h2>
+<p>If a system is already known to be LTI, its impulse response settles four of the six properties (L9 p.8).</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Condition on <span class="arithmatex">\(h\)</span></th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Causal</td>
+<td><span class="arithmatex">\(h(t) = 0\)</span> for <span class="arithmatex">\(t &lt; 0\)</span>; <span class="arithmatex">\(h[n] = 0\)</span> for <span class="arithmatex">\(n &lt; 0\)</span></td>
+<td>in <span class="arithmatex">\(y[n] = \sum_k h[k]x[n - k]\)</span>, a term with <span class="arithmatex">\(k &lt; 0\)</span> uses the future sample <span class="arithmatex">\(x[n - k]\)</span></td>
+</tr>
+<tr>
+<td>BIBO stable</td>
+<td><span class="arithmatex">\(\displaystyle\int_{-\infty}^{\infty}\lvert h(t) \rvert\,dt &lt; \infty\)</span>; <span class="arithmatex">\(\displaystyle\sum_{n=-\infty}^{\infty}\lvert h[n] \rvert &lt; \infty\)</span></td>
+<td>then <span class="arithmatex">\(\lvert y \rvert \le M_x\int\lvert h \rvert\)</span> for every <span class="arithmatex">\(t\)</span></td>
+</tr>
+<tr>
+<td>Memoryless</td>
+<td><span class="arithmatex">\(h(t) = G\delta(t)\)</span>; <span class="arithmatex">\(h[n] = G\delta[n]\)</span></td>
+<td>then <span class="arithmatex">\(y = Gx\)</span></td>
+</tr>
+<tr>
+<td>Invertible</td>
+<td>some <span class="arithmatex">\(h_{inv}\)</span> with <span class="arithmatex">\(h * h_{inv} = \delta\)</span>, i.e. <span class="arithmatex">\(H_{inv} = 1/H\)</span></td>
+<td>the inverse undoes <span class="arithmatex">\(h\)</span> in cascade</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>BIBO is "if and only if"</strong> for LTI systems (L9 p.8). The bound <span class="arithmatex">\(M_y = M_x\int\lvert h \rvert\)</span> proves sufficiency.</li>
+<li><strong>Impulses in <span class="arithmatex">\(h\)</span>:</strong> each impulse <span class="arithmatex">\(c\,\delta(t - t_1)\)</span> adds <span class="arithmatex">\(\lvert c \rvert\)</span> to the bound (L9 p.8).</li>
+<li><strong>Examples from the lecture:</strong> <span class="arithmatex">\(e^{-2t}u(t)\)</span> is causal and stable (<span class="arithmatex">\(\int\lvert h \rvert = 1/2\)</span>); <span class="arithmatex">\(e^{t}u(t)\)</span> is causal and unstable.</li>
+<li><strong>The inverse need not be causal.</strong> The one-sample delay <span class="arithmatex">\(\delta[n - 1]\)</span> is undone by the advance <span class="arithmatex">\(\delta[n + 1]\)</span> (L9 p.8).</li>
+</ul>
+<div class="admonition exam">
+<p class="admonition-title">On the exam</p>
+<p>Midterm 2 finished its systems question with a 2-mark part: for the LTI system it had just convolved, decide causality and BIBO stability, each with a one-line reason. Read both straight off <span class="arithmatex">\(h[n]\)</span>: which indices are nonzero, and whether <span class="arithmatex">\(\sum\lvert h[n] \rvert\)</span> is finite.</p>
+</div>
+<p><strong>Example 4.</strong> Each system is LTI with the given impulse response. Decide causality and BIBO stability, giving the value of <span class="arithmatex">\(\sum\lvert h \rvert\)</span> or <span class="arithmatex">\(\int\lvert h \rvert\)</span> when it is finite. In (c), find a bounded input with an unbounded output. In (d), find the inverse system.</p>
+<p>(a) <span class="arithmatex">\(h[n] = (0.5)^n u[n + 2]\)</span>.</p>
+<p>(b) <span class="arithmatex">\(h(t) = e^{-3t}u(t) + \delta(t - 1)\)</span>.</p>
+<p>(c) <span class="arithmatex">\(h(t) = \cos(2t)\,u(t)\)</span>.</p>
+<p>(d) <span class="arithmatex">\(h[n] = \delta[n] - 0.5\,\delta[n - 1]\)</span>.</p>
+<details class="success">
+<summary>Solution</summary>
+<p>(a) <span class="arithmatex">\(u[n + 2]\)</span> switches on at <span class="arithmatex">\(n = -2\)</span>, so <span class="arithmatex">\(h[-2] = 0.5^{-2} = 4 \ne 0\)</span> and <span class="arithmatex">\(h[-1] = 2 \ne 0\)</span>: <strong>not causal.</strong> The sum is geometric:</p>
+<div class="arithmatex">\[
+\sum_{n=-2}^{\infty}0.5^n = 4 + 2 + \sum_{n=0}^{\infty}0.5^n = 4 + 2 + 2 = 8 &lt; \infty ,
+\]</div>
+<p>so it is <strong>BIBO stable</strong>, with <span class="arithmatex">\(\lvert y \rvert \le 8M_x\)</span>.</p>
+<p>(b) Both terms vanish for <span class="arithmatex">\(t &lt; 0\)</span>: <strong>causal.</strong> <span class="arithmatex">\(\displaystyle\int_0^\infty e^{-3t}\,dt + \lvert 1 \rvert = \frac13 + 1 = \frac43\)</span>: <strong>BIBO stable.</strong></p>
+<p>(c) <strong>Causal.</strong> Over each interval of length <span class="arithmatex">\(\pi\)</span>, <span class="arithmatex">\(\int\lvert\cos 2t \rvert\,dt = 2\)</span>, so <span class="arithmatex">\(\int_0^\infty\lvert h \rvert\,dt = \infty\)</span>: <strong>not BIBO stable.</strong> Counterexample: <span class="arithmatex">\(x(t) = \cos(2t)u(t)\)</span>, bounded by 1. For <span class="arithmatex">\(t \ge 0\)</span>,</p>
+<div class="arithmatex">\[
+y(t) = \int_0^t \cos(2\tau)\cos\big(2(t - \tau)\big)\,d\tau = \frac{t}{2}\cos 2t + \frac14\sin 2t ,
+\]</div>
+<p>using <span class="arithmatex">\(\cos A\cos B = \tfrac12[\cos(A - B) + \cos(A + B)]\)</span>. The first term grows like <span class="arithmatex">\(t/2\)</span>. Numerical integration at <span class="arithmatex">\(t = 1, 5, 20\)</span> s gives <span class="arithmatex">\(0.0193\)</span>, <span class="arithmatex">\(-2.234\)</span> and <span class="arithmatex">\(-6.483\)</span>, matching the formula. The input sits exactly at the frequency where <span class="arithmatex">\(h\)</span> oscillates, so the output keeps building up.</p>
+<p>(d) <span class="arithmatex">\(h\)</span> is causal and stable (<span class="arithmatex">\(\sum\lvert h \rvert = 1.5\)</span>). Try <span class="arithmatex">\(h_{inv}[n] = (0.5)^n u[n]\)</span>:</p>
+<div class="arithmatex">\[
+(h * h_{inv})[n] = 0.5^n u[n] - 0.5\cdot 0.5^{n - 1}u[n - 1] = 0.5^n\left(u[n] - u[n - 1]\right) = \delta[n] . \checkmark
+\]</div>
+<p>In frequency, <span class="arithmatex">\(H_d = 1 - 0.5e^{-j\Omega}\)</span> and <span class="arithmatex">\(H_{inv} = 1/(1 - 0.5e^{-j\Omega})\)</span>, the DTFT of <span class="arithmatex">\(0.5^n u[n]\)</span> (<a href="../s06-dt-dtft/#the-causal-geometric-sequence">S6</a>). This inverse is causal and stable (<span class="arithmatex">\(\sum = 2\)</span>). Numerically, <code>np.convolve([1, -0.5], 0.5**np.arange(30))</code> is <span class="arithmatex">\(1, 0, 0, \dots\)</span> up to the truncation at the end.</p>
+</details>
+<h2 id="quiz">Quiz</h2>
+<script type="application/json" class="quiz">
+[
+  {"type":"tf","q":"The system \\(y[n] = x[n] + 1\\) is linear. Decide, and write a one-sentence justification or counterexample before checking.","answer":false,"why":"A linear system must send the zero input to the zero output (take \\(a = b = 0\\) in superposition), but \\(x = 0\\) gives \\(y[n] = 1\\) (L9 p.2)."},
+  {"type":"tf","q":"The modulator \\(y(t) = \\cos(5t)\\,x(t)\\) is linear and time invariant. Decide, and write a one-sentence justification or counterexample before checking.","answer":false,"why":"It is linear but not time invariant: \\(\\delta(t) \\mapsto \\delta(t)\\), yet \\(\\delta(t - \\pi/5) \\mapsto \\cos(\\pi)\\delta(t - \\pi/5) = -\\delta(t - \\pi/5)\\), not the shifted output (TI test, L9 p.3)."},
+  {"type":"tf","q":"If the input to an LTI system is \\(3\\cos(2t) + \\cos(5t)\\), its zero-state output has no component at 4 rad/s. Decide, and write a one-sentence justification or counterexample before checking.","answer":true,"why":"\\(Y(\\omega) = X(\\omega)H(\\omega)\\) is zero wherever \\(X\\) is zero, so the output can only contain components at 2 and 5 rad/s (possibly scaled, shifted or removed); a nonlinear system such as a squarer could create 4 rad/s (L9 p.5)."},
+  {"type":"mcq","q":"An ideal discrete-time high-pass filter has \\(H_d(\\Omega) = 1\\) for \\(\\pi/2 \\lt |\\Omega| \\le \\pi\\) and 0 for \\(|\\Omega| \\le \\pi/2\\). Which input passes through unchanged?","options":["\\(\\cos(7\\pi n/4)\\)","\\(\\cos(5\\pi n/4)\\)","\\(\\cos(2\\pi n)\\)","\\(\\cos(\\pi n/3)\\)"],"answer":1,"why":"Reduce to \\([-\\pi, \\pi]\\): \\(5\\pi/4 \\to -3\\pi/4\\), and \\(3\\pi/4 \\gt \\pi/2\\) passes; \\(7\\pi/4 \\to -\\pi/4\\) is stopped, \\(\\cos(2\\pi n) = 1\\) is \\(\\Omega = 0\\), and \\(\\pi/3\\) is below the cutoff (L9 p.6)."},
+  {"type":"mcq","q":"A linear system with a nonzero initial state is driven by \\(x(t)\\). The input is doubled and the initial state is kept. What happens to the output?","options":["The whole output doubles, because the system is linear","Only the zero-input part doubles","Only the zero-state part doubles; the zero-input part is unchanged","Neither part changes, because the state fixes the output"],"answer":2,"why":"\\(y = y_{zi} + y_{zs}\\); \\(y_{zi}\\) depends only on the initial state and \\(y_{zs}\\) is linear in the input, so only \\(y_{zs}\\) doubles and the total does not double (L9 p.4)."},
+  {"type":"num","q":"A block \\(G(\\omega) = 10/(1 + j\\omega)\\) is placed in negative feedback with the constant \\(B(\\omega) = 0.4\\). Find the closed-loop gain \\(H(0)\\).","answer":2,"why":"\\(H = G/(1 + GB)\\) with \\(G(0) = 10\\): \\(H(0) = 10/(1 + 4) = 2\\) (L9 p.7)."},
+  {"type":"num","q":"\\(h_1[n] = \\delta[n] + 3\\delta[n-1]\\) and \\(h_2[n] = 2\\delta[n] - \\delta[n-1]\\) are connected in cascade. Find \\(h[1]\\) of the overall system.","answer":5,"why":"\\(h = h_1 * h_2\\): \\(h[1] = h_1[0]h_2[1] + h_1[1]h_2[0] = 1(-1) + 3(2) = 5\\); the full response is \\(2, 5, -3\\) (L9 p.7)."},
+  {"type":"num","q":"An LTI system has \\(h[n] = (-0.8)^n u[n]\\) and the input satisfies \\(|x[n]| \\le 2\\). Find the output bound \\(M_x\\sum|h[n]|\\).","answer":10,"why":"\\(\\sum|h[n]| = \\sum_{n \\ge 0} 0.8^n = 1/(1 - 0.8) = 5\\), so \\(|y[n]| \\le 2 \\cdot 5 = 10\\) (L9 p.8)."},
+  {"type":"open","q":"An LTI system has \\(h(t) = e^{-t}u(t + 2)\\). Decide whether it is causal and whether it is BIBO stable, justifying each from \\(h\\).","model":"Not causal: \\(h(-1) = e \\ne 0\\), and any nonzero \\(h\\) at negative time means the output uses future input values. BIBO stable: \\(\\int|h|\\,dt = \\int_{-2}^{\\infty} e^{-t}\\,dt = e^{2} \\approx 7.39\\), which is finite, so \\(|y| \\le 7.39M_x\\) (L9 p.8)."},
+  {"type":"open","q":"For the undamped mass on a spring, explain the zero-input and zero-state responses and why the total response is their sum.","model":"The zero-input response keeps the initial position and velocity and sets the force to zero; with \\(\\dot y(0) = 0\\) it is \\(y_0\\cos(\\omega_n t)\\), \\(\\omega_n = \\sqrt{k/m}\\), so zero input does not give zero output. The zero-state response keeps the force and sets position and velocity to zero. Adding the two equations gives the forced equation and adding their initial conditions gives the true ones, so by linearity \\(y = y_{zi} + y_{zs}\\) (L9 p.4)."}
+]
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../s07-sampling/" class="md-footer__link md-footer__link--prev" aria-label="Previous: S7. Sampling, aliasing and reconstruction">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                S7. Sampling, aliasing and reconstruction
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../s09-laplace/" class="md-footer__link md-footer__link--next" aria-label="Next: S9. The Laplace transform">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                S9. The Laplace transform
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.footer", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0.19.1/dist/katex.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0.19.1/dist/contrib/auto-render.min.js"></script>
+      
+        <script src="../../js/quiz.js"></script>
+      
+        <script src="../../js/math.js"></script>
+      
+    
+  </body>
+</html>

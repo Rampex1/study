@@ -1,0 +1,2286 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Study guides for ECSE 326 and ECSE 316.">
+      
+      
+      
+        <link rel="canonical" href="https://rampex1.github.io/study/ecse316/s01-signals/">
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../s02-operations-impulse/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>S1. Signals, energy and power - McGill Study Guides</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../css/quiz.css">
+    
+      <link rel="stylesheet" href="https://unpkg.com/katex@0.19.1/dist/katex.min.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#s1-signals-energy-and-power" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="McGill Study Guides" class="md-header__button md-logo" aria-label="McGill Study Guides" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            McGill Study Guides
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              S1. Signals, energy and power
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../ecse326/" class="md-tabs__link">
+          
+  
+  
+  ECSE 326
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+  ECSE 316
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="McGill Study Guides" class="md-nav__button md-logo" aria-label="McGill Study Guides" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    McGill Study Guides
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ECSE 326
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ECSE 326
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sections
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Sections
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s01-fundamentals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Fundamentals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s02-inception/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Inception
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s03-elicitation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Elicitation basics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s04-elicitation-techniques/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Elicitation techniques
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s05-use-cases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Use cases, user stories, misuse cases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s06-existing-systems-prototyping/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Existing systems, prototyping, usage data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s07-specification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Specification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s08-urn-feature-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. URN overview and feature models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s09-grl-ucm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. GRL and UCM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s10-uml/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. UML for requirements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s11-nfr-measures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. NFRs and quality measures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s12-traceability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Management and traceability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s13-vv/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Verification and validation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s14-negotiation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Negotiation and prioritization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/s15-guest-talks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Guest talks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse326/final-exam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Final exam
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ECSE 316
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ECSE 316
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Signals
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Signals
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S1. Signals, energy and power
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S1. Signals, energy and power
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#signals-and-their-classification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Signals and their classification
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Signals and their classification">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#periodic-signals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Periodic signals
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#energy-and-average-power" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Energy and average power
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Energy and average power">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#periodic-signals_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Periodic signals
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#standard-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Standard results
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quiz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quiz
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s02-operations-impulse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S2. Operations, steps and the impulse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s03-convolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S3. Convolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s04-fourier-series/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S4. Fourier series
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s05-fourier-transform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S5. Fourier transform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s06-dt-dtft/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S6. Discrete-time signals and the DTFT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s07-sampling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S7. Sampling, aliasing and reconstruction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s08-systems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S8. Systems: properties, LTI, filters and interconnection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s09-laplace/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S9. The Laplace transform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networks
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Networks
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n01-internet-overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N1. Internet overview, edge, core and switching
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n02-delay-throughput/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N2. Delay, loss, throughput and layering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n03-http/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N3. Applications, the Web and HTTP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n04-email-dns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N4. Email and DNS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n05-p2p-video-sockets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N5. P2P distribution, video streaming and sockets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n06-transport-udp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N6. Transport services, multiplexing and UDP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n07-rdt-gbn-sr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N7. Reliable data transfer: rdt, Go-Back-N and Selective Repeat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n08-tcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N8. TCP: segments, sequence numbers, timeouts and connections
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n09-congestion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N9. Congestion control
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n10-router/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N10. The network layer: data plane and router architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../n11-ip/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N11. IP: datagrams, addressing, DHCP and NAT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../final-exam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practice final
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#signals-and-their-classification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Signals and their classification
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Signals and their classification">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#periodic-signals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Periodic signals
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#energy-and-average-power" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Energy and average power
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Energy and average power">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#periodic-signals_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Periodic signals
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#standard-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Standard results
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quiz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quiz
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="s1-signals-energy-and-power">S1. Signals, energy and power</h1>
+<p><em>Lecture 3, Signals, operations, and impulses, pp. 1–3</em></p>
+<p>A signal is a quantity indexed by time (or position). This page sorts signals along two independent axes, defines periodicity, and measures a signal's size with energy and average power. Energy and power come back in every later section and are a reliable 2-mark short answer.</p>
+<h2 id="signals-and-their-classification">Signals and their classification</h2>
+<p>A <strong>signal</strong> assigns a value to each index. The index is usually time, but it can be position or several variables at once:</p>
+<ul>
+<li><span class="arithmatex">\(x(t)\)</span>: sound pressure at time <span class="arithmatex">\(t\)</span> (one-dimensional, continuous index);</li>
+<li><span class="arithmatex">\(x[n]\)</span>: the <span class="arithmatex">\(n\)</span>th temperature reading (one-dimensional, integer index);</li>
+<li><span class="arithmatex">\(I(x, y)\)</span> or <span class="arithmatex">\(I[m, n]\)</span>: an image (two-dimensional).</li>
+</ul>
+<p>The dimension of a signal is the number of independent variables, not the number of values it takes (L3 p.1).</p>
+<p>Two classifications describe a signal, and they are <strong>separate questions</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Answer A</th>
+<th>Answer B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Where is it defined in time?</td>
+<td><strong>Continuous time:</strong> <span class="arithmatex">\(x(t)\)</span> is defined for every real <span class="arithmatex">\(t\)</span></td>
+<td><strong>Discrete time:</strong> <span class="arithmatex">\(x[n]\)</span> is defined only at integers <span class="arithmatex">\(n\)</span>; uniform samples sit at <span class="arithmatex">\(t = nT_s\)</span></td>
+</tr>
+<tr>
+<td>What values can it take?</td>
+<td><strong>Analog amplitude:</strong> any value in a range</td>
+<td><strong>Digital amplitude:</strong> a finite set of levels, such as <span class="arithmatex">\(\{0, 1, 2\}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>All four combinations exist. A continuous-time signal can be digital (a switch that is on or off at every instant), and a discrete-time signal can be analog (samples stored with full precision).</p>
+<p><img alt="Four panels: continuous-time analog, continuous-time digital, discrete-time analog and discrete-time digital versions of the same waveform" src="../img/s01-ct-dt-grid.svg" />
+<em>The same waveform in all four classes. Top row: defined at every instant. Bottom row: defined only at sample times. Right column: amplitudes rounded to a few levels.</em></p>
+<p>A continuous-time signal may have jumps; "continuous time" says nothing about the curve being continuous. Rounding samples to integers changes the amplitude class (analog to digital) but not the time class.</p>
+<h3 id="periodic-signals">Periodic signals</h3>
+<p><span class="arithmatex">\(x(t)\)</span> is <strong>periodic</strong> if some <span class="arithmatex">\(T &gt; 0\)</span> satisfies</p>
+<div class="arithmatex">\[
+x(t + T) = x(t) \quad \text{for all } t.
+\]</div>
+<p>If <span class="arithmatex">\(T\)</span> is a period, so are <span class="arithmatex">\(2T, 3T, \dots\)</span> The <strong>fundamental period</strong> <span class="arithmatex">\(T_0\)</span> is the smallest positive period, when one exists. A signal with no such <span class="arithmatex">\(T\)</span> is <strong>aperiodic</strong>.</p>
+<ul>
+<li><span class="arithmatex">\(A\cos(\omega_0 t + \theta)\)</span> with <span class="arithmatex">\(A \ne 0\)</span> and <span class="arithmatex">\(\omega_0 &gt; 0\)</span> has <span class="arithmatex">\(T_0 = 2\pi/\omega_0\)</span>. The amplitude and the phase do not change <span class="arithmatex">\(T_0\)</span>.</li>
+<li>A constant is periodic with every <span class="arithmatex">\(T &gt; 0\)</span>, so it has no smallest period and no fundamental period.</li>
+<li>A one-sided signal such as <span class="arithmatex">\(\cos(t)\,u(t)\)</span> is not periodic: the condition must hold for all <span class="arithmatex">\(t\)</span>, including <span class="arithmatex">\(t &lt; 0\)</span>.</li>
+</ul>
+<h2 id="energy-and-average-power">Energy and average power</h2>
+<p>The signed area <span class="arithmatex">\(\int x(t)\,dt\)</span> is a poor measure of size because positive and negative parts cancel: <span class="arithmatex">\(+1\)</span> on <span class="arithmatex">\([0,1)\)</span> followed by <span class="arithmatex">\(-1\)</span> on <span class="arithmatex">\([1,2)\)</span> has zero area. Squaring the magnitude makes every contribution nonnegative (L3 p.2).</p>
+<p><strong>Signal energy</strong></p>
+<div class="arithmatex">\[
+E_x = \int_{-\infty}^{\infty} |x(t)|^2 \, dt .
+\]</div>
+<p>For real signals <span class="arithmatex">\(|x(t)|^2 = x^2(t)\)</span>. <span class="arithmatex">\(x\)</span> is an <strong>energy signal</strong> if <span class="arithmatex">\(0 &lt; E_x &lt; \infty\)</span>.</p>
+<p><strong>Average power</strong></p>
+<div class="arithmatex">\[
+P_x = \lim_{T \to \infty} \frac{1}{2T} \int_{-T}^{T} |x(t)|^2 \, dt .
+\]</div>
+<p>The window <span class="arithmatex">\([-T, T]\)</span> has length <span class="arithmatex">\(2T\)</span>, which is the number you divide by. <span class="arithmatex">\(x\)</span> is a <strong>power signal</strong> if <span class="arithmatex">\(0 &lt; P_x &lt; \infty\)</span>.</p>
+<p><strong>The two classes exclude each other.</strong> If <span class="arithmatex">\(E_x\)</span> is finite, the integral over <span class="arithmatex">\([-T, T]\)</span> is at most <span class="arithmatex">\(E_x\)</span>, so the average is at most <span class="arithmatex">\(E_x/(2T) \to 0\)</span>. If <span class="arithmatex">\(P_x\)</span> is finite and nonzero, <span class="arithmatex">\(E_x\)</span> must be infinite, since finite energy would have forced zero power:</p>
+<div class="arithmatex">\[
+0 &lt; E_x &lt; \infty \implies P_x = 0, \qquad 0 &lt; P_x &lt; \infty \implies E_x = \infty .
+\]</div>
+<p><span class="arithmatex">\(P_x = 0\)</span> on its own does not tell you whether <span class="arithmatex">\(E_x\)</span> is finite. The zero signal (<span class="arithmatex">\(E_x = P_x = 0\)</span>) is treated separately and is in neither class.</p>
+<h3 id="periodic-signals_1">Periodic signals</h3>
+<p>For a periodic signal, every period contributes the same energy, so the long-time average equals the average over one period. Any full period works:</p>
+<div class="arithmatex">\[
+P_x = \frac{1}{T_0} \int_{t_a}^{t_a + T_0} |x(t)|^2 \, dt .
+\]</div>
+<p>A nonzero periodic signal has infinite energy (infinitely many equal, positive contributions), so it is a power signal whenever one period has finite energy.</p>
+<p>A special case: if <span class="arithmatex">\(s(t) = \sum_k p(t - kT)\)</span> is built from nonoverlapping copies of a pulse <span class="arithmatex">\(p\)</span> with energy <span class="arithmatex">\(E_p\)</span>, one period contains exactly one copy, so</p>
+<div class="arithmatex">\[
+P_s = \frac{E_p}{T}, \qquad E_s = \infty .
+\]</div>
+<h3 id="standard-results">Standard results</h3>
+<table>
+<thead>
+<tr>
+<th>Signal</th>
+<th><span class="arithmatex">\(E_x\)</span></th>
+<th><span class="arithmatex">\(P_x\)</span></th>
+<th>Class</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="arithmatex">\(A\)</span> for <span class="arithmatex">\(0 \le t &lt; D\)</span>, else 0</td>
+<td><span class="arithmatex">\(\lvert A\rvert^2 D\)</span></td>
+<td>0</td>
+<td>energy</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(e^{-at}\)</span> for <span class="arithmatex">\(t \ge 0\)</span>, else 0 (<span class="arithmatex">\(a &gt; 0\)</span>)</td>
+<td><span class="arithmatex">\(\dfrac{1}{2a}\)</span></td>
+<td>0</td>
+<td>energy</td>
+</tr>
+<tr>
+<td>constant <span class="arithmatex">\(C \ne 0\)</span> for all <span class="arithmatex">\(t\)</span></td>
+<td><span class="arithmatex">\(\infty\)</span></td>
+<td><span class="arithmatex">\(\lvert C\rvert^2\)</span></td>
+<td>power</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(A\cos(\omega_0 t + \theta)\)</span>, <span class="arithmatex">\(A \ne 0\)</span>, <span class="arithmatex">\(\omega_0 &gt; 0\)</span></td>
+<td><span class="arithmatex">\(\infty\)</span></td>
+<td><span class="arithmatex">\(\dfrac{A^2}{2}\)</span></td>
+<td>power</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(t\)</span></td>
+<td><span class="arithmatex">\(\infty\)</span></td>
+<td><span class="arithmatex">\(\infty\)</span></td>
+<td>neither</td>
+</tr>
+<tr>
+<td><span class="arithmatex">\(1/\sqrt{1 + \lvert t\rvert}\)</span></td>
+<td><span class="arithmatex">\(\infty\)</span></td>
+<td>0</td>
+<td>neither</td>
+</tr>
+</tbody>
+</table>
+<p>Notes on the table (L3 pp.2–3):</p>
+<ul>
+<li>The exponential lasts forever but still has finite energy. Infinite duration does not imply infinite energy.</li>
+<li>For the sinusoid, use <span class="arithmatex">\(\cos^2\theta = \tfrac12(1 + \cos 2\theta)\)</span>. The <span class="arithmatex">\(\cos 2\theta\)</span> part averages to zero, leaving <span class="arithmatex">\(A^2/2\)</span>. Phase and frequency do not matter.</li>
+<li>"Neither" has two flavours: both measures infinite (a growing signal), or infinite energy with zero power (a signal that decays too slowly). For <span class="arithmatex">\(1/\sqrt{1+|t|}\)</span> the integral over <span class="arithmatex">\([-T, T]\)</span> is <span class="arithmatex">\(2\ln(1+T)\)</span>, which grows without bound, but <span class="arithmatex">\(\ln(1+T)/T \to 0\)</span>.</li>
+</ul>
+<div class="admonition exam">
+<p class="admonition-title">On the exam</p>
+<p>Midterm 1 had a 2-mark short answer on a signal made of nonoverlapping, evenly spaced copies of one finite-energy pulse: decide whether its total energy is finite, and write its average power using the pulse energy and the spacing. The answer is infinite energy and <span class="arithmatex">\(P = E_p/T\)</span>. Example 2 works a concrete version.</p>
+</div>
+<p><strong>Example 1.</strong> Classify each signal as an energy signal, a power signal or neither, and give <span class="arithmatex">\(E_x\)</span> and <span class="arithmatex">\(P_x\)</span>. Work from the definitions.</p>
+<p>(a) <span class="arithmatex">\(x_a(t) = 5\)</span> for <span class="arithmatex">\(0 \le t &lt; 0.4\)</span>, and 0 otherwise.</p>
+<p>(b) <span class="arithmatex">\(x_b(t) = 3e^{-2t}\)</span> for <span class="arithmatex">\(t \ge 0\)</span>, and 0 for <span class="arithmatex">\(t &lt; 0\)</span>.</p>
+<p>(c) <span class="arithmatex">\(x_c(t) = -5\cos(3t + 1)\)</span>.</p>
+<p>(d) <span class="arithmatex">\(x_d(t) = 3\)</span> for <span class="arithmatex">\(t \ge 0\)</span>, and 0 for <span class="arithmatex">\(t &lt; 0\)</span>.</p>
+<p>(e) <span class="arithmatex">\(x_e(t) = \sqrt{|t|}\)</span>.</p>
+<p>(f) <span class="arithmatex">\(x_f(t) = (1 + |t|)^{-1/4}\)</span>.</p>
+<details class="success">
+<summary>Solution</summary>
+<p>(a) Finite pulse: <span class="arithmatex">\(E = \int_0^{0.4} 25\,dt = 25(0.4) = 10\)</span>. Finite energy forces <span class="arithmatex">\(P = 0\)</span>. <strong>Energy signal</strong>, <span class="arithmatex">\(E = 10\)</span>, <span class="arithmatex">\(P = 0\)</span>.</p>
+<p>(b) <span class="arithmatex">\(E = \int_0^\infty 9e^{-4t}\,dt = 9 \cdot \dfrac{1}{4} = 2.25\)</span>, the <span class="arithmatex">\(1/(2a)\)</span> result with <span class="arithmatex">\(a = 2\)</span>, scaled by <span class="arithmatex">\(3^2\)</span>. <span class="arithmatex">\(P = 0\)</span>. <strong>Energy signal</strong>.</p>
+<p>(c) A sinusoid with amplitude 5: <span class="arithmatex">\(P = 5^2/2 = 12.5\)</span>. The minus sign, the phase 1 rad and the frequency 3 rad/s do not change it. <span class="arithmatex">\(E = \infty\)</span>. <strong>Power signal</strong>.</p>
+<p>(d) Only half the window is nonzero:</p>
+<div class="arithmatex">\[
+\frac{1}{2T}\int_{-T}^{T} |x_d|^2\,dt = \frac{1}{2T}\int_0^T 9\,dt = \frac{9T}{2T} = 4.5 .
+\]</div>
+<p><span class="arithmatex">\(P = 4.5\)</span> (half of the two-sided constant's 9), and <span class="arithmatex">\(E = \lim 9T = \infty\)</span>. <strong>Power signal</strong>.</p>
+<p>(e) <span class="arithmatex">\(|x_e|^2 = |t|\)</span>, so <span class="arithmatex">\(\int_{-T}^{T}|t|\,dt = T^2\)</span> and the average is <span class="arithmatex">\(T^2/(2T) = T/2 \to \infty\)</span>. Both <span class="arithmatex">\(E\)</span> and <span class="arithmatex">\(P\)</span> are infinite. <strong>Neither</strong>.</p>
+<p>(f) <span class="arithmatex">\(|x_f|^2 = (1+|t|)^{-1/2}\)</span>, so</p>
+<div class="arithmatex">\[
+\int_{-T}^{T} (1+|t|)^{-1/2}\,dt = 2\int_0^T (1+t)^{-1/2}\,dt = 4\left(\sqrt{1+T} - 1\right) \to \infty,
+\]</div>
+<p>and the average is <span class="arithmatex">\(4(\sqrt{1+T}-1)/(2T) \to 0\)</span>, since <span class="arithmatex">\(\sqrt{T}/T \to 0\)</span>. <span class="arithmatex">\(E = \infty\)</span>, <span class="arithmatex">\(P = 0\)</span>. <strong>Neither</strong>.</p>
+<p><strong>Check.</strong> Every finite-energy answer (a, b) has <span class="arithmatex">\(P = 0\)</span>, and every power signal (c, d) has <span class="arithmatex">\(E = \infty\)</span>, as the exclusion rule requires. Numerically, at <span class="arithmatex">\(T = 1000\)</span> the window average in (f) is 0.061, still falling.</p>
+</details>
+<p><strong>Example 2.</strong> Let <span class="arithmatex">\(p(t) = 2(1 - t)\)</span> for <span class="arithmatex">\(0 \le t &lt; 1\)</span> and 0 otherwise, and let <span class="arithmatex">\(s(t) = \sum_{k=-\infty}^{\infty} p(t - 2k)\)</span>.</p>
+<p><img alt="A periodic train of falling ramps: each copy starts at height 2 at an even time and falls to 0 one second later, then stays at 0 for one second" src="../img/s01-pulse-train.svg" />
+<em><span class="arithmatex">\(s(t)\)</span>: one copy of <span class="arithmatex">\(p(t)\)</span> every 2 s, with a 1 s gap between copies.</em></p>
+<p>(a) Find the pulse energy <span class="arithmatex">\(E_p\)</span>.</p>
+<p>(b) Is the total energy of <span class="arithmatex">\(s\)</span> finite? Explain in one sentence.</p>
+<p>(c) Find <span class="arithmatex">\(P_s\)</span> from <span class="arithmatex">\(E_p\)</span> and the spacing.</p>
+<p>(d) Check (c) with the periodic power formula, integrating over the window <span class="arithmatex">\([0.5, 2.5]\)</span>.</p>
+<p>(e) The pulse height is doubled and the spacing is cut to 1 s (copies now touch but do not overlap). Find the new average power.</p>
+<details class="success">
+<summary>Solution</summary>
+<p>(a)</p>
+<div class="arithmatex">\[
+E_p = \int_0^1 4(1-t)^2\,dt = 4\left[-\frac{(1-t)^3}{3}\right]_0^1 = \frac{4}{3} \approx 1.333 .
+\]</div>
+<p>(b) No. Each of the infinitely many copies adds <span class="arithmatex">\(4/3\)</span>, so <span class="arithmatex">\(E_s = \infty\)</span>.</p>
+<p>(c) One period (<span class="arithmatex">\(T_0 = 2\)</span> s) holds exactly one copy:</p>
+<div class="arithmatex">\[
+P_s = \frac{E_p}{T_0} = \frac{4/3}{2} = \frac{2}{3} \approx 0.667 .
+\]</div>
+<p>(d) On <span class="arithmatex">\([0.5, 2.5]\)</span> the signal is the tail of the copy at 0 (on <span class="arithmatex">\([0.5, 1)\)</span>) and the head of the copy at 2 (on <span class="arithmatex">\([2, 2.5)\)</span>):</p>
+<div class="arithmatex">\[
+\int_{0.5}^{1} 4(1-t)^2\,dt + \int_{2}^{2.5} 4(3-t)^2\,dt = \frac{4}{3}(0.125) + \frac{4}{3}(0.875) = \frac{4}{3} .
+\]</div>
+<p>Dividing by <span class="arithmatex">\(T_0 = 2\)</span> gives <span class="arithmatex">\(2/3\)</span> again. The window cut the pulse in two, but a full period still holds one pulse's worth of energy.</p>
+<p>(e) Doubling the height multiplies <span class="arithmatex">\(E_p\)</span> by <span class="arithmatex">\(2^2 = 4\)</span>, giving <span class="arithmatex">\(16/3\)</span>. With spacing 1 s, <span class="arithmatex">\(P = (16/3)/1 = 16/3 \approx 5.333\)</span>.</p>
+<p><strong>Check.</strong> Averaging <span class="arithmatex">\(s^2(t)\)</span> numerically over <span class="arithmatex">\([-1000, 1000]\)</span> gives 0.6667, matching (c).</p>
+</details>
+<h2 id="quiz">Quiz</h2>
+<script type="application/json" class="quiz">
+[
+  {"type":"mcq","q":"A digital audio recorder stores a 16-bit number 48,000 times per second. How is the stored signal classified?","options":["Continuous time, analog amplitude","Continuous time, digital amplitude","Discrete time, analog amplitude","Discrete time, digital amplitude"],"answer":3,"why":"Values exist only at sample instants (discrete time), and 16 bits allow only a finite set of levels (digital amplitude). The two classifications are independent (L3 p.1)."},
+  {"type":"tf","q":"A signal whose value is only ever 0 or 1 must be a discrete-time signal. Decide, and write a one-sentence justification or counterexample before checking.","answer":false,"why":"Counterexample: a switch state defined at every instant t is continuous time with digital amplitude; time and amplitude are separate classifications (L3 p.1)."},
+  {"type":"num","q":"Find the fundamental period of \\(x(t) = 3\\cos(8t - 1)\\).","answer":0.7853981633974483,"unit":"s","why":"\\(T_0 = 2\\pi/\\omega_0 = 2\\pi/8 = \\pi/4 \\approx 0.785\\) s; amplitude and phase do not affect it (L3 p.1; L5 p.4)."},
+  {"type":"tf","q":"The constant signal \\(x(t) = 5\\) has a fundamental period. Decide, and write a one-sentence justification or counterexample before checking.","answer":false,"why":"Every \\(T > 0\\) is a period of a constant, so there is no smallest positive period; the fundamental period is defined only when one exists (L3 p.1)."},
+  {"type":"num","q":"A signal equals \\(-4\\) for \\(1 \\le t \\lt 2.5\\) and 0 elsewhere. Find its energy \\(E_x\\).","answer":24,"why":"\\(E_x = |A|^2 D = 16 \\times 1.5 = 24\\); the sign of the amplitude does not matter (L3 p.2)."},
+  {"type":"num","q":"Find the average power \\(P_x\\) of \\(x(t) = 6\\cos(5t + 0.3)\\).","answer":18,"why":"\\(P_x = A^2/2 = 36/2 = 18\\); frequency and phase do not change the power of a sinusoid (L3 p.3)."},
+  {"type":"mcq","q":"You find that a nonzero signal has \\(P_x = 0\\). What can you conclude about \\(E_x\\)?","options":["\\(E_x\\) must be finite, so it is an energy signal","\\(E_x\\) must be infinite, so it is in neither class","Nothing yet: \\(E_x\\) may be finite or infinite","\\(E_x = 0\\), because energy and power vanish together"],"answer":2,"why":"Finite energy forces zero power, but zero power does not force finite energy: \\(1/\\sqrt{1+|t|}\\) has \\(P_x = 0\\) and \\(E_x = \\infty\\) (L3 pp.2–3)."},
+  {"type":"tf","q":"A signal that is nonzero for all \\(t \\ge 0\\) cannot be an energy signal. Decide, and write a one-sentence justification or counterexample before checking.","answer":false,"why":"Counterexample: \\(e^{-at}u(t)\\) with \\(a > 0\\) is nonzero for all \\(t \\ge 0\\) yet has \\(E_x = 1/(2a)\\); infinite duration does not imply infinite energy (L3 p.2)."},
+  {"type":"open","q":"Explain why a nonzero periodic signal can never be an energy signal, and give the formula you would use instead to measure its size.","model":"Each period contributes the same positive amount of energy, and there are infinitely many periods, so \\(E_x = \\infty\\). Use average power over one full period, \\(P_x = \\frac{1}{T_0}\\int_{t_a}^{t_a+T_0} |x(t)|^2\\,dt\\), which is finite when one period has finite energy, so the signal is a power signal (L3 p.3)."}
+]
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: Overview">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Overview
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../s02-operations-impulse/" class="md-footer__link md-footer__link--next" aria-label="Next: S2. Operations, steps and the impulse">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                S2. Operations, steps and the impulse
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.footer", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0.19.1/dist/katex.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0.19.1/dist/contrib/auto-render.min.js"></script>
+      
+        <script src="../../js/quiz.js"></script>
+      
+        <script src="../../js/math.js"></script>
+      
+    
+  </body>
+</html>

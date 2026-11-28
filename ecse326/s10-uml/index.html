@@ -1,0 +1,2380 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Study guides for ECSE 326 and ECSE 316.">
+      
+      
+      
+        <link rel="canonical" href="https://rampex1.github.io/study/ecse326/s10-uml/">
+      
+      
+        <link rel="prev" href="../s09-grl-ucm/">
+      
+      
+        <link rel="next" href="../s11-nfr-measures/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>10. UML for requirements - McGill Study Guides</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../css/quiz.css">
+    
+      <link rel="stylesheet" href="https://unpkg.com/katex@0.19.1/dist/katex.min.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#10-uml-for-requirements" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="McGill Study Guides" class="md-header__button md-logo" aria-label="McGill Study Guides" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            McGill Study Guides
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              10. UML for requirements
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+  ECSE 326
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../ecse316/" class="md-tabs__link">
+          
+  
+  
+  ECSE 316
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="McGill Study Guides" class="md-nav__button md-logo" aria-label="McGill Study Guides" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    McGill Study Guides
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ECSE 326
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ECSE 326
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sections
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Sections
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s01-fundamentals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Fundamentals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s02-inception/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Inception
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s03-elicitation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Elicitation basics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s04-elicitation-techniques/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Elicitation techniques
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s05-use-cases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Use cases, user stories, misuse cases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s06-existing-systems-prototyping/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Existing systems, prototyping, usage data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s07-specification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Specification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s08-urn-feature-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. URN overview and feature models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s09-grl-ucm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. GRL and UCM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. UML for requirements
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. UML for requirements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#models-and-effective-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Models and effective models
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#which-uml-diagrams-matter-for-re" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which UML diagrams matter for RE
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#class-diagrams-for-domain-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Class diagrams for domain models
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Class diagrams for domain models">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#modularity-and-crosscutting-concerns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modularity and crosscutting concerns
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sequence-diagrams-at-the-requirements-level" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sequence diagrams at the requirements level
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#state-machines-for-lifecycles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        State machines for lifecycles
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#activity-diagrams" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Activity diagrams
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Activity diagrams">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#control-flow-nodes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Control flow nodes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#object-flow-partitions-and-exceptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Object flow, partitions and exceptions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#worked-example-the-amazon-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Worked example: the Amazon order
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#activity-diagrams-versus-ucms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Activity diagrams versus UCMs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quiz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quiz
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s11-nfr-measures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. NFRs and quality measures
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s12-traceability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Management and traceability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s13-vv/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Verification and validation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s14-negotiation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Negotiation and prioritization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../s15-guest-talks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Guest talks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../final-exam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Final exam
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ECSE 316
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ECSE 316
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Signals
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Signals
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/s01-signals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S1. Signals, energy and power
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/s02-operations-impulse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S2. Operations, steps and the impulse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/s03-convolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S3. Convolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/s04-fourier-series/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S4. Fourier series
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/s05-fourier-transform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S5. Fourier transform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/s06-dt-dtft/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S6. Discrete-time signals and the DTFT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/s07-sampling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S7. Sampling, aliasing and reconstruction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/s08-systems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S8. Systems: properties, LTI, filters and interconnection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/s09-laplace/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    S9. The Laplace transform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networks
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Networks
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/n01-internet-overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N1. Internet overview, edge, core and switching
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/n02-delay-throughput/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N2. Delay, loss, throughput and layering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/n03-http/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N3. Applications, the Web and HTTP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/n04-email-dns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N4. Email and DNS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/n05-p2p-video-sockets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N5. P2P distribution, video streaming and sockets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/n06-transport-udp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N6. Transport services, multiplexing and UDP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/n07-rdt-gbn-sr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N7. Reliable data transfer: rdt, Go-Back-N and Selective Repeat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/n08-tcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N8. TCP: segments, sequence numbers, timeouts and connections
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/n09-congestion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N9. Congestion control
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/n10-router/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N10. The network layer: data plane and router architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/n11-ip/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    N11. IP: datagrams, addressing, DHCP and NAT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ecse316/final-exam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practice final
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#models-and-effective-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Models and effective models
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#which-uml-diagrams-matter-for-re" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which UML diagrams matter for RE
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#class-diagrams-for-domain-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Class diagrams for domain models
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Class diagrams for domain models">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#modularity-and-crosscutting-concerns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modularity and crosscutting concerns
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sequence-diagrams-at-the-requirements-level" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sequence diagrams at the requirements level
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#state-machines-for-lifecycles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        State machines for lifecycles
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#activity-diagrams" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Activity diagrams
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Activity diagrams">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#control-flow-nodes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Control flow nodes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#object-flow-partitions-and-exceptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Object flow, partitions and exceptions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#worked-example-the-amazon-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Worked example: the Amazon order
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#activity-diagrams-versus-ucms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Activity diagrams versus UCMs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quiz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quiz
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="10-uml-for-requirements">10. UML for requirements</h1>
+<p><em>Lecture 09 — Requirements Modeling with UML (09 UML pp.3-34; Lecture Exercises handout PDF pp.2-6)</em></p>
+<p><a href="../s09-grl-ucm/">Section 9</a> covered URN, which is built for requirements. UML was not, so this lecture is about using a restricted, simplified subset of it to model requirements: a domain model, message exchanges, lifecycles and workflows. The last third compares UML activity diagrams with Use Case Maps.</p>
+<h2 id="models-and-effective-models">Models and effective models</h2>
+<p>A model is a reduced (simplified, abstract) representation of one aspect of a system for a specific purpose. It is used to understand complex problems or solutions, to communicate them, and to direct implementation. A good model is abstract, understandable, accurate, predictive and inexpensive (p.3). Re-expressing the owner's requirements in several modeling languages often exposes holes in your understanding, so models should be simple enough that stakeholders will edit them (p.4).</p>
+<p>Two rules for modeling the current system (p.5): limit the detail, because there is no point modeling every tiny facet of something about to be replaced, but do not limit the scope of the work you study, because the more of the work you cover, the more improvement opportunities surface.</p>
+<p>Requirements models answer different questions (p.6): the domain model (class diagram) gives who and what, the scenario or workflow models (UCM, BPMN, activity, sequence, state machine) give when and how, the goal model (GRL, i*) gives why, and the feature model gives variability.</p>
+<h2 id="which-uml-diagrams-matter-for-re">Which UML diagrams matter for RE</h2>
+<p>UML 2.x has thirteen diagram types (p.8): structural (class, object, composite structure, component, use case), dynamic (state machine, activity, sequence, communication, timing, interaction overview), physical (deployment) and model management (package). Five are the most relevant to RE (p.9):</p>
+<table>
+<thead>
+<tr>
+<th>Diagram</th>
+<th>Use in RE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Use case diagram</td>
+<td>Structuring use cases (already covered; see <a href="../s05-use-cases/">Section 5</a>)</td>
+</tr>
+<tr>
+<td>Activity diagram</td>
+<td>Workflow and process modeling; closely related to Use Case Maps</td>
+</tr>
+<tr>
+<td>Class diagram</td>
+<td>Domain modeling</td>
+</tr>
+<tr>
+<td>Sequence diagram</td>
+<td>Message-exchange scenarios</td>
+</tr>
+<tr>
+<td>State machine</td>
+<td>Detailed behavior (objects, protocols, ports), black-box system behavior, object and document lifecycles</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition exam">
+<p class="admonition-title">On the exam</p>
+<p>"Which UML models are useful for requirements engineering and how do various models work with each other?" (Review p.19). Useful: use case, activity, class, sequence and state machine diagrams (09 UML p.9). They cooperate by answering different questions about the same system. The class diagram fixes the vocabulary (who and what). Use cases structure the functionality. Activity and sequence diagrams describe the flow of work and messages between the actors and components named in the class diagram. State machines describe the lifecycle of the objects and documents in it. Goal and feature models (GRL, feature models) add why and variability (p.6), and UCMs are the URN counterpart of activity diagrams. The Review also asks for the differences and relationships between the models (Review p.4).</p>
+</div>
+<h2 id="class-diagrams-for-domain-models">Class diagrams for domain models</h2>
+<p>A domain model defines the concepts that exist in the domain, their attributes and their relationships (generalization, composition and more specific ones), giving the basic vocabulary (p.10). For requirements the course uses a precise subset (p.11): no operations, attributes with types, associations (not attributes) when the type is another class, and precise multiplicities.</p>
+<pre class="mermaid"><code>classDiagram
+    class Course {
+        courseId: String
+        name: String
+    }
+    class Offering {
+        offerId: String
+        year: Integer
+        semester: String
+    }
+    class Student {
+        mcGillId: String
+        first: String
+        last: String
+    }
+    Course "1" &lt;-- "*" Offering : offerings
+    Offering "0..*" -- "0..*" Student : assistants</code></pre>
+<p><em>Domain model from the slides' example: courses, their offerings and the students who assist them (p.11).</em></p>
+<h3 id="modularity-and-crosscutting-concerns">Modularity and crosscutting concerns</h3>
+<p>Requirements units, such as a requirement or use case, cannot readily be encapsulated in object-oriented software units. Two symptoms (p.12): scattering, where one requirement's elements are spread over many classes, and tangling, where one class holds elements for many requirements.</p>
+<p>The same problem shows in requirements text (pp.13-15). In the slides' banking example, two requirements (charge interest, allow withdrawals) both demand that the transaction is fully completed and an audit history is kept. To find crosscutting concerns, look for behavioral terms mentioned in more than one place. Then separate each concern into its own statement (complete the transaction; maintain an audit history) and add a composition rule saying that when charging interest or withdrawing, the cross-cutting statements apply. This is separation of concerns (p.16). Typical concerns, mostly crosscutting, include security, performance, concurrency, logging, auditing, testing and transaction management, and also use cases, non-functional requirements, product-line variability and alternative architectures (p.17).</p>
+<h2 id="sequence-diagrams-at-the-requirements-level">Sequence diagrams at the requirements level</h2>
+<p>Draw sequence diagrams for requirements, not design (p.18). Do not design the system or restrict the design space, and do not use detailed system-internal objects. Participants are limited to actors (users) and major system components already known at the requirements level.</p>
+<pre class="mermaid"><code>sequenceDiagram
+    actor R as Medical Receptionist
+    participant P as PatientInfo
+    participant D as Mentcare-DB
+    participant A as Authorization
+    R-&gt;&gt;P: ViewInfo(PID)
+    P-&gt;&gt;D: report(Info, PID, UID)
+    D-&gt;&gt;A: authorize(Info, UID)
+    A--&gt;&gt;D: authorization
+    alt authorization OK
+        D--&gt;&gt;P: Patient info
+    else authorization fails
+        D--&gt;&gt;P: Error (no access)
+    end</code></pre>
+<p><em>The slides' example of a requirements-level sequence diagram, with an alt fragment for the two outcomes (p.18).</em></p>
+<p>The handout's exercise applies this to a hurricane tracking system: a user selects a hurricane from a list, the system holds names, wind speeds, locations and trajectories in its database, a simulation module computes wind speed probabilities and arrival times per request, and a visualization module turns that output into an image for the user (Handout PDF p.3). Handout PDF p.2 also asks whether the class-diagram modularity problems exist for sequence diagrams.</p>
+<h2 id="state-machines-for-lifecycles">State machines for lifecycles</h2>
+<p>In RE, state machines are popular for the lifecycle of documents and other artefacts, using a simpler subset (p.20): states and transitions with events and optional conditions, few actions (like having no operations in class diagrams), and hierarchical states or orthogonal regions only if they simplify the model.</p>
+<p>The handout asks for the lifecycle of a software bug in a tracker such as Bugzilla or Jira, and of a personal flotation device (Handout PDF p.4). An example bug lifecycle:</p>
+<pre class="mermaid"><code>stateDiagram-v2
+    [*] --&gt; New : report filed
+    New --&gt; Assigned : triage assigns developer
+    New --&gt; Closed : rejected as invalid or duplicate
+    Assigned --&gt; Resolved : fix committed
+    Resolved --&gt; Verified : tester confirms fix
+    Resolved --&gt; Reopened : fix fails test
+    Reopened --&gt; Assigned : reassigned
+    Verified --&gt; Closed : release ships
+    Closed --&gt; [*]</code></pre>
+<h2 id="activity-diagrams">Activity diagrams</h2>
+<p>Activity diagrams model both control flow and data flow. An action starts because other actions finish, because objects or data become available, or because an external event occurs (p.22). They describe a system's dynamic behavior as a workflow: sequence, alternative, parallel flow and data flow (p.24).</p>
+<p><img alt="Activity diagram notation" src="../img/activity-legend.svg" /></p>
+<p><em>UML activity diagram elements as the course uses them (09 UML pp.24-29, 31, 33).</em></p>
+<h3 id="control-flow-nodes">Control flow nodes</h3>
+<ul>
+<li><strong>Fork and join</strong> (p.25). A join starts its outgoing action only after all incoming actions have completed (synchronization). A fork starts all outgoing actions concurrently, optionally with guards such as [cond1].</li>
+<li><strong>Decision and merge</strong> (p.26). A decision picks exactly one outgoing branch by its guard. If several guards are true the choice is nondeterministic. A merge continues after any one incoming flow, with no synchronization. A decision may carry a decision input note.</li>
+<li><strong>Implicit join and fork</strong> (p.27). An action with several incoming edges waits for all of them (implicit join), and several outgoing edges start in parallel (implicit fork). Local preconditions and postconditions can be attached to an action.</li>
+<li><strong>Two terminal nodes</strong> (p.28). An activity final node terminates the entire activity, returning to the parent activity if any. A flow final node terminates only its own flow, and the activity continues if parallel flows are unfinished. The slides' example uses it to drop the "no more components to be built" loop branch without ending the activity.</li>
+</ul>
+<h3 id="object-flow-partitions-and-exceptions">Object flow, partitions and exceptions</h3>
+<ul>
+<li><strong>Object flow and pins</strong> (p.29). Objects pass along edges, drawn as object nodes or as action pins. Actions may have several input and output pins, selection behavior (FIFO, LIFO) or transformation behavior can be noted, and an object can be characterized, for example with a state such as [Filled] or as a stream or exception.</li>
+<li><strong>Partitions</strong> (p.31). Swimlanes assign actions to responsible parties. They can be hierarchical and multi-dimensional.</li>
+<li><strong>Exceptions</strong> (p.33). An activity zone can raise exceptions, drawn as zigzag lines, that are handled by other activities through input pins.</li>
+</ul>
+<h3 id="worked-example-the-amazon-order">Worked example: the Amazon order</h3>
+<p>Handout Exercise 6 describes an order received at an Amazon warehouse (Handout PDF p.5). It is accepted or rejected; a rejected order is closed at once. An accepted order is filled, then shipped, and an invoice is sent. The customer pays the invoice, Amazon accepts the payment, and once the payment is accepted and the order shipped, the order is closed. The task: find which actions run in parallel and show the object flow of the order and the invoice.</p>
+<p><img alt="Activity diagram of the Amazon order" src="../img/activity-example.svg" /></p>
+<p><em>Example solution for Exercise 6 using the lecture's notation; partitions are added for clarity (Handout PDF p.5; notation 09 UML pp.24-33).</em></p>
+<p>Reading it: the decision after Receive Order splits rejected from accepted. A fork after Fill Order starts shipping and invoicing in parallel. The order's object flow runs through Order [Requested] after Receive Order, Order [Filled] after Fill Order, Order [Shipped] after Ship Order and Order [Closed] after Close Order. Send Invoice produces an Invoice object, which Make Payment (customer lane) consumes, and Accept Payment follows. A join waits for both shipping and payment. A merge then lets the rejected branch and the join output share one Close Order and one activity final.</p>
+<p>Handout Exercise 8 adds a region interruption (Handout PDF p.6): on a cancel request, an order may be cancelled until its shipment has been received, and a cancelled order need not be closed. Using the exception notation from p.33, the cancel can be modelled as an exception leaving the order-handling actions to a cancel handler, which ends without Close Order.</p>
+<h2 id="activity-diagrams-versus-ucms">Activity diagrams versus UCMs</h2>
+<p>The slides present activity diagrams as closely related to UCMs (pp.9, 23). Shared concepts map as follows: responsibility corresponds to action; start and end points, alternatives and concurrency exist in both; a stub with a plug-in corresponds to an action with a sub-activity diagram; and components correspond to partitions. See <a href="../s09-grl-ucm/">Section 9</a> for UCM notation.</p>
+<div class="admonition exam">
+<p class="admonition-title">On the exam</p>
+<p>"What are the advantages and disadvantages of UML Activity Diagrams compared to URN Use Case Maps?" (Review p.19). The slides list what is unique to each (09 UML p.23).</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Activity diagrams</th>
+<th>Use Case Maps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Advantages</td>
+<td>Data flow modeling with rich data; integration with other UML models</td>
+<td>Dynamic stubs with several plug-ins; plug-ins can continue in parallel with their parent; 2D layout of components; scenario definitions (integrated testing); integration with feature models and GRL in URN</td>
+</tr>
+<tr>
+<td>Disadvantages (the gaps above)</td>
+<td>Lack the UCM-only features: no dynamic stubs with several plug-ins, no plug-ins continuing in parallel with the parent, no 2D component layout, no scenario definitions, no built-in link to GRL and feature models</td>
+<td>Lack rich data flow modeling and integration with the other UML models</td>
+</tr>
+</tbody>
+</table>
+<p>Both share action/responsibility, start and end points, alternatives and concurrency.</p>
+</div>
+<div class="admonition exam">
+<p class="admonition-title">On the exam</p>
+<p>"Activity diagram" is a key topic, and so are the differences and relationships between the models (Review p.4). Know the notation on pp.24-33 and be able to draw a process with decisions, forks, joins, finals, object flow and partitions (09 UML pp.24-33; Handout PDF pp.5-6).</p>
+</div>
+<h2 id="quiz">Quiz</h2>
+<script type="application/json" class="quiz">
+[
+  {"type": "mcq", "q": "In a UML activity diagram, what does a join node do?", "options": ["Starts its outgoing action once all incoming actions have completed", "Starts its outgoing action once any one incoming action completes", "Chooses one incoming flow according to a guard", "Ends the whole activity when the first flow arrives"], "answer": 0, "why": "A join synchronizes: the next action starts after all incoming actions complete; a merge needs only one (09 UML pp.25-26)."},
+  {"type": "mcq", "q": "What is the difference between an activity final node and a flow final node?", "options": ["Activity final only ends a single flow, flow final ends everything", "Activity final ends the entire activity, flow final ends only its flow", "Activity final is for decisions, flow final is for forks", "They are the same symbol with different guards"], "answer": 1, "why": "The activity continues after a flow final if parallel flows are unfinished (09 UML p.28)."},
+  {"type": "mcq", "q": "Two flows started by a fork are brought back together with a merge node instead of a join. What is the effect?", "options": ["The next action starts as soon as either flow arrives, without synchronization", "The next action still waits for both flows", "Only the first flow continues and the second is terminated by the merge", "The merge picks one flow according to its guards"], "answer": 0, "why": "A fork starts all outgoing flows concurrently and a join waits for all incoming ones, while a merge continues after any one incoming flow with no synchronization (09 UML pp.25-26)."},
+  {"type": "mcq", "q": "Which of these is a restriction the course puts on class diagrams used as domain models?", "options": ["Every class must list its operations", "Attributes of class type are written as attributes", "Associations carry precise multiplicities", "Multiplicities are left out to stay abstract"], "answer": 2, "why": "The precise subset has no operations, typed attributes, associations for class types and precise multiplicities (09 UML p.11)."},
+  {"type": "tf", "q": "A requirements-level sequence diagram should show detailed system-internal objects.", "answer": false, "why": "Participants are limited to actors and major system components, to avoid restricting the design space (09 UML p.18)."},
+  {"type": "mcq", "q": "Which capability is unique to UML activity diagrams rather than UCMs?", "options": ["Dynamic stubs with several plug-ins", "Scenario definitions for testing", "Links to GRL goal models", "Data flow modeling with rich data"], "answer": 3, "why": "Activity diagrams offer rich data flow and integration with other UML models; the others are UCM strengths (09 UML p.23)."},
+  {"type": "mcq", "q": "Which problem is described as scattering?", "options": ["One requirement's elements spread over many design units", "One class holding elements of many requirements", "Two classes with the same name", "A sequence diagram with too many objects"], "answer": 0, "why": "Scattering spreads one requirement across many classes; tangling is one class serving many requirements (09 UML p.12)."},
+  {"type": "open", "q": "Describe an activity diagram for this process: a library receives a book return; if the book is damaged it is sent to repair, otherwise it is shelved; in either case the member is notified at the same time as the loan record is closed, and the process ends when both are done. Put the librarian and the member system in swimlanes.", "model": "Nodes: initial node; action Receive Return; decision with guards [damaged] and [not damaged]; actions Send To Repair and Shelve Book; a merge joining those two branches; a fork after the merge; parallel actions Notify Member and Close Loan Record; a join waiting for both; activity final. Partitions: Librarian (Receive Return, Send To Repair, Shelve Book) and Member System (Notify Member, Close Loan Record). Optionally show a Book object flow with a [Returned] state. Notation: decision, merge, fork, join, final and partitions (09 UML pp.25-28, 31)."}
+]
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../s09-grl-ucm/" class="md-footer__link md-footer__link--prev" aria-label="Previous: 9. GRL and UCM">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                9. GRL and UCM
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../s11-nfr-measures/" class="md-footer__link md-footer__link--next" aria-label="Next: 11. NFRs and quality measures">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                11. NFRs and quality measures
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.footer", "search.highlight"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0.19.1/dist/katex.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0.19.1/dist/contrib/auto-render.min.js"></script>
+      
+        <script src="../../js/quiz.js"></script>
+      
+        <script src="../../js/math.js"></script>
+      
+    
+  </body>
+</html>
