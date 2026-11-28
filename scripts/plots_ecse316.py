@@ -808,6 +808,26 @@ def s09_ode_response():
     return fig
 
 
+# ---------- N2 ----------
+
+def n02_traffic_intensity():
+    """Average queueing delay against traffic intensity La/R: shape only (L01 p.42 gives no formula).
+    Drawn as I/(1 - I) in units of L/R, the M/M/1 average wait, purely to show the blow-up near 1."""
+    i = np.linspace(0, 0.95, 191)
+    fig, ax = plt.subplots(figsize=(8, 4.6))
+    ax.plot(i, i / (1 - i), color=BLUE)
+    ax.axvline(1, color=GREY, linestyle="--", linewidth=1.5)
+    ax.text(1.03, 10, "La/R > 1:\nqueue grows\nwithout bound", ha="left", va="center", color=GREY)
+    ax.set_xlim(0, 1.35)
+    ax.set_ylim(0, 20)
+    ax.set_xticks([0, 0.25, 0.5, 0.75, 1])
+    ax.set_yticks([0, 5, 10, 15, 20])
+    ax.set_xlabel("traffic intensity La/R")
+    ax.set_ylabel("avg. queueing delay (× L/R)")
+    fig.tight_layout()
+    return fig
+
+
 FIGURES = {
     "s01-ct-dt-grid": s01_ct_dt_grid,
     "s01-pulse-train": s01_pulse_train,
@@ -834,6 +854,7 @@ FIGURES = {
     "s08-bandpass-tones": s08_bandpass_tones,
     "s09-pole-zero": s09_pole_zero,
     "s09-ode-response": s09_ode_response,
+    "n02-traffic-intensity": n02_traffic_intensity,
 }
 
 

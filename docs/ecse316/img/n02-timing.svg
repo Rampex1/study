@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 645" width="860" height="645">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<title>Space-time diagram: four packets cross a 9 Mb/s link then a 3 Mb/s link through a store-and-forward router</title>
+<rect x="400" y="100" width="50" height="500" fill="#f1f3f5"/>
+<text x="140" y="30" font-size="18" style="font-size: 18px" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="bold">S</text>
+<text x="425" y="30" font-size="18" style="font-size: 18px" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="bold">R</text>
+<text x="710" y="30" font-size="18" style="font-size: 18px" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="bold">D</text>
+<text x="270" y="56" font-size="14" style="font-size: 14px" text-anchor="middle" font-family="system-ui, sans-serif" >link 1: 9 Mb/s, prop. 1 ms</text>
+<text x="580" y="56" font-size="14" style="font-size: 14px" text-anchor="middle" font-family="system-ui, sans-serif" >link 2: 3 Mb/s, prop. 2 ms</text>
+<text x="140" y="84" font-size="14" style="font-size: 14px" text-anchor="middle" font-family="system-ui, sans-serif" fill="#868e96">L = 4500 bits each</text>
+<line x1="140" y1="100" x2="140" y2="600" stroke="#212529" stroke-width="1.5"/>
+<line x1="400" y1="100" x2="400" y2="600" stroke="#212529" stroke-width="1.5"/>
+<line x1="450" y1="100" x2="450" y2="600" stroke="#212529" stroke-width="1.5"/>
+<line x1="710" y1="100" x2="710" y2="600" stroke="#212529" stroke-width="1.5"/>
+<line x1="134" y1="100" x2="140" y2="100" stroke="#212529"/>
+<text x="128" y="105" font-size="14" style="font-size: 14px" text-anchor="end" font-family="system-ui, sans-serif" >0</text>
+<line x1="134" y1="150" x2="140" y2="150" stroke="#212529"/>
+<text x="128" y="155" font-size="14" style="font-size: 14px" text-anchor="end" font-family="system-ui, sans-serif" >1</text>
+<line x1="134" y1="200" x2="140" y2="200" stroke="#212529"/>
+<text x="128" y="205" font-size="14" style="font-size: 14px" text-anchor="end" font-family="system-ui, sans-serif" >2</text>
+<line x1="134" y1="250" x2="140" y2="250" stroke="#212529"/>
+<text x="128" y="255" font-size="14" style="font-size: 14px" text-anchor="end" font-family="system-ui, sans-serif" >3</text>
+<line x1="134" y1="300" x2="140" y2="300" stroke="#212529"/>
+<text x="128" y="305" font-size="14" style="font-size: 14px" text-anchor="end" font-family="system-ui, sans-serif" >4</text>
+<line x1="134" y1="350" x2="140" y2="350" stroke="#212529"/>
+<text x="128" y="355" font-size="14" style="font-size: 14px" text-anchor="end" font-family="system-ui, sans-serif" >5</text>
+<line x1="134" y1="400" x2="140" y2="400" stroke="#212529"/>
+<text x="128" y="405" font-size="14" style="font-size: 14px" text-anchor="end" font-family="system-ui, sans-serif" >6</text>
+<line x1="134" y1="450" x2="140" y2="450" stroke="#212529"/>
+<text x="128" y="455" font-size="14" style="font-size: 14px" text-anchor="end" font-family="system-ui, sans-serif" >7</text>
+<line x1="134" y1="500" x2="140" y2="500" stroke="#212529"/>
+<text x="128" y="505" font-size="14" style="font-size: 14px" text-anchor="end" font-family="system-ui, sans-serif" >8</text>
+<line x1="134" y1="550" x2="140" y2="550" stroke="#212529"/>
+<text x="128" y="555" font-size="14" style="font-size: 14px" text-anchor="end" font-family="system-ui, sans-serif" >9</text>
+<line x1="134" y1="600" x2="140" y2="600" stroke="#212529"/>
+<text x="128" y="605" font-size="14" style="font-size: 14px" text-anchor="end" font-family="system-ui, sans-serif" >10</text>
+<text x="40" y="350" font-size="14" style="font-size: 14px" text-anchor="middle" font-family="system-ui, sans-serif" transform="rotate(-90 40 350)">time (ms)</text>
+<polygon points="140,100.0 400,150.0 400,175.0 140,125.0" fill="#1f5fbf" fill-opacity="0.22" stroke="#1f5fbf"/>
+<text x="180" y="125" font-size="14" style="font-size: 14px" text-anchor="start" font-family="system-ui, sans-serif" >P1</text>
+<polygon points="450,175.0 710,275.0 710,350.0 450,250.0" fill="#1f5fbf" fill-opacity="0.22" stroke="#1f5fbf"/>
+<text x="580" y="267.5" font-size="16" style="font-size: 16px" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="bold">P1</text>
+<text x="720" y="355" font-size="14" style="font-size: 14px" text-anchor="start" font-family="system-ui, sans-serif" >P1 at D: 5 ms</text>
+<polygon points="140,125.0 400,175.0 400,200.0 140,150.0" fill="#1f5fbf" fill-opacity="0.5" stroke="#1f5fbf"/>
+<text x="180" y="150" font-size="14" style="font-size: 14px" text-anchor="start" font-family="system-ui, sans-serif" >P2</text>
+<polygon points="450,250.0 710,350.0 710,425.0 450,325.0" fill="#1f5fbf" fill-opacity="0.5" stroke="#1f5fbf"/>
+<text x="580" y="342.5" font-size="16" style="font-size: 16px" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="bold">P2</text>
+<text x="720" y="430" font-size="14" style="font-size: 14px" text-anchor="start" font-family="system-ui, sans-serif" >P2 at D: 6.5 ms</text>
+<line x1="412" y1="200.0" x2="412" y2="250.0" stroke="#d9480f" stroke-width="5"/>
+<polygon points="140,150.0 400,200.0 400,225.0 140,175.0" fill="#1f5fbf" fill-opacity="0.22" stroke="#1f5fbf"/>
+<text x="180" y="175" font-size="14" style="font-size: 14px" text-anchor="start" font-family="system-ui, sans-serif" >P3</text>
+<polygon points="450,325.0 710,425.0 710,500.0 450,400.0" fill="#1f5fbf" fill-opacity="0.22" stroke="#1f5fbf"/>
+<text x="580" y="417.5" font-size="16" style="font-size: 16px" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="bold">P3</text>
+<text x="720" y="505" font-size="14" style="font-size: 14px" text-anchor="start" font-family="system-ui, sans-serif" >P3 at D: 8 ms</text>
+<line x1="424" y1="225.0" x2="424" y2="325.0" stroke="#d9480f" stroke-width="5"/>
+<polygon points="140,175.0 400,225.0 400,250.0 140,200.0" fill="#1f5fbf" fill-opacity="0.5" stroke="#1f5fbf"/>
+<text x="180" y="200" font-size="14" style="font-size: 14px" text-anchor="start" font-family="system-ui, sans-serif" >P4</text>
+<polygon points="450,400.0 710,500.0 710,575.0 450,475.0" fill="#1f5fbf" fill-opacity="0.5" stroke="#1f5fbf"/>
+<text x="580" y="492.5" font-size="16" style="font-size: 16px" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="bold">P4</text>
+<text x="720" y="580" font-size="14" style="font-size: 14px" text-anchor="start" font-family="system-ui, sans-serif" >P4 at D: 9.5 ms</text>
+<line x1="436" y1="250.0" x2="436" y2="400.0" stroke="#d9480f" stroke-width="5"/>
+<text x="425" y="628" font-size="14" style="font-size: 14px" text-anchor="middle" font-family="system-ui, sans-serif" fill="#d9480f">orange: waiting in R's queue</text>
+</svg>

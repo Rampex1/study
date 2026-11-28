@@ -42,3 +42,8 @@ The course uses these conventions throughout:
 - [S7. Sampling, aliasing and reconstruction](s07-sampling.md): tested on midterm 2
 - [S8. Systems: properties, LTI, filters and interconnection](s08-systems.md): tested on midterm 2
 - [S9. The Laplace transform](s09-laplace.md): not yet tested
+
+### Networks
+
+- [N1. Internet overview, edge, core and switching](n01-internet-overview.md): tested on midterm 1
+- [N2. Delay, loss, throughput and layering](n02-delay-throughput.md): tested on midterm 1
