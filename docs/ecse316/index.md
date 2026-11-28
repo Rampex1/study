@@ -38,3 +38,5 @@ The course uses these conventions throughout:
 - [S3. Convolution](s03-convolution.md): tested on midterm 1
 - [S4. Fourier series](s04-fourier-series.md): tested on midterm 1
 - [S5. Fourier transform](s05-fourier-transform.md): tested on midterm 1
+- [S6. Discrete-time signals and the DTFT](s06-dt-dtft.md): tested on midterm 2
+- [S7. Sampling, aliasing and reconstruction](s07-sampling.md): tested on midterm 2

@@ -222,31 +222,33 @@ def s02_impulse():
 
 # ---------- S3 ----------
 
-def _rect(t, a, b, A):
-    return np.where((t >= a) & (t < b), A, 0.0)
+def _rect(a, b, A, lo, hi):
+    """Corner points of a pulse of height A on [a, b], drawn at 0 out to [lo, hi]."""
+    return [lo, a, a, b, b, hi], [0, 0, A, A, 0, 0]
 
 
 def s03_flip_shift():
     """Reverse and shift h, then overlap with x: x = 3 on [1, 3], h = e^{-2t}u(t), shown at t = 2 (S3 Example 2)."""
-    tau = np.linspace(-4, 5, 1801)
-    x = _rect(tau, 1, 3, 3)
-    hh = lambda s: np.where(s >= 0, np.exp(-2 * s), 0.0)  # noqa: E731
+    s = np.linspace(0, 9, 150)  # support of h, wide enough to fill every panel; exp needs samples, the rest is corner points
+    hs = np.r_[0, 0, np.exp(-2 * s)]
     t0 = 2
     fig, axs = plt.subplots(3, 1, figsize=(9, 8.5), sharex=True)
-    axs[0].plot(tau, x, color=BLUE, label="x(τ)")
-    axs[0].plot(tau, hh(tau), color=ORANGE, label="h(τ)")
-    axs[0].set_title("1. Same waveforms, axis renamed to τ")
-    axs[1].plot(tau, hh(-tau), color=ORANGE, label="h(−τ)")
-    axs[1].set_title("2. Reverse about τ = 0")
-    axs[2].plot(tau, x, color=BLUE, label="x(τ)")
-    axs[2].plot(tau, hh(t0 - tau), color=ORANGE, linestyle="--", label="h(2 − τ)")
-    axs[2].fill_between(tau, x * hh(t0 - tau), color=BLUE, alpha=0.25, label="x(τ)h(2 − τ)")
-    axs[2].set_title("3. Shift right by t = 2, multiply, integrate")
+    axs[0].plot(*_rect(1, 3, 3, -5, 6), color=BLUE, label="x(τ)")
+    axs[0].plot(np.r_[-5, 0, s], hs, color=ORANGE, label="h(τ)")
+    axs[0].set_title("Step 1: same waveforms, axis renamed to τ")
+    axs[1].plot(np.r_[6, 0, -s], hs, color=ORANGE, label="h(−τ)")
+    axs[1].set_title("Step 2: reverse about τ = 0")
+    axs[2].plot(*_rect(1, 3, 3, -5, 6), color=BLUE, label="x(τ)")
+    axs[2].plot(np.r_[6, t0, t0 - s], hs, color=ORANGE, linestyle="--", label="h(2 − τ)")
+    ov = np.linspace(1, t0, 30)
+    axs[2].fill_between(ov, 3 * np.exp(-2 * (t0 - ov)), color=BLUE, alpha=0.25, label="x(τ)h(2 − τ)")
+    axs[2].set_title("Steps 3–5: shift right by t = 2, multiply, integrate")
     for ax in axs:
         ax.axhline(0, color=GREY, linewidth=1)
         ax.axvline(0, color=GREY, linewidth=1)
         ax.set_yticks([0, 1, 3])
         ax.set_ylim(-0.2, 3.6)
+        ax.set_xlim(-4.45, 5.45)
         ax.legend(loc="upper left", frameon=False)
     axs[2].set_xticks([0, 1, 2, 3])
     axs[2].set_xlabel("τ")
@@ -256,15 +258,14 @@ def s03_flip_shift():
 
 def s03_rect_cases():
     """x = 2 on [-1, 2], h = 3 on [1, 3]: five overlap cases and the trapezoid output (S3 Example 1)."""
-    tau = np.linspace(-6, 6, 2401)
-    x = _rect(tau, -1, 2, 2)
     cases = [(-0.5, "t ≤ 0"), (1, "0 < t < 2"), (2.5, "2 ≤ t ≤ 3"), (4, "3 < t < 5"), (5.5, "t ≥ 5")]
     fig, axs = plt.subplots(3, 2, figsize=(11, 9.5))
     for ax, (t, label) in zip(axs.flat, cases):
-        hs = _rect(tau, t - 3, t - 1, 3)
-        ax.plot(tau, x, color=BLUE)
-        ax.plot(tau, hs, color=ORANGE, linestyle="--")
-        ax.fill_between(tau, np.minimum(x, hs) * (x > 0) * (hs > 0), color=BLUE, alpha=0.25)
+        ax.plot(*_rect(-1, 2, 2, -6, 6), color=BLUE)
+        ax.plot(*_rect(t - 3, t - 1, 3, -6, 6), color=ORANGE, linestyle="--")
+        lo, hi = max(-1, t - 3), min(2, t - 1)
+        if lo < hi:
+            ax.fill_between([lo, hi], [2, 2], color=BLUE, alpha=0.25)  # overlap: min of the two heights
         ax.axhline(0, color=GREY, linewidth=1)
         ax.set_xlim(-5, 5)
         ax.set_ylim(-0.2, 3.8)
@@ -273,9 +274,7 @@ def s03_rect_cases():
         ax.set_yticks([0, 2, 3])
         ax.set_title(f"{label}  (t = {t:g})".replace("-", "−"))
     ax = axs[2, 1]
-    t = np.linspace(-1.5, 6.5, 801)
-    y = np.interp(t, [0, 2, 3, 5], [0, 12, 12, 0], left=0, right=0)
-    ax.plot(t, y, color=BLUE)
+    ax.plot([-1.5, 0, 2, 3, 5, 6.5], [0, 0, 12, 12, 0, 0], color=BLUE)
     ax.plot([0, 2, 3, 5], [0, 12, 12, 0], "o", color=ORANGE, markersize=7)
     ax.axhline(0, color=GREY, linewidth=1)
     ax.set_xticks([0, 2, 3, 5])
@@ -474,6 +473,211 @@ def s05_periodic_ft():
     return fig
 
 
+# ---------- S6 ----------
+
+S6_X = {-1: 1, 0: 3, 1: 2, 2: -1, 3: 2}  # S6 Example 2 sequence
+
+
+def _seq_panel(ax, d, title, nmin=-5, nmax=7, color=BLUE):
+    n = np.arange(nmin, nmax + 1)
+    v = np.array([d.get(k, 0) for k in n])
+    stem(ax, n, v, color=color)
+    ax.set_xticks(range(nmin, nmax + 1))
+    ax.set_xticklabels([str(k).replace("-", "−") for k in range(nmin, nmax + 1)])
+    ax.set_yticks([-1, 0, 1, 2, 3])
+    ax.set_yticklabels(["−1", "0", "1", "2", "3"])
+    ax.set_ylim(-1.6, 3.6)
+    ax.set_title(title)
+
+
+def s06_ops():
+    """x[n], x[1 - n], x[2n] and x[2n] expanded by 2 (S6 Example 2)."""
+    x = S6_X
+    w = {n: x[1 - n] for n in range(-5, 8) if 1 - n in x}
+    d = {n: x[2 * n] for n in range(-5, 8) if 2 * n in x}
+    z = {2 * n: v for n, v in d.items()}
+    fig, axs = plt.subplots(4, 1, figsize=(9, 10), sharex=True)
+    _seq_panel(axs[0], x, "x[n]")
+    _seq_panel(axs[1], w, "w[n] = x[1 − n]: reverse, then delay by 1")
+    _seq_panel(axs[2], d, "d[n] = x[2n]: keep even-indexed samples")
+    lost = {n: v for n, v in x.items() if n not in z}
+    ax = axs[3]
+    _seq_panel(ax, z, "z[n]: d[n] expanded by 2 (orange: samples of x that are lost)")
+    ln = sorted(lost)
+    ax.plot(ln, [lost[k] for k in ln], "o", color=ORANGE, markersize=8, markerfacecolor="white", markeredgewidth=2)
+    axs[3].set_xlabel("n")
+    fig.tight_layout()
+    return fig
+
+
+def s06_conv():
+    """Flip-and-shift for x = [2, -1, 3] (n = 0..2) and h = [1, 2, -1] (n = -1..1) at n = 1, and y = x * h (S6 Example 3)."""
+    fig, axs = plt.subplots(2, 1, figsize=(9, 6.4), sharex=True)
+    k = np.arange(-3, 6)
+    xk = np.array([{0: 2, 1: -1, 2: 3}.get(i, 0) for i in k])
+    h = {-1: 1, 0: 2, 1: -1}
+    hf = np.array([h.get(1 - i, 0) for i in k])  # h[1 - k]
+    ax = axs[0]
+    stem(ax, k - 0.08, xk)
+    stem(ax, k + 0.08, hf, color=ORANGE)
+    ax.plot([], [], "o", color=BLUE, label="x[k]")
+    ax.plot([], [], "o", color=ORANGE, label="h[1 − k]")
+    ax.legend(loc="upper left", frameon=False, ncol=2)
+    ax.set_title("n = 1: products 2·(−1) + (−1)·2 + 3·1 = −1")
+    ax.set_ylim(-1.8, 4)
+    ax.set_yticks([-1, 0, 1, 2, 3])
+    ax.set_yticklabels(["−1", "0", "1", "2", "3"])
+    ax = axs[1]
+    y = {-1: 2, 0: 3, 1: -1, 2: 7, 3: -3}
+    stem(ax, k, np.array([y.get(i, 0) for i in k]))
+    for i, v in y.items():
+        ax.text(i + 0.12, v + (0.3 if v > 0 else -1.1), str(v).replace("-", "−"), color=BLUE)
+    ax.set_title("y[n] = (x ∗ h)[n]")
+    ax.set_ylim(-4.6, 9)
+    ax.set_yticks([-3, 0, 3, 7])
+    ax.set_yticklabels(["−3", "0", "3", "7"])
+    ax.set_xticks(k)
+    ax.set_xticklabels([str(i).replace("-", "−") for i in k])
+    ax.set_xlabel("k (top), n (bottom)")
+    fig.tight_layout()
+    return fig
+
+
+def s06_dtft_mag():
+    """|X_d| of (-0.6)^n u[n] over [-2pi, 2pi]: 2pi-periodic, peak 2.5 at odd multiples of pi (S6 Example 6)."""
+    W = np.linspace(-2 * np.pi, 2 * np.pi, 801)
+    X = 1 / np.abs(1 + 0.6 * np.exp(-1j * W))
+    fig, ax = plt.subplots(figsize=(9, 4))
+    ax.plot(W, X, color=BLUE)
+    ax.axhline(0, color=GREY, linewidth=1)
+    ax.axvspan(-np.pi, np.pi, color=GREY, alpha=0.12, linewidth=0)
+    ax.text(0, 2.75, "one period: [−π, π)", ha="center", color=GREY)
+    ax.plot([-np.pi, np.pi], [2.5, 2.5], "o", color=ORANGE, markersize=7)
+    ax.plot([-2 * np.pi, 0, 2 * np.pi], [0.625] * 3, "o", color=ORANGE, markersize=7)
+    ax.set_xticks([k * np.pi for k in (-2, -1, 0, 1, 2)])
+    ax.set_xticklabels(["−2π", "−π", "0", "π", "2π"])
+    ax.set_yticks([0, 0.625, 2.5])
+    ax.set_yticklabels(["0", "0.625", "2.5"])
+    ax.set_ylim(0, 3.1)
+    ax.set_xlabel("Ω (rad/sample)")
+    ax.set_ylabel("|X_d(Ω)|")
+    fig.tight_layout()
+    return fig
+
+
+# ---------- S7 ----------
+
+def _tri(ax, c, B, color, **kw):
+    ax.plot([c - B, c, c + B], [0, 1, 0], color=color, **kw)
+
+
+def s07_three_cases():
+    """T_s * X~(omega) for a triangle of half-width B: omega_s > 2B, = 2B, < 2B (L7 p.16; S7 Example 2)."""
+    B = 1.0
+    fig, axs = plt.subplots(3, 1, figsize=(9, 8.8))
+    for ax, ws, title in zip(axs, (3.0, 2.0, 1.5), ("ωs > 2B: gap between copies",
+                                                     "ωs = 2B: copies touch",
+                                                     "ωs < 2B: copies overlap and add (aliasing)")):
+        ks = range(-4, 5)
+        for k in ks:
+            _tri(ax, k * ws, B, BLUE if k == 0 else GREY, linestyle="-" if k == 0 else "--", linewidth=2)
+        if ws < 2 * B:
+            w = np.sort(np.concatenate([[k * ws + d for k in ks for d in (-B, 0, B)], [k * ws + ws / 2 for k in ks]]))
+            s = sum(np.clip(1 - np.abs(w - k * ws) / B, 0, None) for k in ks)
+            ax.plot(w, s, color=ORANGE, linewidth=2.5, label="sum")
+            ax.legend(loc="upper right", frameon=False)
+        ax.axhline(0, color=GREY, linewidth=1)
+        ax.set_xlim(-3.6, 3.6)
+        ax.set_ylim(0, 1.5)
+        ax.set_yticks([0, 1])
+        ax.set_title(title)
+        if ws < 2 * B:
+            ax.set_xticks([-ws, 0, B, ws])
+            ax.set_xticklabels(["−ωs", "0", "B", "ωs"])
+        else:
+            ax.set_xticks([-ws, -B, 0, B, ws])
+            ax.set_xticklabels(["−ωs", "−B", "0", "B", "ωs"])
+    axs[2].set_xlabel("ω (rad/s); vertical axis T_s·X̃(ω), blue = central copy")
+    fig.tight_layout()
+    return fig
+
+
+def s07_lpf_sinc():
+    """Ideal LPF of gain T_s and cutoff pi/T_s over the spectral copies, and its impulse response sinc(pi t / T_s) (L7 p.17)."""
+    fig, axs = plt.subplots(2, 1, figsize=(9, 7))
+    ax = axs[0]
+    for k in (-1, 0, 1):
+        _tri(ax, k * 3.0, 1.0, GREY if k else BLUE)
+    ax.plot([-3.6, -1.5, -1.5, 1.5, 1.5, 3.6], [0, 0, 1.25, 1.25, 0, 0], color=ORANGE, linewidth=2.5,
+            label="H(ω): gain T_s")
+    ax.axhline(0, color=GREY, linewidth=1)
+    ax.set_xticks([-3, -1.5, 0, 1.5, 3])
+    ax.set_xticklabels(["−ωs", "−ωs/2", "0", "ωs/2", "ωs"])
+    ax.set_yticks([])
+    ax.set_ylim(0, 1.6)
+    ax.set_xlabel("ω (rad/s); cutoff ωs/2 = π/T_s")
+    ax.legend(loc="upper right", frameon=False)
+    ax = axs[1]
+    t = np.linspace(-4.5, 4.5, 721)
+    ax.plot(t, np.sinc(t), color=BLUE)  # np.sinc(u) = sin(pi u)/(pi u), i.e. course sinc(pi t / T_s) with u = t/T_s
+    m = np.arange(-4, 5)
+    ax.plot(m, np.sinc(m), "o", color=ORANGE, markersize=7)
+    ax.axhline(0, color=GREY, linewidth=1)
+    ax.set_xticks(m)
+    ax.set_xticklabels([str(i).replace("-", "−") for i in m])
+    ax.set_yticks([0, 1])
+    ax.set_xlabel("t / T_s")
+    ax.set_title("h(t) = sinc(πt/T_s): 1 at t = 0, zero at every other sample time")
+    fig.tight_layout()
+    return fig
+
+
+def s07_two_tones():
+    """cos(2 pi 3 t) and cos(2 pi 7 t) agree at every sample of a 10 samples/s sampler (S7, own example)."""
+    t = np.linspace(0, 1, 601)
+    ts = np.arange(0, 11) / 10
+    fig, ax = plt.subplots(figsize=(9, 4))
+    ax.plot(t, np.cos(2 * np.pi * 3 * t), color=BLUE, label="3 Hz")
+    ax.plot(t, np.cos(2 * np.pi * 7 * t), color=ORANGE, linestyle="--", linewidth=1.6, label="7 Hz")
+    ax.plot(ts, np.cos(2 * np.pi * 3 * ts), "o", color="black", markersize=7, label="samples, fs = 10")
+    ax.axhline(0, color=GREY, linewidth=1)
+    ax.set_xticks([0, 0.2, 0.4, 0.6, 0.8, 1.0])
+    ax.set_yticks([-1, 0, 1])
+    ax.set_yticklabels(["−1", "0", "1"])
+    ax.set_ylim(-1.25, 1.75)
+    ax.set_xlabel("t (s)")
+    ax.legend(loc="upper center", frameon=False, ncol=3)
+    fig.tight_layout()
+    return fig
+
+
+def s07_impulse_spectrum():
+    """X~(omega) for 3cos(20 pi t) + 2cos(70 pi t) sampled at 50 samples/s, with the reconstruction LPF (S7 Example 1)."""
+    imp = {20: 150, 30: 100, 70: 100, 80: 150}
+    fig, ax = plt.subplots(figsize=(11, 4.4))
+    ax.plot([-100, -50, -50, 50, 50, 100], [0, 0, 175, 175, 0, 0], color=GREY, linestyle="--", linewidth=1.5,
+            label="LPF passband |ω| < 50π")
+    for f, wt in imp.items():
+        for s in (-1, 1):
+            c = BLUE if f == 20 or f == 80 else ORANGE
+            ax.annotate("", xy=(s * f, wt), xytext=(s * f, 0),
+                        arrowprops=dict(arrowstyle="-|>", color=c, linewidth=2, mutation_scale=16))
+        ax.text(f + (-1.5 if f == 70 else 1.5), wt + 4, f"{wt}π", color=BLUE if f in (20, 80) else ORANGE,
+                ha="right" if f == 70 else "left")
+    ax.axhline(0, color=GREY, linewidth=1)
+    ticks = [-80, -50, -20, 0, 20, 30, 50, 70, 80]
+    ax.set_xticks(ticks)
+    ax.set_xticklabels([("−" if v < 0 else "") + (f"{abs(v)}π" if v else "0") for v in ticks], fontsize=14)
+    ax.set_yticks([])
+    ax.spines["left"].set_visible(False)
+    ax.set_xlim(-100, 100)
+    ax.set_ylim(0, 215)
+    ax.set_xlabel("ω (rad/s); blue: from the 10 Hz tone, orange: from the 35 Hz tone")
+    ax.legend(loc="upper right", frameon=False)
+    fig.tight_layout()
+    return fig
+
+
 FIGURES = {
     "s01-ct-dt-grid": s01_ct_dt_grid,
     "s01-pulse-train": s01_pulse_train,
@@ -489,6 +693,13 @@ FIGURES = {
     "s05-mag-phase": s05_mag_phase,
     "s05-modulation": s05_modulation,
     "s05-periodic-ft": s05_periodic_ft,
+    "s06-ops": s06_ops,
+    "s06-conv": s06_conv,
+    "s06-dtft-mag": s06_dtft_mag,
+    "s07-three-cases": s07_three_cases,
+    "s07-lpf-sinc": s07_lpf_sinc,
+    "s07-two-tones": s07_two_tones,
+    "s07-impulse-spectrum": s07_impulse_spectrum,
 }
 
 

@@ -49,6 +49,8 @@ nav:
       - S3. Convolution: ecse316/s03-convolution.md
       - S4. Fourier series: ecse316/s04-fourier-series.md
       - S5. Fourier transform: ecse316/s05-fourier-transform.md
+      - S6. Discrete-time signals and the DTFT: ecse316/s06-dt-dtft.md
+      - S7. Sampling, aliasing and reconstruction: ecse316/s07-sampling.md
 
 extra_css:
   - css/quiz.css
