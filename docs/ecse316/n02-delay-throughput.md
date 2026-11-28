@@ -16,9 +16,20 @@ $$
 d_{\text{nodal}} = d_{\text{proc}} + d_{\text{queue}} + d_{\text{trans}} + d_{\text{prop}} .
 $$
 
+```mermaid
+flowchart LR
+    IN["packet arrives<br/>at router A"] --> P["processing<br/>check bit errors,<br/>choose output link"]
+    P --> Q["queueing<br/>wait in the buffer<br/>for the output link"]
+    Q --> T["transmission<br/>push L bits onto<br/>the link: L/R"]
+    T --> PR["propagation<br/>travel the link:<br/>d/s"]
+    PR --> OUT["reaches<br/>router B"]
+```
+
+*The four delays of one hop, in the order a packet meets them (the picture on L01 p.38, redrawn). The first three happen inside router A; propagation happens on the link.*
+
 | Delay | What it is | Size |
 |---|---|---|
-| $d_{\text{proc}}$, processing | check bit errors, choose the output link | typically under a microsecond |
+| $d_{\text{proc}}$, processing | check bit errors, choose the output link | typically microseconds or less |
 | $d_{\text{queue}}$, queueing | wait at the output link until it is free | depends on congestion; from 0 to large |
 | $d_{\text{trans}}$, transmission | push all $L$ bits onto a link of rate $R$ bits/s: $d_{\text{trans}} = L/R$ | depends on packet length and link rate |
 | $d_{\text{prop}}$, propagation | one bit travels the link's length $d$ at speed $s$: $d_{\text{prop}} = d/s$, with $s \approx 2 \times 10^8$ m/s | depends on distance only |
@@ -89,6 +100,14 @@ The lesson of p.41: **bits of a packet can reach the next router before the send
 
 (c) Translate (b) into packets: which is larger here, the transmission delay or the propagation delay?
 
+```mermaid
+flowchart LR
+    C["caravan<br/>8 cars"] --> B1["toll booth 1<br/>15 s per car<br/>(transmission)"]
+    B1 -->|"60 km at 90 km/h<br/>(propagation)"| B2["toll booth 2"]
+```
+
+*Example 2(a) as on L01 p.40: the booth serves one car at a time, like a link sending one bit at a time, and the drive between booths is propagation.*
+
 ??? success "Solution"
     (a) Pushing the caravan through booth 1 takes $8 \times 15 = 120$ s $= 2$ min (transmission). The last car then drives $60 / 90$ h $= 40$ min (propagation). Total: $2 + 40 = 42$ min.
 
@@ -110,7 +129,7 @@ $$
 - $La/R \to 1$: the average queueing delay becomes large.
 - $La/R > 1$: more work arrives than the link can serve. The queue grows without bound and the average delay is infinite; in a real router the buffer fills and packets are lost.
 
-The delay blows up **before** the intensity reaches 1, because arrivals are random and bunch up. Design for $La/R$ comfortably below 1.
+The delay blows up **before** the intensity reaches 1 (L01 p.42 shows the curve). The reason is not on the slides: arrivals are random and bunch up (derived; KR 7e §1.4.2). Design for $La/R$ comfortably below 1.
 
 ![Average queueing delay against traffic intensity La/R: almost flat near 0, about 1 at 0.5, 3 at 0.75, then rising steeply toward infinity as La/R approaches 1; a dashed line at 1 marks where the queue grows without bound](img/n02-traffic-intensity.svg)
 *The shape on L01 p.42. The lecture gives no formula for the curve; this one is drawn as $I/(1 - I)$ times $L/R$ with $I = La/R$ (the average wait of the standard M/M/1 queue), only to show the shape. You are not expected to use it.*
@@ -123,7 +142,7 @@ The delay blows up **before** the intensity reaches 1, because arrivals are rand
 
 (c) A second flow of 500-byte packets at 400 packets/s joins the same link. Find the new intensity.
 
-(d) Suppose instead that the 1,500-byte packets arrive steadily at 2,200 packets/s, and the buffer holds 6 MB ($48 \times 10^6$ bits) and starts empty. Treating the traffic as a steady flow, how long until the buffer is full, and what happens next?
+(d) Suppose instead that the 1,500-byte packets arrive steadily at 2,200 packets/s, and the buffer holds 6 MB (1 MB $= 10^6$ bytes, so $48 \times 10^6$ bits) and starts empty. Treating the traffic as a steady flow, how long until the buffer is full, and what happens next?
 
 ??? success "Solution"
     (a) $L = 1500 \times 8 = 12000$ bits.
@@ -145,7 +164,7 @@ The delay blows up **before** the intensity reaches 1, because arrivals are rand
 When a message is split into packets and the second link is slower than the first, packets reach the router faster than it can send them. They queue, and each waits longer than the one before. The lecture gives the single-packet case; the multi-packet bookkeeping below is what the midterm used.
 
 !!! offslides "Not on the slides"
-    The rule for several packets is not in Lecture 1; it is the method of the Midterm 1 solutions (MT1 solutions p.1). Packets $k = 1, 2, \dots$ cross a store-and-forward router R that serves them first-come first-served, one at a time on its output link, while it keeps receiving on its input link. Let
+    The rule for several packets is not in Lecture 1; it generalises the method of the Midterm 1 solutions (MT1 solutions p.1). Packets $k = 1, 2, \dots$ cross a store-and-forward router R that serves them first-come first-served, one at a time on its output link, while it keeps receiving on its input link. Let
 
     - $a_k$ = time the **last bit** of packet $k$ reaches R;
     - $s_k$ = time R **starts** sending packet $k$ on link 2.
@@ -242,7 +261,15 @@ $$
 \text{throughput} = \min(R_s, R_c) .
 $$
 
-The **bottleneck link** is the link on the path that limits the end-to-end throughput. Upgrading any other link changes nothing. For a path of several links, the throughput is the minimum of all the link rates.
+```mermaid
+flowchart LR
+    S["server"] -->|"pipe of rate Rs"| RT["router"]
+    RT -->|"pipe of rate Rc"| C["client"]
+```
+
+*The two-pipe picture of L01 p.44: fluid can't flow faster than the narrower pipe allows.*
+
+The **bottleneck link** is the link on the path that limits the end-to-end throughput. Upgrading any other link changes nothing. For a path of several links, the throughput is the minimum of all the link rates (generalising L01 p.44).
 
 **Shared links** (L01 p.45). When 10 connections share a backbone link of rate $R$ fairly, each gets $R/10$ of it, so each connection's throughput is
 
@@ -329,27 +356,27 @@ flowchart LR
         sl --> sp["physical: bits"]
     end
     subgraph W["switch"]
-        direction TB
+        direction BT
         wp["physical"] --> wl["link: reads Hl"]
     end
     subgraph R["router"]
-        direction TB
-        rp["physical"] --> rl["link: strips Hl"]
+        direction BT
+        rp["physical: bits in and out"] --> rl["link: strips Hl,<br/>adds a new Hl going out"]
         rl --> rn["network: reads Hn, forwards"]
     end
     subgraph D["destination host"]
-        direction TB
+        direction BT
         dp["physical"] --> dl["link: strips Hl"]
         dl --> dn["network: strips Hn"]
         dn --> dt["transport: strips Ht"]
         dt --> da["application: M"]
     end
-    sp --> wp
-    wl --> rp
-    rn --> dp
+    S --> W
+    W --> R
+    R --> D
 ```
 
-*The end-to-end view on L01 p.56, simplified. The router goes up to the network layer to read $H_n$, then builds a new frame for the next link; the switch only goes up to the link layer.*
+*The end-to-end view on L01 p.56, simplified. Each box is one device's stack, application at the top; arrows inside a box show the frame climbing up or down that stack. The router goes up to the network layer to read $H_n$, then comes back down, adding a new link header for the next link; the switch only goes up to the link layer.*
 
 **Example 6.** An application passes a 1,200-byte message to TCP. Assume a 20-byte transport header, a 20-byte network header and 18 bytes of link-layer header (these sizes are given, not from the slides).
 
@@ -380,11 +407,11 @@ flowchart LR
   {"type":"mcq","q":"What is the unit \\([H_n \\mid H_t \\mid M]\\) called?","options":["A segment","A datagram","A frame","A message"],"answer":1,"why":"The network layer adds \\(H_n\\) to the transport-layer segment \\([H_t \\mid M]\\) to make a network-layer datagram (L01 p.52)."},
   {"type":"num","q":"How long does it take to transmit a 1,500-byte packet (1 byte = 8 bits) onto a 100 Mb/s link (1 Mb/s = \\(10^6\\) b/s)? Answer in ms.","answer":0.12,"unit":"ms","why":"\\(d_{\\text{trans}} = L/R = 12000 / 10^8\\) s \\(= 0.12\\) ms (L01 p.39)."},
   {"type":"num","q":"A link is 2,400 km long and signals travel at \\(2 \\times 10^8\\) m/s. What is its propagation delay, in ms?","answer":12,"unit":"ms","why":"\\(d_{\\text{prop}} = d/s = 2.4 \\times 10^6 / (2 \\times 10^8)\\) s \\(= 12\\) ms, whatever the packet length or link rate (L01 p.39)."},
-  {"type":"num","q":"Three 10,000-bit packets leave a host back to back from t = 0 on a 10 Mb/s link (propagation 1 ms) to a store-and-forward router, whose output link runs at 5 Mb/s. The router serves packets in arrival order, can receive while it sends, and has no processing delay; 1 Mb/s = \\(10^6\\) b/s. What is the third packet's queueing delay at the router, in ms?","answer":2,"unit":"ms","why":"Transmission: 1 ms on link 1, 2 ms on link 2. Last bits arrive at \\(a_k = k + 1\\): 2, 3, 4 ms. Starts: \\(s_1 = 2\\), \\(s_2 = \\max(3, 4) = 4\\), \\(s_3 = \\max(4, 6) = 6\\). Queueing \\(s_3 - a_3 = 2\\) ms (the method of MT1 solutions p.1)."},
-  {"type":"num","q":"Packets of 8,000 bits arrive at a 10 Mb/s link (1 Mb/s = \\(10^6\\) b/s) at an average of 900 packets/s. What is the traffic intensity?","answer":0.72,"why":"\\(La/R = 8000 \\times 900 / 10^7 = 0.72\\): below 1, so the queue is stable, but the average queueing delay is already well above its value at light load (L01 p.42)."},
+  {"type":"num","q":"Three 10,000-bit packets leave a host back to back from t = 0 on a 10 Mb/s link (propagation 1 ms) to a store-and-forward router, whose output link runs at 5 Mb/s. The router serves packets in arrival order (FIFO), can receive while it sends, and has no processing delay. There is no other traffic and no loss; ignore headers; 1 Mb/s = \\(10^6\\) b/s. What is the third packet's queueing delay at the router, in ms?","answer":2,"unit":"ms","why":"Transmission: 1 ms on link 1, 2 ms on link 2. Last bits arrive at \\(a_k = k + 1\\): 2, 3, 4 ms. Starts: \\(s_1 = 2\\), \\(s_2 = \\max(3, 4) = 4\\), \\(s_3 = \\max(4, 6) = 6\\). Queueing \\(s_3 - a_3 = 2\\) ms (the method of MT1 solutions p.1)."},
+  {"type":"num","q":"Packets of 8,000 bits arrive at a 10 Mb/s link (1 Mb/s = \\(10^6\\) b/s) at an average of 900 packets/s. What is the traffic intensity?","answer":0.72,"why":"\\(La/R = 8000 \\times 900 / 10^7 = 0.72\\): below 1, so the queue is stable (L01 p.42)."},
   {"type":"tf","q":"On a two-link path, upgrading the faster of the two links always raises the end-to-end throughput. Decide, and write a one-sentence justification or counterexample before checking.","answer":false,"why":"Throughput is the minimum of the link rates, set by the bottleneck: with links of 12 and 3 Mb/s, raising the 12 to 24 leaves the throughput at 3 Mb/s (L01 p.44)."},
   {"type":"num","q":"Four connections share a 100 Mb/s backbone link fairly. Each server's access link runs at 20 Mb/s and each client's at 15 Mb/s. What is each connection's end-to-end throughput, in Mb/s?","answer":15,"unit":"Mb/s","why":"Each connection gets 100/4 = 25 Mb/s of the backbone, so its throughput is \\(\\min(R_c, R_s, R/4) = \\min(15, 20, 25) = 15\\) Mb/s: the client link is the bottleneck (generalising the R/10 of L01 p.45)."},
-  {"type":"open","q":"A message crosses one store-and-forward router. Explain why splitting it into several packets can make the last bit arrive sooner than sending it as one packet.","model":"With store-and-forward the router must receive a whole packet before it can send any of it (L01 p.20). As one big packet, link 2 stays idle until every bit of the message has crossed link 1, so the two transmission times add in full. Split into packets, the router starts forwarding as soon as the first small packet is in, and link 2 carries early packets while link 1 is still carrying later ones: the links work in parallel. Only one small packet's transmission time on the faster link is not overlapped, so the total drops (the comparison made in MT1 solutions p.1)."},
-  {"type":"open","q":"Describe how the average queueing delay at a router's output link depends on the traffic intensity La/R, and what happens when La/R exceeds 1.","model":"La/R is the ratio of the bit arrival rate to the link's service rate (L01 p.42). Near 0 the average queueing delay is small. As La/R approaches 1 it grows steeply, because random arrivals bunch up and the link has little spare capacity to clear them. Above 1 more work arrives than the link can serve, so the queue grows without bound and the average delay is infinite; with a finite buffer, the buffer fills and packets are dropped (loss, L01 p.37)."}
+  {"type":"open","q":"A message crosses one store-and-forward router. Explain why splitting it into several packets can make the last bit arrive sooner than sending it as one packet.","model":"With store-and-forward the router must receive a whole packet before it can send any of it (L01 p.20). As one big packet, link 2 stays idle until every bit of the message has crossed link 1, so the two transmission times add in full. Split into packets, the router starts forwarding as soon as the first small packet is in, and link 2 carries early packets while link 1 is still carrying later ones: the links work in parallel. Only one small packet's transmission time on the faster link is not overlapped, so the total drops (L01 p.20, derived)."},
+  {"type":"open","q":"Describe how the average queueing delay at a router's output link depends on the traffic intensity La/R, and what happens when La/R exceeds 1.","model":"La/R is the ratio of the bit arrival rate to the link's service rate (L01 p.42). Near 0 the average queueing delay is small. As La/R approaches 1 it grows steeply (L01 p.42); the reason, derived rather than on the slide, is that random arrivals bunch up and the link has little spare capacity to clear them. Above 1 more work arrives than the link can serve, so the queue grows without bound and the average delay is infinite; with a finite buffer, the buffer fills and packets are dropped (loss, L01 p.37)."}
 ]
 </script>

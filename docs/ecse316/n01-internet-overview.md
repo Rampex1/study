@@ -56,7 +56,6 @@ A router does two jobs (L01 p.17):
 | What it does | moves an arriving packet from the input link to the right output link | decides the source-to-destination paths packets take |
 | How | look up a header value (the destination address) in the **local forwarding table** and read off the output link | **routing algorithms** compute the paths, and their result fills the forwarding tables |
 | Other name | "switching" | — |
-| Time scale | per packet, very fast | slower; recomputed as the network changes |
 
 On L01 p.17 the table maps header values to output links, for instance `0111 → 2`: a packet whose header holds `0111` leaves on link 2. The road-trip analogy (L01 pp.18–19): **routing** is planning the whole route across the country; **forwarding** is choosing the right exit at each interchange you reach.
 
@@ -90,6 +89,16 @@ When the two links have different rates, packets can pile up at the router; [N2]
 - packets **queue** in the router's buffer, waiting for the output link (queueing delay);
 - if the buffer fills, arriving packets are **dropped** (lost).
 
+```mermaid
+flowchart LR
+    A["host A"] -->|"R = 100 Mb/s"| Q
+    B["host B"] -->|"R = 100 Mb/s"| Q
+    Q["router: queue of packets<br/>waiting for the output link<br/>▮ ▮ ▮ ▮ ▮"] -->|"R = 1.5 Mb/s"| C["host C"]
+    Q -.->|"buffer full"| X["packet dropped"]
+```
+
+*The picture on L01 p.21, redrawn: two fast input links feed one slow output link, so packets wait in the router's buffer; L01 p.22 adds the loss when that buffer is full.*
+
 Queueing happens whenever work arrives faster than it can be served, like cars at a toll plaza or people at a bus stop.
 
 ## Circuit switching, FDM and TDM
@@ -120,7 +129,7 @@ Bits sent in one slot of length $\tau$ are $R\tau$; one slot per frame of length
 
 (a) How many bits does a user send in one slot, and what is its average rate?
 
-(b) How long does it take to send a 1.5 Mbit file ($1.5 \times 10^6$ bits), from the start of circuit setup until the last bit is sent?
+(b) How long does it take to send a 1.5 Mbit file ($1.5 \times 10^6$ bits), from the start of circuit setup until the last bit is sent, using the user's average rate?
 
 (c) An FDM link of the same total rate is split into 12 equal bands. What rate does one user get, and how long does the same file take with the same setup time?
 
@@ -135,7 +144,7 @@ Bits sent in one slot of length $\tau$ are $R\tau$; one slot per frame of length
 
     the same as $R/n = 2.4/12 = 0.2$ Mb/s.
 
-    (b) Setup, then the file at the user's rate:
+    (b) Setup, then the file at the user's average rate:
 
     $$
     t = 0.4 + \frac{1.5 \times 10^6}{0.2 \times 10^6} = 0.4 + 7.5 = 7.9 \text{ s}.
@@ -156,9 +165,9 @@ L01 p.25 sets up the comparison:
 
 **Circuit switching** must reserve 100 Mb/s for every user, active or not: $1000 / 100 = 10$ users.
 
-**Packet switching** reserves nothing. Trouble (queueing, then loss) comes only when more than 10 users are active at the same moment, since $11 \times 100$ Mb/s exceeds the link. With 35 users, the slide says this happens with probability below about 0.0004, and asks how that value was obtained.
+**Packet switching** reserves nothing. Trouble (queueing, then loss) comes only when more than 10 users are active at the same moment, since $11 \times 100$ Mb/s exceeds the link. With 35 users, the slide says this happens with probability "less than .0004", and asks how that value was obtained.
 
-**The binomial model.** Using the rules on L01 p.26 (independent events multiply; $P(\text{not } A) = 1 - P(A)$), assume users are active independently, each with probability $p$. The number active, $X$, out of $N$ users, is binomial:
+**The binomial model** (derived; the binomial formula is not on the slides). Using the rules on L01 p.26 (independent events multiply; $P(\text{not } A) = 1 - P(A)$), assume users are active independently, each with probability $p$. The number active, $X$, out of $N$ users, is binomial:
 
 $$
 P(X = k) = \binom{N}{k} p^k (1 - p)^{N - k}, \qquad \binom{N}{k} = \frac{N!}{k!\,(N - k)!}.
@@ -219,24 +228,23 @@ Hosts reach the Internet through **access ISPs**, and the access ISPs must be in
 
 ```mermaid
 flowchart TB
-    T1a["Tier-1 ISP"] --- T1b["Tier-1 ISP"]
-    T1b --- CP["Content provider network"]
-    T1a --- IXP1(("IXP"))
+    T1a["Tier-1 ISP"] --- IXP1(("IXP"))
+    T1b["Tier-1 ISP"] --- IXP1
     T1b --- IXP2(("IXP"))
-    CP --- IXP2
-    IXP1 --- RA["Regional ISP"]
-    IXP2 --- RB["Regional ISP"]
-    T1a --- RB
-    T1b --- RA
+    CP["Content provider network"] --- IXP2
+    T1a --- A5["access ISP"]
+    T1a --- RA["Regional ISP"]
+    IXP1 --- RA
+    T1b --- RB["Regional ISP"]
+    IXP2 --- RB
     RA --- A1["access ISP"]
     RA --- A2["access ISP"]
     RB --- A3["access ISP"]
     RB --- A4["access ISP"]
-    T1a --- A5["access ISP"]
     CP --- A4
 ```
 
-*The hierarchy on L01 p.36, simplified. Lines are connections between networks; some access ISPs connect straight to a tier-1 ISP or a content provider, skipping a level.*
+*The hierarchy on L01 p.36, simplified. Lines are connections between networks; the top-level networks interconnect at IXPs, and some access ISPs connect straight to a tier-1 ISP or a content provider, skipping a level.*
 
 At the centre sits a small number of large, well-connected networks (L01 p.36):
 
@@ -250,7 +258,7 @@ At the centre sits a small number of large, well-connected networks (L01 p.36):
   {"type":"mcq","q":"A router reads the destination address in an arriving packet, looks it up in its table, and sends the packet out on link 3. Which network-core function is this?","options":["Routing, because it uses the destination address","Forwarding, a local per-packet action","Multiplexing, because several packets share link 3","Circuit setup, because the output link is chosen in advance"],"answer":1,"why":"Moving a packet from an input link to the right output link by a table lookup is forwarding (also called switching), a local action. Routing is the global computation of paths that fills those tables (L01 p.17)."},
   {"type":"tf","q":"With DSL, each home's line to the central office is shared with its neighbours' lines, the way a cable network is shared. Decide, and write a one-sentence justification or counterexample before checking.","answer":false,"why":"DSL uses each home's own existing telephone line, a dedicated line to the DSLAM at the central office, with dedicated downstream and upstream rates; it is cable that puts many homes on one shared cable (L01 pp.11–12)."},
   {"type":"num","q":"A 600 Mb/s link uses circuit switching. Each user needs 40 Mb/s while active and is active 10% of the time. How many users can the link support?","answer":15,"unit":"users","why":"Circuit switching reserves each user's full rate whether or not the user is active: 600 / 40 = 15 users (the reasoning of L01 p.25)."},
-  {"type":"num","q":"Five users share a packet-switched link that can carry 2 active users at once. Each is active with probability 0.1, independently. Find the probability that more than 2 are active.","answer":0.00856,"why":"\\(P(X \\gt 2) = \\binom{5}{3}(0.1)^3(0.9)^2 + \\binom{5}{4}(0.1)^4(0.9) + (0.1)^5 = 0.0081 + 0.00045 + 0.00001 = 0.00856\\) (binomial model for the question posed on L01 p.25)."},
+  {"type":"num","q":"Five users share a packet-switched link that can carry 2 active users at once. Each is active with probability 0.1, independently. Find the probability that more than 2 are active.","answer":0.00856,"why":"\\(P(X \\gt 2) = \\binom{5}{3}(0.1)^3(0.9)^2 + \\binom{5}{4}(0.1)^4(0.9) + (0.1)^5 = 0.0081 + 0.00045 + 0.00001 = 0.00856\\) (binomial model, derived; it answers the question posed on L01 p.25)."},
   {"type":"num","q":"A 4.8 Mb/s link uses TDM with 16 slots per frame, and each user owns one slot per frame. What is one user's average rate, in Mb/s?","answer":0.3,"unit":"Mb/s","why":"The user sends at the full 4.8 Mb/s during one slot in 16, so its average is 4.8 / 16 = 0.3 Mb/s (TDM on L01 p.24)."},
   {"type":"tf","q":"Under TDM, a user transmits at only a fraction of the link's rate, but does so all the time. Decide, and write a one-sentence justification or counterexample before checking.","answer":false,"why":"That describes FDM. Under TDM a user sends at the full rate of the (wide) band, but only during its own periodic slots (L01 p.24)."},
   {"type":"mcq","q":"Why is the Internet not built by connecting every access ISP directly to every other access ISP?","options":["Direct links would need a circuit-switched core","Access ISPs are forbidden to exchange traffic directly","The number of links grows as the square of the number of ISPs, so it does not scale","Direct links cannot carry packets between different countries"],"answer":2,"why":"With N access ISPs a full mesh needs on the order of N² links, which does not scale; instead ISPs connect through transit providers, IXPs and peering (L01 p.30)."},
