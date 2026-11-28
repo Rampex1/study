@@ -78,11 +78,11 @@ class TestFinalExam(unittest.TestCase):
 
 class TestNavOrder(unittest.TestCase):
     def test_sections_increasing_and_exam_last(self):
-        nums = [int(m) for m in re.findall(r"s(\d\d)-[\w-]+\.md", MKDOCS)]
+        nums = [int(m) for m in re.findall(r"ecse326/s(\d\d)-[\w-]+\.md", MKDOCS)]
         self.assertEqual(nums, sorted(set(nums)), "nav not strictly increasing")
-        if "final-exam.md" in MKDOCS:
-            last = max(m.end() for m in re.finditer(r"s\d\d-[\w-]+\.md", MKDOCS))
-            self.assertGreater(MKDOCS.index("final-exam.md"), last)
+        if "ecse326/final-exam.md" in MKDOCS:
+            last = max(m.end() for m in re.finditer(r"ecse326/s\d\d-[\w-]+\.md", MKDOCS))
+            self.assertGreater(MKDOCS.index("ecse326/final-exam.md"), last)
 
 
 if __name__ == "__main__":

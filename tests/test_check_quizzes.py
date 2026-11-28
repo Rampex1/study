@@ -134,5 +134,84 @@ class CheckQuizzesTest(unittest.TestCase):
         self.assertNotIn("Traceback", r.stdout + r.stderr)
 
 
+NUM = {"q": "How many?", "type": "num", "answer": 4, "why": "because"}
+
+
+def num(**over):
+    d = dict(NUM)
+    d.update(over)
+    return d
+
+
+class NumAndPartTest(unittest.TestCase):
+    """ECSE 316 M1: num type, optional part, no control characters in strings."""
+    ok = CheckQuizzesTest.ok
+    bad = CheckQuizzesTest.bad
+
+    def bad_says(self, content, *subs):
+        out = self.bad(content)
+        for s in subs:
+            self.assertIn(s, out)
+
+    def test_num_with_unit(self):
+        self.ok(block([num(unit="ms")]))
+
+    def test_num_large_integer_with_explicit_rtol(self):
+        self.ok(block([num(answer=12001, rtol=0, atol=0.5)]))
+
+    def test_num_zero_with_atol(self):
+        self.ok(block([num(answer=0, atol=0.01)]))
+
+    def test_part_s_on_mcq(self):
+        self.ok(block([q(part="S")]))
+
+    def test_escaped_backslash_tex_ok(self):
+        # JSON text \\frac decodes to a real backslash: no control character.
+        self.ok(block(r'[{"q": "Is \\frac{1}{2} half?", "type": "tf", "answer": true, "why": "w"}]'))
+
+    def test_num_answer_string(self):
+        self.bad_says(block([num(answer="4")]), "answer")
+
+    def test_num_answer_bool(self):
+        self.bad_says(block([num(answer=True)]), "answer")
+
+    def test_num_answer_nan(self):
+        self.bad_says(block('[{"q": "x", "type": "num", "answer": NaN, "why": "w"}]'), "answer")
+
+    def test_num_answer_infinity(self):
+        self.bad_says(block('[{"q": "x", "type": "num", "answer": Infinity, "why": "w"}]'), "answer")
+
+    def test_num_negative_rtol(self):
+        self.bad_says(block([num(rtol=-0.1)]), "rtol")
+
+    def test_num_negative_atol(self):
+        self.bad_says(block([num(atol=-1)]), "atol")
+
+    def test_num_missing_why(self):
+        n = dict(NUM)
+        del n["why"]
+        self.bad_says(block([n]), "why")
+
+    def test_num_unit_not_string(self):
+        self.bad_says(block([num(unit=5)]), "unit")
+
+    def test_num_large_integer_needs_rtol(self):
+        self.bad_says(block([num(answer=12001)]), "rtol")
+
+    def test_num_zero_needs_atol(self):
+        self.bad_says(block([num(answer=0)]), "atol")
+
+    def test_part_invalid(self):
+        self.bad_says(block([q(part="X")]), "part")
+
+    def test_single_backslash_tex_is_control_char(self):
+        # JSON text \frac decodes to form feed + "rac".
+        self.bad_says(block(r'[{"q": "Is \frac{1}{2} half?", "type": "tf", "answer": true, "why": "w"}]'),
+                      "control")
+
+    def test_tab_in_why_is_control_char(self):
+        self.bad_says(block(r'[{"q": "x", "type": "tf", "answer": true, "why": "a\tb"}]'), "control")
+
+
 if __name__ == "__main__":
     unittest.main()
