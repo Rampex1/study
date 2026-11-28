@@ -36,3 +36,5 @@ The course uses these conventions throughout:
 - [S1. Signals, energy and power](s01-signals.md): tested on midterm 1
 - [S2. Operations, steps and the impulse](s02-operations-impulse.md): tested on midterm 1
 - [S3. Convolution](s03-convolution.md): tested on midterm 1
+- [S4. Fourier series](s04-fourier-series.md): tested on midterm 1
+- [S5. Fourier transform](s05-fourier-transform.md): tested on midterm 1

@@ -339,6 +339,141 @@ def s03_periodic():
     return fig
 
 
+# ---------- S4 ----------
+
+def _sinc(v):
+    return np.sinc(np.asarray(v) / np.pi)  # course sinc: sin v / v
+
+
+def s04_partial_sums():
+    """Partial sums of the pulse train A = 3, P = 1, T0 = 4 (S4 Example 3); midpoint 1.5 at the jump t = 0.5."""
+    t = np.linspace(-2, 2, 4001)
+    target = np.where(np.abs(t) < 0.5, 3.0, 0.0)
+    fig, ax = plt.subplots(figsize=(9, 4.2))
+    ax.plot(t, target, color=GREY, linewidth=1.5, label="x(t)")
+    for N, c, ls in ((1, ORANGE, "--"), (3, BLUE, ":"), (25, BLUE, "-")):
+        s = 0.75 + sum(1.5 * _sinc(n * np.pi / 4) * np.cos(n * np.pi / 2 * t) for n in range(1, N + 1))
+        ax.plot(t, s, color=c, linestyle=ls, linewidth=2, label=f"N = {N}")
+    ax.plot([0.5, -0.5], [1.5, 1.5], "o", color="black", markersize=7, label="midpoint 1.5")
+    ax.axhline(0, color=GREY, linewidth=1)
+    ax.set_xticks([-2, -1, -0.5, 0, 0.5, 1, 2])
+    ax.set_xticklabels(["−2", "−1", "−0.5", "0", "0.5", "1", "2"])
+    ax.set_yticks([0, 1.5, 3])
+    ax.set_xlabel("t (s)")
+    ax.set_ylim(-0.6, 3.8)
+    ax.set_xlim(-2, 2)
+    ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.0), frameon=False, ncol=5, handlelength=1.5)
+    fig.tight_layout()
+    return fig
+
+
+def s04_line_spectrum():
+    """|D_n| of the same pulse train against omega = n*pi/2, with the envelope (3/4)|sinc(omega/2)| (S4 Example 3)."""
+    n = np.arange(-12, 13)
+    w = np.linspace(-12 * np.pi / 2 - 0.5, 12 * np.pi / 2 + 0.5, 2001)
+    fig, ax = plt.subplots(figsize=(9, 3.8))
+    ax.plot(w, 0.75 * np.abs(_sinc(w / 2)), color=GREY, linestyle="--", linewidth=1.5,
+            label="envelope (3/4)|sinc(ω/2)|")
+    stem(ax, n * np.pi / 2, 0.75 * np.abs(_sinc(n * np.pi / 4)))
+    ticks = [-8, -4, 0, 4, 8]
+    ax.set_xticks([k * np.pi / 2 for k in ticks])
+    ax.set_xticklabels(["−4π", "−2π", "0", "2π", "4π"])
+    ax.set_yticks([0, 0.75])
+    ax.set_yticklabels(["0", "0.75"])
+    ax.set_xlabel("ω (rad/s); one line every ω₀ = π/2")
+    ax.set_ylabel("|Dₙ|")
+    ax.set_ylim(0, 0.95)
+    ax.legend(loc="upper right", frameon=False)
+    fig.tight_layout()
+    return fig
+
+
+# ---------- S5 ----------
+
+def s05_mag_phase():
+    """|X| and arg X of X(omega) = 5/(2 + j omega), with the -3 dB point at omega = 2 (S5 Example 3)."""
+    w = np.linspace(-12, 12, 2001)
+    X = 5 / (2 + 1j * w)
+    fig, axs = plt.subplots(2, 1, figsize=(9, 6.4), sharex=True)
+    ax = axs[0]
+    ax.plot(w, np.abs(X), color=BLUE)
+    ax.axhline(2.5 / np.sqrt(2), color=GREY, linestyle="--", linewidth=1)
+    ax.plot([-2, 2], [2.5 / np.sqrt(2)] * 2, "o", color=ORANGE, markersize=7)
+    ax.vlines([-2, 2], 0, 2.5 / np.sqrt(2), color=ORANGE, linestyle=":", linewidth=1.5)
+    ax.text(2.4, 2.0, "−3 dB: 2.5/√2 ≈ 1.77 at ω = ±2", color=ORANGE)
+    ax.set_yticks([0, 2.5 / np.sqrt(2), 2.5])
+    ax.set_yticklabels(["0", "1.77", "2.5"])
+    ax.set_ylim(0, 2.9)
+    ax.set_ylabel("|X(ω)|")
+    ax = axs[1]
+    ax.plot(w, np.angle(X), color=BLUE)
+    for v in (np.pi / 2, -np.pi / 2):
+        ax.axhline(v, color=GREY, linestyle="--", linewidth=1)
+    ax.plot([2, -2], [-np.pi / 4, np.pi / 4], "o", color=ORANGE, markersize=7)
+    ax.axhline(0, color=GREY, linewidth=1)
+    ax.set_yticks([-np.pi / 2, -np.pi / 4, 0, np.pi / 4, np.pi / 2])
+    ax.set_yticklabels(["−π/2", "−π/4", "0", "π/4", "π/2"])
+    ax.set_ylabel("∠X(ω) (rad)")
+    ax.set_xticks([-12, -6, -2, 0, 2, 6, 12])
+    ax.set_xticklabels(["−12", "−6", "−2", "0", "2", "6", "12"])
+    ax.set_xlabel("ω (rad/s)")
+    fig.tight_layout()
+    return fig
+
+
+def s05_modulation():
+    """Baseband M(omega) (triangle, W = 2000 rad/s) and Y = M shifted to +-10000 rad/s, halved (S5 Example 5)."""
+    w = np.linspace(-14000, 14000, 4001)
+    tri = lambda v: np.clip(1 - np.abs(v) / 2000, 0, None)  # noqa: E731
+    fig, axs = plt.subplots(2, 1, figsize=(9, 6), sharex=True)
+    ax = axs[0]
+    ax.plot(w, tri(w), color=BLUE)
+    ax.set_title("Message spectrum M(ω)")
+    ax.set_yticks([0, 1])
+    ax = axs[1]
+    ax.plot(w, 0.5 * tri(w - 10000) + 0.5 * tri(w + 10000), color=BLUE)
+    ax.set_title("Y(ω) = ½M(ω − 10000) + ½M(ω + 10000)")
+    ax.set_yticks([0, 0.5, 1])
+    ax.annotate("", xy=(12000, 0.62), xytext=(8000, 0.62),
+                arrowprops=dict(arrowstyle="<->", color=ORANGE, linewidth=1.5))
+    ax.text(10000, 0.68, "B = 4000", color=ORANGE, ha="center")
+    for ax in axs:
+        ax.axhline(0, color=GREY, linewidth=1)
+        ax.set_ylim(-0.05, 1.15)
+    axs[1].set_xticks([-12000, -10000, -8000, -2000, 2000, 8000, 10000, 12000])
+    axs[1].set_xticklabels(["", "−10k", "", "−2k", "2k", "8k", "10k", "12k"])
+    axs[1].set_xlabel("ω (rad/s)")
+    fig.tight_layout()
+    return fig
+
+
+def s05_periodic_ft():
+    """Impulses of weight 2*pi*D_n at n*2pi/3 for the period-3 extension of 2 on |t| < 1, envelope w0*W(omega) (S5 Example 6)."""
+    w0 = 2 * np.pi / 3
+    n = np.arange(-7, 8)
+    wts = 2 * np.pi * (4 / 3) * _sinc(n * w0)
+    w = np.linspace(-7.5 * w0, 7.5 * w0, 2001)
+    fig, ax = plt.subplots(figsize=(9, 4.2))
+    ax.plot(w, w0 * 4 * _sinc(w), color=GREY, linestyle="--", linewidth=1.5, label="envelope ω₀W(ω)")
+    ax.axhline(0, color=GREY, linewidth=1)
+    for k, v in zip(n, wts):
+        if abs(v) > 1e-9:
+            ax.annotate("", xy=(k * w0, v), xytext=(k * w0, 0),
+                        arrowprops=dict(arrowstyle="-|>", color=BLUE, linewidth=2, mutation_scale=16))
+        else:
+            ax.plot(k * w0, 0, "o", color=ORANGE, markersize=7)
+    ax.text(0.3, 8.6, "8π/3", color=BLUE)
+    ax.text(w0 + 0.2, 3.5, "2√3", color=BLUE)
+    ax.set_xticks([k * w0 for k in (-6, -3, 0, 3, 6)])
+    ax.set_xticklabels(["−4π", "−2π", "0", "2π", "4π"])
+    ax.set_yticks([-2, 0, 2, 4, 6, 8])
+    ax.set_ylim(-2.6, 9.6)
+    ax.set_xlabel("ω (rad/s); impulses every ω₀ = 2π/3, orange dots: zero weight")
+    ax.legend(loc="upper right", frameon=False)
+    fig.tight_layout()
+    return fig
+
+
 FIGURES = {
     "s01-ct-dt-grid": s01_ct_dt_grid,
     "s01-pulse-train": s01_pulse_train,
@@ -349,6 +484,11 @@ FIGURES = {
     "s03-rect-cases": s03_rect_cases,
     "s03-pulse-exp": s03_pulse_exp,
     "s03-periodic": s03_periodic,
+    "s04-partial-sums": s04_partial_sums,
+    "s04-line-spectrum": s04_line_spectrum,
+    "s05-mag-phase": s05_mag_phase,
+    "s05-modulation": s05_modulation,
+    "s05-periodic-ft": s05_periodic_ft,
 }
 
 
