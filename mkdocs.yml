@@ -1,11 +1,12 @@
-site_name: ECSE 326 Study Guide
+site_name: McGill Study Guides
 site_url: https://rampex1.github.io/study/
-site_description: Software Requirements Engineering, from zero to the final exam.
+site_description: Study guides for ECSE 326 and ECSE 316.
 
 # Do not enable navigation.instant: quiz.js renders quizzes on DOMContentLoaded.
 theme:
   name: material
   features:
+    - navigation.tabs
     - navigation.sections
     - navigation.footer
     - search.highlight
@@ -21,23 +22,27 @@ theme:
 
 nav:
   - Home: index.md
-  - Sections:
-    - 1. Fundamentals: s01-fundamentals.md
-    - 2. Inception: s02-inception.md
-    - 3. Elicitation basics: s03-elicitation.md
-    - 4. Elicitation techniques: s04-elicitation-techniques.md
-    - 5. Use cases, user stories, misuse cases: s05-use-cases.md
-    - 6. Existing systems, prototyping, usage data: s06-existing-systems-prototyping.md
-    - 7. Specification: s07-specification.md
-    - 8. URN overview and feature models: s08-urn-feature-models.md
-    - 9. GRL and UCM: s09-grl-ucm.md
-    - 10. UML for requirements: s10-uml.md
-    - 11. NFRs and quality measures: s11-nfr-measures.md
-    - 12. Management and traceability: s12-traceability.md
-    - 13. Verification and validation: s13-vv.md
-    - 14. Negotiation and prioritization: s14-negotiation.md
-    - 15. Guest talks: s15-guest-talks.md
-  - Final exam: final-exam.md
+  - ECSE 326:
+    - Overview: ecse326/index.md
+    - Sections:
+      - 1. Fundamentals: ecse326/s01-fundamentals.md
+      - 2. Inception: ecse326/s02-inception.md
+      - 3. Elicitation basics: ecse326/s03-elicitation.md
+      - 4. Elicitation techniques: ecse326/s04-elicitation-techniques.md
+      - 5. Use cases, user stories, misuse cases: ecse326/s05-use-cases.md
+      - 6. Existing systems, prototyping, usage data: ecse326/s06-existing-systems-prototyping.md
+      - 7. Specification: ecse326/s07-specification.md
+      - 8. URN overview and feature models: ecse326/s08-urn-feature-models.md
+      - 9. GRL and UCM: ecse326/s09-grl-ucm.md
+      - 10. UML for requirements: ecse326/s10-uml.md
+      - 11. NFRs and quality measures: ecse326/s11-nfr-measures.md
+      - 12. Management and traceability: ecse326/s12-traceability.md
+      - 13. Verification and validation: ecse326/s13-vv.md
+      - 14. Negotiation and prioritization: ecse326/s14-negotiation.md
+      - 15. Guest talks: ecse326/s15-guest-talks.md
+    - Final exam: ecse326/final-exam.md
+  - ECSE 316:
+    - Overview: ecse316/index.md
 
 extra_css: [css/quiz.css]
 extra_javascript: [js/quiz.js]
