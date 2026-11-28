@@ -162,6 +162,17 @@ class NumAndPartTest(unittest.TestCase):
     def test_num_zero_with_atol(self):
         self.ok(block([num(answer=0, atol=0.01)]))
 
+    def test_num_zero_tolerance(self):
+        # Review M1: rtol 0 with no atol would demand an exact float match.
+        self.bad_says(block([num(answer=0.3333, rtol=0)]), "tolerance")
+
+    def test_num_with_options(self):
+        self.bad_says(block([num(options=["a", "b"])]), "options")
+
+    def test_num_huge_integer_reports_cleanly(self):
+        code, out = run_one(block('[{"q": "x", "type": "num", "answer": ' + "9" * 400 + ', "rtol": 0, "atol": 0.5, "why": "w"}]'))
+        self.assertNotIn("Traceback", out)
+
     def test_part_s_on_mcq(self):
         self.ok(block([q(part="S")]))
 

@@ -160,6 +160,29 @@ class TestGenerated(unittest.TestCase):
                 self.assertEqual(got[s], "NaN")
 
 
+    def test_parse_num_review_cases(self):
+        # Review M1: leading zeros, unicode minus/times, parenthesised powers.
+        got = self.node("const {parseNum} = require(Q); console.log(JSON.stringify("
+                        "['05', '2^08', '\u22123', '2\u00d73', '(-2)^2', '2^-1'].map(parseNum)))")
+        self.assertEqual(got, [5, 256, -3, 6, 4, 0.5])
+
+    def test_grading_and_answer_text(self):
+        got = self.node(
+            "const {isCorrect, fmt} = require(Q); console.log(JSON.stringify(["
+            "isCorrect({answer: 4}, 4.04), isCorrect({answer: 4}, 4.05),"
+            "isCorrect({answer: 0, atol: 0.01}, 0.005), isCorrect({answer: 12001, rtol: 0, atol: 0.5}, 12002),"
+            "fmt({answer: 1.0471975}), fmt({answer: 65536}), fmt({answer: 1.0472, rtol: 1e-4})]))")
+        self.assertEqual(got, [True, False, True, False, "1.047", "65536", "1.0472"])
+
+    def node(self, js):
+        node = shutil.which("node")
+        if node is None:
+            self.skipTest("node not installed")
+        js = js.replace("Q", json.dumps(str(REPO / "docs" / "js" / "quiz.js")), 1)
+        r = subprocess.run([node, "-e", js], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        return json.loads(r.stdout)
+
 def shingles(s, n=10):
     w = re.sub(r"[^a-z0-9]+", " ", s.lower()).split()
     return {" ".join(w[i:i + n]) for i in range(len(w) - n + 1)}

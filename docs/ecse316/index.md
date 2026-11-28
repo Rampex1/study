@@ -1,5 +1,34 @@
 # ECSE 316 Study Guide
 
-Signals and Networks (Fall 2026). Sections will be added here.
+ECSE 316 Signals and Networks (Fall 2026), for someone who missed the lectures. Each section gives you what matters for the final, works problems in the style of the midterms, and ends with a short quiz. Numeric quiz answers are checked for you: type a number or an expression such as `pi/3` or `2^10`.
 
-Source material (lecture notes 1 to 10, midterms 1 and 2 with solutions and formula sheets) is in the `ECSE316/` folder of the repo.
+## The exams
+
+- **Final:** three hours, cumulative, 35% of the grade.
+- **Midterms:** five questions for 60 marks in 80 minutes. Question 1 is six 2-mark short answers: true/false with a one-sentence justification, or a small calculation. The other four are multi-part problems where each part builds on the last. About 55% of the marks were signals and 45% networks.
+- **Show your work:** write the expression you evaluate, then its value, with units. Exact answers like \(\pi/3\) are fine unless a number is asked for.
+
+!!! warning "What this guide does not cover"
+    This guide covers lectures 1 to 10. The syllabus also lists routing (OSPF, BGP), the link layer, Ethernet and 802.11 for the last weeks of term; there are no slides for them, so they are not here.
+
+!!! note "Formula sheet"
+    The midterm formula sheets had signals formulas only: no networking formulas and no Laplace table. Memorise those.
+
+## Notation
+
+The course uses these conventions throughout:
+
+| Symbol | Meaning |
+|---|---|
+| \(\omega\) | continuous-time angular frequency, rad/s |
+| \(\Omega\) | discrete-time frequency, rad/sample |
+| \(X(\omega)\) | Fourier transform of \(x(t)\) (written \(X(\omega)\), not \(X(j\omega)\)) |
+| \(X_d(\Omega)\) | DTFT of \(x[n]\) |
+| \(u(t)\), \(u[n]\) | unit step, with \(u(0) = 1\) and \(u[0] = 1\) |
+| \(\delta(t)\) | unit impulse, drawn as an arrow labelled with its weight (area), not its height |
+| \(\operatorname{sinc}(v)\) | \(\dfrac{\sin v}{v}\), with \(\operatorname{sinc}(0) = 1\) (not the normalised \(\sin(\pi v)/(\pi v)\)) |
+| \(j\) | \(j^2 = -1\) |
+
+## Sections
+
+Sections are listed here as they are written.

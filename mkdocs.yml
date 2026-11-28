@@ -44,14 +44,23 @@ nav:
   - ECSE 316:
     - Overview: ecse316/index.md
 
-extra_css: [css/quiz.css]
-extra_javascript: [js/quiz.js]
+extra_css:
+  - css/quiz.css
+  - https://unpkg.com/katex@0.19.1/dist/katex.min.css
+# Order matters: KaTeX, auto-render, then quiz.js builds the forms, then math.js typesets them.
+extra_javascript:
+  - https://unpkg.com/katex@0.19.1/dist/katex.min.js
+  - https://unpkg.com/katex@0.19.1/dist/contrib/auto-render.min.js
+  - js/quiz.js
+  - js/math.js
 
 markdown_extensions:
   - admonition
   - attr_list
   - tables
   - pymdownx.details
+  - pymdownx.arithmatex:
+      generic: true
   - pymdownx.superfences:
       custom_fences:
         - name: mermaid

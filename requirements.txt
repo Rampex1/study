@@ -1,2 +1,5 @@
 mkdocs-material==9.8.2
 mkdocs<2
+# Only needed to regenerate docs/ecse316/img plots (scripts/plots_ecse316.py); pinned so output is byte-stable.
+matplotlib==3.11.2
+numpy==2.5.5

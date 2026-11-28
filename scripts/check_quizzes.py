@@ -5,6 +5,7 @@ Usage: check_quizzes.py PATH...   (files or directories; scans *.md and *.html)
 Exit 0 and print a summary if every quiz is valid, else print file:line: message and exit 1.
 """
 import json
+import math
 import re
 import sys
 from pathlib import Path
@@ -45,10 +46,59 @@ def question_errors(q):
     elif t == "open":
         if not is_text(q.get("model")):
             errs.append("open question needs 'model'")
+    elif t == "num":
+        errs += num_errors(q)
     else:
         errs.append(f"unknown type {t!r}")
-    if t in ("mcq", "tf") and not is_text(q.get("why")):
+    if t in ("mcq", "tf", "num") and not is_text(q.get("why")):
         errs.append(f"{t} question needs 'why'")
+    if "part" in q and q["part"] not in ("S", "N"):
+        errs.append("'part' must be \"S\" or \"N\"")
+    if any(CONTROL.search(s) for s in strings(q)):
+        errs.append("control character in text (single backslash in TeX? write \\\\frac, not \\frac)")
+    return errs
+
+
+CONTROL = re.compile(r"[\x00-\x1f]")
+
+
+def strings(v):
+    """Every string inside a question, however nested."""
+    if isinstance(v, str):
+        yield v
+    elif isinstance(v, dict):
+        for x in v.values():
+            yield from strings(x)
+    elif isinstance(v, list):
+        for x in v:
+            yield from strings(x)
+
+
+def is_num(v):
+    if isinstance(v, bool):
+        return False
+    return isinstance(v, int) or (isinstance(v, float) and math.isfinite(v))  # huge ints overflow isfinite
+
+
+def num_errors(q):
+    a = q.get("answer")
+    if not is_num(a):
+        return ["num 'answer' must be a finite number"]
+    errs = []
+    for k in ("rtol", "atol"):
+        if k in q and not (is_num(q[k]) and q[k] >= 0):
+            errs.append(f"num '{k}' must be a number >= 0")
+    if "unit" in q and not isinstance(q["unit"], str):
+        errs.append("num 'unit' must be a string")
+    # Default rtol 0.01 would accept ACK 12001 ± 120: integers this big must choose a tolerance.
+    if (isinstance(a, int) or a.is_integer()) and abs(a) >= 100 and "rtol" not in q:
+        errs.append("num integer answer >= 100 needs an explicit 'rtol' (e.g. rtol 0, atol 0.5)")
+    if a == 0 and not (is_num(q.get("atol")) and q["atol"] > 0):
+        errs.append("num answer 0 needs 'atol' > 0")
+    elif not errs and max(q.get("atol", 0), q.get("rtol", 0.01) * abs(a)) <= 0:
+        errs.append("num tolerance is zero (rtol 0 needs an 'atol' > 0)")
+    if "options" in q:
+        errs.append("num question must not have 'options'")
     return errs
 
 
