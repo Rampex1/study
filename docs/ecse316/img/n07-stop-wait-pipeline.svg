@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 570" width="900" height="570">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<title>Stop-and-wait against 3-packet pipelining with L/R = 1 ms and RTT = 4 ms: the sender is busy 1 ms in every 5 ms, or 3 ms in every 5 ms</title>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#212529"/></marker></defs>
+<text x="255" y="30" font-size="17" style="font-size: 17px" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="bold">stop-and-wait (1 packet)</text>
+<text x="150" y="62" font-size="15" style="font-size: 15px" text-anchor="middle" font-family="system-ui, sans-serif" >sender</text>
+<text x="360" y="62" font-size="15" style="font-size: 15px" text-anchor="middle" font-family="system-ui, sans-serif" >receiver</text>
+<line x1="150" y1="110" x2="150" y2="510" stroke="#212529" stroke-width="1.5" />
+<line x1="360" y1="110" x2="360" y2="510" stroke="#212529" stroke-width="1.5" />
+<line x1="145" y1="110" x2="150" y2="110" stroke="#212529" stroke-width="1" />
+<text x="140" y="115" font-size="14" style="font-size: 14px" text-anchor="end" font-family="system-ui, sans-serif" fill="#868e96">0</text>
+<line x1="145" y1="160" x2="150" y2="160" stroke="#212529" stroke-width="1" />
+<text x="140" y="165" font-size="14" style="font-size: 14px" text-anchor="end" font-family="system-ui, sans-serif" fill="#868e96">1</text>
+<line x1="145" y1="210" x2="150" y2="210" stroke="#212529" stroke-width="1" />
+<text x="140" y="215" font-size="14" style="font-size: 14px" text-anchor="end" font-family="system-ui, sans-serif" fill="#868e96">2</text>
+<line x1="145" y1="260" x2="150" y2="260" stroke="#212529" stroke-width="1" />
+<text x="140" y="265" font-size="14" style="font-size: 14px" text-anchor="end" font-family="system-ui, sans-serif" fill="#868e96">3</text>
+<line x1="145" y1="310" x2="150" y2="310" stroke="#212529" stroke-width="1" />
+<text x="140" y="315" font-size="14" style="font-size: 14px" text-anchor="end" font-family="system-ui, sans-serif" fill="#868e96">4</text>
+<line x1="145" y1="360" x2="150" y2="360" stroke="#212529" stroke-width="1" />
+<text x="140" y="365" font-size="14" style="font-size: 14px" text-anchor="end" font-family="system-ui, sans-serif" fill="#868e96">5</text>
+<line x1="145" y1="410" x2="150" y2="410" stroke="#212529" stroke-width="1" />
+<text x="140" y="415" font-size="14" style="font-size: 14px" text-anchor="end" font-family="system-ui, sans-serif" fill="#868e96">6</text>
+<line x1="145" y1="460" x2="150" y2="460" stroke="#212529" stroke-width="1" />
+<text x="140" y="465" font-size="14" style="font-size: 14px" text-anchor="end" font-family="system-ui, sans-serif" fill="#868e96">7</text>
+<line x1="145" y1="510" x2="150" y2="510" stroke="#212529" stroke-width="1" />
+<text x="140" y="515" font-size="14" style="font-size: 14px" text-anchor="end" font-family="system-ui, sans-serif" fill="#868e96">8</text>
+<rect x="148" y="110" width="9" height="50" fill="#d9480f"/>
+<rect x="148" y="360" width="9" height="50" fill="#d9480f"/>
+<polygon points="157,110 157,160 360,260 360,210" fill="#1f5fbf" fill-opacity="0.55" stroke="#1f5fbf" stroke-width="1"/>
+<polygon points="157,360 157,410 360,510 360,460" fill="#1f5fbf" fill-opacity="0.25" stroke="#1f5fbf" stroke-width="1"/>
+<line x1="360" y1="260" x2="157" y2="360" stroke="#2b8a3e" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="295" y="330" font-size="14" style="font-size: 14px" text-anchor="middle" font-family="system-ui, sans-serif" fill="#2b8a3e">ACK</text>
+<text x="255" y="546" font-size="17" style="font-size: 17px" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="bold" fill="#d9480f">U = 1/5 = 0.2</text>
+<text x="695" y="30" font-size="17" style="font-size: 17px" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="bold">pipelined, 3 packets</text>
+<text x="590" y="62" font-size="15" style="font-size: 15px" text-anchor="middle" font-family="system-ui, sans-serif" >sender</text>
+<text x="800" y="62" font-size="15" style="font-size: 15px" text-anchor="middle" font-family="system-ui, sans-serif" >receiver</text>
+<line x1="590" y1="110" x2="590" y2="510" stroke="#212529" stroke-width="1.5" />
+<line x1="800" y1="110" x2="800" y2="510" stroke="#212529" stroke-width="1.5" />
+<line x1="585" y1="110" x2="590" y2="110" stroke="#212529" stroke-width="1" />
+<text x="580" y="115" font-size="14" style="font-size: 14px" text-anchor="end" font-family="system-ui, sans-serif" fill="#868e96">0</text>
+<line x1="585" y1="160" x2="590" y2="160" stroke="#212529" stroke-width="1" />
+<text x="580" y="165" font-size="14" style="font-size: 14px" text-anchor="end" font-family="system-ui, sans-serif" fill="#868e96">1</text>
+<line x1="585" y1="210" x2="590" y2="210" stroke="#212529" stroke-width="1" />
+<text x="580" y="215" font-size="14" style="font-size: 14px" text-anchor="end" font-family="system-ui, sans-serif" fill="#868e96">2</text>
+<line x1="585" y1="260" x2="590" y2="260" stroke="#212529" stroke-width="1" />
+<text x="580" y="265" font-size="14" style="font-size: 14px" text-anchor="end" font-family="system-ui, sans-serif" fill="#868e96">3</text>
+<line x1="585" y1="310" x2="590" y2="310" stroke="#212529" stroke-width="1" />
+<text x="580" y="315" font-size="14" style="font-size: 14px" text-anchor="end" font-family="system-ui, sans-serif" fill="#868e96">4</text>
+<line x1="585" y1="360" x2="590" y2="360" stroke="#212529" stroke-width="1" />
+<text x="580" y="365" font-size="14" style="font-size: 14px" text-anchor="end" font-family="system-ui, sans-serif" fill="#868e96">5</text>
+<line x1="585" y1="410" x2="590" y2="410" stroke="#212529" stroke-width="1" />
+<text x="580" y="415" font-size="14" style="font-size: 14px" text-anchor="end" font-family="system-ui, sans-serif" fill="#868e96">6</text>
+<line x1="585" y1="460" x2="590" y2="460" stroke="#212529" stroke-width="1" />
+<text x="580" y="465" font-size="14" style="font-size: 14px" text-anchor="end" font-family="system-ui, sans-serif" fill="#868e96">7</text>
+<line x1="585" y1="510" x2="590" y2="510" stroke="#212529" stroke-width="1" />
+<text x="580" y="515" font-size="14" style="font-size: 14px" text-anchor="end" font-family="system-ui, sans-serif" fill="#868e96">8</text>
+<rect x="588" y="110" width="9" height="50" fill="#d9480f"/>
+<rect x="588" y="360" width="9" height="50" fill="#d9480f"/>
+<rect x="588" y="160" width="9" height="50" fill="#d9480f"/>
+<rect x="588" y="410" width="9" height="50" fill="#d9480f"/>
+<rect x="588" y="210" width="9" height="50" fill="#d9480f"/>
+<rect x="588" y="460" width="9" height="50" fill="#d9480f"/>
+<polygon points="597,110 597,160 800,260 800,210" fill="#1f5fbf" fill-opacity="0.55" stroke="#1f5fbf" stroke-width="1"/>
+<polygon points="597,160 597,210 800,310 800,260" fill="#1f5fbf" fill-opacity="0.55" stroke="#1f5fbf" stroke-width="1"/>
+<polygon points="597,210 597,260 800,360 800,310" fill="#1f5fbf" fill-opacity="0.55" stroke="#1f5fbf" stroke-width="1"/>
+<polygon points="597,360 597,410 800,510 800,460" fill="#1f5fbf" fill-opacity="0.25" stroke="#1f5fbf" stroke-width="1"/>
+<line x1="800" y1="260" x2="597" y2="360" stroke="#2b8a3e" stroke-width="1.8" marker-end="url(#ah)"/>
+<line x1="800" y1="310" x2="597" y2="410" stroke="#2b8a3e" stroke-width="1.8" marker-end="url(#ah)"/>
+<line x1="800" y1="360" x2="597" y2="460" stroke="#2b8a3e" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="735" y="374" font-size="14" style="font-size: 14px" text-anchor="middle" font-family="system-ui, sans-serif" fill="#2b8a3e">ACKs</text>
+<text x="695" y="546" font-size="17" style="font-size: 17px" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="bold" fill="#d9480f">U = 3/5 = 0.6</text>
+<line x1="98" y1="160" x2="98" y2="360" stroke="#212529" stroke-width="1.5" marker-start="url(#ah)" marker-end="url(#ah)"/>
+<text x="90" y="265" font-size="15" style="font-size: 15px" text-anchor="end" font-family="system-ui, sans-serif" >RTT</text>
+<text x="90" y="284" font-size="14" style="font-size: 14px" text-anchor="end" font-family="system-ui, sans-serif" fill="#868e96">4 ms</text>
+<text x="90" y="140" font-size="15" style="font-size: 15px" text-anchor="end" font-family="system-ui, sans-serif" >L/R</text>
+<text x="90" y="158" font-size="14" style="font-size: 14px" text-anchor="end" font-family="system-ui, sans-serif" fill="#868e96">1 ms</text>
+<text x="34" y="310" font-size="14" style="font-size: 14px" text-anchor="middle" font-family="system-ui, sans-serif" transform="rotate(-90 34 310)" fill="#868e96">time (ms)</text>
+</svg>

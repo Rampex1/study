@@ -50,3 +50,5 @@ The course uses these conventions throughout:
 - [N3. Applications, the Web and HTTP](n03-http.md): tested on midterm 1
 - [N4. Email and DNS](n04-email-dns.md): not yet tested
 - [N5. P2P distribution, video streaming and sockets](n05-p2p-video-sockets.md): tested on midterm 1
+- [N6. Transport services, multiplexing and UDP](n06-transport-udp.md): tested on midterm 2
+- [N7. Reliable data transfer: rdt, Go-Back-N and Selective Repeat](n07-rdt-gbn-sr.md): tested on midterm 2
