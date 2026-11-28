@@ -125,7 +125,7 @@ When one signal is not a rectangle, the graphical method still finds the cases; 
 - **Limits before evaluating.** For each case, write the overlap as $\tau$ from (larger left edge) to (smaller right edge), and put those limits on the integral before you integrate.
 - **Factor out what does not depend on $\tau$.** In $e^{-2(t - \tau)} = e^{-2t}e^{2\tau}$, the factor $e^{-2t}$ is a constant for the integral.
 
-A standard pair from the lecture (L4 p.8), for $a \ne b$, with overlap $0 \le \tau \le t$ when $t \ge 0$:
+A standard pair, generalising L4 p.8 (which works $a = 1$, $b = 2$), for $a \ne b$, with overlap $0 \le \tau \le t$ when $t \ge 0$:
 
 $$
 e^{-at}u(t) * e^{-bt}u(t) = \int_0^t e^{-a\tau}e^{-b(t - \tau)}\,d\tau \; u(t) = \frac{e^{-at} - e^{-bt}}{b - a}\,u(t) .
@@ -134,7 +134,7 @@ $$
 With $a = 1$, $b = 2$ this is $(e^{-t} - e^{-2t})u(t)$, which peaks at $t = \ln 2$ with value $1/4$. When $a = b$ the integrand is the constant $e^{-at}$, and the result is $t e^{-at}u(t)$.
 
 !!! exam "On the exam"
-    Midterm 1's convolution question had three chained parts. First, give the support of the output from the supports of the inputs, with no integral, and say whether the output is zero or positive after the pulse ends. Second (7 marks), the full piecewise output for a rectangular pulse convolved with a decaying exponential, where each nonzero branch had to show its integral and limits before the evaluation. Third, the convolution of time-compressed copies of both signals, written in terms of the original output (Example 3 below).
+    Midterm 1's convolution question had three chained parts. First, give the support of the output from the supports of the inputs, with no integral, and say whether the output is zero or positive after the pulse ends. Second (7 marks), the full piecewise output for a rectangular pulse convolved with a decaying exponential, where each nonzero branch had to show its integral and limits before the evaluation. Third, the convolution of time-compressed copies of both signals, written in terms of the original output (Example 3 below works the same idea with a different factor).
 
 **Example 2.** Let $x(t) = 3[u(t - 1) - u(t - 3)]$ and $h(t) = e^{-2t}u(t)$, with time in seconds, and $y = x * h$.
 
@@ -185,7 +185,7 @@ With $a = 1$, $b = 2$ this is $(e^{-t} - e^{-2t})u(t)$, which peaks at $t = \ln 
 
 ## Properties of convolution
 
-These hold whenever the integrals exist (L4 p.6). Use them to avoid new integrals.
+These hold whenever the integrals exist. The first four rows are on L4 p.6; the shift, support and area rows are derived below or above. Use them to avoid new integrals.
 
 | Property | Statement | Use |
 |---|---|---|
@@ -193,9 +193,9 @@ These hold whenever the integrals exist (L4 p.6). Use them to avoid new integral
 | Distributive | $x * (ah + bg) = a(x * h) + b(x * g)$ | split a signal into pieces |
 | Associative | $(x * h) * g = x * (h * g)$ | regroup a chain of systems |
 | Impulse | $x(t) * \delta(t) = x(t)$, $\ x(t) * \delta(t - a) = x(t - a)$ | an impulse at $a$ shifts by $a$ |
-| Shifts | $x(t - t_1) * h(t - t_2) = y(t - t_1 - t_2)$ | shifts add |
-| Support | $[a_1, b_1]$ and $[a_2, b_2]$ give $[a_1 + a_2,\ b_1 + b_2]$ | answer "where is $y$ nonzero" |
-| Area | $\int y\,dt = \left(\int x\,dt\right)\left(\int h\,dt\right)$ | check any answer |
+| Shifts | $x(t - t_1) * h(t - t_2) = y(t - t_1 - t_2)$ | shifts add (derived below) |
+| Support | $[a_1, b_1]$ and $[a_2, b_2]$ give $[a_1 + a_2,\ b_1 + b_2]$ | answer "where is $y$ nonzero" (derived above) |
+| Area | $\int y\,dt = \left(\int x\,dt\right)\left(\int h\,dt\right)$ | check any answer (derived below) |
 | Step | $(x * u)(t) = \int_{-\infty}^{t} x(\tau)\,d\tau$ | running integral (L4 p.9) |
 
 **Why they hold.**
@@ -220,36 +220,36 @@ $$
 g(t) = \int_{-\infty}^{\infty} x(a\tau)\,h(at - a\tau)\,d\tau = \frac1a \int_{-\infty}^{\infty} x(s)\,h(at - s)\,ds = \frac1a\,y(at) .
 $$
 
-For $a < 0$ the limits swap, and the factor is $1/|a|$. The $1/a$ is not optional: compressing both signals by $a$ shrinks each overlap length by $a$, so the integral shrinks too.
+For $a < 0$ the limits swap, and the factor is $1/|a|$. The $1/a$ is not optional: for $a > 1$, compressing both signals shrinks each overlap by a factor $a$, so the integral shrinks too; for $a < 1$, stretching enlarges it.
 
-**Example 3.** Continue Example 2, with $y = x * h$ found there. Let $x_2(t) = x(t/2)$, $h_2(t) = h(t/2)$, and $g = x_2 * h_2$.
+**Example 3.** Continue Example 2, with $y = x * h$ found there. Let $x_c(t) = x(3t)$ and $h_c(t) = h(3t)$, both compressed by 3, and $g = x_c * h_c$.
 
-(a) Using a change of variable in the convolution integral, find constants $A$ and $B$ with $g(t) = A\,y(Bt)$.
+(a) Substitute $s = 3\tau$ in the integral for $g$ and show that $g$ is a scaled, time-scaled copy of $y$; give both factors.
 
 (b) State the support of $g$ and its peak time and value.
 
-(c) Check $g$ at its peak by convolving $x_2$ and $h_2$ directly.
+(c) Check $g$ at its peak by convolving $x_c$ and $h_c$ directly.
 
 (d) Check the area of $g$ two ways.
 
 ??? success "Solution"
-    (a) This is time scaling with $a = \tfrac12$. Substitute $s = \tau/2$, $d\tau = 2\,ds$:
+    (a) This is time scaling with $a = 3$. Substitute $s = 3\tau$, $d\tau = ds/3$:
 
     $$
-    g(t) = \int_{-\infty}^{\infty} x\!\left(\tfrac{\tau}{2}\right) h\!\left(\tfrac{t - \tau}{2}\right) d\tau = 2\int_{-\infty}^{\infty} x(s)\,h\!\left(\tfrac{t}{2} - s\right) ds = 2\,y\!\left(\tfrac{t}{2}\right) .
+    g(t) = \int_{-\infty}^{\infty} x(3\tau)\,h(3t - 3\tau)\,d\tau = \frac13\int_{-\infty}^{\infty} x(s)\,h(3t - s)\,ds = \frac13\,y(3t) .
     $$
 
-    So $A = 2$, $B = \tfrac12$.
+    So $g$ is $y$ scaled in amplitude by $\tfrac13$ and compressed in time by 3.
 
-    (b) $y$ lives on $[1, \infty)$, so $g$ lives where $t/2 \ge 1$: $[2, \infty)$. The peak of $y$ at 3 moves to $t = 6$, with value $g(6) = 2y(3) = 3(1 - e^{-4}) \approx 2.945$.
+    (b) $y$ lives on $[1, \infty)$, so $g$ lives where $3t \ge 1$: $[\tfrac13, \infty)$. The peak of $y$ at 3 moves to $t = 1$, with value $g(1) = \tfrac13 y(3) = \tfrac12(1 - e^{-4}) \approx 0.491$.
 
-    (c) $x_2(t) = 3$ on $[2, 6]$, and $h_2(t) = e^{-t}u(t)$. At $t = 6$ the overlap is $2 \le \tau \le 6$:
+    (c) $x_c(t) = 3$ on $[\tfrac13, 1]$, and $h_c(t) = e^{-6t}u(t)$. At $t = 1$ the overlap is $\tfrac13 \le \tau \le 1$:
 
     $$
-    g(6) = \int_{2}^{6} 3e^{-(6 - \tau)}\,d\tau = 3\left(1 - e^{-4}\right) \approx 2.945 . \ ✓
+    g(1) = \int_{1/3}^{1} 3e^{-6(1 - \tau)}\,d\tau = \frac36\left(1 - e^{-4}\right) \approx 0.491 . \ ✓
     $$
 
-    (d) Area of $x_2$ is $3 \times 4 = 12$ and area of $h_2$ is $\int_0^\infty e^{-t}\,dt = 1$, so $g$ has area 12. From (a): $\int 2y(t/2)\,dt = 2 \times 2\int y(s)\,ds = 4 \times 3 = 12$. ✓
+    (d) Area of $x_c$ is $3 \times \tfrac23 = 2$ and area of $h_c$ is $\int_0^\infty e^{-6t}\,dt = \tfrac16$, so $g$ has area $\tfrac13$. From (a), with $s = 3t$: $\int \tfrac13 y(3t)\,dt = \tfrac13 \times \tfrac13\int y(s)\,ds = \tfrac19 \times 3 = \tfrac13$. ✓
 
 ## Convolution with a step
 
@@ -259,12 +259,12 @@ $$
 (x * u)(t) = \int_{-\infty}^{\infty} x(\tau)\,u(t - \tau)\,d\tau = \int_{-\infty}^{t} x(\tau)\,d\tau .
 $$
 
-Convolving with a step is a **running integral**: the output at $t$ is the area of $x$ up to time $t$, and it settles at the total area of $x$. For example, $e^{-at}u(t) * u(t) = \frac{1 - e^{-at}}{a}u(t)$, which rises from 0 to $1/a$. A shifted, scaled step $Ku(t - c)$ gives $K\int_{-\infty}^{t - c} x(\tau)\,d\tau$.
+Convolving with a step is a **running integral**: the output at $t$ is the area of $x$ up to time $t$, and it settles at the total area of $x$ when that area is finite. For example, with $a > 0$, $e^{-at}u(t) * u(t) = \frac{1 - e^{-at}}{a}u(t)$, which rises from 0 to $1/a$. A shifted, scaled step $Ku(t - c)$ gives $K\int_{-\infty}^{t - c} x(\tau)\,d\tau$.
 
 **Anticausal inputs.** A signal like $e^{bt}u(-t)$ ($b > 0$) lives on $(-\infty, 0]$. The overlap with a step then has no left edge, the integral starts at $-\infty$, and the output is usually nonzero for every finite $t$. The method is unchanged: find each factor's support in $\tau$, find the breakpoint, integrate per case.
 
-!!! exam "On the exam"
-    The midterms have not asked for a step convolution or an input that lives at negative times; the lecture ends with exactly that as a practice problem (L4 p.9), so expect it on the final.
+!!! tip "Practice"
+    The lecture ends with a step convolution of an input that lives at negative times as a practice problem (L4 p.9). Example 4 uses the same method with new numbers.
 
 **Example 4.** Let $x(t) = 4e^{3t}u(-t)$ and $h(t) = 2u(t - 1)$, and $y = x * h$.
 
@@ -326,14 +326,14 @@ This is the bridge to Fourier series: a periodic signal is a pulse convolved wit
 <script type="application/json" class="quiz">
 [
   {"type":"tf","q":"For any signal \\(x(t)\\), \\(x(t) \\ast \\delta(t + 2) = x(t - 2)\\). Decide, and write a one-sentence justification or counterexample before checking.","answer":false,"why":"An impulse at \\(t = a\\) shifts by \\(a\\): here \\(a = -2\\), so the result is \\(x(t + 2)\\), an advance, not a delay (L4 p.6)."},
-  {"type":"num","q":"\\(x(t)\\) is nonzero only on \\([-2, 1]\\) and \\(h(t)\\) only on \\([3, 7]\\). At what time does the support of \\(y = x \\ast h\\) end?","answer":8,"unit":"s","why":"Supports add: \\([-2 + 3,\\ 1 + 7] = [1, 8]\\). The overlap of \\(x(\\tau)\\) and \\(h(t - \\tau)\\) vanishes once the left edge \\(t - 7\\) passes 1 (L4 p.3)."},
+  {"type":"num","q":"\\(x(t)\\) is nonzero only on \\([-2, 1]\\) and \\(h(t)\\) only on \\([3, 7]\\). At what time does the support of \\(y = x \\ast h\\) end (time in seconds)?","answer":8,"unit":"s","why":"Supports add: \\([-2 + 3,\\ 1 + 7] = [1, 8]\\). The overlap of \\(x(\\tau)\\) and \\(h(t - \\tau)\\) vanishes once the left edge \\(t - 7\\) passes 1 (L4 p.3)."},
   {"type":"num","q":"A pulse of height 4 on \\([0, 2]\\) is convolved with a pulse of height 0.5 on \\([0, 5]\\). What is the largest value of the output?","answer":4,"why":"The output is a trapezoid; on the plateau the narrow pulse sits inside the wide one, so the overlap length is 2 and the value is \\(4 \\times 0.5 \\times 2 = 4\\) (L4 pp.4–5)."},
   {"type":"mcq","q":"For any input \\(x(t)\\) for which it exists, what is \\(x(t) \\ast u(t)\\)?","options":["\\(\\int_{-\\infty}^{t} x(\\tau)\\,d\\tau\\)","\\(\\frac{dx}{dt}\\)","\\(x(t)\\,u(t)\\)","\\(\\int_{t}^{\\infty} x(\\tau)\\,d\\tau\\)"],"answer":0,"why":"\\(u(t - \\tau) = 1\\) only for \\(\\tau \\le t\\), so it cuts the integral off at \\(t\\): a running integral of \\(x\\) (L4 p.9)."},
-  {"type":"num","q":"Let \\(x(t) = 3[u(t) - u(t - 2)]\\) and \\(r(t) = \\sum_{n} \\delta(t - 1.5n)\\). Find \\((x \\ast r)(0.25)\\).","answer":6,"why":"\\(x \\ast r = \\sum_n x(t - 1.5n)\\). At \\(t = 0.25\\) the copies for \\(n = 0\\) (argument 0.25) and \\(n = -1\\) (argument 1.75) both lie in \\([0, 2)\\); the pulse is longer than the period, so they add: \\(3 + 3 = 6\\) (L4 p.7)."},
+  {"type":"num","q":"Let \\(x(t) = 3[u(t) - u(t - 2)]\\) and \\(r(t) = \\sum_{n} \\delta(t - 1.5n)\\). Find \\((x \\ast r)(0.25)\\).","answer":6,"why":"\\(x \\ast r = \\sum_n x(t - 1.5n)\\). At \\(t = 0.25\\) the copies for \\(n = 0\\) (argument 0.25) and \\(n = -1\\) (argument 1.75) both lie in \\([0, 2)\\); the pulse is longer than the period, so they add: \\(3 + 3 = 6\\) (the sum formula of L4 p.7)."},
   {"type":"num","q":"Find the peak value of \\(y(t) = e^{-3t}u(t) \\ast 2e^{-3t}u(t)\\).","answer":0.24525296078096154,"why":"For \\(t \\ge 0\\), \\(y = \\int_0^t 2e^{-3\\tau}e^{-3(t - \\tau)}\\,d\\tau = 2te^{-3t}\\). Setting \\(y' = 0\\) gives \\(t = 1/3\\), and \\(y(1/3) = 2/(3e) \\approx 0.245\\) (L4 p.8)."},
   {"type":"tf","q":"If \\(y = x \\ast h\\), then \\(x(t - 1) \\ast h(t - 2) = y(t - 3)\\). Decide, and write a one-sentence justification or counterexample before checking.","answer":true,"why":"\\(x(t - 1) = x \\ast \\delta(t - 1)\\) and \\(h(t - 2) = h \\ast \\delta(t - 2)\\); regrouping with commutativity and associativity gives \\(y \\ast \\delta(t - 1) \\ast \\delta(t - 2) = y(t - 3)\\) (L4 p.6)."},
-  {"type":"mcq","q":"In \\(y(t) = \\int_{-\\infty}^{\\infty} x(\\tau)\\,h(t - \\tau)\\,d\\tau\\), what are the roles of \\(t\\) and \\(\\tau\\)?","options":["\\(\\tau\\) is held fixed and \\(t\\) is integrated over","Both vary together along the line \\(t = \\tau\\)","\\(t\\) is held fixed during the integral; \\(\\tau\\) is integrated over and disappears","\\(t\\) sets the width of \\(h\\) and \\(\\tau\\) sets its height"],"answer":2,"why":"\\(t\\) is the output time you want, held fixed; \\(\\tau\\) is the integration variable, gone after integrating. Repeat for each \\(t\\) to get the whole output (L4 p.2)."},
-  {"type":"open","q":"Explain why convolving a pulse \\(x(t)\\) of duration \\(D\\) with \\(\\sum_n \\delta(t - nT_0)\\) gives a periodic signal, and what changes when \\(D > T_0\\).","model":"By distributivity and the impulse rule, the result is \\(\\sum_n x(t - nT_0)\\): one copy of \\(x\\) per impulse. Shifting by \\(T_0\\) maps the set of copies onto itself, so the sum has period \\(T_0\\). If \\(D \\le T_0\\) the copies do not overlap and one period is \\(x\\) itself; if \\(D > T_0\\) neighbouring copies overlap and add, so one period is a sum of pieces of \\(x\\), not \\(x\\) (L4 p.7)."},
+  {"type":"mcq","q":"In \\(y(t) = \\int_{-\\infty}^{\\infty} x(\\tau)\\,h(t - \\tau)\\,d\\tau\\), what are the roles of \\(t\\) and \\(\\tau\\)?","options":["\\(\\tau\\) is the output time, held fixed, and \\(t\\) is integrated over","Both \\(t\\) and \\(\\tau\\) are integrated over","\\(t\\) is held fixed during the integral; \\(\\tau\\) is integrated over and disappears","\\(t\\) is held fixed and \\(\\tau\\) is integrated over, but the result is still a function of \\(\\tau\\)"],"answer":2,"why":"\\(t\\) is the output time you want, held fixed; \\(\\tau\\) is the integration variable, gone after integrating. Repeat for each \\(t\\) to get the whole output (L4 p.2)."},
+  {"type":"open","q":"Explain why convolving a pulse \\(x(t)\\) of duration \\(D\\) with \\(\\sum_n \\delta(t - nT_0)\\) gives a periodic signal, and what changes when \\(D > T_0\\).","model":"By distributivity and the impulse rule, the result is \\(\\sum_n x(t - nT_0)\\): one copy of \\(x\\) per impulse. Shifting by \\(T_0\\) maps the set of copies onto itself, so the sum has period \\(T_0\\). If \\(D \\le T_0\\) the copies do not overlap and one period is \\(x\\) itself; if \\(D > T_0\\) neighbouring copies overlap and add, so one period is a sum of pieces of \\(x\\), not \\(x\\). L4 p.7 gives the sum formula but shows only the non-overlapping case \\(T_0 > D\\); the overlapping case follows from the same sum."},
   {"type":"open","q":"Show from the definition that \\(x(t) \\ast \\delta(t - a) = x(t - a)\\), and say what this means for a system whose impulse response is \\(\\delta(t - a)\\).","model":"Commute first: \\(x \\ast \\delta(t - a) = \\int \\delta(\\tau - a)\\,x(t - \\tau)\\,d\\tau\\). Sifting at \\(\\tau = a\\) gives \\(x(t - a)\\). So that system is a pure delay by \\(a\\) when \\(a > 0\\), and an advance when \\(a \\lt 0\\); with \\(a = 0\\) it passes the input unchanged (L4 p.6)."}
 ]
 </script>

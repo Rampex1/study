@@ -145,8 +145,8 @@ $$
 
     (d) Real form: $-1 + 4\sqrt2\cos(-\pi/4) + 6\cos(\pi/2) = -1 + 4 + 0 = 3$. Exponential form: $\sum_n D_n = -1 + (2 - 2j) + (2 + 2j) + 3j - 3j = 3$. ✓
 
-!!! exam "On the exam"
-    The midterms have not yet asked for coefficients by inspection or for a real-form reconstruction, and the lecture ends with exactly these as practice (L5 pp.8–9). Expect them on the final, with phases given in a stated range.
+!!! tip "Practice"
+    The lecture ends with practice on both skills (L5 pp.8–9): finding coefficients by inspection from a sum of sinusoids, and reconstructing a real signal from a list of coefficients.
 
 ## The periodic rectangular pulse
 
@@ -247,7 +247,7 @@ $$
 The factor $1 - (-1)^n$ is 0 for every even $n$, including $n = 0$, and 2 for odd $n$. So **all even harmonics vanish**, whatever $p$ is, and the odd ones double. Any zeros of $C_n$ itself vanish as well.
 
 !!! exam "On the exam"
-    Midterm 1 ended with a periodic waveform built from a pulse and a shifted, negated copy. After finding its coefficients, you had to list every nonzero index $n$ with $D_n = 0$ and name the factor in the formula responsible. Expect a two-factor answer: one factor from the shift (like $1 - (-1)^n$) and one from the sinc.
+    Midterm 1 ended with a periodic waveform built from a pulse and a shifted, negated copy. After finding its coefficients, you had to list every nonzero index $n$ with $D_n = 0$ and name the factor in the formula responsible. To find such indices, look for the zeros of each factor separately: one from the shift (like $1 - (-1)^n$) and one from the sinc.
 
 **Example 4.** Let $p(t)$ be the centred unit-height pulse train with $P = 2$ s and $T_0 = 5$ s, with coefficients $C_n$. Define $x(t) = 2p(t) - 2p(t - 2.5)$.
 
