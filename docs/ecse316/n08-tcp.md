@@ -25,7 +25,7 @@ The overview slide (L08 p.62) lists TCP's properties:
 ## The TCP segment
 
 ![TCP segment format: a 32-bit-wide box with rows for source and destination port, sequence number, acknowledgement number, then header length, unused bits, flags C E U A P R S F and receive window, then checksum and urgent data pointer, then options and application data; the first five rows are bracketed as a 20-byte header](img/n08-tcp-header.svg)
-*TCP segment format, redrawn after L08 p.63. Field widths in bits are in brackets; the 20-byte figure is derived from the five fixed 32-bit rows.*
+*TCP segment format, redrawn after L08 p.63, with field widths from RFC 793 (listed on L08 p.62). Field widths in bits are in brackets; the 20-byte figure is derived from the five fixed 32-bit rows.*
 
 | Field | Bits | Purpose (L08 p.63) |
 |---|---|---|
@@ -36,7 +36,7 @@ The overview slide (L08 p.62) lists TCP's properties:
 | C, E | 1 each | congestion notification (network-assisted congestion control, [N9](n09-congestion.md#two-approaches)) |
 | A | 1 | "this segment carries an ACK" |
 | R, S, F | 1 each | RST, SYN, FIN: connection management (below) |
-| U, P | 1 each | urgent and push; greyed out on the slide |
+| U, P | 1 each | urgent and push (names from RFC 793); greyed out on the slide |
 | receive window | 16 | flow control: the number of bytes the receiver is willing to accept |
 | checksum | 16 | the Internet checksum, as in UDP ([N6](n06-transport-udp.md#the-internet-checksum)) |
 | options | variable | TCP options |
@@ -123,12 +123,12 @@ $$
 \text{TimeoutInterval} = \text{EstimatedRTT} + 4\,\text{DevRTT}.
 $$
 
-On this page each new sample updates EstimatedRTT first and then DevRTT, using the new EstimatedRTT, in the order the slides list them.
+The slides don't say which estimate DevRTT uses; this page updates EstimatedRTT first and uses the new value. Follow the order a question states.
 
 ![SampleRTT for 60 samples fluctuating around 120 ms with a few spikes up to about 200 ms, the smoother EstimatedRTT curve staying between about 115 and 145 ms, and the TimeoutInterval curve above it, jumping up after each spike and decaying afterwards](img/n08-rtt-ewma.svg)
 *SampleRTT, EstimatedRTT and TimeoutInterval for a made-up series, with α = 0.125 and β = 0.25, in the style of L08 p.67. EstimatedRTT barely moves on a single spike; the timeout reacts more because DevRTT jumps.*
 
-**Example 2.** A TCP sender has EstimatedRTT = 120 ms and DevRTT = 10 ms. It then measures three SampleRTTs in turn: 136 ms, 104 ms and 152 ms. Use α = 0.125 and β = 0.25.
+**Example 2.** A TCP sender has EstimatedRTT = 120 ms and DevRTT = 10 ms. It then measures three SampleRTTs in turn: 136 ms, 104 ms and 152 ms. Use α = 0.125 and β = 0.25. Update EstimatedRTT first, then DevRTT with the new estimate.
 
 (a) Update EstimatedRTT and DevRTT after each sample.
 
@@ -240,6 +240,8 @@ The same three-duplicate event is also a congestion signal: TCP Reno halves its 
 
 (d) Suppose A had sent only the first four segments (3000 to 3600), with the same loss. Would fast retransmit happen?
 
+(e) In a separate run, A sends only the segments at 3000 and 3200, with SendBase = 3000, and both arrive. B's ACK for the first is lost, and its ACK for the second is delayed until after A's timer expires. What does A resend, what does B answer, and how does SendBase move?
+
 ??? success "Solution"
     (a) The segment at 3000 gives ACK **3200**. The segments at 3400, 3600 and 3800 each find byte 3200 still missing, so each gives ACK **3200** again (L08 p.64). The ACKs are 3200, 3200, 3200, 3200: the first is a normal ACK and the last three are **duplicates**.
 
@@ -248,6 +250,8 @@ The same three-duplicate event is also a congestion signal: TCP Reno halves its 
     (c) B now holds bytes 3000 to 3999 in order: ACK **4000**.
 
     (d) **No.** B would send ACK 3200 three times: one normal ACK and only **two** duplicates. A would wait for the timeout to resend 3200.
+
+    (e) The lost ACK 3200 never reaches A, so SendBase stays **3000** and the timer for the oldest unACKed segment expires. A resends only **Seq = 3000**, 200 bytes (L08 pp.69–70). The delayed ACK **3400** then arrives and moves SendBase to **3400**: it covers both segments, as on L08 p.70. B already holds bytes 3000 to 3399, so it answers the duplicate with ACK **3400** again, the next byte it expects; SendBase stays 3400 and nothing else is resent.
 
     Check: five segments of 200 bytes from 3000 end at byte 3999, so once nothing is missing the ACK must be 4000. ✓
 
@@ -299,7 +303,7 @@ Each side closes its own half of the connection (L08 p.80):
 - the other side responds to the FIN with an **ACK**; that ACK can be combined with its own FIN;
 - simultaneous FIN exchanges can be handled.
 
-A FIN, like a SYN, uses one sequence number (RFC 793, one of the RFCs listed on L08 p.62), which is why Midterm 2 Q1(c) said its segment had neither flag.
+A FIN, like a SYN, uses one sequence number (RFC 793 §3.3, one of the RFCs listed on L08 p.62), so a segment with neither flag needs no adjustment.
 
 ```mermaid
 sequenceDiagram

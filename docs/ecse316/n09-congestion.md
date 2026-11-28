@@ -2,7 +2,7 @@
 
 *Lecture 8 (L08), Transport layer, pp. 81–98*
 
-Congestion happens when too many sources send too much data too fast for the network to handle. This page explains what congestion costs, the two ways to control it, and how a TCP sender does it: a congestion window, cwnd, that grows by slow start and additive increase and shrinks on every loss. Midterm 2 asked for cwnd round by round through slow start, congestion avoidance, a triple-duplicate-ACK loss and a timeout, and for the number of bytes a sender may still send. The loss signals TCP reacts to, timeouts and triple duplicate ACKs, are in [N8](n08-tcp.md#fast-retransmit).
+Congestion happens when too many sources send too much data too fast for the network to handle. This page explains what congestion costs, the two ways to control it, and how a TCP sender does it: a congestion window, cwnd, that grows by slow start and additive increase and shrinks on every loss. Midterm 2 asked for cwnd round by round, then for ssthresh and cwnd after a triple-duplicate-ACK loss and, on another connection, after a timeout, and for the number of bytes a sender may still send. The loss signals TCP reacts to, timeouts and triple duplicate ACKs, are in [N8](n08-tcp.md#fast-retransmit).
 
 ## Congestion and flow control
 
@@ -137,7 +137,7 @@ sequenceDiagram
 
 ## From slow start to congestion avoidance
 
-When should the exponential increase switch to linear? **When cwnd reaches half of its value before the loss** (L08 p.98). TCP keeps that value in a variable, **ssthresh** (slow-start threshold): on a loss event, ssthresh is set to **half of cwnd just before the loss**. Below ssthresh TCP is in **slow start**; at or above it, cwnd grows by 1 MSS per RTT, the additive increase of AIMD, called **congestion avoidance**. The slide's plot (L08 p.98) has ssthresh = 8: cwnd goes 1, 2, 4, 8 and then grows by one per round until a loss.
+When should the exponential increase switch to linear? When cwnd gets to half of its value before the timeout (L08 p.98). TCP keeps that value in a variable, **ssthresh** (slow-start threshold): on a loss event, ssthresh is set to **half of cwnd just before the loss**. Below ssthresh TCP is in **slow start**; at or above it, cwnd grows by 1 MSS per RTT, the additive increase of AIMD, called **congestion avoidance**. The slide's plot (L08 p.98) has ssthresh = 8: cwnd goes 1, 2, 4, 8 and then grows by one per round until a loss.
 
 ### The textbook round model
 
@@ -153,12 +153,12 @@ Cwnd tables like Midterm 2's use a simplified model of TCP, which this page uses
 ### TCP Reno: fast recovery and timeouts
 
 !!! offslides "Not on the slides"
-    **Reno's response to a loss** (from MT2 solutions p.2). The slides give only "halve on triple duplicate ACK, cut to 1 MSS on timeout" (L08 p.95) and "ssthresh = half of cwnd before the loss" (L08 p.98). The midterm used the textbook's exact rules:
+    **Reno's response to a loss** (from MT2 solutions p.2). The slides give only "halve on triple duplicate ACK, cut to 1 MSS on timeout" (L08 p.95) and "ssthresh = half of cwnd before the loss" (L08 p.98). The midterm used the textbook rules, simplified to the round model:
 
     - **Triple duplicate ACK:** set **ssthresh = (segments in flight) / 2**, retransmit the missing segment (fast retransmit), and enter **fast recovery**. When the ACK for new data arrives, covering everything that was outstanding, fast recovery ends with **cwnd = ssthresh**, and TCP continues in **congestion avoidance**, +1 MSS per round.
     - **Timeout:** set **ssthresh = (segments in flight) / 2** and **cwnd = 1 MSS**, then **slow start** again until cwnd reaches the new ssthresh.
 
-    When a full window is outstanding, segments in flight = cwnd, and ssthresh = cwnd/2 as on L08 p.98. The slides pair the cut to 1 MSS with **TCP Tahoe** (L08 p.95), the older version without fast recovery; the lower branch of the plot below is that response.
+    When a full window is outstanding, segments in flight = cwnd, and ssthresh = cwnd/2 as on L08 p.98. The slides pair the cut to 1 MSS with **TCP Tahoe** (L08 p.95); the lower branch of the plot below is that response.
 
 The plot below extends the slide's cwnd plot past the loss, with this page's own numbers: ssthresh starts at 16, and a loss is detected after round 9, when cwnd = 20.
 
@@ -172,11 +172,11 @@ The plot below extends the slide's cwnd plot past the loss, with this page's own
 
 (a) Give cwnd at the start of rounds 1 to 9, and the first congestion-avoidance round.
 
-(b) The loss is detected by a triple duplicate ACK. Give the new ssthresh, cwnd when fast recovery ends, and cwnd for rounds 10 to 13. Take round 10 as the first round after fast recovery.
+(b) The loss is detected by a triple duplicate ACK. Give the new ssthresh, cwnd when fast recovery ends, and cwnd for rounds 10 to 15. Take round 10 as the first round after fast recovery.
 
 (c) Instead, the loss is detected by a timeout. Give the new ssthresh and cwnd, cwnd for rounds 10 to 15, and the round in which congestion avoidance resumes.
 
-(d) Over rounds 10 to 15, how many more segments does the sender of (b) send than the sender of (c)? (The Reno branch continues 14, 15 in rounds 14 and 15.)
+(d) Over rounds 10 to 15, how many more segments does the sender of (b) send than the sender of (c)? Ignore the time the timeout itself takes.
 
 ??? success "Solution"
     (a) Slow start doubles cwnd each round (L08 p.97) until it reaches ssthresh = 16; then it grows by 1 per round (L08 p.98):
@@ -189,9 +189,9 @@ The plot below extends the slide's cwnd plot past the loss, with this page's own
 
     (b) In flight = 20 segments, so ssthresh = 20/2 = **10**, and fast recovery ends with cwnd = ssthresh = **10** (MT2 solutions p.2). Congestion avoidance then adds 1 per round:
 
-    | Round | 10 | 11 | 12 | 13 |
-    |---|---|---|---|---|
-    | cwnd (MSS) | 10 | 11 | 12 | 13 |
+    | Round | 10 | 11 | 12 | 13 | 14 | 15 |
+    |---|---|---|---|---|---|---|
+    | cwnd (MSS) | 10 | 11 | 12 | 13 | 14 | 15 |
 
     (c) ssthresh = 20/2 = **10** again, but cwnd = **1** (MT2 solutions p.2; L08 p.95). Slow start doubles to 8; doubling again would pass ssthresh, so cwnd stops at 10 (the round-model rule above), and congestion avoidance resumes in **round 14**:
 
@@ -211,7 +211,7 @@ The plot below extends the slide's cwnd plot past the loss, with this page's own
   {"type":"mcq","q":"In standard TCP congestion control, how does the sender learn that the network is congested?","options":["Routers send it explicit messages that set its sending rate","It infers congestion from observed loss and delay, without explicit feedback from the network","The receiver lowers rwnd whenever routers along the path are congested","It cannot know, so it sends at a fixed rate chosen when the connection opens"],"answer":1,"why":"TCP's approach is end-to-end: no explicit feedback from the network, with congestion inferred from observed loss and delay (L08 p.92). Explicit router feedback is network-assisted control, as in ECN, ATM and DECbit (L08 p.93)."},
   {"type":"num","q":"In the textbook round model (cwnd in MSS, one round per RTT, one ACK per segment), a connection starts with cwnd = 1 and ssthresh = 4, always has data, and sees no loss and no rwnd limit. What is cwnd at the start of round 6?","answer":7,"unit":"MSS","rtol":0,"atol":0.5,"why":"Slow start doubles cwnd each round (L08 p.97): 1, 2, 4 in rounds 1 to 3. cwnd has reached ssthresh, so it then grows by 1 per round (L08 p.98): 5, 6, 7 in rounds 4 to 6."},
   {"type":"num","q":"A TCP Reno sender with fast recovery has 24 segments in flight when the third duplicate ACK arrives. Using the textbook rule that ssthresh becomes half the segments in flight, what is cwnd, in MSS, when fast recovery ends?","answer":12,"unit":"MSS","rtol":0,"atol":0.5,"why":"ssthresh = 24/2 = 12, and when fast recovery ends cwnd = ssthresh = 12, after which congestion avoidance adds 1 per round (MT2 solutions p.2; the halving is on L08 p.95)."},
-  {"type":"mcq","q":"A TCP Reno connection has cwnd = 14 MSS, with 14 segments in flight, when its retransmission timer expires. What are ssthresh and cwnd right after the timeout?","options":["ssthresh = 7, cwnd = 7","ssthresh = 14, cwnd = 1","ssthresh = 7, cwnd = 10","ssthresh = 7, cwnd = 1"],"answer":3,"why":"On a timeout, ssthresh = 14/2 = 7 and cwnd drops to 1 MSS, followed by slow start (MT2 solutions p.2; L08 p.95). ssthresh = 7, cwnd = 7 is the triple-duplicate-ACK response."},
+  {"type":"mcq","q":"A TCP Reno connection has cwnd = 14 MSS, with 14 segments in flight, when its retransmission timer expires. What are ssthresh and cwnd right after the timeout?","options":["ssthresh = 7, cwnd = 7","ssthresh = 14, cwnd = 1","ssthresh = 14, cwnd = 7","ssthresh = 7, cwnd = 1"],"answer":3,"why":"On a timeout, ssthresh = 14/2 = 7 and cwnd drops to 1 MSS, followed by slow start (MT2 solutions p.2; L08 p.95). ssthresh = 7, cwnd = 7 is the triple-duplicate-ACK response."},
   {"type":"num","q":"A sender has cwnd = 5 MSS with an MSS of 1,200 bytes. The advertised rwnd is 9,000 bytes, and 3,600 bytes are in flight. How many new bytes may it send right now?","answer":2400,"unit":"bytes","rtol":0,"atol":0.5,"why":"Usable = min(cwnd, rwnd) − in flight (MT2 solutions p.2) = min(6000, 9000) − 3600 = 2,400 bytes; cwnd is the tighter constraint (L08 p.96)."},
   {"type":"num","q":"A TCP sender has cwnd = 45,000 bytes and an RTT of 120 ms. Estimate its sending rate in Mb/s (1 Mb = 10^6 bits).","answer":3,"unit":"Mb/s","why":"Rate ≈ cwnd/RTT (L08 p.96) = 45000/0.120 = 375,000 bytes/s = 3 × 10^6 bits/s = 3 Mb/s."},
   {"type":"tf","q":"When a packet is dropped at the last router on a multi-hop path, only that router's resources are wasted. Decide, and write a one-sentence justification or counterexample before checking.","answer":false,"why":"The transmission capacity and buffering every upstream link and router spent on the dropped packet were wasted too (L08 p.90)."},
