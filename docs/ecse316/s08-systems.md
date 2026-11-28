@@ -12,6 +12,15 @@ A **system** $\mathcal{H}$ maps an input $x$ to an output $y = \mathcal{H}[x]$, 
 - **Mass on a spring** (no damping): Newton's law gives $m\ddot y + ky = f(t)$, where $f$ is the applied force and $y$ the displacement. The input alone does not fix the output: you also need the **state**, the initial position and velocity, because earlier forces may have left the mass displaced or moving.
 - **Thermostat:** a controller compares the set point $r(t)$ with the measured temperature $T(t)$ and acts on the error $e = r - T$. Using the measured output to choose the input is **feedback**; see [Interconnection](#interconnection) below.
 
+    ```mermaid
+    flowchart LR
+      R["set point r(t)"] -->|+| S(("Σ"))
+      S -->|"error e"| C["controller"]
+      C -->|"heater power"| P["heater and room"]
+      P --> T["temperature T(t)"]
+      T -->|"− measured"| S
+    ```
+
 For a system with state, $\mathcal{H}[x]$ is only defined once the initial state is given (L9 p.1).
 
 ## Six system properties
@@ -34,7 +43,7 @@ The definitions are the same in continuous and discrete time (L9 pp.2–4). To s
     - Shift then apply: replace **every** $x(\cdot)$ in the rule by $x_s(\cdot)$, leaving $t$ outside $x$ alone.
     - Apply then shift: replace **every** $t$ in $y(t)$, including any $t$ outside $x$, by $t - t_0$.
 
-    A fixed delay $y = x(t - \tau)$ passes. Reversal $y = x(-t)$ fails: shift then apply gives $x(-t - t_0)$, apply then shift gives $x(-t + t_0)$ (L9 p.3). **Red flags:** a coefficient that depends on $t$ or $n$ (such as $t\,x(t)$ or $\cos(5t)\,x(t)$), reversal, and time scaling $x(2t)$.
+    A fixed delay $y = x(t - \tau)$ passes. Reversal $y = x(-t)$ fails: shift then apply gives $x(-t - t_0)$, apply then shift gives $x(-t + t_0)$ (L9 p.3). **Red flags** (generalising L9 p.3): a coefficient that depends on $t$ or $n$ (such as $t\,x(t)$ or $\cos(5t)\,x(t)$), reversal, and time scaling $x(2t)$.
 
 - **Causal.** Look at every argument of $x$: anything later than the present ($x[n + 1]$, $x(2t)$ for $t > 0$) makes the system noncausal. A system can have memory and still be causal: $x[n - 1]$ looks back, not ahead (L9 p.2).
 - **BIBO.** Bound $\lvert y \rvert$ with the triangle inequality, as for the echo: $\lvert y[n] \rvert \le M_x + \tfrac12 M_x = \tfrac32 M_x$. To disprove it, try $x = 1$ or a step: the accumulator $y[n] = \sum_{k \le n} x[k]$ turns $u[n]$ into $(n + 1)u[n]$, which grows without bound (L9 p.3).
@@ -246,7 +255,7 @@ $$
 H(\omega) = \frac{Y(\omega)}{X(\omega)} = \frac{G(\omega)}{1 + G(\omega)B(\omega)} .
 $$
 
-With **positive** feedback ($E = X + BY$) the denominator is $1 - GB$. Feedback is best handled in the frequency (or Laplace) domain; in time it would be a convolution equation in $y$.
+With **positive** feedback ($E = X + BY$) the denominator is $1 - GB$. Feedback is best handled in the frequency (or Laplace) domain; in time it would be a convolution equation in $y$ (derived; not on the slides).
 
 **Example 3.** Two discrete-time LTI systems have $h_1[n] = 2\delta[n] - \delta[n - 1]$ and $h_2[n] = \delta[n] + \delta[n - 1]$.
 
@@ -357,7 +366,7 @@ If a system is already known to be LTI, its impulse response settles four of the
 <script type="application/json" class="quiz">
 [
   {"type":"tf","q":"The system \\(y[n] = x[n] + 1\\) is linear. Decide, and write a one-sentence justification or counterexample before checking.","answer":false,"why":"A linear system must send the zero input to the zero output (take \\(a = b = 0\\) in superposition), but \\(x = 0\\) gives \\(y[n] = 1\\) (L9 p.2)."},
-  {"type":"tf","q":"The modulator \\(y(t) = \\cos(5t)\\,x(t)\\) is linear and time invariant. Decide, and write a one-sentence justification or counterexample before checking.","answer":false,"why":"It is linear but not time invariant: \\(\\delta(t) \\mapsto \\delta(t)\\), yet \\(\\delta(t - \\pi/5) \\mapsto \\cos(\\pi)\\delta(t - \\pi/5) = -\\delta(t - \\pi/5)\\), not the shifted output (L9 pp.2–3)."},
+  {"type":"tf","q":"The modulator \\(y(t) = \\cos(5t)\\,x(t)\\) is linear and time invariant. Decide, and write a one-sentence justification or counterexample before checking.","answer":false,"why":"It is linear but not time invariant: \\(\\delta(t) \\mapsto \\delta(t)\\), yet \\(\\delta(t - \\pi/5) \\mapsto \\cos(\\pi)\\delta(t - \\pi/5) = -\\delta(t - \\pi/5)\\), not the shifted output (TI test, L9 p.3)."},
   {"type":"tf","q":"If the input to an LTI system is \\(3\\cos(2t) + \\cos(5t)\\), its zero-state output has no component at 4 rad/s. Decide, and write a one-sentence justification or counterexample before checking.","answer":true,"why":"\\(Y(\\omega) = X(\\omega)H(\\omega)\\) is zero wherever \\(X\\) is zero, so the output can only contain components at 2 and 5 rad/s (possibly scaled, shifted or removed); a nonlinear system such as a squarer could create 4 rad/s (L9 p.5)."},
   {"type":"mcq","q":"An ideal discrete-time high-pass filter has \\(H_d(\\Omega) = 1\\) for \\(\\pi/2 \\lt |\\Omega| \\le \\pi\\) and 0 for \\(|\\Omega| \\le \\pi/2\\). Which input passes through unchanged?","options":["\\(\\cos(7\\pi n/4)\\)","\\(\\cos(5\\pi n/4)\\)","\\(\\cos(2\\pi n)\\)","\\(\\cos(\\pi n/3)\\)"],"answer":1,"why":"Reduce to \\([-\\pi, \\pi]\\): \\(5\\pi/4 \\to -3\\pi/4\\), and \\(3\\pi/4 \\gt \\pi/2\\) passes; \\(7\\pi/4 \\to -\\pi/4\\) is stopped, \\(\\cos(2\\pi n) = 1\\) is \\(\\Omega = 0\\), and \\(\\pi/3\\) is below the cutoff (L9 p.6)."},
   {"type":"mcq","q":"A linear system with a nonzero initial state is driven by \\(x(t)\\). The input is doubled and the initial state is kept. What happens to the output?","options":["The whole output doubles, because the system is linear","Only the zero-input part doubles","Only the zero-state part doubles; the zero-input part is unchanged","Neither part changes, because the state fixes the output"],"answer":2,"why":"\\(y = y_{zi} + y_{zs}\\); \\(y_{zi}\\) depends only on the initial state and \\(y_{zs}\\) is linear in the input, so only \\(y_{zs}\\) doubles and the total does not double (L9 p.4)."},

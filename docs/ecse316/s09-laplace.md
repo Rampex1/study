@@ -27,7 +27,7 @@ because the term at infinity vanishes only when $\operatorname{Re}(s - a) > 0$. 
 
 - For a unilateral transform the ROC is a **right half-plane** $\operatorname{Re}(s) > \sigma_0$, to the right of a vertical line, or the whole plane, as for $\delta(t)$ (L9 p.9).
 - For a rational $X(s)$, the boundary passes through the **rightmost pole**: $\operatorname{Re}(s) > \max_p \operatorname{Re}(p)$ (L9 p.11).
-- For a sum, both integrals must converge, so the ROC is the overlap of the individual ROCs (generalising the linearity row of L9 p.10, which holds "wherever the transforms converge").
+- For a sum, both integrals must converge, so the ROC contains the overlap of the individual ROCs (usually it equals it; it can be larger when terms cancel) (generalising the linearity row of L9 p.10, which holds "wherever the transforms converge").
 
 ### When $X(s)$ gives the Fourier transform
 
@@ -65,7 +65,7 @@ With $x(t) \overset{\mathcal{L}}{\longleftrightarrow} X(s)$ (L9 p.10):
 | Convolution | $\displaystyle\int_0^t x_1(\tau)x_2(t - \tau)\,d\tau$ | $X_1(s)X_2(s)$ |
 
 - **Delay** needs the whole signal shifted, including its step: $x(t - T)u(t - T)$, not $x(t - T)u(t)$.
-- **Exponential weighting** shifts the ROC too: $e^{at}x(t)$ converges where $\operatorname{Re}(s - a)$ is in the old ROC. Applied to the cosine and sine rows it gives the damped pairs $e^{-at}\cos(\omega_0 t)u(t) \leftrightarrow \dfrac{s + a}{(s + a)^2 + \omega_0^2}$ and $e^{-at}\sin(\omega_0 t)u(t) \leftrightarrow \dfrac{\omega_0}{(s + a)^2 + \omega_0^2}$, which partial fractions need.
+- **Exponential weighting** shifts the ROC too: $e^{at}x(t)$ converges where $s - a$ is in the old ROC, so the boundary moves right by $a$. Applied to the cosine and sine rows it gives the damped pairs $e^{-at}\cos(\omega_0 t)u(t) \leftrightarrow \dfrac{s + a}{(s + a)^2 + \omega_0^2}$ and $e^{-at}\sin(\omega_0 t)u(t) \leftrightarrow \dfrac{\omega_0}{(s + a)^2 + \omega_0^2}$, which partial fractions need.
 - **Convolution** has limits 0 to $t$ because both signals are zero for negative time.
 
 ### Derivatives and initial conditions
@@ -166,7 +166,7 @@ All poles in the open left half-plane is the same as "the ROC contains the imagi
 | $\dfrac{1}{s^2 + 1}$ | none | $\pm j$ | $\operatorname{Re}(s) > 0$ | $\sin(t)\,u(t)$ | no |
 | $\dfrac{1}{s - 1}$ | none | $1$ | $\operatorname{Re}(s) > 1$ | $e^{t}u(t)$ | no |
 
-(From L9 p.11.) Poles **on** the axis, like $\pm j$, are not stable: $\int_0^\infty\lvert\sin t \rvert\,dt = \infty$, and the bounded input $\sin(t)u(t)$ produces a response that grows like $t$, the same mechanism as [S8 Example 4(c)](s08-systems.md#properties-from-the-impulse-response).
+(From L9 p.11.) Poles **on** the axis, like $\pm j$, are not stable: $\int_0^\infty\lvert\sin t \rvert\,dt = \infty$, and the bounded input $\sin(t)u(t)$ produces a response that grows like $t$ (derived), the same mechanism as [S8 Example 4(c)](s08-systems.md#properties-from-the-impulse-response).
 
 **Example 2.** An LTI system at rest obeys $\ddot y + 2\dot y + 10y = \dot x + 3x$.
 
@@ -210,7 +210,7 @@ All poles in the open left half-plane is the same as "the ROC contains the imagi
     Checks: $H(0) = \int_0^\infty h\,dt$, and numerical integration of $h$ gives 0.3. ✓ Numerical Laplace integrals of $h$ at $s = 1$ and $s = 2.5$ match $H(s)$ (0.3077 and 0.2588). ✓ Finite differences confirm $\ddot h + 2\dot h + 10h = 0$ for $t > 0$. ✓
 
 ![s-plane from -4 to 2.5 on the real axis and -4 to 4 on the imaginary axis. A circle marks the zero at -3 on the real axis. Two crosses mark the poles at -1 plus 3j and -1 minus 3j. A dashed vertical line at real part -1 bounds the shaded ROC to its right, which contains the imaginary axis](img/s09-pole-zero.svg)
-*Example 2. The ROC lies to the right of the rightmost poles and contains the imaginary axis, so the system is stable and $H(\omega) = H(j\omega)$.*
+*Example 2. The ROC lies to the right of the rightmost poles and contains the imaginary axis, so the system is stable and $H(\omega) = H(s)\big|_{s=j\omega}$.*
 
 ### Feedback and a stable gain range
 

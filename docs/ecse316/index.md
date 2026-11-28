@@ -40,5 +40,5 @@ The course uses these conventions throughout:
 - [S5. Fourier transform](s05-fourier-transform.md): tested on midterm 1
 - [S6. Discrete-time signals and the DTFT](s06-dt-dtft.md): tested on midterm 2
 - [S7. Sampling, aliasing and reconstruction](s07-sampling.md): tested on midterm 2
-- [S8. Systems: properties, LTI, filters and interconnection](s08-systems.md): tested on midterm 2 (properties only)
+- [S8. Systems: properties, LTI, filters and interconnection](s08-systems.md): tested on midterm 2
 - [S9. The Laplace transform](s09-laplace.md): not yet tested
