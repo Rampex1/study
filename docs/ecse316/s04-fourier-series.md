@@ -14,7 +14,7 @@ $$
 
 The frequencies $n\omega_0$, for integer $n$, are the **harmonics**: $n = 1$ is the fundamental, $n = 2$ the second harmonic, and so on.
 
-**Is a sum of sinusoids periodic?** A sum of sinusoids at $\omega_1, \omega_2, \dots$ is periodic only if every frequency is an integer multiple of one $\omega_0$. Then $\omega_0$ is the **largest** such value, and $T_0 = 2\pi/\omega_0$ (L5 pp.8–9).
+**Is a sum of sinusoids periodic?** A sum of sinusoids at $\omega_1, \omega_2, \dots$ is periodic only if every frequency is an integer multiple of one $\omega_0$. Then $\omega_0$ is the **largest** such value, and $T_0 = 2\pi/\omega_0$ (L5 p.8 example; p.9 practice 4).
 
 - $\cos 6t + \sin 15t$: $6 = 2 \cdot 3$ and $15 = 5 \cdot 3$, so $\omega_0 = 3$ rad/s, $T_0 = 2\pi/3$ s. The fundamental itself (3 rad/s) need not appear in the signal.
 - $\cos 2t + \cos \sqrt{3}\,t$: the ratio $2/\sqrt3$ is irrational, so no $\omega_0$ divides both. The sum is **not periodic** and has no Fourier series.
@@ -234,17 +234,17 @@ Write $x(t) \overset{\text{FS}}{\longleftrightarrow} D_n$ and $y(t) \overset{\te
 Notes:
 
 - **Shift.** Substitute $t - t_s$ in the synthesis sum; each term picks up $e^{-jn\omega_0 t_s}$. A shift by half a period gives $e^{-jn\pi} = (-1)^n$; a shift by a quarter period gives $e^{-jn\pi/2}$.
-- **Scaling** does not change the coefficients, only the frequencies they sit at. For $x(at - c)$, write $a(t - c/a)$ first, then apply the shift with the **new** fundamental $a\omega_0$ (L5 p.7).
+- **Scaling** does not change the coefficients, only the frequencies they sit at. For $x(at - c)$, write $a(t - c/a)$ first, then apply the shift with the **new** fundamental $a\omega_0$ (L5 p.7 practice hint).
 - **Conjugate symmetry.** A real signal has $|D_{-n}| = |D_n|$ and opposite phases. Its coefficients can still be complex, for example when the signal is not even.
 - **Adding a constant** changes only $D_0$.
 
-**Derived coefficients.** Let $p(t) \overset{\text{FS}}{\longleftrightarrow} C_n$ be a known pulse train. Subtracting a copy shifted by half a period (L5 p.7):
+**Derived coefficients.** Let $p(t) \overset{\text{FS}}{\longleftrightarrow} C_n$ be a known pulse train. Subtracting a copy shifted by half a period (generalising L5 p.7, which takes $P/T_0 = 1/2$):
 
 $$
 x(t) = p(t) - p(t - T_0/2) \overset{\text{FS}}{\longleftrightarrow} D_n = C_n\left(1 - e^{-jn\omega_0 T_0/2}\right) = C_n\left[1 - (-1)^n\right] .
 $$
 
-The factor $1 - (-1)^n$ is 0 for every even $n$, including $n = 0$, and 2 for odd $n$. So **all even harmonics vanish**, whatever $p$ is, and the odd ones double. Any zeros of $C_n$ itself vanish as well.
+The factor $1 - (-1)^n$ is 0 for every even $n$, including $n = 0$, and 2 for odd $n$. So **all even harmonics vanish**, whatever $p$ is (generalising L5 p.7), and the odd ones double. Any zeros of $C_n$ itself vanish as well.
 
 !!! exam "On the exam"
     Midterm 1 ended with a periodic waveform built from a pulse and a shifted, negated copy. After finding its coefficients, you had to list every nonzero index $n$ with $D_n = 0$ and name the factor in the formula responsible. To find such indices, look for the zeros of each factor separately: one from the shift (like $1 - (-1)^n$) and one from the sinc.
@@ -302,15 +302,15 @@ The factor $1 - (-1)^n$ is 0 for every even $n$, including $n = 0$, and 2 for od
 
 <script type="application/json" class="quiz">
 [
-  {"type":"tf","q":"\\(x(t) = \\cos(4t) + \\sin(2\\pi t)\\) is periodic. Decide, and write a one-sentence justification or counterexample before checking.","answer":false,"why":"The frequency ratio \\(4/(2\\pi) = 2/\\pi\\) is irrational, so no \\(\\omega_0\\) has both 4 and \\(2\\pi\\) as integer multiples, and the sum never repeats (L5 p.9)."},
+  {"type":"tf","q":"\\(x(t) = \\cos(4t) + \\sin(2\\pi t)\\) is periodic. Decide, and write a one-sentence justification or counterexample before checking.","answer":false,"why":"The frequency ratio \\(4/(2\\pi) = 2/\\pi\\) is irrational, so no \\(\\omega_0\\) has both 4 and \\(2\\pi\\) as integer multiples, and the sum never repeats (L5 p.9 practice 4)."},
   {"type":"num","q":"A signal with period 3 s equals 4 for \\(0 \\lt t \\lt 1\\) and \\(-2\\) for \\(1 \\lt t \\lt 3\\). What value does its Fourier series converge to at \\(t = 1\\)?","answer":1,"why":"At a jump the series converges to the midpoint of the two one-sided values: \\((4 + (-2))/2 = 1\\) (L5 p.1)."},
   {"type":"num","q":"A real periodic signal has \\(D_3 = 2e^{-j2\\pi/5}\\). Give the phase of \\(D_{-3}\\) in \\((-\\pi, \\pi]\\).","answer":1.2566370614359172,"unit":"rad","why":"A real signal has \\(D_{-n} = D_n^*\\), so \\(D_{-3} = 2e^{j2\\pi/5}\\), with phase \\(2\\pi/5 \\approx 1.257\\) rad (L5 p.6)."},
   {"type":"num","q":"A unit-height pulse train has pulse width 0.3 ms and period 1.2 ms. What is the smallest positive \\(n\\) with \\(D_n = 0\\)?","answer":4,"why":"\\(D_n = (P/T_0)\\,\\mathrm{sinc}(n\\pi P/T_0)\\) with \\(P/T_0 = 1/4\\); it vanishes when \\(n/4\\) is a nonzero integer, first at \\(n = 4\\) (L5 p.4)."},
   {"type":"num","q":"A real periodic signal has \\(\\omega_0 = 2\\) rad/s and \\(D_2 = 1.5 - 2j\\). In its real cosine form, what is the amplitude of the term at 4 rad/s?","answer":5,"why":"\\(D_2e^{j4t} + D_2^*e^{-j4t} = 2|D_2|\\cos(4t + \\angle D_2)\\), and \\(2|D_2| = 2\\sqrt{1.5^2 + 2^2} = 5\\) (L5 p.6)."},
-  {"type":"mcq","q":"If \\(x(t)\\) has coefficients \\(D_n\\) with fundamental \\(\\omega_0\\), what are the coefficients of \\(x(t - t_s)\\)?","options":["\\(D_n e^{jn\\omega_0 t_s}\\)","\\(D_n e^{-jn\\omega_0 t_s}\\)","\\(D_{n - t_s}\\)","\\(D_n\\), unchanged"],"answer":1,"why":"Substituting \\(t - t_s\\) in the synthesis sum multiplies each term by \\(e^{-jn\\omega_0 t_s}\\): magnitudes stay, phases change (L5 p.6)."},
+  {"type":"mcq","q":"If \\(x(t)\\) has coefficients \\(D_n\\) with fundamental \\(\\omega_0\\), what are the coefficients of \\(x(t - t_s)\\)?","options":["\\(D_n e^{jn\\omega_0 t_s}\\)","\\(D_n e^{-jn\\omega_0 t_s}\\)","\\(D_n e^{-j\\omega_0 t_s}\\)","\\(D_n\\), unchanged"],"answer":1,"why":"Substituting \\(t - t_s\\) in the synthesis sum multiplies each term by \\(e^{-jn\\omega_0 t_s}\\): magnitudes stay, phases change; the shift of harmonic \\(n\\) is \\(n\\) times that of the fundamental, so the \\(n\\) cannot be dropped (L5 p.6)."},
   {"type":"tf","q":"A real periodic signal always has real Fourier-series coefficients. Decide, and write a one-sentence justification or counterexample before checking.","answer":false,"why":"\\(\\sin(\\omega_0 t)\\) is real but has \\(D_1 = 1/(2j) = -j/2\\); a real signal only needs \\(D_{-n} = D_n^*\\), and real coefficients need the signal to be even as well (L5 p.6)."},
   {"type":"mcq","q":"\\(x(t)\\) has period \\(T_0\\) and coefficients \\(D_n\\). Which describes the series of \\(x(3t)\\)?","options":["Coefficients \\(D_n/3\\), fundamental \\(\\omega_0\\)","Coefficients \\(D_{3n}\\), fundamental \\(\\omega_0\\)","Coefficients \\(D_n\\), fundamental \\(3\\omega_0\\)","Coefficients \\(3D_n\\), fundamental \\(\\omega_0/3\\)"],"answer":2,"why":"\\(x(3t) = \\sum_n D_n e^{jn(3\\omega_0)t}\\): the same coefficients on a harmonic grid three times wider, with period \\(T_0/3\\) (L5 p.6)."},
-  {"type":"open","q":"Let \\(p(t)\\) be a periodic pulse train with coefficients \\(C_n\\). Show that \\(x(t) = p(t) - p(t - T_0/2)\\) has \\(D_n = C_n[1 - (-1)^n]\\), and say which harmonics of \\(x\\) vanish whatever the duty ratio.","model":"By linearity and the shift rule, \\(D_n = C_n - C_n e^{-jn\\omega_0 T_0/2}\\). Since \\(\\omega_0 T_0 = 2\\pi\\), the exponent is \\(-jn\\pi\\) and \\(e^{-jn\\pi} = (-1)^n\\), so \\(D_n = C_n[1 - (-1)^n]\\). The bracket is 0 for every even \\(n\\), including \\(n = 0\\), so all even harmonics and the average vanish; odd ones are \\(2C_n\\), which are zero only where \\(C_n\\) itself is (L5 p.7)."},
+  {"type":"open","q":"Let \\(p(t)\\) be a periodic pulse train with coefficients \\(C_n\\). Show that \\(x(t) = p(t) - p(t - T_0/2)\\) has \\(D_n = C_n[1 - (-1)^n]\\), and say which harmonics of \\(x\\) vanish whatever the duty ratio.","model":"By linearity and the shift rule, \\(D_n = C_n - C_n e^{-jn\\omega_0 T_0/2}\\). Since \\(\\omega_0 T_0 = 2\\pi\\), the exponent is \\(-jn\\pi\\) and \\(e^{-jn\\pi} = (-1)^n\\), so \\(D_n = C_n[1 - (-1)^n]\\). The bracket is 0 for every even \\(n\\), including \\(n = 0\\), so all even harmonics and the average vanish; odd ones are \\(2C_n\\), which are zero only where \\(C_n\\) itself is (generalising L5 p.7)."},
   {"type":"open","q":"Explain why a real periodic signal has \\(D_{-n} = D_n^*\\), and how each pair \\(D_n, D_{-n}\\) turns into one real sinusoid.","model":"Conjugating the synthesis sum gives \\(x^*(t) = \\sum_n D_{-n}^* e^{jn\\omega_0 t}\\). If \\(x\\) is real, \\(x^* = x\\), and coefficients are unique, so \\(D_n = D_{-n}^*\\). Writing \\(D_n = |D_n|e^{j\\phi_n}\\), the pair sums to \\(|D_n|(e^{j(n\\omega_0 t + \\phi_n)} + e^{-j(n\\omega_0 t + \\phi_n)}) = 2|D_n|\\cos(n\\omega_0 t + \\phi_n)\\): amplitude twice the coefficient magnitude, phase equal to the angle of \\(D_n\\) (L5 p.6)."}
 ]
 </script>

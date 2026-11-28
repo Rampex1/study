@@ -52,7 +52,7 @@ $$
 
 The upper limit vanishes because $|e^{-(a + j\omega)t}| = e^{-at} \to 0$; that is where $a > 0$ is needed.
 
-**Rectangular pulse** (L6 p.11). For $p(t) = 1$ on $|t| < P/2$ and 0 elsewhere:
+**Rectangular pulse** (derived here; L6 p.11 practice 2). For $p(t) = 1$ on $|t| < P/2$ and 0 elsewhere:
 
 $$
 P(\omega) = \int_{-P/2}^{P/2} e^{-j\omega t}\,dt = \frac{e^{-j\omega P/2} - e^{j\omega P/2}}{-j\omega} = \frac{2\sin(\omega P/2)}{\omega} = P\operatorname{sinc}\!\left(\frac{\omega P}{2}\right) .
@@ -60,9 +60,9 @@ $$
 
 - $P(0) = P$, the area of the pulse. Evaluate $\omega = 0$ directly in the integral, or use $\operatorname{sinc}(0) = 1$.
 - Zeros where $\omega P/2 = k\pi$: at $\omega = 2\pi k/P$, $k \ne 0$. The first positive zero is $2\pi/P$. A **wider pulse has a narrower spectrum**.
-- $P(\omega)$ is real and changes sign; where it is negative, its phase is $\pm\pi$.
+- $P(\omega)$ is real and changes sign; where it is negative, its phase is $\pi$ (phase taken in $(-\pi, \pi]$).
 
-**Two-sided exponential** (L6 p.11). Split the integral at $t = 0$:
+**Two-sided exponential** (derived here; L6 p.11 practice 1). Split the integral at $t = 0$:
 
 $$
 e^{-a|t|} \overset{\text{FT}}{\longleftrightarrow} \int_{-\infty}^{0} e^{(a - j\omega)t}\,dt + \int_0^\infty e^{-(a + j\omega)t}\,dt = \frac{1}{a - j\omega} + \frac{1}{a + j\omega} = \frac{2a}{a^2 + \omega^2} .
@@ -178,7 +178,7 @@ The spectrum $1/\sqrt{a^2 + \omega^2}$ never reaches zero, so its strict bandwid
 
     (c) $|X| = 2.5/\sqrt2$ when $4 + \omega^2 = 8$, so $\omega = 2$ rad/s, which is $2/(2\pi) \approx 0.318$ Hz.
 
-    (d) $5/\sqrt{4 + \omega^2} = 0.25$ gives $\sqrt{4 + \omega^2} = 20$, $\omega = \sqrt{396} \approx 19.90$ rad/s. A different threshold gives a bandwidth ten times larger, so an effective bandwidth means nothing without its threshold. Check: $X(0) = 5/2$ equals the area $\int_0^\infty 5e^{-2t}\,dt = 5/2$. ✓
+    (d) $5/\sqrt{4 + \omega^2} = 0.25$ gives $\sqrt{4 + \omega^2} = 20$, $\omega = \sqrt{396} \approx 19.90$ rad/s. A different threshold gives a bandwidth about ten times larger, so an effective bandwidth means nothing without its threshold. Check: $X(0) = 5/2$ equals the area $\int_0^\infty 5e^{-2t}\,dt = 5/2$. ✓
 
 ![Top: magnitude 5 over the square root of 4 plus omega squared, peaking at 2.5 at omega = 0, with the -3 dB level 1.77 marked at omega = plus and minus 2. Bottom: phase falling from near pi/2 to near -pi/2, passing through pi/4 at omega = -2 and -pi/4 at omega = 2](img/s05-mag-phase.svg)
 *Magnitude and phase of Example 3. The −3 dB points sit at $\omega = \pm a = \pm2$ rad/s, where the phase is $\mp\pi/4$.*
@@ -217,7 +217,7 @@ Assume $x(t) \overset{\text{FT}}{\longleftrightarrow} X(\omega)$ and $h(t) \over
 - **Multiplication ↔ convolution**, with the factor $1/2\pi$ from the synthesis formula. Do not mix the two up: convolution in time is a product in frequency, and a product in time is a convolution in frequency.
 
 !!! offslides "Not on the slides"
-    The frequency-shift row $x(t)e^{j\omega_c t} \leftrightarrow X(\omega - \omega_c)$ is from the Midterm 1 formula sheet. Lecture 6 only uses it implicitly, inside the modulation example. It follows from the definition: $\int x(t)e^{j\omega_c t}e^{-j\omega t}\,dt = X(\omega - \omega_c)$. Modulation is then this rule applied to the two halves of $\cos(\omega_c t)$.
+    The frequency-shift row $x(t)e^{j\omega_c t} \leftrightarrow X(\omega - \omega_c)$ is from the Midterm 1 formula sheet. Lecture 6 does not state it; its modulation example (L6 p.9) goes through the multiplication property instead. It follows from the definition: $\int x(t)e^{j\omega_c t}e^{-j\omega t}\,dt = X(\omega - \omega_c)$. Modulation is then this rule applied to the two halves of $\cos(\omega_c t)$.
 
 **Standard pairs.** With $a > 0$, $P > 0$, $\tau > 0$:
 
@@ -228,11 +228,11 @@ Assume $x(t) \overset{\text{FT}}{\longleftrightarrow} X(\omega)$ and $h(t) \over
 | $e^{j\omega_0 t}$ | $2\pi\delta(\omega - \omega_0)$ | L6 p.6 |
 | $\cos(\omega_c t)$ | $\pi\left[\delta(\omega - \omega_c) + \delta(\omega + \omega_c)\right]$ | L6 p.6 |
 | $e^{-at}u(t)$ | $\dfrac{1}{a + j\omega}$ | L6 p.4 |
-| $e^{-a\lvert t \rvert}$ | $\dfrac{2a}{a^2 + \omega^2}$ | L6 p.11 |
-| $1$ for $\lvert t \rvert < P/2$, else 0 | $P\operatorname{sinc}(\omega P/2)$ | L6 p.11 |
-| $1 - \lvert t \rvert/\tau$ for $\lvert t \rvert \le \tau$, else 0 | $\tau\operatorname{sinc}^2(\omega\tau/2)$ | L6 p.11 |
+| $e^{-a\lvert t \rvert}$ | $\dfrac{2a}{a^2 + \omega^2}$ | derived above; L6 p.11 practice 1 |
+| $1$ for $\lvert t \rvert < P/2$, else 0 | $P\operatorname{sinc}(\omega P/2)$ | derived above; L6 p.11 practice 2; MT1 formula sheet |
+| $1 - \lvert t \rvert/\tau$ for $\lvert t \rvert \le \tau$, else 0 | $\tau\operatorname{sinc}^2(\omega\tau/2)$ | derived below; L6 p.11 practice 4 |
 
-**The triangle as a convolution** (L6 p.11). Let $r(t) = 1$ for $|t| < \tau/2$. Convolving two equal rectangles gives a triangle ([S3](s03-convolution.md)): $(r * r)(t)$ is the overlap length $\tau - |t|$ for $|t| \le \tau$. So the unit-height triangle of half-width $\tau$ is
+**The triangle as a convolution** (derived here; L6 p.11 practice 4). Let $r(t) = 1$ for $|t| < \tau/2$. Convolving two equal rectangles gives a triangle ([S3](s03-convolution.md)): $(r * r)(t)$ is the overlap length $\tau - |t|$ for $|t| \le \tau$. So the unit-height triangle of half-width $\tau$ is
 
 $$
 x(t) = \frac{(r * r)(t)}{\tau} \overset{\text{FT}}{\longleftrightarrow} \frac{R(\omega)^2}{\tau} = \frac{\left[\tau\operatorname{sinc}(\omega\tau/2)\right]^2}{\tau} = \tau\operatorname{sinc}^2\!\left(\frac{\omega\tau}{2}\right) .
@@ -295,7 +295,7 @@ Two half-height copies of $M$, centred at $\pm\omega_c$. If $M(\omega)$ is zero 
 This is **double-sideband suppressed-carrier** (DSB-SC) amplitude modulation: no carrier impulse appears in $Y$, only the shifted message.
 
 !!! exam "On the exam"
-    A Midterm 1 short answer gave a band-limited message multiplied by a cosine and asked for the output transform in terms of the message transform, plus the lower and upper edges of the band at positive frequencies. Two marks: the formula and the two edges.
+    A Midterm 1 short answer gave a band-limited message multiplied by a cosine and asked for the output transform in terms of the message transform, plus where the positive-frequency band starts and ends. Two marks: the formula and the two edges.
 
 **Example 5.** A real message $m(t)$ has $M(\omega) = 1 - |\omega|/2000$ for $|\omega| < 2000$ rad/s and $M(\omega) = 0$ otherwise. Let $y(t) = m(t)\cos(10^4 t)$.
 
@@ -340,7 +340,7 @@ $$
 
 The spectrum is a row of impulses at the harmonics, with **weights $2\pi D_n$**. For example, $3 + 4\cos(2t)$ has $D_0 = 3$ and $D_{\pm1} = 2$ with $\omega_0 = 2$, so its transform is $6\pi\delta(\omega) + 4\pi\delta(\omega - 2) + 4\pi\delta(\omega + 2)$.
 
-**Periodic extension.** If the period is copies of a pulse with transform $X_p(\omega)$, then $D_n = X_p(n\omega_0)/T_0$ (L6 p.2). Keep three objects apart (L6 p.10):
+**Periodic extension.** If the signal is a pulse with transform $X_p(\omega)$ repeated every $T_0$, then $D_n = X_p(n\omega_0)/T_0$ (L6 p.2). Keep three objects apart (L6 p.10):
 
 | Object | What it is |
 |---|---|
@@ -393,15 +393,15 @@ The impulse weights are $\omega_0 X_p(n\omega_0)$: samples of the pulse spectrum
 
 <script type="application/json" class="quiz">
 [
-  {"type":"num","q":"\\(x(t) = 1 - |t|/2\\) for \\(|t| \\le 2\\) and 0 otherwise. Find \\(X(\\pi/2)\\).","answer":0.8105694691387022,"why":"The triangle pair with \\(\\tau = 2\\) gives \\(X(\\omega) = 2\\,\\mathrm{sinc}^2(\\omega)\\), so \\(X(\\pi/2) = 2(2/\\pi)^2 = 8/\\pi^2 \\approx 0.811\\) (L6 p.11)."},
+  {"type":"num","q":"\\(x(t) = 1 - |t|/2\\) for \\(|t| \\le 2\\) and 0 otherwise. Find \\(X(\\pi/2)\\).","answer":0.8105694691387022,"why":"The triangle pair with \\(\\tau = 2\\) gives \\(X(\\omega) = 2\\,\\mathrm{sinc}^2(\\omega)\\), so \\(X(\\pi/2) = 2(2/\\pi)^2 = 8/\\pi^2 \\approx 0.811\\) (L6 p.11 practice 4)."},
   {"type":"tf","q":"Compressing a signal in time, replacing \\(x(t)\\) by \\(x(2t)\\), makes its spectrum narrower. Decide, and write a one-sentence justification or counterexample before checking.","answer":false,"why":"\\(x(2t) \\leftrightarrow \\tfrac12 X(\\omega/2)\\): every feature of the spectrum moves to twice the frequency, so it gets wider (and lower) (L6 p.7)."},
   {"type":"num","q":"Find \\(|X(4)|\\) for \\(x(t) = 6e^{-3t}u(t)\\).","answer":1.2,"why":"\\(X(\\omega) = 6/(3 + j\\omega)\\), so \\(|X(4)| = 6/\\sqrt{9 + 16} = 1.2\\) (L6 p.4)."},
   {"type":"num","q":"For \\(X(\\omega) = 1/(2 + j\\omega)\\), give \\(\\angle X(\\omega)\\) at \\(\\omega = -2\\sqrt{3}\\) rad/s, in \\((-\\pi, \\pi]\\).","answer":1.0471975511965976,"unit":"rad","why":"\\(\\angle X = -\\tan^{-1}(\\omega/2) = -\\tan^{-1}(-\\sqrt3) = \\pi/3 \\approx 1.047\\) rad; the phase is odd, so negative frequencies get positive phase (L6 p.4)."},
   {"type":"mcq","q":"If \\(x(t) \\leftrightarrow X(\\omega)\\) and \\(h(t) \\leftrightarrow H(\\omega)\\), what is the transform of the product \\(x(t)h(t)\\)?","options":["\\(X(\\omega)H(\\omega)\\)","\\((X \\ast H)(\\omega)\\)","\\(2\\pi X(\\omega)H(\\omega)\\)","\\(\\frac{1}{2\\pi}(X \\ast H)(\\omega)\\)"],"answer":3,"why":"A product in time is a convolution in frequency, with \\(1/2\\pi\\) from the synthesis formula; \\(X(\\omega)H(\\omega)\\) belongs to a convolution in time (L6 p.8)."},
   {"type":"num","q":"What is the weight of the impulse at \\(\\omega = 5\\) rad/s in the transform of \\(x(t) = 4 + 3\\cos(5t)\\)?","answer":9.42477796076938,"why":"\\(D_1 = 3/2\\), and a periodic signal's transform has weights \\(2\\pi D_n\\), so \\(2\\pi \\cdot 1.5 = 3\\pi \\approx 9.42\\); equivalently \\(3 \\cdot \\pi\\) from the cosine pair (L6 pp.6, 10)."},
-  {"type":"num","q":"\\(M(\\omega)\\) is zero for \\(|\\omega| \\gt 300\\) rad/s. What is the upper edge of the positive-frequency band of \\(m(t)\\cos(5000t)\\)?","answer":5300,"rtol":0,"atol":0.5,"unit":"rad/s","why":"\\(Y(\\omega) = \\tfrac12 M(\\omega - 5000) + \\tfrac12 M(\\omega + 5000)\\); the copy at 5000 spans \\([4700, 5300]\\) rad/s, bandwidth 600 rad/s (L6 p.9)."},
+  {"type":"num","q":"\\(M(\\omega)\\) is zero for \\(|\\omega| \\gt 300\\) rad/s. What is the upper edge of the positive-frequency band of \\(m(t)\\cos(5000t)\\), with \\(t\\) in seconds?","answer":5300,"rtol":0,"atol":0.5,"unit":"rad/s","why":"\\(Y(\\omega) = \\tfrac12 M(\\omega - 5000) + \\tfrac12 M(\\omega + 5000)\\); the copy at 5000 spans \\([4700, 5300]\\) rad/s, bandwidth 600 rad/s (L6 p.9)."},
   {"type":"tf","q":"The −3 dB point of \\(X(\\omega) = 1/(a + j\\omega)\\), \\(a \\gt 0\\), is at \\(\\omega = a/\\sqrt{2}\\). Decide, and write a one-sentence justification or counterexample before checking.","answer":false,"why":"\\(|X(a)| = 1/\\sqrt{2a^2} = |X(0)|/\\sqrt2\\), so the −3 dB point is at \\(\\omega = a\\) (L6 p.5)."},
   {"type":"open","q":"An isolated pulse \\(x(t)\\) has transform \\(X(\\omega)\\). Explain how the Fourier-series coefficients of its periodic extension with period \\(T_0\\) relate to \\(X\\), and why the transform of that periodic signal has impulses of weight \\(2\\pi D_n\\).","model":"On one centred period the extension equals \\(x\\), so \\(D_n = \\frac{1}{T_0}\\int x(t)e^{-jn\\omega_0 t}dt = X(n\\omega_0)/T_0\\): samples of \\(X\\) every \\(\\omega_0\\), scaled by \\(1/T_0\\). The periodic signal is \\(\\sum_n D_n e^{jn\\omega_0 t}\\), and each exponential transforms to \\(2\\pi\\delta(\\omega - n\\omega_0)\\), so by linearity its transform is \\(2\\pi\\sum_n D_n\\delta(\\omega - n\\omega_0)\\) (L6 pp.2, 10)."},
-  {"type":"open","q":"For \\(p(t) = 1\\) on \\(|t| \\lt P/2\\), explain which of \\(p(2t)\\) and \\(p(t - t_d)\\) moves the zeros of the magnitude spectrum, and why.","model":"\\(P(\\omega) = P\\,\\mathrm{sinc}(\\omega P/2)\\) has zeros at \\(2\\pi k/P\\). Scaling gives \\(p(2t) \\leftrightarrow \\tfrac12 P(\\omega/2) = \\tfrac{P}{2}\\mathrm{sinc}(\\omega P/4)\\), whose zeros move out to \\(4\\pi k/P\\) because the pulse is half as wide. A delay only multiplies by \\(e^{-j\\omega t_d}\\), which has magnitude 1, so \\(|P(\\omega)|\\) and its zeros are unchanged; only the phase changes (L6 pp.7, 11)."}
+  {"type":"open","q":"For \\(p(t) = 1\\) on \\(|t| \\lt P/2\\), explain which of \\(p(2t)\\) and \\(p(t - t_d)\\) moves the zeros of the magnitude spectrum, and why.","model":"\\(P(\\omega) = P\\,\\mathrm{sinc}(\\omega P/2)\\) has zeros at \\(2\\pi k/P\\). Scaling gives \\(p(2t) \\leftrightarrow \\tfrac12 P(\\omega/2) = \\tfrac{P}{2}\\mathrm{sinc}(\\omega P/4)\\), whose zeros move out to \\(4\\pi k/P\\) because the pulse is half as wide. A delay only multiplies by \\(e^{-j\\omega t_d}\\), which has magnitude 1, so \\(|P(\\omega)|\\) and its zeros are unchanged; only the phase changes (L6 p.7; L6 p.11 practice 2)."}
 ]
 </script>
