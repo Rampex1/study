@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 990 380" width="990" height="380">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<title>Three panels with three inputs and outputs A, B, C. (a) Input queueing, slot 1: inputs 1 and 2 both have an A packet at the head; input 1 wins, input 2 is blocked, and its C packet waits behind although output C is idle. (b) Slot 2: input 1 sends B and input 2 sends A. (c) Output queueing with a fabric at N times R: all head packets cross in slot 1 and two A packets queue at output A</title>
+<defs><marker id="mA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e03131"/></marker><marker id="mB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1c7ed6"/></marker><marker id="mC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f9e44"/></marker></defs>
+<g font-family="system-ui, sans-serif">
+<line x1="330" y1="10" x2="330" y2="370" stroke="#dee2e6"/><line x1="660" y1="10" x2="660" y2="370" stroke="#dee2e6"/>
+<text x="165.0" y="30" font-size="16" style="font-size: 16px" text-anchor="middle" fill="#212529" font-weight="600">(a) input queueing, slot 1</text>
+<text x="165.0" y="52" font-size="14" style="font-size: 14px" text-anchor="middle" fill="#868e96">fabric moves 1 packet per output</text>
+<rect x="120" y="70" width="90" height="210" fill="#f1f3f5" stroke="#212529" stroke-width="1.5"/>
+<text x="165" y="292" font-size="14" style="font-size: 14px" text-anchor="middle" fill="#868e96">fabric</text>
+<text x="12" y="95" font-size="14" style="font-size: 14px" text-anchor="start" fill="#212529">in 1</text>
+<rect x="44" y="74" width="70" height="32" fill="#ffffff" stroke="#212529" stroke-width="1.5"/>
+<rect x="84" y="78" width="26" height="24" fill="#e7f5ff" stroke="#1c7ed6" stroke-width="2"/>
+<text x="97" y="95" font-size="14" style="font-size: 14px" text-anchor="middle" fill="#1c7ed6" font-weight="600">B</text>
+<rect x="50" y="78" width="26" height="24" fill="#ffe3e3" stroke="#e03131" stroke-width="2"/>
+<text x="63" y="95" font-size="14" style="font-size: 14px" text-anchor="middle" fill="#e03131" font-weight="600">A</text>
+<rect x="240" y="70" width="44" height="40" fill="#ffffff" stroke="#e03131" stroke-width="2"/>
+<text x="300" y="95" font-size="15" style="font-size: 15px" text-anchor="start" fill="#e03131" font-weight="600">A</text>
+<text x="12" y="175" font-size="14" style="font-size: 14px" text-anchor="start" fill="#212529">in 2</text>
+<rect x="44" y="154" width="70" height="32" fill="#ffffff" stroke="#212529" stroke-width="1.5"/>
+<rect x="84" y="158" width="26" height="24" fill="#ebfbee" stroke="#2f9e44" stroke-width="2"/>
+<text x="97" y="175" font-size="14" style="font-size: 14px" text-anchor="middle" fill="#2f9e44" font-weight="600">C</text>
+<rect x="50" y="158" width="26" height="24" fill="#ffe3e3" stroke="#e03131" stroke-width="2"/>
+<text x="63" y="175" font-size="14" style="font-size: 14px" text-anchor="middle" fill="#e03131" font-weight="600">A</text>
+<rect x="240" y="150" width="44" height="40" fill="#ffffff" stroke="#1c7ed6" stroke-width="2"/>
+<text x="300" y="175" font-size="15" style="font-size: 15px" text-anchor="start" fill="#1c7ed6" font-weight="600">B</text>
+<text x="12" y="255" font-size="14" style="font-size: 14px" text-anchor="start" fill="#212529">in 3</text>
+<rect x="44" y="234" width="70" height="32" fill="#ffffff" stroke="#212529" stroke-width="1.5"/>
+<rect x="84" y="238" width="26" height="24" fill="#e7f5ff" stroke="#1c7ed6" stroke-width="2"/>
+<text x="97" y="255" font-size="14" style="font-size: 14px" text-anchor="middle" fill="#1c7ed6" font-weight="600">B</text>
+<rect x="240" y="230" width="44" height="40" fill="#ffffff" stroke="#2f9e44" stroke-width="2"/>
+<text x="300" y="255" font-size="15" style="font-size: 15px" text-anchor="start" fill="#2f9e44" font-weight="600">C</text>
+<path d="M114,90 H150 L190,90 H238" fill="none" stroke="#e03131" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#mA)"/>
+<path d="M114,170 H150 L165,138.0" fill="none" stroke="#868e96" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="176" y="144.0" font-size="16" style="font-size: 16px" text-anchor="middle" fill="#212529">✕</text>
+<path d="M114,250 H150 L190,170 H238" fill="none" stroke="#1c7ed6" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#mB)"/>
+<text x="165.0" y="318" font-size="14" style="font-size: 14px" text-anchor="middle" fill="#212529">in 2 loses output A; its C packet</text>
+<text x="165.0" y="338" font-size="14" style="font-size: 14px" text-anchor="middle" fill="#212529">waits behind it while C is idle:</text>
+<text x="165.0" y="358" font-size="14" style="font-size: 14px" text-anchor="middle" fill="#212529">head-of-the-line blocking</text>
+<text x="495.0" y="30" font-size="16" style="font-size: 16px" text-anchor="middle" fill="#212529" font-weight="600">(b) input queueing, slot 2</text>
+<text x="495.0" y="52" font-size="14" style="font-size: 14px" text-anchor="middle" fill="#868e96"></text>
+<rect x="450" y="70" width="90" height="210" fill="#f1f3f5" stroke="#212529" stroke-width="1.5"/>
+<text x="495" y="292" font-size="14" style="font-size: 14px" text-anchor="middle" fill="#868e96">fabric</text>
+<text x="342" y="95" font-size="14" style="font-size: 14px" text-anchor="start" fill="#212529">in 1</text>
+<rect x="374" y="74" width="70" height="32" fill="#ffffff" stroke="#212529" stroke-width="1.5"/>
+<rect x="414" y="78" width="26" height="24" fill="#e7f5ff" stroke="#1c7ed6" stroke-width="2"/>
+<text x="427" y="95" font-size="14" style="font-size: 14px" text-anchor="middle" fill="#1c7ed6" font-weight="600">B</text>
+<rect x="570" y="70" width="44" height="40" fill="#ffffff" stroke="#e03131" stroke-width="2"/>
+<text x="630" y="95" font-size="15" style="font-size: 15px" text-anchor="start" fill="#e03131" font-weight="600">A</text>
+<text x="342" y="175" font-size="14" style="font-size: 14px" text-anchor="start" fill="#212529">in 2</text>
+<rect x="374" y="154" width="70" height="32" fill="#ffffff" stroke="#212529" stroke-width="1.5"/>
+<rect x="414" y="158" width="26" height="24" fill="#ebfbee" stroke="#2f9e44" stroke-width="2"/>
+<text x="427" y="175" font-size="14" style="font-size: 14px" text-anchor="middle" fill="#2f9e44" font-weight="600">C</text>
+<rect x="380" y="158" width="26" height="24" fill="#ffe3e3" stroke="#e03131" stroke-width="2"/>
+<text x="393" y="175" font-size="14" style="font-size: 14px" text-anchor="middle" fill="#e03131" font-weight="600">A</text>
+<rect x="570" y="150" width="44" height="40" fill="#ffffff" stroke="#1c7ed6" stroke-width="2"/>
+<text x="630" y="175" font-size="15" style="font-size: 15px" text-anchor="start" fill="#1c7ed6" font-weight="600">B</text>
+<text x="342" y="255" font-size="14" style="font-size: 14px" text-anchor="start" fill="#212529">in 3</text>
+<rect x="374" y="234" width="70" height="32" fill="#ffffff" stroke="#212529" stroke-width="1.5"/>
+<rect x="570" y="230" width="44" height="40" fill="#ffffff" stroke="#2f9e44" stroke-width="2"/>
+<text x="630" y="255" font-size="15" style="font-size: 15px" text-anchor="start" fill="#2f9e44" font-weight="600">C</text>
+<path d="M444,90 H480 L520,170 H568" fill="none" stroke="#1c7ed6" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#mB)"/>
+<path d="M444,170 H480 L520,90 H568" fill="none" stroke="#e03131" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#mA)"/>
+<text x="495.0" y="318" font-size="14" style="font-size: 14px" text-anchor="middle" fill="#212529">in 2's A crosses now;</text>
+<text x="495.0" y="338" font-size="14" style="font-size: 14px" text-anchor="middle" fill="#212529">its C packet crosses in slot 3</text>
+<text x="825.0" y="30" font-size="16" style="font-size: 16px" text-anchor="middle" fill="#212529" font-weight="600">(c) output queueing, slot 1</text>
+<text x="825.0" y="52" font-size="14" style="font-size: 14px" text-anchor="middle" fill="#868e96">fabric at N·R; outputs at end of slot</text>
+<rect x="780" y="70" width="90" height="210" fill="#f1f3f5" stroke="#212529" stroke-width="1.5"/>
+<text x="825" y="292" font-size="14" style="font-size: 14px" text-anchor="middle" fill="#868e96">fabric</text>
+<text x="672" y="95" font-size="14" style="font-size: 14px" text-anchor="start" fill="#212529">in 1</text>
+<rect x="704" y="74" width="70" height="32" fill="#ffffff" stroke="#212529" stroke-width="1.5"/>
+<rect x="744" y="78" width="26" height="24" fill="#e7f5ff" stroke="#1c7ed6" stroke-width="2"/>
+<text x="757" y="95" font-size="14" style="font-size: 14px" text-anchor="middle" fill="#1c7ed6" font-weight="600">B</text>
+<rect x="710" y="78" width="26" height="24" fill="#ffe3e3" stroke="#e03131" stroke-width="2"/>
+<text x="723" y="95" font-size="14" style="font-size: 14px" text-anchor="middle" fill="#e03131" font-weight="600">A</text>
+<rect x="900" y="70" width="44" height="40" fill="#ffffff" stroke="#e03131" stroke-width="2"/>
+<text x="960" y="95" font-size="15" style="font-size: 15px" text-anchor="start" fill="#e03131" font-weight="600">A</text>
+<rect x="904" y="92" width="36" height="14" fill="#ffe3e3" stroke="#e03131" stroke-width="1.5"/>
+<rect x="904" y="75" width="36" height="14" fill="#ffe3e3" stroke="#e03131" stroke-width="1.5"/>
+<text x="672" y="175" font-size="14" style="font-size: 14px" text-anchor="start" fill="#212529">in 2</text>
+<rect x="704" y="154" width="70" height="32" fill="#ffffff" stroke="#212529" stroke-width="1.5"/>
+<rect x="744" y="158" width="26" height="24" fill="#ebfbee" stroke="#2f9e44" stroke-width="2"/>
+<text x="757" y="175" font-size="14" style="font-size: 14px" text-anchor="middle" fill="#2f9e44" font-weight="600">C</text>
+<rect x="710" y="158" width="26" height="24" fill="#ffe3e3" stroke="#e03131" stroke-width="2"/>
+<text x="723" y="175" font-size="14" style="font-size: 14px" text-anchor="middle" fill="#e03131" font-weight="600">A</text>
+<rect x="900" y="150" width="44" height="40" fill="#ffffff" stroke="#1c7ed6" stroke-width="2"/>
+<text x="960" y="175" font-size="15" style="font-size: 15px" text-anchor="start" fill="#1c7ed6" font-weight="600">B</text>
+<rect x="904" y="172" width="36" height="14" fill="#e7f5ff" stroke="#1c7ed6" stroke-width="1.5"/>
+<text x="672" y="255" font-size="14" style="font-size: 14px" text-anchor="start" fill="#212529">in 3</text>
+<rect x="704" y="234" width="70" height="32" fill="#ffffff" stroke="#212529" stroke-width="1.5"/>
+<rect x="744" y="238" width="26" height="24" fill="#e7f5ff" stroke="#1c7ed6" stroke-width="2"/>
+<text x="757" y="255" font-size="14" style="font-size: 14px" text-anchor="middle" fill="#1c7ed6" font-weight="600">B</text>
+<rect x="900" y="230" width="44" height="40" fill="#ffffff" stroke="#2f9e44" stroke-width="2"/>
+<text x="960" y="255" font-size="15" style="font-size: 15px" text-anchor="start" fill="#2f9e44" font-weight="600">C</text>
+<path d="M774,90 H810 L850,90 H898" fill="none" stroke="#e03131" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#mA)"/>
+<path d="M774,170 H810 L850,90 H898" fill="none" stroke="#e03131" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#mA)"/>
+<path d="M774,250 H810 L850,170 H898" fill="none" stroke="#1c7ed6" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#mB)"/>
+<text x="825.0" y="318" font-size="14" style="font-size: 14px" text-anchor="middle" fill="#212529">both A packets cross at once;</text>
+<text x="825.0" y="338" font-size="14" style="font-size: 14px" text-anchor="middle" fill="#212529">one waits in output A's buffer,</text>
+<text x="825.0" y="358" font-size="14" style="font-size: 14px" text-anchor="middle" fill="#212529">which can overflow if this persists</text>
+</g>
+</svg>

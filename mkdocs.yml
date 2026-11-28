@@ -63,6 +63,8 @@ nav:
       - "N7. Reliable data transfer: rdt, Go-Back-N and Selective Repeat": ecse316/n07-rdt-gbn-sr.md
       - "N8. TCP: segments, sequence numbers, timeouts and connections": ecse316/n08-tcp.md
       - N9. Congestion control: ecse316/n09-congestion.md
+      - "N10. The network layer: data plane and router architecture": ecse316/n10-router.md
+      - "N11. IP: datagrams, addressing, DHCP and NAT": ecse316/n11-ip.md
 
 # Old ECSE 326 URLs (before the per-course tabs) keep working. Listing plugins replaces the
 # defaults, so search must stay listed.

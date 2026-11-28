@@ -54,3 +54,5 @@ The course uses these conventions throughout:
 - [N7. Reliable data transfer: rdt, Go-Back-N and Selective Repeat](n07-rdt-gbn-sr.md): tested on midterm 2
 - [N8. TCP: segments, sequence numbers, timeouts and connections](n08-tcp.md): tested on midterm 2
 - [N9. Congestion control](n09-congestion.md): tested on midterm 2
+- [N10. The network layer: data plane and router architecture](n10-router.md): not yet tested
+- [N11. IP: datagrams, addressing, DHCP and NAT](n11-ip.md): not yet tested
