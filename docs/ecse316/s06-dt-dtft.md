@@ -17,7 +17,7 @@ $$
 - The window $-N \le n \le N$ holds $2N + 1$ samples, not $2N$.
 - **Energy signal:** $0 < E_x < \infty$, and then $P_x = 0$. **Power signal:** $0 < P_x < \infty$, and then $E_x = \infty$. Some signals are neither.
 - A **periodic** sequence with period $N_0$ has $P_x = \dfrac{1}{N_0}\sum_{n=0}^{N_0 - 1}|x[n]|^2$, an average over one period.
-- A finite sequence has finite energy, so its power is zero. For example $x[n] = 1$ for every $n$ has $E_x = \infty$ and $P_x = 1$.
+- A finite sequence has finite energy, so its power is zero. By contrast, $x[n] = 1$ for every $n$ has $E_x = \infty$ and $P_x = 1$.
 
 !!! exam "On the exam"
     A Midterm 2 short answer gave a sequence of three weighted impulses and asked for its energy and its average power. Square each weight and add; then say why the power is 0 (finite energy divided by $2N + 1 \to \infty$).
@@ -41,7 +41,7 @@ $$
     P = \frac{1}{4}\left(9 + 0 + 9 + 0\right) = 4.5 .
     $$
 
-    Every period adds 18 to the energy, so $E = \infty$. Power signal. Check: a cosine of amplitude $A$ has power $A^2/2 = 4.5$, as in continuous time.
+    Every period adds 18 to the energy, so $E = \infty$. Power signal. Check: a cosine $A\cos(\Omega n)$ with $0 < \Omega < \pi$ has power $A^2/2 = 4.5$, as in continuous time. The condition matters: $A\cos(\pi n) = \pm A$ has power $A^2$.
 
     (c) $|x_3[n]|^2 = (0.64)^n$ for $n \ge 0$. A geometric series with ratio $0.64 < 1$ (the same series as L7 p.12):
 
@@ -186,10 +186,10 @@ There are three ways to evaluate it. Use whichever is fastest, and another as a 
 
     The $n = 1$ column agrees with (b). ✓
 
-    (d) Sums: $\sum y = 2 + 3 - 1 + 7 - 3 = 8$ and $\left(\sum x\right)\left(\sum h\right) = 4 \cdot 2 = 8$. ✓ Polynomials, with $z = e^{-j\Omega}$:
+    (d) Sums: $\sum y = 2 + 3 - 1 + 7 - 3 = 8$ and $\left(\sum x\right)\left(\sum h\right) = 4 \cdot 2 = 8$. ✓ Polynomials, with $q = e^{-j\Omega}$:
 
     $$
-    (2 - z + 3z^2)(z^{-1} + 2 - z) = 2z^{-1} + 3 - z + 7z^2 - 3z^3 ,
+    (2 - q + 3q^2)(q^{-1} + 2 - q) = 2q^{-1} + 3 - q + 7q^2 - 3q^3 ,
     $$
 
     whose coefficients are $y[-1], \dots, y[3]$. ✓ `np.convolve([2, -1, 3], [1, 2, -1])` gives `[2, 3, -1, 7, -3]` as well.
@@ -237,7 +237,7 @@ So $e^{j\Omega n}$ is periodic **only if $\Omega/2\pi = k/N$ is rational**. Writ
 - $\cos(n)$: $\Omega/2\pi = 1/(2\pi)$ is irrational, so it **never repeats exactly**, even though its stem plot looks nearly periodic (L7 p.9).
 - The same test applies to $\cos(\Omega n)$ and $\sin(\Omega n)$ (generalising L7 p.9): they are periodic exactly when $\Omega/2\pi$ is rational, with the same fundamental period $q$. The only exception is a sine that is zero at every sample, such as $\sin(\pi n)$.
 
-**Sums** (L7 p.10). If $x_1$ has period $N_1$ and $x_2$ has period $N_2$, both repeat after $\operatorname{lcm}(N_1, N_2)$ samples, so that is a period of $x_1 + x_2$. The lecture shows it is the fundamental period for $e^{j(2\pi/3)n} + e^{j(3\pi/4)n}$, with $N = \operatorname{lcm}(3, 8) = 24$. A sum with any non-periodic term is not periodic.
+**Sums** (L7 p.10). If $x_1$ has period $N_1$ and $x_2$ has period $N_2$, both repeat after $\operatorname{lcm}(N_1, N_2)$ samples, so that is a period of $x_1 + x_2$. The lecture shows it is the fundamental period for $e^{j(2\pi/3)n} + e^{j(3\pi/4)n}$, with $N = \operatorname{lcm}(3, 8) = 24$. A periodic sequence plus one non-periodic sinusoid is not periodic.
 
 Keep two statements apart (L7 p.10). Replacing $\Omega$ by $\Omega + 2\pi$ never changes the sequence; that is a fact about **frequency**. Replacing $n$ by $n + N$ leaves it unchanged only when $\Omega N$ is a multiple of $2\pi$; that is a fact about **time**.
 
@@ -259,7 +259,7 @@ Keep two statements apart (L7 p.10). Replacing $\Omega$ by $\Omega + 2\pi$ never
 
     (b) $\dfrac{\pi}{4}N = 2\pi k \Rightarrow N = 8k$, so $N_2 = 8$ ($\Omega/2\pi = 1/8$).
 
-    (c) $\operatorname{lcm}(5, 8) = 40$, so $x_3$ repeats every 40 samples. It is the fundamental period: a direct check of $N = 1, \dots, 39$ finds no smaller period. Intuitively, a period of the sum must also be a period of each tone, because two different frequencies cannot cancel each other's change.
+    (c) $\operatorname{lcm}(5, 8) = 40$, so $x_3$ repeats every 40 samples. It is the fundamental period: a direct check of $N = 1, \dots, 39$ finds no smaller period. Intuitively, a period of the sum must also be a period of each tone, because two different frequencies (frequencies distinct after reduction to $[0, \pi]$) cannot cancel each other's change.
 
     (d) $\Omega/2\pi = 1/\pi$ is irrational, so $\cos(2n)$ never repeats, and neither does $x_4$. Not periodic.
 
@@ -425,12 +425,12 @@ Assume $x[n] \overset{\text{DTFT}}{\longleftrightarrow} X_d(\Omega)$ and $h[n] \
 
 <script type="application/json" class="quiz">
 [
-  {"type":"tf","q":"Let \\(d[n] = x[2n]\\), and let \\(z[n] = d[n/2]\\) for even \\(n\\) and 0 for odd \\(n\\). If \\(x[n] = 0\\) at every odd \\(n\\), then \\(z[n] = x[n]\\) for all \\(n\\). Decide, and write a one-sentence justification or counterexample before checking.","answer":true,"why":"Decimation by 2 only discards the odd-indexed samples, which are already 0 here, and expansion puts each even sample back at its own index and zeros at odd \\(n\\), so nothing is lost; for a general \\(x\\) the statement fails (L7 p.3)."},
+  {"type":"tf","q":"Let \\(d[n] = x[2n]\\), and let \\(z[n] = d[n/2]\\) for even \\(n\\) and 0 for odd \\(n\\). If \\(x[n] = 0\\) at every odd \\(n\\), then \\(z[n] = x[n]\\) for all \\(n\\). Decide, and write a one-sentence justification or counterexample before checking.","answer":true,"why":"Decimation by 2 only discards the odd-indexed samples, which are already 0 here, and expansion puts each even sample back at its own index and zeros at odd \\(n\\), so nothing is lost; for a general \\(x\\) the statement fails (derived from the definitions on L7 p.3)."},
   {"type":"tf","q":"The sequence \\((0.5)^n u[n]\\) does not repeat in time, so its DTFT is not periodic in \\(\\Omega\\). Decide, and write a one-sentence justification or counterexample before checking.","answer":false,"why":"Every DTFT satisfies \\(X_d(\\Omega + 2\\pi) = X_d(\\Omega)\\) because \\(e^{-j2\\pi n} = 1\\) at integer \\(n\\); periodicity in frequency has nothing to do with periodicity in time (L7 pp.11–12)."},
   {"type":"num","q":"\\(x[n]\\) has samples \\(3, -1, 2, 4\\) at \\(n = 0, 1, 2, 3\\) and is 0 elsewhere. Find \\(X_d(\\pi)\\).","answer":2,"why":"\\(e^{-j\\pi n} = (-1)^n\\), so \\(X_d(\\pi) = \\sum (-1)^n x[n] = 3 + 1 + 2 - 4 = 2\\) (L7 pp.8, 12)."},
-  {"type":"num","q":"How many samples long is the fundamental period of \\(x[n] = \\cos(4\\pi n/9) + \\sin(\\pi n/6)\\).","answer":36,"rtol":0,"atol":0.5,"why":"\\(\\Omega/2\\pi = 2/9\\) gives \\(N_1 = 9\\) and \\(\\Omega/2\\pi = 1/12\\) gives \\(N_2 = 12\\); the sum repeats after \\(\\mathrm{lcm}(9, 12) = 36\\) samples, and no smaller \\(N\\) works (L7 pp.9–10)."},
+  {"type":"num","q":"How many samples long is the fundamental period of \\(x[n] = \\cos(4\\pi n/9) + \\sin(\\pi n/6)\\)?","answer":36,"rtol":0,"atol":0.5,"why":"\\(\\Omega/2\\pi = 2/9\\) gives \\(N_1 = 9\\) and \\(\\Omega/2\\pi = 1/12\\) gives \\(N_2 = 12\\); the sum repeats after \\(\\mathrm{lcm}(9, 12) = 36\\) samples, and no smaller \\(N\\) works (L7 pp.9–10)."},
   {"type":"num","q":"Find the energy \\(E_x\\) of \\(x[n] = (-0.5)^n u[n]\\).","answer":1.3333333333333333,"why":"\\(|x[n]|^2 = 0.25^n\\) for \\(n \\ge 0\\), a geometric series: \\(E_x = 1/(1 - 0.25) = 4/3\\) (L7 pp.1, 12)."},
-  {"type":"mcq","q":"Which sequence is identical to \\(e^{j(7\\pi/4)n}\\) at every integer \\(n\\)?","options":["\\(e^{j(\\pi/4)n}\\)","\\(e^{-j(\\pi/4)n}\\)","\\(e^{j(3\\pi/4)n}\\)","None: \\(7\\pi/4\\) rad/sample oscillates faster than any frequency in \\([-\\pi, \\pi)\\)"],"answer":1,"why":"Labels repeat every \\(2\\pi\\): \\(7\\pi/4 - 2\\pi = -\\pi/4\\), so the sequence is \\(e^{-j(\\pi/4)n}\\); the sign matters for a complex exponential (L7 p.8)."},
+  {"type":"mcq","q":"Which sequence is identical to \\(e^{j(5\\pi/3)n}\\) at every integer \\(n\\)?","options":["\\(e^{j(\\pi/3)n}\\)","\\(e^{-j(\\pi/3)n}\\)","\\(e^{j(2\\pi/3)n}\\)","None: \\(5\\pi/3\\) rad/sample oscillates faster than any frequency in \\([-\\pi, \\pi)\\)"],"answer":1,"why":"Labels repeat every \\(2\\pi\\): \\(5\\pi/3 - 2\\pi = -\\pi/3\\), so the sequence is \\(e^{-j(\\pi/3)n}\\); dropping the sign would be right for a cosine but not for a complex exponential (L7 p.8)."},
   {"type":"num","q":"\\(x[n] = \\delta[n] - 2\\delta[n-1] + 3\\delta[n-2]\\) and \\(h[n] = 2\\delta[n+1] + \\delta[n]\\). Find \\(y[1]\\) for \\(y = x * h\\).","answer":4,"why":"\\(y[1] = x[0]h[1] + x[1]h[0] + x[2]h[-1] = 1(0) + (-2)(1) + 3(2) = 4\\); the full output is \\(2, -3, 4, 3\\) at \\(n = -1, \\dots, 2\\) (L7 p.4)."},
   {"type":"open","q":"Explain why the DTFT of any sequence is \\(2\\pi\\)-periodic in \\(\\Omega\\), while \\(e^{j\\Omega n}\\) is periodic in \\(n\\) only for some \\(\\Omega\\). Give one frequency for which the exponential is not periodic in time.","model":"Replacing \\(\\Omega\\) by \\(\\Omega + 2\\pi\\) multiplies each term of the analysis sum by \\(e^{-j2\\pi n} = 1\\) at integer \\(n\\), so \\(X_d(\\Omega + 2\\pi) = X_d(\\Omega)\\) for every sequence. Periodicity in time asks for an integer \\(N\\) with \\(e^{j\\Omega N} = 1\\), i.e. \\(\\Omega N = 2\\pi k\\), which needs \\(\\Omega/2\\pi\\) rational. For \\(\\Omega = 1\\) rad/sample the ratio \\(1/2\\pi\\) is irrational, so \\(e^{jn}\\) never repeats (L7 pp.9–11)."},
   {"type":"open","q":"Explain how multiplying two DTFTs checks a discrete-time convolution of two short sequences.","model":"For finite sequences, \\(X_d\\) and \\(H_d\\) are polynomials in \\(e^{-j\\Omega}\\) whose coefficients are the samples. Convolution in time is multiplication of DTFTs, so the coefficient of \\(e^{-j\\Omega n}\\) in \\(X_dH_d\\) is \\(y[n]\\). Expanding the product and reading the coefficients must reproduce the convolution; at \\(\\Omega = 0\\) this also says that the sum of \\(y\\) equals the product of the sums (L7 p.13)."}

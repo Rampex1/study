@@ -63,7 +63,7 @@ B < \omega_s - B \iff \omega_s > 2B .
 $$
 
 - $\omega_s > 2B$: separated copies. A low-pass filter can isolate the central copy and $x(t)$ is recoverable.
-- $\omega_s = 2B$: copies touch at their edges. For a spectrum that is zero at the edge, like a triangle, recovery still works (L7 p.16). For a spectrum with an impulse at $B$, like a cosine at $B$, it can fail (see the quiz).
+- $\omega_s = 2B$: copies touch at their edges. For a spectrum that is zero at the edge, like a triangle, recovery still works (L7 p.16). A sinusoid at exactly $B$ can fail: $\sin(Bt)$ sampled at $\omega_s = 2B$, so $T_s = \pi/B$, gives $\sin(\pi n) = 0$ for every $n$, the same samples as the zero signal (derived). This is why the guarantee on L7 p.19 asks for a rate strictly above the Nyquist rate.
 - $\omega_s < 2B$: copies overlap and add. Content from different original frequencies lands at the same place. This is **aliasing**, and the samples no longer determine $x(t)$.
 
 ![Three rows of triangular spectra. Top: copies at multiples of omega_s with a gap between the central copy, which ends at B, and the next. Middle: copies touching at their corners. Bottom: copies overlapping, with their sum drawn in orange as a raised, flattened curve](img/s07-three-cases.svg)
@@ -83,9 +83,11 @@ The two names sound alike and mean different things (L7 p.19):
 - **Units.** Highest frequency $f_B$ in Hz → Nyquist rate $2f_B$ samples/s. In rad/s: $2B$. Converting between them: $2B / 2\pi = B/\pi = 2f_B$.
 
 !!! exam "On the exam"
-    Midterm 2 gave a sum of two cosines in seconds and a sampling rate, and wanted the top frequency in Hz and the minimum sampling rate that avoids aliasing, in samples/s. Read the angular frequencies off the cosines, divide by $2\pi$, and double the largest.
+    Midterm 2 gave a sum of two cosines in seconds and a sampling rate, and wanted the top frequency in Hz and the signal's Nyquist rate in samples/s (the threshold the sampling rate must exceed). Read the angular frequencies off the cosines, divide by $2\pi$, and double the largest.
 
     The same question then sampled the signal below its Nyquist rate and asked for the samples as one discrete-time cosine, with the frequency-reduction step written out; then for a sketch of the impulse-sampled spectrum over one band, marking each impulse's frequency and weight; and finally for the output of an ideal low-pass filter. Each copy of a cosine impulse has weight $A\pi/T_s$; copies that land on the same frequency add.
+
+    Midterm 2 wrote the impulse-sampled signal as $x_s(t)$ with spectrum $X_s(\omega)$: the same objects as $\tilde{x}(t)$ and $\tilde{X}(\omega)$ on this page.
 
 **Example 1.** Let $x(t) = 3\cos(20\pi t) + 2\cos(70\pi t)$, with $t$ in seconds, sampled at $f_s = 50$ samples/s to give $x[n] = x(nT_s)$.
 
@@ -98,6 +100,8 @@ The two names sound alike and mean different things (L7 p.19):
 (d) $\tilde{x}(t)$ passes through an ideal low-pass filter with gain $1/50$ for $|\omega| < 50\pi$ and 0 for $|\omega| > 50\pi$. Find the output $y(t)$. Is it $x(t)$?
 
 (e) Repeat (b) and (d) for $f_s = 80$ samples/s, with filter gain $1/80$ and cutoff $80\pi$ rad/s.
+
+(f) Now sample at $f_s = 25$ samples/s. Write $x[n]$ as two discrete-time cosines and then as one cosine with frequency in $[0, \pi]$. List the impulses of $\tilde{X}(\omega)$ with $|\omega| < 100\pi$, and find the output of an ideal low-pass filter with gain $1/25$ and cutoff $25\pi$ rad/s.
 
 ??? success "Solution"
     (a) The tones are at $20\pi$ rad/s (10 Hz) and $70\pi$ rad/s (35 Hz). Highest: $f_B = 35$ Hz, $B = 70\pi$ rad/s.
@@ -141,6 +145,37 @@ The two names sound alike and mean different things (L7 p.19):
     The 35 Hz tone comes out at 15 Hz. Check: this $y(t)$ has the same samples as $x(t)$, by (b). A sinc interpolation of 40,000 samples evaluated at $t = 0.013$, $0.031$ and $0.27$ s matches $y(t)$, not $x(t)$.
 
     (e) Now $T_s = 1/80$ s, so $\Omega = 20\pi/80 = \pi/4$ and $70\pi/80 = 7\pi/8$, both already in $[0, \pi]$: $x[n] = 3\cos(\pi n/4) + 2\cos(7\pi n/8)$. $\omega_s = 160\pi$; the nearest copies of the tones are at $\pm(160\pi - 70\pi) = \pm90\pi$ and beyond, outside the cutoff $80\pi$. The filter keeps $\pm20\pi$ and $\pm70\pi$ with weights $80 \cdot 3\pi / 80 = 3\pi$ and $2\pi$, so $y(t) = x(t)$. This works because $80 > 70$ samples/s.
+
+    (f) $T_s = 1/25$ s, so
+
+    $$
+    x[n] = 3\cos\!\left(\frac{20\pi n}{25}\right) + 2\cos\!\left(\frac{70\pi n}{25}\right) = 3\cos\!\left(\frac{4\pi n}{5}\right) + 2\cos\!\left(\frac{14\pi n}{5}\right) .
+    $$
+
+    $14\pi/5 > \pi$, so subtract $2\pi$: $\frac{14\pi}{5}n = 2\pi n + \frac{4\pi}{5}n$, and adding $2\pi n$ changes no sample (L7 p.8). Both terms now have the same frequency, so they combine:
+
+    $$
+    x[n] = 3\cos\!\left(\frac{4\pi n}{5}\right) + 2\cos\!\left(\frac{4\pi n}{5}\right) = 5\cos\!\left(\frac{4\pi n}{5}\right) .
+    $$
+
+    In hertz: 35 Hz is $10 + 25$ Hz, so at 25 samples/s it gives the same samples as 10 Hz.
+
+    $\omega_s = 50\pi$ rad/s and $1/T_s = 25$, so each tone's copies sit at its frequency plus multiples of $50\pi$, with 25 times its weight: $25 \cdot 3\pi = 75\pi$ for the $20\pi$ tone and $25 \cdot 2\pi = 50\pi$ for the $70\pi$ tone. This time the copies **coincide**, and coincident impulses add:
+
+    | Frequency (rad/s) | Copies that land there | Weight |
+    |---|---|---|
+    | $\pm20\pi$ | $\pm20\pi$ ($k = 0$) and $\pm70\pi$ moved by $\mp50\pi$ | $75\pi + 50\pi = 125\pi$ |
+    | $\pm30\pi$ | $\mp20\pi$ moved by $\pm50\pi$ and $\mp70\pi$ moved by $\pm100\pi$ | $125\pi$ |
+    | $\pm70\pi$ | $\pm20\pi$ moved by $\pm50\pi$ and $\pm70\pi$ ($k = 0$) | $125\pi$ |
+    | $\pm80\pi$ | $\mp20\pi$ moved by $\pm100\pi$ and $\mp70\pi$ moved by $\pm150\pi$ | $125\pi$ |
+
+    Every impulse has weight $125\pi = 25 \cdot 5\pi$, which is the sampled spectrum of $5\cos(20\pi t)$. The filter keeps only $\pm20\pi$, each scaled by $1/25$ to $5\pi$, so
+
+    $$
+    y(t) = 5\cos(20\pi t) \ne x(t) .
+    $$
+
+    The 35 Hz tone lands on top of the 10 Hz tone and the two amplitudes add. Check: summing the shifted copies for $k = -10, \dots, 10$ in Python gives weight $125\pi$ at each of the eight frequencies; the samples of $x(t)$ equal $5\cos(4\pi n/5)$ for $n = -200, \dots, 199$; and sinc interpolation of 40,001 samples at $t = 0.013$, $0.031$ and $0.27$ s matches $5\cos(20\pi t)$ to $10^{-7}$.
 
 ![Impulse spectrum on omega from -100 pi to 100 pi: blue arrows of weight 150 pi at plus and minus 20 pi and plus and minus 80 pi, orange arrows of weight 100 pi at plus and minus 30 pi and plus and minus 70 pi, and a dashed box marking the filter passband from -50 pi to 50 pi](img/s07-impulse-spectrum.svg)
 *Example 1(c). The 35 Hz tone has copies at $\pm30\pi$ inside the passband, so the filter returns a 15 Hz tone in its place.*
@@ -190,10 +225,10 @@ $$
 h(t) = \frac{1}{2\pi}\int_{-\pi/T_s}^{\pi/T_s} T_s e^{j\omega t}\,d\omega = \frac{\sin(\pi t/T_s)}{\pi t/T_s} = \operatorname{sinc}\!\left(\frac{\pi t}{T_s}\right) ,
 $$
 
-with $h(0) = 1$. Its zeros are at $t = mT_s$, $m \ne 0$: every other sampling instant.
+with $h(0) = 1$. Its zeros are at $t = mT_s$, $m \ne 0$: every sampling instant except $t = 0$.
 
-![Top: three triangular spectral copies, the central one in blue, with an orange rectangular filter from minus omega_s over 2 to omega_s over 2 that encloses only the central copy. Bottom: h(t) = sinc(pi t / T_s) with orange dots at the integers, equal to 1 at t = 0 and 0 at every other integer](img/s07-lpf-sinc.svg)
-*The ideal reconstruction filter keeps only the central copy. Its impulse response is 1 at $t = 0$ and 0 at every other sample time.*
+![Top: three triangular spectral copies, the central one in blue, with an orange rectangular filter from minus omega_s over 2 to omega_s over 2 that encloses only the central copy. Bottom: h(t) = sinc(pi t / T_s) with orange dots at the integers, equal to 1 at t = 0 and 0 at every nonzero integer](img/s07-lpf-sinc.svg)
+*The ideal reconstruction filter keeps only the central copy. Its impulse response is 1 at $t = 0$ and 0 at every sampling instant except $t = 0$.*
 
 ## Sinc interpolation
 
@@ -209,7 +244,7 @@ $$
 
 For example, with $x[0] = 1$, $x[1] = \tfrac12$ and all other samples 0, the interpolant is $\operatorname{sinc}(\pi t/T_s) + \tfrac12\operatorname{sinc}(\pi(t - T_s)/T_s)$ (L7 p.18). Halfway between the two samples, at $t = T_s/2$, each sinc equals $\operatorname{sinc}(\pi/2) = 2/\pi$, so the value is $\tfrac32 \cdot \tfrac{2}{\pi} = 3/\pi \approx 0.955$.
 
-!!! tip "Practice"
+!!! tip "Check yourself"
     L7 p.18 draws the two shifted sincs and their sum. Recompute the sum at $t = -T_s/2$ and $t = 2T_s$ and compare with the picture. (Answers: $5/(3\pi) \approx 0.531$ and 0.)
 
 ## Different tones, identical samples
@@ -237,7 +272,7 @@ For example, at $f_s = 10$ samples/s, 7 Hz and 3 Hz give the same samples: $\cos
   {"type":"num","q":"A 70 Hz cosine is sampled at 100 samples/s and reconstructed with an ideal low-pass filter of gain \\(T_s\\) and cutoff \\(\\pi/T_s\\). At what frequency, in Hz, is the output cosine?","answer":30,"unit":"Hz","why":"70 Hz is above the Nyquist frequency of 50 Hz; \\(70 - 100 = -30\\) Hz gives the same cosine samples, so the filter returns a 30 Hz cosine (L7 p.19)."},
   {"type":"num","q":"The samples are \\(x[0] = 2\\), \\(x[1] = 1\\) and \\(x[n] = 0\\) otherwise. Using ideal sinc interpolation, find the reconstructed value at \\(t = T_s/2\\).","answer":1.909859317102744,"why":"\\(x(t) = 2\\,\\mathrm{sinc}(\\pi t/T_s) + \\mathrm{sinc}(\\pi(t - T_s)/T_s)\\); at \\(t = T_s/2\\) both sincs equal \\(\\sin(\\pi/2)/(\\pi/2) = 2/\\pi\\), so the value is \\(3 \\cdot 2/\\pi = 6/\\pi \\approx 1.910\\) (L7 p.18)."},
   {"type":"mcq","q":"A bandlimited \\(x(t)\\) is sampled every \\(T_s\\) seconds with no aliasing. Which ideal low-pass filter turns the impulse train \\(\\tilde{x}(t)\\) back into \\(x(t)\\)?","options":["Gain 1, cutoff \\(\\pi/T_s\\) rad/s","Gain \\(T_s\\), cutoff \\(2\\pi/T_s\\) rad/s","Gain \\(T_s\\), cutoff \\(\\pi/T_s\\) rad/s","Gain \\(1/T_s\\), cutoff \\(\\pi/T_s\\) rad/s"],"answer":2,"why":"Sampling scales each copy by \\(1/T_s\\), so the gain must be \\(T_s\\); the cutoff \\(\\omega_s/2 = \\pi/T_s\\) sits between the central copy and its neighbours, while \\(2\\pi/T_s = \\omega_s\\) would let a neighbouring copy through (L7 p.17)."},
-  {"type":"num","q":"A 40 Hz cosine is sampled at 50 samples/s. Give the magnitude of its discrete-time frequency after reduction to \\([-\\pi, \\pi)\\), in rad/sample.","answer":1.2566370614359172,"unit":"rad/sample","why":"\\(\\Omega = 2\\pi \\cdot 40/50 = 1.6\\pi\\); subtracting \\(2\\pi\\) gives \\(-0.4\\pi\\), so the magnitude is \\(0.4\\pi \\approx 1.257\\) rad/sample, which corresponds to 10 Hz (L7 pp.8, 15)."},
+  {"type":"num","q":"A 40 Hz cosine is sampled at 50 samples/s. Write the samples as \\(\\cos(\\Omega_0 n)\\) with \\(\\Omega_0\\) in \\([0, \\pi]\\). Find \\(\\Omega_0\\) in rad/sample.","answer":1.2566370614359172,"unit":"rad/sample","why":"\\(\\Omega = 2\\pi \\cdot 40/50 = 1.6\\pi\\); subtracting \\(2\\pi\\) gives \\(-0.4\\pi\\), and cosine is even, so \\(\\Omega_0 = 0.4\\pi \\approx 1.257\\) rad/sample, which corresponds to 10 Hz (L7 pp.8, 15)."},
   {"type":"open","q":"Explain why the spectrum of the impulse-sampled signal \\(\\tilde{x}(t)\\) consists of copies of \\(X(\\omega)\\) spaced \\(\\omega_s\\) apart and scaled by \\(1/T_s\\), and state the condition on \\(\\omega_s\\) under which the copies do not overlap.","model":"\\(\\tilde{x} = x\\,p\\) with \\(p\\) an impulse train of period \\(T_s\\). Its series coefficients are all \\(1/T_s\\), so \\(P(\\omega) = (2\\pi/T_s)\\sum_k \\delta(\\omega - k\\omega_s)\\). A product in time is \\(1/2\\pi\\) times a convolution in frequency, and convolving with a shifted impulse shifts, so \\(\\tilde{X}(\\omega) = (1/T_s)\\sum_k X(\\omega - k\\omega_s)\\). If \\(X = 0\\) for \\(|\\omega| \\gt B\\), the central copy ends at \\(B\\) and the next begins at \\(\\omega_s - B\\), so there is a gap when \\(\\omega_s \\gt 2B\\) (L7 pp.15–16)."},
   {"type":"open","q":"Explain why ideal sinc interpolation reproduces every sample exactly, whatever the samples are.","model":"The interpolant is \\(\\sum_n x[n]\\,\\mathrm{sinc}(\\pi(t - nT_s)/T_s)\\). At a sampling instant \\(t = mT_s\\), the sinc centred at \\(nT_s\\) has argument \\(\\pi(m - n)\\): it equals 1 when \\(n = m\\) and \\(\\sin(\\pi(m - n))/(\\pi(m - n)) = 0\\) otherwise. So only the \\(n = m\\) term survives and the sum equals \\(x[m]\\) (L7 pp.17–18)."}
 ]
