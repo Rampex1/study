@@ -52,3 +52,5 @@ The course uses these conventions throughout:
 - [N5. P2P distribution, video streaming and sockets](n05-p2p-video-sockets.md): tested on midterm 1
 - [N6. Transport services, multiplexing and UDP](n06-transport-udp.md): tested on midterm 2
 - [N7. Reliable data transfer: rdt, Go-Back-N and Selective Repeat](n07-rdt-gbn-sr.md): tested on midterm 2
+- [N8. TCP: segments, sequence numbers, timeouts and connections](n08-tcp.md): tested on midterm 2
+- [N9. Congestion control](n09-congestion.md): tested on midterm 2

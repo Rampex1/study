@@ -61,6 +61,8 @@ nav:
       - N5. P2P distribution, video streaming and sockets: ecse316/n05-p2p-video-sockets.md
       - N6. Transport services, multiplexing and UDP: ecse316/n06-transport-udp.md
       - "N7. Reliable data transfer: rdt, Go-Back-N and Selective Repeat": ecse316/n07-rdt-gbn-sr.md
+      - "N8. TCP: segments, sequence numbers, timeouts and connections": ecse316/n08-tcp.md
+      - N9. Congestion control: ecse316/n09-congestion.md
 
 # Old ECSE 326 URLs (before the per-course tabs) keep working. Listing plugins replaces the
 # defaults, so search must stay listed.

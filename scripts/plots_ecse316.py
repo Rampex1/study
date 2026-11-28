@@ -878,6 +878,86 @@ def n05_playout_buffer():
     return fig
 
 
+# ---------- N8 ----------
+
+def n08_rtt_ewma():
+    """SampleRTT, EstimatedRTT and TimeoutInterval (L08 pp.67-68) for a made-up series of 60 samples,
+    alpha = 0.125, beta = 0.25, starting from EstimatedRTT = 120 ms and DevRTT = 10 ms."""
+    rng = np.random.default_rng(316)
+    s = 120 + rng.normal(0, 8, 60)
+    s[[14, 31, 32, 47]] += [70, 55, 40, 85]  # a few delay spikes
+    s[36:44] += 25  # a stretch of extra queueing
+    est, dev = [120.0], [10.0]
+    for x in s:
+        est.append(0.875 * est[-1] + 0.125 * x)
+        dev.append(0.75 * dev[-1] + 0.25 * abs(x - est[-1]))
+    est, dev = np.array(est[1:]), np.array(dev[1:])
+    k = np.arange(1, 61)
+    fig, ax = plt.subplots(figsize=(8.5, 4.8))
+    ax.plot(k, s, "o-", color=GREY, markersize=4, linewidth=1, label="SampleRTT")
+    ax.plot(k, est, color=BLUE, label="EstimatedRTT")
+    ax.plot(k, est + 4 * dev, "--", color=ORANGE, label="TimeoutInterval")
+    ax.set_xlim(0, 61)
+    ax.set_ylim(90, 260)
+    ax.set_xlabel("sample number")
+    ax.set_ylabel("time (ms)")
+    ax.legend(loc="upper left", frameon=False, ncol=3)
+    fig.tight_layout()
+    return fig
+
+
+# ---------- N9 ----------
+
+def n09_aimd():
+    """AIMD sawtooth (L08 p.94): +1 MSS per RTT, halve on each loss; made-up loss points."""
+    t, w = [0], [10]
+    for peak in (18, 16, 21, 17, 20):
+        t.append(t[-1] + peak - w[-1])
+        w.append(peak)
+        t.append(t[-1])
+        w.append(peak / 2)
+    fig, ax = plt.subplots(figsize=(8.5, 4.2))
+    ax.plot(t, w, color=BLUE)
+    ax.annotate("+1 MSS per RTT", xy=(4, 14), xytext=(1, 21), arrowprops=dict(arrowstyle="->", color="black"))
+    ax.annotate("loss: halve", xy=(t[3], 9), xytext=(t[3] + 2, 4.5), arrowprops=dict(arrowstyle="->", color=ORANGE), color=ORANGE)
+    ax.set_xlim(0, t[-1] + 1)
+    ax.set_ylim(0, 24)
+    ax.set_xlabel("time (RTTs)")
+    ax.set_ylabel("cwnd (MSS)")
+    fig.tight_layout()
+    return fig
+
+
+def n09_cwnd_rounds():
+    """cwnd per transmission round (L08 pp.95, 97-98) with this page's numbers: ssthresh 16, loss detected
+    after round 9 (cwnd 20). Reno on 3 dup ACKs: ssthresh = 10, cwnd = 10; timeout/Tahoe: cwnd = 1."""
+    pre = [1, 2, 4, 8, 16, 17, 18, 19, 20]
+    reno = [10, 11, 12, 13, 14, 15]
+    tahoe = [1, 2, 4, 8, 10, 11]
+    r = np.arange(1, 10)
+    post = np.arange(10, 16)
+    fig, ax = plt.subplots(figsize=(8.5, 5))
+    ax.plot([0.5, 9.5], [16, 16], "--", color=GREY, linewidth=1.5)
+    ax.text(0.6, 16.4, "ssthresh = 16", color=GREY, va="bottom")
+    ax.plot([9.5, 15.5], [10, 10], "--", color=GREY, linewidth=1.5)
+    ax.annotate("new ssthresh = 10", xy=(15, 9.8), xytext=(15.4, 2.2), ha="right", va="center", color=GREY,
+                arrowprops=dict(arrowstyle="->", color=GREY))
+    ax.plot(r, pre, "o-", color="black", markersize=5)
+    ax.plot(np.r_[9, post], [20] + reno, "s-", color=BLUE, markersize=5, label="Reno, 3 dup ACKs")
+    ax.plot(np.r_[9, post], [20] + tahoe, "^-", color=ORANGE, markersize=6, label="timeout (or Tahoe)")
+    ax.plot(9, 20, "x", color=ORANGE, markersize=14, markeredgewidth=3)
+    ax.text(9, 21, "loss", ha="center", va="bottom", color=ORANGE)
+    ax.set_xticks(range(1, 16))
+    ax.set_yticks(range(0, 24, 4))
+    ax.set_xlim(0.5, 15.5)
+    ax.set_ylim(0, 23)
+    ax.set_xlabel("transmission round")
+    ax.set_ylabel("cwnd (MSS)")
+    ax.legend(loc="upper left", frameon=False)
+    fig.tight_layout()
+    return fig
+
+
 FIGURES = {
     "s01-ct-dt-grid": s01_ct_dt_grid,
     "s01-pulse-train": s01_pulse_train,
@@ -907,6 +987,9 @@ FIGURES = {
     "n02-traffic-intensity": n02_traffic_intensity,
     "n05-distribution-time": n05_distribution_time,
     "n05-playout-buffer": n05_playout_buffer,
+    "n08-rtt-ewma": n08_rtt_ewma,
+    "n09-aimd": n09_aimd,
+    "n09-cwnd-rounds": n09_cwnd_rounds,
 }
 
 
