@@ -212,5 +212,72 @@ class TestMidterms(unittest.TestCase):
         self.assertFalse(common, f"{len(common)} 10-word phrases copied from midterms, e.g. {common[:5]}")
 
 
+class TestComplete(unittest.TestCase):
+    def test_all_pages_exist(self):
+        for page in SIGNALS + NETWORKS + ["final-exam.md"]:
+            with self.subTest(page=page):
+                self.assertTrue((DOCS316 / page).is_file())
+
+
+class TestFinalExam(unittest.TestCase):
+    PAGE = DOCS316 / "final-exam.md"
+
+    def page(self):
+        self.assertTrue(self.PAGE.is_file(), "docs/ecse316/final-exam.md missing")
+        return self.PAGE.read_text(encoding="utf-8")
+
+    def blocks(self):
+        return [json.loads(b) for b in BLOCK.findall(self.page())]
+
+    def items(self):
+        return [q for b in self.blocks() for q in b]
+
+    def test_first_line_is_h1(self):
+        self.assertTrue(self.page().startswith("# "))
+
+    def test_in_nav(self):
+        self.assertTrue("ecse316/final-exam.md" in MKDOCS, "ecse316/final-exam.md not in mkdocs.yml")
+
+    def test_eight_quiz_blocks(self):
+        self.assertEqual(len(BLOCK.findall(self.page())), 8)
+
+    def test_every_item_has_marks_and_part(self):
+        for q in self.items():
+            with self.subTest(q=q.get("q", "")[:60]):
+                self.assertIsInstance(q.get("marks"), (int, float))
+                self.assertNotIsInstance(q.get("marks"), bool)
+                self.assertIn(q.get("part"), {"S", "N"})
+
+    def test_block_mark_totals(self):
+        self.assertEqual([sum(q["marks"] for q in b) for b in self.blocks()], [24, 14, 14, 12, 14, 14, 14, 14])
+
+    def test_overall_and_part_totals(self):
+        qs = self.items()
+        self.assertEqual(sum(q["marks"] for q in qs), 120)
+        self.assertEqual(sum(q["marks"] for q in qs if q["part"] == "S"), 66)
+        self.assertEqual(sum(q["marks"] for q in qs if q["part"] == "N"), 54)
+
+    def test_block_one_short_answers(self):
+        b = self.blocks()[0]
+        self.assertEqual(len(b), 12)
+        self.assertTrue(all(q["marks"] == 2 for q in b), "every block-1 item is worth 2")
+        for t in ("open", "num"):
+            with self.subTest(type=t):
+                parts = sorted(q["part"] for q in b if q["type"] == t)
+                self.assertEqual(parts, ["N"] * 3 + ["S"] * 3)
+
+    def test_long_questions_split_by_part(self):
+        bs = self.blocks()
+        for i, part in [(i, "S") for i in range(1, 5)] + [(i, "N") for i in range(5, 8)]:
+            with self.subTest(block=i + 1):
+                self.assertEqual({q["part"] for q in bs[i]}, {part})
+
+    def test_every_question_cites_a_page(self):
+        for q in self.items():
+            with self.subTest(q=q["q"][:60]):
+                key = "model" if q["type"] == "open" else "why"
+                self.assertRegex(q.get(key, ""), CITE)
+
+
 if __name__ == "__main__":
     unittest.main()
