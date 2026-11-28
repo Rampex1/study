@@ -78,6 +78,8 @@ class TestFinalExam(unittest.TestCase):
 
 class TestNavOrder(unittest.TestCase):
     def test_sections_increasing_and_exam_last(self):
+        # Only the nav: section counts; the redirects plugin also names ecse326/ pages (approved 2026-11-28).
+        MKDOCS = re.search(r"^nav:\n(?:[ \t].*\n|\n)*", globals()["MKDOCS"], re.M).group(0)
         nums = [int(m) for m in re.findall(r"ecse326/s(\d\d)-[\w-]+\.md", MKDOCS)]
         self.assertEqual(nums, sorted(set(nums)), "nav not strictly increasing")
         if "ecse326/final-exam.md" in MKDOCS:
