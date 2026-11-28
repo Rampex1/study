@@ -73,7 +73,7 @@ The fix is to store **prefixes** and apply one rule (L10 p.11):
 
 A prefix matches if the destination's leading bits equal the prefix bits; the `*` bits match anything. Here is a forwarding table with four prefixes plus a default, all in 151.64.0.0 (first two bytes `10010111 01000000`):
 
-| Entry | Destination address range (third and fourth bytes) | Prefix | Link interface |
+| Entry | Destination address range | Prefix | Link interface |
 |---|---|---|---|
 | a | `10010111 01000000 001***** ********` | 151.64.32.0/19 | 0 |
 | b | `10010111 01000000 00101*** ********` | 151.64.40.0/21 | 1 |
@@ -221,7 +221,7 @@ Abstractly, the output port is a **queue** (the waiting area) in front of a **li
 - **drop:** which packet to add, and which to drop, when buffers are full:
     - **tail drop:** drop the arriving packet;
     - **priority:** drop or remove packets on a priority basis;
-- **marking:** which packets to mark to signal congestion, as in **ECN** and **RED**. ECN is the network-assisted feedback that the TCP header's C and E bits carry ([N9](n09-congestion.md#two-approaches)).
+- **marking:** which packets to mark to signal congestion, as in **ECN** and **RED**. Routers mark the ECN bits of the IP header ([N11](n11-ip.md#the-ipv4-datagram), L10 p.31); the TCP header's C and E bits carry the feedback back to the sender ([N9](n09-congestion.md#two-approaches)).
 
 ## Packet scheduling
 
@@ -260,6 +260,9 @@ In the slide's timeline (L10 p.27), a packet that has started transmission finis
     | 5 | H | 2.5 | 4 → 5 | 3 → 4 |
     | 6 | L | 5.5 | 5.5 → 6.5 | 5.5 → 6.5 |
 
+    ![Timeline of Example 4: arrival arrows for packets 1 to 6 at times 0, 0.5, 1.2, 1.5, 2.5 and 5.5, with packets 1, 4 and 5 high priority and 2, 3 and 6 low; below, the FCFS row serves 1, 2, 3, 4, 5 from t = 0 to 5 and 6 from 5.5 to 6.5, and the priority row serves 1, 2, 4, 5, 3 from 0 to 5 and 6 from 5.5 to 6.5](img/n10-priority.svg)
+    *Arrivals and packets in service under FCFS and non-preemptive priority, in the style of L10 p.27. Red is high priority, green low.*
+
     (a) FCFS sends in arrival order: **1, 2, 3, 4, 5, 6**, departing at 1, 2, 3, 4, 5 and 6.5.
 
     (b) Priority: at $t = 1$ only packet 2 is waiting (3 arrives at 1.2 and 4 at 1.5), so the L packet 2 goes. At $t = 2$, packets 3 (L) and 4 (H) wait: 4 goes. At $t = 3$, packets 3 and 5 (H, arrived 2.5) wait: 5 goes. Packet 3 finally goes at $t = 4$. Order **1, 2, 4, 5, 3, 6**, departing at 1, 2, 3, 4, 5 and 6.5.
@@ -290,7 +293,7 @@ The first two are subject to "reasonable network management". The order was roll
 [
   {"type":"num","q":"A router's forwarding table has these entries: 88.17.0.0/16 to interface 0, 88.17.64.0/18 to interface 1, 88.17.96.0/19 to interface 2, and otherwise interface 3. A datagram arrives for 88.17.100.5. Which interface does the router use? (Destination-based forwarding with longest prefix match.)","answer":2,"rtol":0,"atol":0.5,"why":"The third byte 100 = 01100100. It matches 88.17/16, the /18 (third byte 01xxxxxx, 64 to 127) and the /19 (011xxxxx, 96 to 127). The longest matching prefix, /19, wins, so interface 2 (L10 p.11)."},
   {"type":"tf","q":"Forwarding is a network-wide function that determines the end-to-end path a datagram takes from source host to destination host. Decide, and write a one-sentence justification or counterexample before checking.","answer":false,"why":"Forwarding is the local, per-router data-plane function of moving a datagram from an input port to the right output port; choosing the end-to-end path is routing, done in the network-wide control plane (L10 pp.3–4)."},
-  {"type":"num","q":"A router has 32 input ports and 32 output ports, each at 10 Gb/s. What switching rate, in Gb/s, lets the fabric keep up when all inputs are busy at once?","answer":320,"unit":"Gb/s","rtol":0,"atol":0.5,"why":"With N inputs at line rate R, a switching rate of N times the line rate is desirable: NR = 32 × 10 = 320 Gb/s (L10 p.16)."},
+  {"type":"mcq","q":"The input port does its lookup by \"match plus action\". What is matched, and against what?","options":["The destination address, against a forwarding table that the routing processor consults for every arriving datagram","The datagram's header field values, against a forwarding table held in the input port's own memory; the matching entry's action picks the output port","The datagram's header, against routing messages from neighbouring routers; the action recomputes the end-to-end path","The transport-layer port numbers, against the open sockets; the action delivers the segment to the right process"],"answer":1,"why":"Decentralised switching: using header field values, the input port looks up the output port in a forwarding table in its own memory, match plus action (L10 p.8). Computing paths is the control plane's job (L10 p.4), and socket demultiplexing happens in the receiving host's transport layer."},
   {"type":"num","q":"A first-generation router switches via memory. Its memory bandwidth, counting every bit read or written over the system bus, is 20 Gb/s. What is the highest rate, in Gb/s, at which it can forward datagrams? (Ignore all other overheads.)","answer":10,"unit":"Gb/s","rtol":0,"atol":0.05,"why":"Switching via memory costs 2 bus crossings per datagram, into memory and out again (L10 p.18), so each forwarded bit uses 2 bits of memory bandwidth: 20 / 2 = 10 Gb/s (derived)."},
   {"type":"mcq","q":"At a router with input queueing, the head packet of input 2 loses the contention for output 1 to another input. The packet behind it in input 2's queue is for output 3, which is idle. What is happening to that second packet?","options":["It suffers head-of-the-line blocking: it cannot move until the packet in front of it crosses","It crosses the fabric at once, because output 3 is idle","It is dropped by tail drop, because the output buffer is full","It waits in output 3's buffer because the link is slower than the fabric"],"answer":0,"why":"Head-of-the-line blocking: a queued datagram at the front of an input queue prevents the others in the queue from moving forward, even ones bound for idle outputs (L10 p.22). Output-buffer waiting is output queueing (L10 p.24)."},
   {"type":"tf","q":"If a router's switching fabric runs at N times the line rate, packets never queue inside the router. Decide, and write a one-sentence justification or counterexample before checking.","answer":false,"why":"Packets from several inputs can reach the same output in one slot, and the output link sends at only R, so they buffer at the output port, with queueing delay and loss if the buffer overflows (L10 pp.23–24)."},

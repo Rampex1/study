@@ -20,7 +20,7 @@ In hosts and routers, the network layer sits between the transport layer (TCP, U
 | Field | Meaning (L10 p.31) |
 |---|---|
 | ver | IP protocol version number |
-| head len | header length (it varies with the options) |
+| head len | header length (it varies with the options). The slide labels it in bytes, but a 4-bit field counts only to 15, so the field counts 32-bit words: 5 means 20 bytes (derived from the field width) |
 | type of service | the "type" of data: **diffserv** in bits 0–5, **ECN** in bits 6–7 |
 | length | **total datagram length in bytes**, header included. Maximum 64K bytes; typically 1500 bytes or less |
 | identifier, flags, fragment offset | used for fragmentation and reassembly |
@@ -95,14 +95,10 @@ flowchart LR
 
 (b) How many interfaces need an IP address?
 
-(c) The administrator gives every subnet its own /24 out of the block 157.82.48.0/20. How many /24s are left over?
-
 ??? success "Solution"
     (a) Detach every interface from its router or host (L10 p.36). The islands are LANs A, B, C and D, and the two router-to-router links: **6 subnets**. LAN B is **one** subnet even though two routers attach to it: R1 and R2 reach each other through the switch without passing through a router. Note that R1 and R2 are not joined by a separate link; their traffic crosses LAN B.
 
     (b) Hosts: $3 + 2 + 2 + 4 = 11$. Router interfaces: R1 has 3 (A, B, link 1), R2 has 3 (B, C, link 2) and R3 has 3 (D, link 1, link 2), 9 in all. Total **20 interfaces**, so 20 addresses.
-
-    (c) A /20 holds $2^{24-20} = 16$ blocks of /24 (see the next section), so $16 - 6 = $ **10** are left.
 
     Check: count per subnet: A has 3 hosts + R1 = 4, B has 2 + R1 + R2 = 4, C has 2 + R2 = 3, D has 4 + R3 = 5, each link 2: $4 + 4 + 3 + 5 + 2 + 2 = 20$. ✓
 
@@ -119,7 +115,7 @@ flowchart LR
 
     A /24 holds $2^8 = 256$, a /23 holds 512, a /20 holds 4096. Splitting a /x block into equal /y blocks ($y > x$) gives $2^{y-x}$ of them, each of $2^{32-y}$ addresses.
 
-So the block's first address has all host bits 0, and its last has all host bits 1. An ISP gets a block and hands out pieces of it: on L10 p.46, the ISP's 200.23.16.0/20 is split into **8 blocks of /23**, one per organisation. The 3 extra subnet bits (23 − 20) number the 8 organisations.
+So the block's first address has all host bits 0, and its last has all host bits 1 (derived). An ISP gets a block and hands out pieces of it: on L10 p.46, the ISP's 200.23.16.0/20 is split into **8 blocks of /23**, one per organisation. The 3 extra subnet bits (23 − 20) number the 8 organisations.
 
 **Example 3.** An ISP holds the block 157.82.48.0/20.
 
@@ -128,6 +124,8 @@ So the block's first address has all host bits 0, and its last has all host bits
 (b) The ISP splits it into 4 equal blocks for four organisations. What prefix length do they have? List each block with its first and last address and its size.
 
 (c) Is 157.82.57.200 inside the ISP's block? Which organisation's block holds it?
+
+(d) Instead, the ISP gives each of the 6 subnets of Example 2 its own /24 out of the same /20. How many /24s are left over?
 
 ??? success "Solution"
     (a) 157 = `10011101`, 82 = `01010010`, 48 = `00110000`. With x = 20 the subnet part is the first 20 bits:
@@ -147,7 +145,9 @@ So the block's first address has all host bits 0, and its last has all host bits
 
     (c) 57 = `00111001`: its first 4 bits, `0011`, match the /20, so **yes**. Its next two bits are `10`, so it is in **Org 2's block** 157.82.56.0/22 (56 ≤ 57 ≤ 59).
 
-    Check: $4 \times 1024 = 4096$, and each block starts where the previous one ended plus one, from 157.82.48.0 to 157.82.63.255. ✓
+    (d) Going from /20 to /24 adds 4 subnet bits, so the /20 holds $2^{24-20} = 16$ blocks of /24, each of $2^{8} = 256$ addresses. 6 are used, so $16 - 6 = $ **10** are left over.
+
+    Check: $4 \times 1024 = 4096$ and $16 \times 256 = 4096$, and each /22 block starts where the previous one ended plus one, from 157.82.48.0 to 157.82.63.255. ✓
 
 ## Getting an address: DHCP
 
@@ -160,7 +160,7 @@ How does a host get its address? Either a sysadmin **hard-codes** it in a config
 
 The exchange has four messages (L10 p.40): **discover** (host broadcasts: is there a DHCP server out there?), **offer** (server: here's an address you can use), **request** (host: I'd like this address) and **ACK** (server: it's yours). The first two are optional: they can be skipped if a client remembers and wishes to reuse a previously allocated address (L10 p.42, quoting RFC 2131). The DHCP server is typically co-located in the router, serving all the subnets the router attaches to (L10 p.41).
 
-**Addresses and ports** (L10 p.42). DHCP runs over **UDP**: the server listens on **port 67** and the client uses **port 68**. The arriving client has no address yet, so it sends from **0.0.0.0**, and since it does not know the server's address, every message goes to the **broadcast address 255.255.255.255**. The server's offer and ACK go to the broadcast address too (L10 p.42).
+**Addresses and ports** (L10 p.42). DHCP runs over **UDP**: the server listens on **port 67** and the client uses **port 68**. The arriving client has no address yet, so it sends from **0.0.0.0**, and since it does not know the server's address, the client's messages go to the **broadcast address 255.255.255.255**. The server's offer and ACK go to the broadcast address too (L10 p.42).
 
 ```mermaid
 sequenceDiagram
@@ -169,11 +169,11 @@ sequenceDiagram
     C->>S: discover: 0.0.0.0:68 to 255.255.255.255:67
     Note right of C: yiaddr 0.0.0.0<br/>ID 3301
     S->>C: offer: 157.82.52.1:67 to 255.255.255.255:68
-    Note right of C: yiaddr 157.82.53.40<br/>lifetime 7200 s
+    Note right of C: yiaddr 157.82.53.40<br/>lifetime 7200 s<br/>ID 3301
     C->>S: request: 0.0.0.0:68 to 255.255.255.255:67
     Note right of C: yiaddr 157.82.53.40<br/>ID 3302
     S->>C: ACK: 157.82.52.1:67 to 255.255.255.255:68
-    Note right of C: yiaddr 157.82.53.40<br/>lifetime 7200 s
+    Note right of C: yiaddr 157.82.53.40<br/>lifetime 7200 s<br/>ID 3302
 ```
 
 *DHCP discover, offer, request and ACK with source and destination IP:port, after L10 p.42 with new addresses. yiaddr is "your IP address", the address being offered; the lifetime is the lease. As on the slide, the transaction ID of the request and ACK is one more than that of the discover and offer.*
@@ -204,7 +204,7 @@ sequenceDiagram
 
     The client uses 0.0.0.0 until the ACK, since it has no address yet.
 
-    (b) The first-hop router, 157.82.52.1; the DNS server's name and address, 157.82.52.1; and the network mask, /22 (L10 p.43).
+    (b) The first-hop router, 157.82.52.1; the DNS server's address, 157.82.52.1; and the network mask, /22 (L10 p.43).
 
     (c) **7200 s = 2 hours**, the lease lifetime. Before then it can renew the lease (L10 p.40).
 
@@ -340,7 +340,7 @@ sequenceDiagram
   {"type":"num","q":"How many IP addresses does the CIDR block 131.44.152.0/21 contain?","answer":2048,"unit":"addresses","rtol":0,"atol":0.5,"why":"In a.b.c.d/x, x is the number of bits in the subnet portion (L10 p.38), so 32 − 21 = 11 host bits are free and the block holds 2^11 = 2048 addresses (derived from L10 p.38)."},
   {"type":"num","q":"An organisation holds the block 131.44.152.0/22 and splits it into equal /26 subnets. How many /26 subnets does it get?","answer":16,"rtol":0,"atol":0.5,"why":"Going from /22 to /26 adds 4 subnet bits, so 2^4 = 16 subnets of 2^6 = 64 addresses each, 16 × 64 = 1024 = 2^10 (derived from L10 p.38, as in the /20 split into eight /23s on L10 p.46)."},
   {"type":"mcq","q":"Which of these addresses lies in one of the private address ranges that NAT networks use inside?","options":["172.32.8.20","192.169.4.1","172.31.8.20","11.0.0.1"],"answer":2,"why":"The private ranges are 10/8, 172.16/12 and 192.168/16 (L10 p.52). 172.16/12 fixes the first 4 bits of the second byte, 0001, so it covers 172.16 to 172.31: 172.31.8.20 is private, 172.32.8.20 is not. 192.169 is outside 192.168/16 and 11 is outside 10/8."},
-  {"type":"num","q":"A TCP segment carries 200 bytes of application data inside an IPv4 datagram. Neither header has options; ignore application-layer and link-layer headers. What percentage of the datagram's bytes are TCP and IP header?","answer":16.67,"unit":"%","rtol":0.01,"why":"TCP and IP headers are 20 bytes each, 40 bytes of overhead (L10 p.31). The datagram is 200 + 40 = 240 bytes, and 40/240 = 16.67 %."},
+  {"type":"mcq","q":"An IPv4 datagram reaches its destination host. Which field of the IP header tells the host's network layer whether to hand the payload to TCP or to UDP?","options":["The upper-layer protocol field","The type of service field","The version field","A destination port field in the IP header"],"answer":0,"why":"The upper-layer field names the protocol to deliver the payload to, e.g. TCP or UDP (L10 p.31). Type of service carries the diffserv and ECN bits, version is the IP version, and port numbers are in the TCP or UDP header, one layer up."},
   {"type":"tf","q":"An arriving DHCP client sends its DHCP discover message from IP address 0.0.0.0, UDP port 68, to IP address 255.255.255.255, UDP port 67. Decide, and write a one-sentence justification or counterexample before checking.","answer":true,"why":"The client has no address yet and does not know the server's, so it sends from 0.0.0.0:68 to the broadcast address 255.255.255.255:67, the port the DHCP server listens on (L10 p.42)."},
   {"type":"mcq","q":"A router's forwarding table has 120.40.0.0/16 to ISP X and 120.40.12.0/22 to ISP Y, after an organisation moved from ISP X to ISP Y. Where does it send a datagram for 120.40.14.9?","options":["ISP X, because its prefix was advertised first","ISP X, because its /16 covers more addresses","Both, because the address matches two entries","ISP Y, because its /22 is the longest matching prefix"],"answer":3,"why":"120.40.12.0/22 covers 120.40.12.0 to 120.40.15.255, so both entries match; longest prefix match picks the more specific /22, which is how the moved organisation keeps receiving its traffic (L10 pp.11, 48–49)."},
   {"type":"tf","q":"Each router increments the TTL field of an IPv4 datagram, so the TTL tells the destination how many hops the datagram took. Decide, and write a one-sentence justification or counterexample before checking.","answer":false,"why":"TTL is the remaining maximum number of hops and is decremented at each router (L10 p.31), so it limits how far a datagram can travel."},
