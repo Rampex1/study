@@ -56,3 +56,7 @@ The course uses these conventions throughout:
 - [N9. Congestion control](n09-congestion.md): tested on midterm 2
 - [N10. The network layer: data plane and router architecture](n10-router.md): not yet tested
 - [N11. IP: datagrams, addressing, DHCP and NAT](n11-ip.md): not yet tested
+
+### Practice final
+
+[Practice final exam](final-exam.md): eight questions, 120 marks, 3 hours, covering every section above.

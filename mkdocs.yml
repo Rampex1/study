@@ -65,6 +65,7 @@ nav:
       - N9. Congestion control: ecse316/n09-congestion.md
       - "N10. The network layer: data plane and router architecture": ecse316/n10-router.md
       - "N11. IP: datagrams, addressing, DHCP and NAT": ecse316/n11-ip.md
+    - Practice final: ecse316/final-exam.md
 
 # Old ECSE 326 URLs (before the per-course tabs) keep working. Listing plugins replaces the
 # defaults, so search must stay listed.
