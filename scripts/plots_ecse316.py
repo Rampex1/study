@@ -627,7 +627,7 @@ def s07_lpf_sinc():
     ax.set_xticklabels([str(i).replace("-", "−") for i in m])
     ax.set_yticks([0, 1])
     ax.set_xlabel("t / T_s")
-    ax.set_title("h(t) = sinc(πt/T_s): 1 at t = 0, zero at every other sample time")
+    ax.set_title("h(t) = sinc(πt/T_s): 1 at t = 0, zero at every sampling instant except t = 0")
     fig.tight_layout()
     return fig
 
@@ -654,7 +654,7 @@ def s07_two_tones():
 def s07_impulse_spectrum():
     """X~(omega) for 3cos(20 pi t) + 2cos(70 pi t) sampled at 50 samples/s, with the reconstruction LPF (S7 Example 1)."""
     imp = {20: 150, 30: 100, 70: 100, 80: 150}
-    fig, ax = plt.subplots(figsize=(11, 4.4))
+    fig, ax = plt.subplots(figsize=(13, 4.4))
     ax.plot([-100, -50, -50, 50, 50, 100], [0, 0, 175, 175, 0, 0], color=GREY, linestyle="--", linewidth=1.5,
             label="LPF passband |ω| < 50π")
     for f, wt in imp.items():
@@ -665,7 +665,7 @@ def s07_impulse_spectrum():
         ax.text(f + (-1.5 if f == 70 else 1.5), wt + 4, f"{wt}π", color=BLUE if f in (20, 80) else ORANGE,
                 ha="right" if f == 70 else "left")
     ax.axhline(0, color=GREY, linewidth=1)
-    ticks = [-80, -50, -20, 0, 20, 30, 50, 70, 80]
+    ticks = [-80, -70, -50, -30, -20, 0, 20, 30, 50, 70, 80]
     ax.set_xticks(ticks)
     ax.set_xticklabels([("−" if v < 0 else "") + (f"{abs(v)}π" if v else "0") for v in ticks], fontsize=14)
     ax.set_yticks([])
@@ -674,6 +674,136 @@ def s07_impulse_spectrum():
     ax.set_ylim(0, 215)
     ax.set_xlabel("ω (rad/s); blue: from the 10 Hz tone, orange: from the 35 Hz tone")
     ax.legend(loc="upper right", frameon=False)
+    fig.tight_layout()
+    return fig
+
+
+# ---------- S8 ----------
+
+def _dt_period(ax, edges, on):
+    """Draw one period of an ideal DT magnitude on [-pi, pi] in blue and its 2pi repeats in grey dashes.
+    edges: breakpoints in [-pi, pi]; on[i]: gain (0 or 1) between edges[i] and edges[i + 1]."""
+    for shift, kw in ((0, dict(color=BLUE)), (-2 * np.pi, dict(color=GREY, linestyle="--", linewidth=1.5)),
+                      (2 * np.pi, dict(color=GREY, linestyle="--", linewidth=1.5))):
+        xs, ys = [], []
+        for a, b, g in zip(edges[:-1], edges[1:], on):
+            xs += [a + shift, b + shift]
+            ys += [g, g]
+        ax.plot(xs, ys, **kw)
+
+
+def s08_ideal_filters():
+    """Ideal low-, high- and band-pass magnitudes: CT over omega, DT over one period [-pi, pi] with 2pi repeats (L9 p.6)."""
+    fig, axs = plt.subplots(3, 2, figsize=(12, 8.4))
+    wc, w1, w2 = 1.0, 0.8, 1.8
+    ct = [([-3, -wc, -wc, wc, wc, 3], [0, 0, 1, 1, 0, 0], [-wc, wc], ["−ωc", "ωc"]),
+          ([-3, -wc, -wc, wc, wc, 3], [1, 1, 0, 0, 1, 1], [-wc, wc], ["−ωc", "ωc"]),
+          ([-3, -w2, -w2, -w1, -w1, w1, w1, w2, w2, 3], [0, 0, 1, 1, 0, 0, 1, 1, 0, 0],
+           [-w2, -w1, w1, w2], ["−ω₂", "−ω₁", "ω₁", "ω₂"])]
+    p, c, o1, o2 = np.pi, np.pi / 3, 0.22 * np.pi, 0.62 * np.pi
+    dt = [([-p, -c, c, p], [0, 1, 0], [-c, c], ["−Ωc", "Ωc"]),
+          ([-p, -c, c, p], [1, 0, 1], [-c, c], ["−Ωc", "Ωc"]),
+          ([-p, -o2, -o1, o1, o2, p], [0, 1, 0, 1, 0], [-o2, -o1, o1, o2], ["−Ω₂", "−Ω₁", "Ω₁", "Ω₂"])]
+    names = ("Low-pass", "High-pass", "Band-pass")
+    for r in range(3):
+        ax = axs[r, 0]
+        xs, ys, tk, tl = ct[r]
+        ax.plot(xs, ys, color=BLUE)
+        ax.set_xlim(-3, 3)
+        ax.set_xticks(tk)
+        ax.set_xticklabels(tl)
+        ax.set_title(f"{names[r]}, CT: H(ω)")
+        ax = axs[r, 1]
+        edges, on, tk, tl = dt[r]
+        _dt_period(ax, edges, on)
+        ax.axvspan(-p, p, color=GREY, alpha=0.10, linewidth=0)
+        ax.set_xlim(-2 * p - 0.3, 2 * p + 0.3)
+        ax.set_xticks([-2 * p, -p] + tk + [p, 2 * p])
+        ax.set_xticklabels(["−2π", "−π"] + tl + ["π", "2π"])
+        ax.set_title(f"{names[r]}, DT: H_d(Ω)")
+        for ax in axs[r]:
+            ax.axhline(0, color=GREY, linewidth=1)
+            ax.set_ylim(-0.1, 1.3)
+            ax.set_yticks([0, 1])
+    axs[2, 0].set_xlabel("ω (rad/s)")
+    axs[2, 1].set_xlabel("Ω (rad/sample); shaded: one period, dashed: repeats")
+    fig.tight_layout()
+    return fig
+
+
+def s08_bandpass_tones():
+    """Tone magnitudes (coefficients of e^{±jΩn}) after reducing to [-pi, pi], before and after the ideal BP pi/3 < |Ω| < 2pi/3 (S8 Example 2)."""
+    tin = {0: 2, np.pi / 6: 0.5, 2 * np.pi / 5: 1, np.pi / 2: 2, 3 * np.pi / 4: 1.5}
+    lab = {np.pi / 6: "π/6", 2 * np.pi / 5: "2π/5", np.pi / 2: "π/2", 3 * np.pi / 4: "3π/4"}
+    passes = lambda w: np.pi / 3 < abs(w) < 2 * np.pi / 3  # noqa: E731
+    fig, axs = plt.subplots(2, 1, figsize=(10, 7), sharex=True)
+    for ax, title, keep in ((axs[0], "Input x[n], each tone reduced to [−π, π]", False),
+                            (axs[1], "Output y[n]", True)):
+        a, b = np.pi / 3, 2 * np.pi / 3
+        ax.plot([-np.pi, -b, -b, -a, -a, a, a, b, b, np.pi], [0, 0, 2.5, 2.5, 0, 0, 2.5, 2.5, 0, 0],
+                color=ORANGE, linestyle="--", linewidth=1.5, label="passband of H_d")
+        for w, v in tin.items():
+            if keep and not passes(w):
+                continue
+            ws = [w] if w == 0 else [-w, w]
+            stem(ax, np.array(ws), np.full(len(ws), v), color=BLUE)
+            if w in lab:
+                ax.text(w, v + 0.12, lab[w], ha="center", color=BLUE)
+        ax.set_ylim(0, 3.1)
+        ax.set_yticks([0, 0.5, 1, 1.5, 2])
+        ax.set_title(title)
+        ax.legend(loc="upper right", frameon=False)
+    axs[1].set_xticks([-np.pi, -2 * np.pi / 3, -np.pi / 3, 0, np.pi / 3, 2 * np.pi / 3, np.pi])
+    axs[1].set_xticklabels(["−π", "−2π/3", "−π/3", "0", "π/3", "2π/3", "π"])
+    axs[1].set_xlim(-np.pi - 0.15, np.pi + 0.15)
+    axs[1].set_xlabel("Ω (rad/sample); stem height: size of each complex-exponential coefficient")
+    fig.tight_layout()
+    return fig
+
+
+# ---------- S9 ----------
+
+def s09_pole_zero():
+    """s-plane of H(s) = (s + 3)/(s^2 + 2s + 10): zero at -3, poles -1 ± 3j, ROC Re(s) > -1 shaded (S9 Example 2)."""
+    fig, ax = plt.subplots(figsize=(7, 6))
+    ax.axvspan(-1, 2.5, color=BLUE, alpha=0.12, linewidth=0)
+    ax.axvline(-1, color=BLUE, linestyle="--", linewidth=1.5)
+    ax.axhline(0, color=GREY, linewidth=1)
+    ax.axvline(0, color=GREY, linewidth=1)
+    ax.plot([-1, -1], [3, -3], "x", color=ORANGE, markersize=14, markeredgewidth=3)
+    ax.plot([-3], [0], "o", color=BLUE, markersize=12, markerfacecolor="white", markeredgewidth=2.5)
+    ax.text(-0.85, 3.15, "pole −1 + 3j", color=ORANGE)
+    ax.text(-0.85, -3.55, "pole −1 − 3j", color=ORANGE)
+    ax.text(-3.4, 0.35, "zero −3", color=BLUE)
+    ax.text(0.3, 1.2, "ROC\nRe(s) > −1", color=BLUE)
+    ax.set_xlim(-4, 2.5)
+    ax.set_ylim(-4.2, 4.2)
+    ax.set_xticks([-4, -3, -2, -1, 0, 1, 2])
+    ax.set_xticklabels(["−4", "−3", "−2", "−1", "0", "1", "2"])
+    ax.set_yticks([-3, 0, 3])
+    ax.set_yticklabels(["−3", "0", "3"])
+    ax.set_xlabel("Re(s) = σ")
+    ax.set_ylabel("Im(s)")
+    fig.tight_layout()
+    return fig
+
+
+def s09_ode_response():
+    """y = y_zi + y_zs for y'' + 5y' + 4y = 8u(t), y(0-) = 1, y'(0-) = -2 (S9 Example 5)."""
+    t = np.linspace(0, 5, 201)
+    yzi = 2 / 3 * np.exp(-t) + 1 / 3 * np.exp(-4 * t)
+    yzs = 2 - 8 / 3 * np.exp(-t) + 2 / 3 * np.exp(-4 * t)
+    fig, ax = plt.subplots(figsize=(9, 4.6))
+    ax.plot(t, yzi, color=GREY, linestyle="--", label="y_zi (initial state only)")
+    ax.plot(t, yzs, color=ORANGE, linestyle=":", linewidth=2.5, label="y_zs (input only)")
+    ax.plot(t, yzi + yzs, color=BLUE, label="y = y_zi + y_zs")
+    ax.axhline(2, color=GREY, linewidth=1, linestyle="-.")
+    ax.axhline(0, color=GREY, linewidth=1)
+    ax.set_xlim(0, 5)
+    ax.set_ylim(-0.1, 2.3)
+    ax.set_yticks([0, 0.5, 1, 1.5, 2])
+    ax.set_xlabel("t (s)")
+    ax.legend(loc="center right", frameon=False)
     fig.tight_layout()
     return fig
 
@@ -700,6 +830,10 @@ FIGURES = {
     "s07-lpf-sinc": s07_lpf_sinc,
     "s07-two-tones": s07_two_tones,
     "s07-impulse-spectrum": s07_impulse_spectrum,
+    "s08-ideal-filters": s08_ideal_filters,
+    "s08-bandpass-tones": s08_bandpass_tones,
+    "s09-pole-zero": s09_pole_zero,
+    "s09-ode-response": s09_ode_response,
 }
 
 

@@ -51,6 +51,8 @@ nav:
       - S5. Fourier transform: ecse316/s05-fourier-transform.md
       - S6. Discrete-time signals and the DTFT: ecse316/s06-dt-dtft.md
       - S7. Sampling, aliasing and reconstruction: ecse316/s07-sampling.md
+      - "S8. Systems: properties, LTI, filters and interconnection": ecse316/s08-systems.md
+      - S9. The Laplace transform: ecse316/s09-laplace.md
 
 extra_css:
   - css/quiz.css
