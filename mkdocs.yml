@@ -56,6 +56,7 @@ nav:
     - Networks:
       - N1. Internet overview, edge, core and switching: ecse316/n01-internet-overview.md
       - N2. Delay, loss, throughput and layering: ecse316/n02-delay-throughput.md
+      - N3. Applications, the Web and HTTP: ecse316/n03-http.md
 
 # Old ECSE 326 URLs (before the per-course tabs) keep working. Listing plugins replaces the
 # defaults, so search must stay listed.
