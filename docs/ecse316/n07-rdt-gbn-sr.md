@@ -2,11 +2,11 @@
 
 *Lecture 8 (L08), Transport layer, pp. 28–61*
 
-How do you deliver data reliably over a channel that corrupts and loses packets? This page builds the answer one fault at a time, from rdt1.0 to rdt3.0, using checksums, ACKs, sequence numbers and a timer. It then measures how slow stop-and-wait is, and fixes that with the two pipelined protocols, Go-Back-N and Selective Repeat. Midterm 2 tested rdt3.0's handling of a duplicate, a full GBN-against-SR comparison, and the SR window-size rule. The transport services and UDP are in [N6](n06-transport-udp.md).
+This page builds reliable transfer over a channel that corrupts and loses packets, one fault at a time from rdt1.0 to rdt3.0, then measures how slow stop-and-wait is and fixes it with the pipelined protocols Go-Back-N and Selective Repeat. Midterm 2 tested rdt3.0's handling of a duplicate, a full GBN-against-SR comparison, and the SR window-size rule. The transport services and UDP are in [N6](n06-transport-udp.md).
 
 ## The problem and the notation
 
-The application sees a **reliable channel** (the service abstraction). Underneath, the transport layer implements it over an **unreliable channel**, with a sender side and a receiver side of a reliable data transfer protocol (L08 pp.28–29). How complex that protocol must be depends strongly on what the channel can do: lose, corrupt or reorder data (L08 p.30).
+The application sees a **reliable channel** (the service abstraction). Underneath, the transport layer implements it over an **unreliable channel**, with a sender side and a receiver side of a reliable data transfer protocol (L08 pp.28–29). Its complexity depends on whether the channel can lose, corrupt or reorder data (L08 p.30).
 
 The interfaces (L08 p.31):
 
@@ -17,11 +17,11 @@ The interfaces (L08 p.31):
 | `rdt_rcv()` | the channel | a packet has arrived at this side |
 | `deliver_data()` | rdt, at the receiver | deliver data to the upper layer |
 
-The slides develop the protocol for **one-way data transfer**, but control information (ACKs, NAKs) flows **both ways** (L08 p.32). Each side is a **finite state machine (FSM)**: on each transition, the **event** that causes it is written above a line and the **actions** taken below it; Λ means no action. The diagrams below write a transition as "event / action" and use plain words for the calls: "data" for `rdt_send(data)`, "send pkt" for `udt_send`, "deliver" for `deliver_data`.
+The slides develop the protocol for **one-way data transfer**, but control information (ACKs, NAKs) flows **both ways** (L08 p.32). Each side is a **finite state machine (FSM)**: the **event** causing a transition is written above a line and the **actions** below it; Λ means no action. The diagrams here write "event / action", with "data" for `rdt_send(data)`, "send pkt" for `udt_send` and "deliver" for `deliver_data`.
 
 ## rdt1.0: a reliable channel
 
-If the channel has no bit errors and loses no packets, the sender simply sends whatever it is given (one state: wait for data from above, then make a packet and send it), and the receiver simply extracts and delivers whatever arrives (L08 p.33). There is nothing to recover from.
+With no bit errors and no loss, the sender just packetises and sends whatever it is given, and the receiver extracts and delivers whatever arrives; each side has one state (L08 p.33).
 
 ## rdt2.0: bit errors, ACKs and NAKs
 
@@ -51,11 +51,11 @@ stateDiagram-v2
     WaitBelow --> WaitBelow : corrupt pkt / send NAK<br/>good pkt / deliver, send ACK
 ```
 
-*rdt2.0 sender (top) and receiver (bottom), redrawn after L08 pp.35–36.*
+*rdt2.0 sender (top) and receiver (bottom; its one arc carries two self-loops), redrawn after L08 pp.35–36.*
 
-The receiver's state (did my packet get there correctly?) is unknown to the sender unless it is communicated back, which is why a protocol is needed at all (L08 p.36).
+The sender cannot know whether its packet arrived correctly unless the receiver tells it, which is why a protocol is needed at all (L08 p.36).
 
-**The fatal flaw** (L08 p.37). What if the **ACK or NAK itself is corrupted**? The sender doesn't know what happened at the receiver. It can't just retransmit, because if the garbled response was an ACK, the retransmission is a **duplicate** and the receiver would deliver the same data twice.
+**The fatal flaw** (L08 p.37): if the **ACK or NAK itself is corrupted**, the sender doesn't know what happened. It can't just retransmit: if the garbled response was an ACK, the retransmission is a **duplicate** and the receiver would deliver it twice.
 
 ## rdt2.1: sequence numbers
 
@@ -67,6 +67,7 @@ The fix (L08 p.37):
 
 ```mermaid
 stateDiagram-v2
+    direction LR
     [*] --> W0
     state "Wait for call 0 from above" as W0
     state "Wait for ACK or NAK 0" as A0
@@ -106,32 +107,30 @@ stateDiagram-v2
 
 Points to note (L08 p.40):
 
-- **Two sequence numbers (0 and 1) suffice.** Why (derived): with stop-and-wait, the sender never moves to new data until the current packet is ACKed, so the only packets that can arrive are the current one and the one before it. One bit tells them apart.
-- The sender must check whether the ACK/NAK is corrupted, and it has **twice as many states**: each state remembers whether the expected packet has sequence number 0 or 1.
-- The receiver must check whether a packet is a **duplicate**: its state says whether 0 or 1 is expected. It **cannot know** whether its last ACK/NAK reached the sender intact, so it ACKs a duplicate again rather than staying silent.
+- **Two sequence numbers (0 and 1) suffice.** Why (derived): a stop-and-wait sender never moves on until the current packet is ACKed, so only the current packet or the previous one can arrive, and one bit tells them apart.
+- The sender must check for a corrupted ACK/NAK, and has **twice as many states**: each remembers whether 0 or 1 is expected.
+- The receiver must check for a **duplicate**: its state says whether 0 or 1 is expected. It **cannot know** whether its last ACK/NAK arrived intact, so it re-ACKs a duplicate rather than staying silent.
 
 ## rdt2.2: a NAK-free protocol
 
 rdt2.2 has the same function as rdt2.1 but uses **ACKs only** (L08 p.41):
 
-- instead of a NAK, the receiver sends an **ACK for the last packet received OK**, so the ACK must carry the **sequence number** of the packet it acknowledges;
-- a **duplicate ACK** at the sender means the same as a NAK: retransmit the current packet.
+- instead of a NAK, the receiver sends an **ACK for the last packet received OK**, so ACKs carry a **sequence number**;
+- a **duplicate ACK** at the sender acts as a NAK: retransmit the current packet.
 
 | Event (L08 p.42) | rdt2.1 | rdt2.2 |
 |---|---|---|
-| receiver, waiting for 0, gets a corrupted packet | send NAK | resend ACK1 (the last good packet) |
-| receiver, waiting for 0, gets a good packet 1 (duplicate) | send ACK | resend ACK1 |
-| receiver gets the good packet it expects | deliver, send ACK | deliver, send ACK with its number, e.g. ACK1 for packet 1 |
-| sender, waiting for the ACK of pkt0, gets a corrupted response | resend pkt0 | resend pkt0 |
+| receiver, waiting for 0, gets a corrupted packet or a duplicate packet 1 | NAK or ACK | ACK1 in both cases (the last good packet) |
+| receiver gets the good packet it expects | deliver, send ACK | deliver, send ACK with its number |
 | sender, waiting for the ACK of pkt0, gets a NAK (2.1) or ACK1 (2.2) | resend pkt0 | resend pkt0 |
 
 TCP uses this NAK-free approach (L08 p.41).
 
 ## rdt3.0: errors and loss
 
-Now the channel can also **lose** packets, data or ACKs (L08 p.43). Checksums, sequence numbers, ACKs and retransmissions help, but they are not enough: if a packet is lost, nothing ever comes back to react to.
+Now the channel can also **lose** data or ACKs (L08 p.43). Checksums, sequence numbers, ACKs and retransmissions are not enough: after a loss, nothing comes back to react to.
 
-The approach (L08 p.44): the sender waits a "reasonable" amount of time for an ACK and **retransmits if none arrives**. It uses a **countdown timer** that interrupts after that time. If the packet or ACK was only delayed, not lost, the retransmission is a duplicate, but the sequence numbers already handle that. The receiver must say which packet it is ACKing. rdt3.0 is a stop-and-wait protocol whose one-bit sequence number alternates 0, 1, 0, 1, which is why it is also called alternating-bit stop-and-wait.
+The approach (L08 p.44): the sender waits a "reasonable" time, set by a **countdown timer**, and **retransmits if no ACK arrives**. If the packet or ACK was only delayed, the retransmission is a duplicate, which the sequence numbers already handle; the receiver must say which packet it is ACKing. Its one-bit sequence number alternates 0, 1, 0, 1, which is why rdt3.0 it is also called alternating-bit stop-and-wait (the name Midterm 2 and KR §3.4.1 use; not on the slides).
 
 ```mermaid
 stateDiagram-v2
@@ -152,12 +151,12 @@ stateDiagram-v2
 
 *rdt3.0 sender, redrawn after L08 pp.45–46.*
 
-Two differences from rdt2.2 matter for exam reasoning:
+Two differences from rdt2.2 matter (L08 p.46):
 
-- **A wrong or corrupted ACK is ignored** (Λ), not answered with a retransmission. Only the **timeout** triggers a resend (L08 p.46).
-- **An ACK that arrives while waiting for data from above** (a late or duplicate ACK) is ignored (L08 p.46).
+- **a wrong or corrupted ACK is ignored** (Λ); only the **timeout** triggers a resend;
+- **an ACK arriving while waiting for data from above** (late or duplicate) is ignored.
 
-The slides give no separate rdt3.0 receiver. Its behaviour in the scenarios of L08 p.48 is the rdt2.2 receiver's: deliver a new packet and ACK it with its number; on a duplicate, do not deliver, but **send the ACK again**.
+The slides give no rdt3.0 receiver; in the scenarios of L08 p.48 it behaves like rdt2.2's: deliver a new packet and ACK it with its number; on a duplicate, don't deliver, but **send the ACK again**.
 
 ### rdt3.0 in action
 
@@ -228,10 +227,10 @@ sequenceDiagram
     R->>S: ack0
 ```
 
-*rdt3.0 scenarios (a) to (d), after L08 pp.47–48. In (c) and (d), the receiver detects the duplicate pkt1, does not deliver it again, and still sends ack1. In (d), the sender ignores the second ack1 because it is now waiting for ack0.*
+*rdt3.0 scenarios (a) to (d), after L08 pp.47–48. In (c) and (d) the receiver does not deliver the duplicate pkt1 but still sends ack1; in (d) the sender ignores the second ack1, as it now waits for ack0.*
 
 !!! exam "On the exam"
-    Midterm 2 Q1(b) described an rdt3.0 receiver that had already delivered a packet whose ACK went missing, and that then got the sender's retransmitted copy. It asked what the receiver sends back, and what the sender ends up doing when the receiver drops the copy without answering. The answer has two parts: do not deliver it again but re-send the ACK for that sequence number; with no ACK, the sender keeps timing out and resending the same packet instead of moving on to new data.
+    Midterm 2 Q1(b): an rdt3.0 receiver has delivered a packet whose ACK went missing, then gets the retransmitted copy. What does it send back, and what happens if it drops the copy silently? Don't deliver it again, but re-send the ACK for that number; with no ACK, the sender keeps timing out and resending the same packet instead of moving on.
 
 **Example 1.** An rdt3.0 sender has four messages, m1 to m4, sent in packets with sequence numbers 0, 1, 0, 1. No packet is ever corrupted. The only mishap is that the ACK the receiver sends for the **first** copy of m2's packet is lost. The timeout is long enough that no timer expires except after that loss.
 
@@ -240,8 +239,6 @@ sequenceDiagram
 (b) When the second copy of m2's packet arrives, which state is the receiver in, and what does it do? Why must it send something?
 
 (c) How many data packets and how many ACKs are transmitted in total?
-
-(d) Suppose instead that the ACK was only delayed: it reaches the sender just after the timer has expired and m2's packet has been resent. What does the sender do when this late ACK arrives? What does it do when the receiver's ACK for the duplicate arrives later?
 
 ??? success "Solution"
     (a) The sequence, which is scenario (c) of L08 p.48:
@@ -256,44 +253,40 @@ sequenceDiagram
 
     Each message is delivered exactly once.
 
-    (b) After delivering m2, the receiver expects sequence number 0: it is in **"Wait for 0 from below"**. An uncorrupted packet with sequence number 1 is a **duplicate**, so it does **not** deliver it, but it **sends ack1 again** (L08 p.42 self-loop; L08 p.48 (c)). If it stayed silent, the sender, stuck in "Wait for ACK1", would time out and resend pkt1 over and over, and m3 would never be sent.
+    (b) Having delivered m2, the receiver is in **"Wait for 0 from below"**. A good packet 1 is a **duplicate**: it does **not** deliver it but **sends ack1 again** (L08 p.42 self-loop; L08 p.48 (c)). Silent, it would leave the sender in "Wait for ACK1", resending pkt1 forever, and m3 would never be sent.
 
     (c) Data packets: m1, m2, m2 again, m3, m4, so **5**. ACKs: ack0, ack1 (lost), ack1, ack0, ack1, so **5**, one of which is lost.
 
-    (d) The late ack1 arrives while the sender is in "Wait for ACK1": it is a good ACK1, so the sender **stops the timer**, moves on and sends m3 as pkt0. The receiver ACKs the duplicate pkt1 with ack1. When that second ack1 arrives, the sender is in "Wait for ACK0", where a corrupted response or ACK1 has the action Λ: it is **ignored** (L08 p.46; scenario (d) on p.48). There are still 5 data transmissions, and no message is delivered twice.
-
-    Check: the sender's sequence numbers in (a) are 0, 1, 1, 0, 1. The repeat is the retransmission, and between new messages the numbers alternate. ✓
+    Check: the sender's numbers are 0, 1, 1, 0, 1: one repeat (the retransmission), otherwise alternating. ✓
 
 ## Performance: stop-and-wait against pipelining
 
-The **sender utilisation** $U_{\text{sender}}$ is the fraction of time the sender is busy sending (L08 p.49). Stop-and-wait sends one packet of $L$ bits at rate $R$, which takes $L/R$. The last bit reaches the receiver half an RTT later, and the ACK takes the other half back, so the next packet can start at $t = \text{RTT} + L/R$ (L08 p.50). Hence (L08 p.51):
+The **sender utilisation** $U_{\text{sender}}$ is the fraction of time the sender is busy sending (L08 p.49). Stop-and-wait sends one $L$-bit packet in $L/R$; its last bit arrives half an RTT later and the ACK takes the other half, so the next packet starts at $t = \text{RTT} + L/R$ (L08 p.50). Hence (L08 p.51):
 
 $$
 U_{\text{sender}} = \frac{L/R}{\text{RTT} + L/R} .
 $$
 
-The slides' example (L08 pp.49–51): a 1 Gb/s link, 15 ms propagation delay and an 8000-bit packet give $L/R = 8\ \mu$s, RTT = 30 ms and $U = 0.008/30.008 = 0.00027$. The protocol, not the link, limits the performance: rdt3.0's performance "stinks".
+The slides' example (L08 pp.49–51): 1 Gb/s, 15 ms propagation delay and 8000-bit packets give $L/R = 8\ \mu$s, RTT = 30 ms and $U = 0.008/30.008 = 0.00027$. The protocol, not the link, limits performance.
 
-**Pipelining** lets the sender have several **in-flight**, not-yet-acknowledged packets (L08 p.52). This needs a larger range of sequence numbers, and buffering at the sender and/or receiver. With $N$ packets sent back to back in each round (L08 p.53 works $N = 3$, giving $U = 0.0024/30.008 = 0.00081$):
+**Pipelining** allows several **in-flight**, unACKed packets (L08 p.52), which needs more sequence numbers and buffering at the sender and/or receiver. With $N$ packets sent back to back in each round (L08 p.53 works $N = 3$, giving $U = 0.0024/30.008 = 0.00081$):
 
 $$
 U_{\text{sender}} = \frac{N \cdot L/R}{\text{RTT} + L/R} ,
 $$
 
-generalising L08 p.53. This holds while the $N$ packets fit into one round, $N \cdot L/R \le \text{RTT} + L/R$; beyond that, the sender is busy all the time and $U = 1$ (derived). So to reach a target utilisation $U^*$ you need $N \ge U^* (\text{RTT} + L/R)/(L/R)$, rounded up (derived).
+generalising L08 p.53. This holds while $N \cdot L/R \le \text{RTT} + L/R$; beyond that, $U = 1$ (derived). A target $U^*$ needs $N \ge U^* (\text{RTT} + L/R)/(L/R)$, rounded up (derived).
 
 ![Two space-time diagrams with time 0 to 8 ms going down. Left, stop-and-wait: one packet from 0 to 1 ms, its ACK back at 5 ms, the next packet from 5 to 6 ms; U = 1/5. Right, three pipelined packets from 0 to 3 ms, ACKs back at 5, 6 and 7 ms, sending resumes at 5 ms; U = 3/5](img/n07-stop-wait-pipeline.svg)
-*Stop-and-wait against 3-packet pipelining, after L08 pp.50 and 53, with new numbers: $L/R = 1$ ms and a 2 ms one-way delay, so RTT = 4 ms and a round lasts RTT + L/R = 5 ms. The orange bars mark when the sender is busy: 1 ms in 5 for stop-and-wait, 3 ms in 5 with pipelining. Five packets per round would keep the sender busy all the time.*
+*Stop-and-wait against 3-packet pipelining, after L08 pp.50 and 53, with new numbers: $L/R = 1$ ms and a 2 ms one-way delay, so a round lasts RTT + L/R = 5 ms. Orange bars mark when the sender is busy: 1 ms in 5, against 3 ms in 5. Five packets per round would keep it busy all the time.*
 
 **Example 2.** A sender and a receiver are joined by a 500 Mb/s link with a one-way propagation delay of 9 ms. Packets are 1500 bytes. Ignore ACK transmission time, processing and queueing, so RTT = 18 ms (1 Mb/s $= 10^6$ b/s).
 
 (a) Find the transmission time $L/R$, the stop-and-wait utilisation, and the stop-and-wait throughput in kb/s.
 
-(b) The sender pipelines 25 packets per round. Find the utilisation and the throughput in Mb/s.
+(b) What is the smallest window $N$ that gives a utilisation of at least 0.8? What window keeps the sender busy all the time?
 
-(c) What is the smallest window $N$ that gives a utilisation of at least 0.8? What window keeps the sender busy all the time?
-
-(d) The window from the 0.8 target is used by both GBN and SR (for SR, the sender and receiver windows are equal). What is the fewest number of sequence-number bits $k$ each protocol needs? Use the window rules at the end of this page.
+(c) The window from the 0.8 target is used by both GBN and SR (for SR, the sender and receiver windows are equal). What is the fewest number of sequence-number bits $k$ each protocol needs? Use the window rules at the end of this page.
 
 ??? success "Solution"
     (a) $L = 1500 \times 8 = 12\,000$ bits, so
@@ -305,11 +298,9 @@ generalising L08 p.53. This holds while the $N$ packets fit into one round, $N \
 
     (times in ms, L08 p.51). The throughput is one packet per round: $L/(\text{RTT} + L/R) = 12\,000/0.018024 \approx 665.8$ kb/s, which equals $U \cdot R$.
 
-    (b) $U = 25 \times 0.024/18.024 \approx 0.0333$, and the throughput is $25 \times 665.8 \approx 16.64$ Mb/s (generalising L08 p.53). Still only about 3% of the link.
+    (b) The round lasts $(\text{RTT} + L/R)/(L/R) = 18.024/0.024 = 751$ transmission times. For $U \ge 0.8$: $N \ge 0.8 \times 751 = 600.8$, so $N = 601$, which gives $U = 601/751 \approx 0.8003$. Full utilisation needs $N \ge 751$.
 
-    (c) The round lasts $(\text{RTT} + L/R)/(L/R) = 18.024/0.024 = 751$ transmission times. For $U \ge 0.8$: $N \ge 0.8 \times 751 = 600.8$, so $N = 601$, which gives $U = 601/751 \approx 0.8003$. Full utilisation needs $N \ge 751$.
-
-    (d) GBN needs $N \le 2^k - 1$: $2^9 - 1 = 511 < 601$ but $2^{10} - 1 = 1023 \ge 601$, so **$k = 10$**. SR needs $2W \le 2^k$, i.e. $2^k \ge 1202$: $2^{10} = 1024$ is too small and $2^{11} = 2048$ works, so **$k = 11$**.
+    (c) GBN needs $N \le 2^k - 1$: $2^9 - 1 = 511 < 601$ but $2^{10} - 1 = 1023 \ge 601$, so **$k = 10$**. SR needs $2W \le 2^k$, i.e. $2^k \ge 1202$: $2^{10} = 1024$ is too small and $2^{11} = 2048$ works, so **$k = 11$**.
 
     Check: with $N = 600$, $U = 600/751 \approx 0.7989 < 0.8$, so 601 is indeed the smallest window. ✓
 
@@ -324,13 +315,13 @@ generalising L08 p.53. This holds while the $N$ packets fit into one round, $N \
 - **timeout($n$)**: retransmit packet $n$ **and all higher-numbered packets** in the window.
 
 ![Two rows of sequence-number boxes 0 to 15. In both, the window of size 6 runs from the send base at 4 to 9, and the next sequence number is 8. GBN row: 0 to 3 ACKed, 4 to 7 sent but not ACKed, 8 and 9 usable, 10 to 15 not usable. SR row: the same, except that 5 and 7 are ACKed inside the window](img/n07-windows.svg)
-*Sender view of the sequence numbers, after L08 pp.54 and 58, with $N = 6$, send base 4 and next sequence number 8. In GBN, everything below the base is ACKed and everything from the base up is not. In SR, individual packets inside the window can already be ACKed (5 and 7 here); the base waits at 4 until packet 4 itself is ACKed.*
+*Sender view of the sequence numbers, after L08 pp.54 and 58, with $N = 6$, send base 4 and next sequence number 8. In GBN, nothing from the base up is ACKed; in SR, packets inside the window can be (5 and 7 here), but the base waits at 4 until packet 4 is ACKed.*
 
 **Receiver** (L08 p.55):
 
 - it always sends an ACK for the correctly received packet with the **highest in-order** sequence number. This can produce **duplicate ACKs**;
 - it needs to remember only **rcv_base**, the next sequence number it expects;
-- an **out-of-order** packet may be discarded or buffered (an implementation decision), and the receiver **re-ACKs** the highest in-order packet. The protocol run in class, on L08 p.56, **discards** it, and so does this page.
+- an **out-of-order** packet may be discarded or buffered (an implementation decision), and the receiver **re-ACKs** the highest in-order packet. The run on L08 p.56, and this page, **discard** it.
 
 The run below uses $N = 3$ and six packets, and the first copy of packet 1 is lost.
 
@@ -393,38 +384,25 @@ sequenceDiagram
     Note left of S: base jumps to 4: send 4, 5
 ```
 
-*Selective Repeat in action with new numbers, after L08 p.59. Total data transmissions: 6 + 1 = 7.*
-
-| Arrival at receiver | GBN: ACK sent | GBN: action | SR: ACK sent | SR: action |
-|---|---|---|---|---|
-| pkt0 | ack0 | deliver 0 | ack0 | deliver 0 |
-| pkt2 | ack0 (duplicate) | discard | ack2 | buffer |
-| pkt3 | ack0 (duplicate) | discard | ack3 | buffer |
-| pkt1 (resent) | ack1 | deliver 1 | ack1 | deliver 1, 2, 3 |
-| pkt2 (resent, GBN only) | ack2 | deliver 2 | | |
-| pkt3 (resent, GBN only) | ack3 | deliver 3 | | |
-
-*Receiver actions in the two runs above. GBN's receiver throws away good packets and the sender sends them again; SR's receiver keeps them.*
+*Selective Repeat in action with new numbers, after L08 p.59. Total data transmissions: 6 + 1 = 7. GBN's receiver threw away the good packets 2 and 3, to be resent; SR's buffered them.*
 
 !!! exam "On the exam"
-    Midterm 2 Q3 ran one short transfer twice, with GBN and with SR, with one data packet lost. Part (a) asked, for each protocol, which ACK the receiver sends and what it does with each out-of-order arrival (deliver, buffer or discard). Part (b) asked for each sender's window base and its unACKed packets once the first ACKs were in. Part (c) asked which packets each sender resends on the timeout and the total number of data transmissions. Part (d) asked what SR delivers when the missing packet finally arrives, and whether a given window size was allowed for the sequence-number range (the rule in the last section).
+    Midterm 2 Q3 ran one short transfer with GBN and with SR, one data packet lost. Part (a) asked each receiver's ACK and action (deliver, buffer or discard) per out-of-order arrival; (b) each sender's window base and unACKed packets after the first ACKs; (c) what each sender resends on timeout and the total data transmissions; (d) what SR delivers when the missing packet arrives, and whether a proposed SR window suited the sequence-number range (last section): compare $2W$ with the count of sequence numbers, not the largest one.
 
-**Example 3.** A sender has six packets, numbered 0 to 5, and sequence numbers run from 0 to 15, so no number is reused. The transfer is run once with GBN (window $N = 5$) and once with SR (sender and receiver windows of 5). GBN ACKs are cumulative; SR ACKs acknowledge a single packet. In both runs:
+**Example 3.** Six packets, 0 to 5, are sent with sequence numbers 0 to 15 (none reused), once with GBN (window $N = 5$, cumulative ACKs) and once with SR (both windows 5). In both runs:
 
-- the sender starts by sending packets 0 to 4 back to back;
-- the first copy of packet 2 is lost, and so is the ACK the receiver sends when packet 0 first arrives; nothing else is lost or corrupted;
-- every surviving ACK caused by those first five copies reaches the sender before any timer expires, and the sender sends a packet as soon as its window allows it;
-- timers expire in the order their packets were sent, and in the SR run packet 2's timer expires before the ACK of any retransmission gets back.
+- the sender starts by sending 0 to 4 back to back;
+- the first copy of packet 2 is lost, and so is the ACK for packet 0's first arrival; nothing else is lost or corrupted;
+- every surviving ACK for those first five copies arrives before any timer expires, and the sender sends as soon as its window allows;
+- timers expire in sending order, and in SR packet 2's timer expires before any retransmission's ACK returns.
 
 (a) For the first arrivals of packets 0, 1, 3 and 4, give the ACK each receiver sends and its action: deliver, buffer or discard.
 
-(b) Once those ACKs have arrived, give each sender's window base (the oldest packet not yet acknowledged), its sent packets that are still unACKed, and any new packet it sends.
+(b) Once those ACKs are in, give each sender's window base (oldest unACKed packet), its unACKed packets, and any new packet it sends.
 
-(c) When the timers expire, what does each sender send again, and how many data-packet transmissions does each run need in total?
+(c) When the timers expire, what does each sender resend, and how many data transmissions does each run need in total?
 
-(d) In the SR run, what does the receiver do when the resent packet 0 arrives? Why must it reply?
-
-(e) In the SR run, what does the receiver deliver when the resent packet 2 arrives?
+(d) In the SR run, what does the receiver deliver when the resent packet 2 arrives?
 
 ??? success "Solution"
     (a)
@@ -439,20 +417,18 @@ sequenceDiagram
     GBN re-ACKs the highest in-order packet, 1 (L08 p.55); SR ACKs each packet and buffers it (L08 p.57).
 
     (b) **GBN:** ack1 is cumulative, so it also covers packet 0, whose own ACK was lost. The base moves to **2**, the window becomes 2 to 6, and the sender **sends packet 5**. The two duplicate ack1s are ignored. UnACKed: **{2, 3, 4, 5}**.
-    **SR:** ack1, ack3 and ack4 mark those packets, but packet 0 is never ACKed, so the base stays at **0**. The window 0 to 4 is fully used, so **no new packet** is sent. UnACKed: **{0, 2}**.
+    **SR:** ack1, ack3 and ack4 mark those packets, but packet 0 is not yet ACKed, so the base stays at **0**. The window 0 to 4 is fully used, so **no new packet** is sent. UnACKed: **{0, 2}**.
 
-    (c) **GBN:** the single timer belongs to the oldest unACKed packet, 2. On timeout the sender resends **2, 3, 4 and 5** (L08 p.54). (The first copy of 5 arrived out of order and was discarded.) Total: $6 + 4 = 10$ transmissions.
-    **SR:** packet 0's timer expires, then packet 2's; each resends **only its own packet** (L08 p.57). When ack0 returns, the base moves to 2 and packet 5 is sent for the first time. Total: $6 + 2 = 8$ transmissions.
+    (c) **GBN:** the one timer belongs to the oldest unACKed packet, 2; on timeout the sender resends **2, 3, 4 and 5** (L08 p.54). Total: $6 + 4 = 10$.
+    **SR:** packet 0's timer expires, then packet 2's; each resends **only its own packet** (L08 p.57). The receiver does not deliver the duplicate 0 again but re-sends ack0 (as in rdt3.0, L08 p.48); the base moves to 2 and packet 5 is sent for the first time. Total: $6 + 2 = 8$.
 
-    (d) Packet 0 is below rcv_base (which is 2): it was already delivered. The receiver **does not deliver it again but sends ack0**. Without that ACK, packet 0 would never be acknowledged, its timer would keep expiring, and the base would stay stuck at 0, so packet 5 could never be sent (derived; it is the rdt3.0 duplicate of L08 p.48 again).
+    (d) With 3 and 4 buffered, it **delivers 2, 3 and 4** in order and sends ack2. Packet 5 later arrives in order and is delivered.
 
-    (e) Packets 3 and 4 are waiting in the buffer, so the receiver **delivers 2, 3 and 4** in order and sends ack2. Packet 5 then arrives in order and is delivered with ack5.
-
-    Check: a discrete-event simulation of both protocols, with the timing above and with two other timer lengths, gives 10 and 8 transmissions and delivers 0 to 5 exactly once. The lost ACK cost SR one extra transmission but cost GBN nothing, thanks to cumulative ACKs. The lost packet cost GBN four retransmissions and SR one. ✓
+    Check: at timeout GBN resends its whole outstanding window, {2, 3, 4, 5}, so 4 extra; SR resends only its unACKed packets, {0, 2}, so 2 extra. The lost ACK cost SR one retransmission but GBN none, thanks to cumulative ACKs. ✓
 
 ## Window size and sequence numbers
 
-Sequence numbers are reused: with $k$ bits they run from 0 to $2^k - 1$ and wrap around (L08 p.54). If the window is too large, the receiver cannot tell a new packet from an old retransmission. The slides show this for SR with sequence numbers 0 to 3 and a window of 3 (L08 pp.60–61). Here is the same dilemma with sequence numbers **0 to 5** (counting modulo 6) and a window of **4**. In both runs, packets 0 to 3 arrive, and the receiver delivers them and moves its window to {4, 5, 0, 1}.
+Sequence numbers are reused: with $k$ bits they run from 0 to $2^k - 1$ and wrap around (L08 pp.54, 60). If the window is too large, the receiver cannot tell a new packet from an old retransmission. The slides show this for SR with numbers 0 to 3 and a window of 3 (L08 pp.60–61). Here is the same dilemma with numbers **0 to 5** (modulo 6) and a window of **4**; in both runs, the receiver delivers 0 to 3 and moves its window to {4, 5, 0, 1}.
 
 ```mermaid
 sequenceDiagram
@@ -481,30 +457,29 @@ sequenceDiagram
     Note right of R: accept 0 as new: WRONG
 ```
 
-*The SR dilemma with new numbers, after L08 pp.60–61. The receiver sees exactly the same arrivals in (a) and (b): a packet numbered 0 after 0 to 3. It can't see the sender, so in (b) it buffers old data as if it were new.*
+*The SR dilemma with new numbers, after L08 pp.60–61. The receiver sees the same arrivals in (a) and (b), a packet 0 after 0 to 3, so in (b) it accepts old data as new.*
 
-The fix is to make the receiver's window and the set of numbers the sender might still resend **disjoint**. After the receiver delivers through some packet, its window holds the next $W$ numbers; but if every ACK was lost, the sender may still resend any of the previous $W$ numbers. Those $2W$ numbers must all be different.
-
-!!! offslides "Not on the slides"
-    **SR window rule** (source: MT2 solutions p.2). With sender and receiver windows of size $W$ and a sequence-number space of $2^k$ numbers,
-
-    $$
-    2W \le 2^k, \qquad\text{i.e.}\qquad W \le 2^{k-1} .
-    $$
-
-    In the example above, $2 \times 4 = 8 > 6$, so a window of 4 fails; with $W = 3$, the receiver's window after 0 to 2 is {3, 4, 5}, which does not contain 0, so a resent packet 0 is recognised as old and simply re-ACKed.
+The fix is to make the receiver's window and the numbers the sender might still resend **disjoint**: the receiver's window holds the next $W$ numbers, but if every ACK was lost, the sender may resend any of the previous $W$. Those $2W$ numbers must all differ.
 
 !!! offslides "Not on the slides"
-    **GBN window rule** (derived from the $k$-bit sequence numbers of L08 p.54, by the reasoning of the SR dilemma on L08 pp.60–61; GBN is treated in KR 7e §3.4.3). The GBN receiver accepts only the **one** number it expects next, but the sender may still resend any of the $N$ numbers before it. Those $N + 1$ numbers must be distinct:
+    **SR window rule** (source: MT2 solutions p.2). With sender and receiver windows of size $W$,
+
+    $$
+    2W \le \text{the number of sequence numbers},
+    $$
+
+    which with $k$-bit numbers is $2W \le 2^k$, i.e. $W \le 2^{k-1}$.
+
+    Above, $2 \times 4 = 8 > 6$, so a window of 4 fails; with $W = 3$, the receiver's window after 0 to 2 is {3, 4, 5}, so a resent packet 0 is recognised as old and re-ACKed.
+
+!!! offslides "Not on the slides"
+    **GBN window rule** (derived from the $k$-bit sequence numbers of L08 p.54, by the reasoning of the SR dilemma on L08 pp.60–61; GBN is treated in KR 7e §3.4.3). The GBN receiver accepts only the **one** number it expects next, but the sender may resend any of the $N$ before it, so those $N + 1$ numbers must differ:
 
     $$
     N + 1 \le 2^k, \qquad\text{i.e.}\qquad N \le 2^k - 1 .
     $$
 
-    With $N = 2^k$, the sender could send $0, \dots, 2^k - 1$, have every ACK lost, and resend packet 0, exactly when the receiver expects a new packet 0.
-
-!!! exam "On the exam"
-    Midterm 2 Q3(d) gave a sequence-number range and proposed equal sender and receiver windows for SR, and asked whether that size works, citing the inequality between the window and the sequence space. Compare $2W$ with the number of sequence numbers (not with the largest sequence number).
+    With $N = 2^k$, the sender could send $0, \dots, 2^k - 1$, lose every ACK, and resend packet 0 just when the receiver expects a new packet 0.
 
 ## Quiz
 
@@ -518,7 +493,7 @@ The fix is to make the receiver's window and the set of numbers the sender might
   {"type":"num","q":"Go-Back-N uses 4-bit sequence numbers. What is the largest sender window N that is safe?","answer":15,"unit":"packets","rtol":0,"atol":0.5,"why":"The receiver's expected number and the N numbers the sender might resend must be distinct, so N + 1 ≤ 2^k and N ≤ 2^4 − 1 = 15 (derived from the k-bit sequence numbers of L08 p.54 and the dilemma of L08 p.60)."},
   {"type":"num","q":"Selective Repeat uses 5-bit sequence numbers, with equal sender and receiver windows W. What is the largest safe W?","answer":16,"unit":"packets","rtol":0,"atol":0.5,"why":"SR needs 2W ≤ sequence space (MT2 solutions p.2): 2W ≤ 2^5 = 32, so W ≤ 16."},
   {"type":"tf","q":"When a Go-Back-N sender's timer expires, it retransmits only the oldest unacknowledged packet. Decide, and write a one-sentence justification or counterexample before checking.","answer":false,"why":"On timeout(n), GBN retransmits packet n and all higher-numbered packets in the window; resending only the timed-out packet is Selective Repeat's behaviour (L08 pp.54, 57)."},
-  {"type":"open","q":"Explain why rdt2.1 and rdt3.0 can manage with just two sequence numbers, 0 and 1, while a pipelined protocol cannot.","model":"With stop-and-wait, the sender does not move on until the current packet is ACKed, so the receiver can only see the packet it expects or a retransmission of the previous one; one bit tells those apart, and the receiver's state records which number it expects (L08 p.40; reasoning derived). A pipelined sender has many unACKed packets in flight, so the range of sequence numbers must grow (L08 p.52): the receiver must tell new packets from retransmissions of any of the last N, which needs N + 1 distinct numbers for GBN and 2W for SR (MT2 solutions p.2)."},
-  {"type":"open","q":"Using the SR dilemma, explain why a Selective Repeat receiver can mistake an old packet for a new one when the window is too large, and state the rule that prevents it.","model":"After delivering a full window, the receiver moves its window forward to the next W numbers. If every ACK was lost, the sender times out and resends the first packet of the old window. With too few sequence numbers, that number also lies in the receiver's new window, and since the receiver cannot see the sender side, the arrival looks identical to a genuinely new packet with that number, so it accepts old data as new (L08 pp.60–61). The receiver's window and the sender's W possible retransmissions must be disjoint, so 2W ≤ sequence-number space (MT2 solutions p.2)."}
+  {"type":"open","q":"Explain why rdt2.1 and rdt3.0 can manage with just two sequence numbers, 0 and 1, while a pipelined protocol cannot.","model":"A stop-and-wait sender does not move on until the current packet is ACKed, so the receiver sees only the packet it expects or a retransmission of the previous one, and one bit tells them apart (L08 p.40; reasoning derived). A pipelined sender has many unACKed packets in flight, so the sequence-number range must grow (L08 p.52): new packets must be told apart from retransmissions of any of the last N, which needs N + 1 distinct numbers for GBN (derived from the k-bit numbers of L08 p.54) and 2W for SR (MT2 solutions p.2)."},
+  {"type":"open","q":"Using the SR dilemma, explain why a Selective Repeat receiver can mistake an old packet for a new one when the window is too large, and state the rule that prevents it.","model":"After delivering a full window, the receiver moves its window to the next W numbers. If every ACK was lost, the sender times out and resends the first packet of the old window. With too few sequence numbers, that number also lies in the receiver's new window, and the arrival looks identical to a new packet, so old data is accepted as new (L08 pp.60–61). The receiver's window and the sender's W possible retransmissions must be disjoint, so 2W ≤ sequence-number space (MT2 solutions p.2)."}
 ]
 </script>
