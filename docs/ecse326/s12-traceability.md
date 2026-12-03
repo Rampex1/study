@@ -2,6 +2,12 @@
 
 *Lecture 11 — Requirements Management and Traceability*
 
+## Concept map
+
+How this section's ideas connect, with an example for each. Click a concept, then **Explain**, for its example and slide references; the example cards sit under the map. [Open full screen](maps/s12-concepts.html){target="_blank"}
+
+<iframe class="concept-map" src="../maps/s12-concepts.html" title="Section 12 concept map" loading="lazy"></iframe>
+
 ## Why management is hard and change is inevitable
 
 Requirements management covers a systematic way to elicit, organize and document requirements, together with a process for keeping the customer and the project team in agreement while the requirements evolve (11 Management and Traceability p.7). It builds on the requirements documents from [Section 1](s01-fundamentals.md) and the quality measures in [Section 11](s11-nfr-measures.md).

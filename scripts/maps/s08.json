@@ -1,0 +1,581 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "ECSE 326 Section 8: URN overview and feature models concept map",
+    "output": ".archify/maps/s08-concepts.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "legend": {
+      "entries": {
+        "frontend": {
+          "label": "URN and model types"
+        },
+        "external": {
+          "label": "Product lines"
+        },
+        "backend": {
+          "label": "Feature notation"
+        },
+        "database": {
+          "label": "Configurations"
+        },
+        "security": {
+          "label": "Feature models in URN"
+        }
+      }
+    },
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "grid",
+    "cols": 6,
+    "cellW": 158,
+    "gapX": 66,
+    "gapY": 72
+  },
+  "components": [
+    {
+      "id": "spl",
+      "type": "external",
+      "label": "Software product line",
+      "sublabel": "family of variants",
+      "explanation": "Example: A printer firmware product line reported 75% lower production cost, 33% shorter development time and 96% fewer reported defects (07 Feature Modeling p.9).\n\nA family of related products that share common features and differ in managed variations, built by reusing common artefacts (pp.4, 8). Parnas: study the common properties first, then each member's special ones (p.4). Benefits: reliability, consistency, lower cost, shorter time to market (p.9).",
+      "row": 0,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "variability",
+      "type": "external",
+      "label": "Variability",
+      "sublabel": "variability = complexity",
+      "explanation": "Example: With enough optional, independent features there is a distinct variant for every person on Earth, and then more variants than atoms in the universe (07 Feature Modeling pp.12-13).\n\nThe ability of a system to be efficiently extended, changed, customized or configured for a particular context (p.8). Variability is complexity: developing a family is much harder than developing one system (p.11).",
+      "row": 0,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "context",
+      "type": "frontend",
+      "label": "Context diagram",
+      "sublabel": "boundary and flows",
+      "explanation": "Example: Hurricane forecasting app: researchers send simulation requests and get results, the public subscribes and receives warning messages, all across one system boundary (02 Lecture Exercises p.4).\n\nThe work, its external entities and the information flows across the boundary, from inception (Section 2; 02 Inception p.26). Not a URN model, but the Review asks how it relates to feature, goal and workflow models (Review p.18): it sets the system boundary the others describe.",
+      "row": 0,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "urn",
+      "type": "frontend",
+      "label": "URN",
+      "sublabel": "GRL + UCM, ITU Z.15x",
+      "explanation": "Example: The commuting model: goal models of dependencies and travel options, a feature model of transport choices and a workflow of the commute, linked in one integrated view (06 URN Overview pp.10-14, 20).\n\nUser Requirements Notation: graphical, semi-formal, lightweight ITU standard for modeling and analyzing requirements during elicitation, analysis, specification and validation (pp.4-8). Typology: structural and behavioral (UCM), intentional (goal) and configuration (feature) models (p.6).",
+      "row": 0,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ],
+      "emphasis": true
+    },
+    {
+      "id": "ucm",
+      "type": "frontend",
+      "label": "Workflow model (UCM)",
+      "sublabel": "when: causal scenarios",
+      "explanation": "Example: The commuting workflow model (06 URN Overview p.13). PFD: the Setup & Demonstration feature is refined into the crew's setup UCM and into a textual use case (07 Lecture Exercises results p.6).\n\nUse Case Maps: structural and behavioral models of causal paths, responsibilities and components. Answers what, who, where and when (p.23). A UCM is the semi-formal refinement of a feature, a use case the less formal one. Not all features are functional: Material has no scenario.",
+      "row": 0,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "impact",
+      "type": "security",
+      "label": "Feature impact model",
+      "sublabel": "compare valid configs",
+      "explanation": "Example: Via Verde: Vehicle Arrival Detection with Sensors contributes +25 to throughput and +75 to convenience; Press Button contributes -50 and -10 (08 URN p.83).\n\nValidity says a product can exist, not which is better. Link features to stakeholders' softgoals with contributions; evaluating each configuration shows the trade-offs (08 Lecture Exercises results p.20), at the same time and with the same infrastructure as the validity check (08 URN p.84).",
+      "row": 0,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "breakeven",
+      "type": "external",
+      "label": "Break-even ~3 systems",
+      "sublabel": "invest first, reuse",
+      "explanation": "Example: In the cost curve the family approach costs more for the first systems, breaks even at about three, and each extra system is then cheaper; later products also reach market faster (07 Feature Modeling pp.15-16).\n\nWhen a product line makes sense: several related systems are expected, in a domain where reuse in the large works (p.18). A poor fit for a one-off system.",
+      "row": 1,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "domain",
+      "type": "external",
+      "label": "Domain engineering",
+      "sublabel": "builds the family base",
+      "explanation": "Example: In the URN/SPL framework, domain engineering creates the feature model, a stakeholder goal model, a feature impact model and a feature scenario model (08 URN p.79).\n\nBuilds the infrastructure for the whole product family (08 URN p.61). Domain RE scopes the line and decides commonalities and variabilities, usually as features (07 p.18). Feature models are created here (08 Lecture Exercises results p.14).",
+      "row": 1,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "app",
+      "type": "external",
+      "label": "Application engineering",
+      "sublabel": "builds one product",
+      "explanation": "Example: One commuter's product: Take own car, Alarm System and Stairs, checked and found valid (08 URN pp.71, 79).\n\nBuilds one particular product (08 URN p.61). Uses the feature model to create a product configuration from strategies and identify whether it is valid (p.79).",
+      "row": 1,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "grl",
+      "type": "frontend",
+      "label": "Goal model (GRL)",
+      "sublabel": "why: goals, alternatives",
+      "explanation": "Example: Commuting goal models: stakeholder dependencies (p.10), then the impacts of travel options on softgoals, with indicators (p.11) (06 URN Overview).\n\nGoal-oriented Requirement Language: intentional models of stakeholders, goals and alternatives. Answers why, what (tasks), who and how much (indicators) (p.23). An AND/OR graph. Section 9 covers it.",
+      "row": 1,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "strategy",
+      "type": "security",
+      "label": "Config as GRL strategy",
+      "sublabel": "selected 100, else 0",
+      "explanation": "Example: Strategy Regular Bus, Elevator, Stairs: those features get 100, all others 0; evaluation propagates up and the Commuting root reaches 100 (08 URN p.70).\n\nA configuration is expressed as a GRL strategy: selected features get satisfaction 100, unselected 0, and the evaluation propagates the values up the tree (08 URN p.66; 08 Lecture Exercises results p.19).",
+      "row": 1,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "urnvalid",
+      "type": "security",
+      "label": "URN validity check",
+      "sublabel": "root 100 + no warnings",
+      "explanation": "Example: Regular Bus and Express Bus with Elevator and Stairs: the root shows 100, but the XOR warning makes it invalid (08 URN p.72). Regular Bus alone, automatic selection off: root 50, invalid (p.69).\n\nValid only if the root reaches 100 and the tool raises no warnings (p.66). jUCMNav reports a broken OCL constraint as an error, such as Alternative Alarm System conflicts with Take own car (p.74).",
+      "row": 1,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "complete",
+      "type": "database",
+      "label": "Complete configuration",
+      "sublabel": "every feature decided",
+      "explanation": "Example: Root, Transaction, Payment, Tax, Invoice and Fulfillment only: valid, but incomplete, since Payment, Invoice and Fulfillment still need a member (07 Feature Modeling p.21).\n\nEvery decision has been made, so no feature is left undecided (pp.21-24). Independent of validity: all four combinations occur.",
+      "row": 2,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "valid",
+      "type": "database",
+      "label": "Valid configuration",
+      "sublabel": "no rule broken",
+      "explanation": "Example: Selecting both Online and Printed breaks the Invoice XOR: invalid, though every feature is decided, so complete (07 Feature Modeling p.24).\n\nRespects every rule: mandatory children come with their parent, XOR has at most one, OR at least one if the parent is chosen, requires and excludes hold (pp.21-24). Method: check mandatory children, then groups, then cross-tree constraints.",
+      "row": 2,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "config",
+      "type": "database",
+      "label": "Configuration",
+      "sublabel": "a feature selection",
+      "explanation": "Example: OrderProcessing, Transaction, Payment, PayByBill, PayOnDelivery, Tax, Invoice, Online, Fulfillment, ElectronicDelivery: valid and complete (07 Feature Modeling p.22).\n\nSpecifies one product by selecting or deselecting features, usually top down, obeying the constraints (p.21). Picking a child forces its parent, then the parent's mandatory children (p.25). It can be checked as a propositional formula with a SAT solver (p.26).",
+      "row": 2,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ],
+      "emphasis": true
+    },
+    {
+      "id": "fm",
+      "type": "frontend",
+      "label": "Feature model",
+      "sublabel": "what configuration",
+      "explanation": "Example: OrderProcessing: mandatory Transaction and Fulfillment, optional Approval and Basket; Payment an OR group, Invoice and Fulfillment XOR groups, plus two cross-tree constraints (07 Feature Modeling p.20).\n\nProblem-space view of a product line: features in a tree rooted at the product line, plus cross-tree constraints; the de facto standard for variability modeling (p.18). The configuration model of URN and a special case of a goal model (06 URN Overview pp.6, 12).",
+      "row": 2,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ],
+      "emphasis": true
+    },
+    {
+      "id": "urnrep",
+      "type": "security",
+      "label": "Feature model as GRL",
+      "sublabel": "features become tasks",
+      "explanation": "Example: The commuting feature model in jUCMNav: Commuting, Transportation, Regular Bus and the rest drawn as hexagonal GRL tasks (08 URN p.64).\n\nAn AND/OR tree maps onto GRL's AND/OR graph (p.61). Mandatory/optional links become contributions: mandatory-only shares sum to 100 (33, 33, 34); optional-only each 100; mixed, only mandatory count (pp.67-68). XOR/OR groups become decompositions (p.66). Requires/excludes become OCL constraints (p.74).",
+      "row": 2,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "mand",
+      "type": "backend",
+      "label": "Mandatory feature",
+      "sublabel": "filled circle",
+      "explanation": "Example: Transaction and Fulfillment under OrderProcessing (07 Feature Modeling p.20). A system that runs A on Tuesdays and B on Wednesdays must ship both, so both are mandatory (07 Lecture Exercises results p.2).\n\nFilled circle at the child: selected whenever its parent is (pp.19-20). Relationships say which products exist, not when a product uses a feature.",
+      "row": 3,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "opt",
+      "type": "backend",
+      "label": "Optional feature",
+      "sublabel": "hollow circle",
+      "explanation": "Example: Approval and Basket under OrderProcessing, ShipmentCost under Transaction (07 Feature Modeling p.20). Optional A and B give {}, {A}, {B}, {A, B} (07 Lecture Exercises results p.2).\n\nHollow circle at the child: it may be left out of a product (pp.19-20).",
+      "row": 3,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "xor",
+      "type": "backend",
+      "label": "XOR group",
+      "sublabel": "hollow arc: exactly one",
+      "explanation": "Example: Invoice is Online XOR Printed; Fulfillment is Shipping XOR ElectronicDelivery (07 Feature Modeling p.20). An XOR of A and B gives {A}, {B}.\n\nAlternative group, drawn as a hollow arc across the child edges: exactly one child is chosen when the parent is (p.20).",
+      "row": 3,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "or",
+      "type": "backend",
+      "label": "OR group",
+      "sublabel": "filled arc: one or more",
+      "explanation": "Example: Payment is an OR group of PayByBill, PayOnDelivery, CreditCard and FrequentFlyer: any non-empty mix (07 Feature Modeling p.20). An OR of A and B gives {A}, {B}, {A, B}.\n\nInclusive-or (IOR) group, drawn as a filled arc across the child edges: at least one child is chosen, several allowed (p.20).",
+      "row": 3,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "cross",
+      "type": "backend",
+      "label": "Cross-tree constraint",
+      "sublabel": "requires / excludes",
+      "explanation": "Example: ElectronicDelivery excludes ShipmentCost; ElectronicDelivery implies Online (07 Feature Modeling p.20). PFD: Air Filled requires Inflation System, Foam excludes it (07 Lecture Exercises results p.3).\n\nDashed arrows between features far apart in the tree. Implies (requires): selecting one forces the other. Excludes: never selected together (pp.19-20).",
+      "row": 3,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "ext",
+      "type": "backend",
+      "label": "Cardinality, attributes",
+      "sublabel": "extensions, no notation",
+      "explanation": "Example: A [1,2] cardinality on Payment would let a shop offer at most two payment methods; a memory-use attribute on CreditCard ties it to an NFR (illustrative).\n\nExtensions beyond the basic notation: a multiplicity [n,m] on a parent limits how many sub-features a product may include; attributes add information such as cost or memory use, usually tied to NFRs (07 p.27). The slides give no drawing notation.",
+      "row": 3,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Product lines",
+      "wraps": [
+        "spl",
+        "variability",
+        "breakeven",
+        "domain"
+      ]
+    },
+    {
+      "kind": "region",
+      "label": "Configurations",
+      "wraps": [
+        "complete",
+        "valid",
+        "config"
+      ]
+    },
+    {
+      "kind": "region",
+      "label": "Feature notation",
+      "wraps": [
+        "mand",
+        "opt",
+        "xor",
+        "or",
+        "cross",
+        "ext"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "spl-variability",
+      "from": "spl",
+      "to": "variability",
+      "label": "has"
+    },
+    {
+      "id": "spl-breakeven",
+      "from": "spl",
+      "to": "breakeven",
+      "label": "pays off after"
+    },
+    {
+      "id": "variability-domain",
+      "from": "variability",
+      "to": "domain",
+      "label": "decided in"
+    },
+    {
+      "id": "domain-app",
+      "from": "domain",
+      "to": "app",
+      "label": "feeds"
+    },
+    {
+      "id": "app-config",
+      "from": "app",
+      "to": "config",
+      "label": "picks a"
+    },
+    {
+      "id": "config-fm",
+      "from": "config",
+      "to": "fm",
+      "label": "obeys"
+    },
+    {
+      "id": "config-valid",
+      "from": "config",
+      "to": "valid",
+      "label": "valid?"
+    },
+    {
+      "id": "config-complete",
+      "from": "config",
+      "to": "complete",
+      "label": "done?"
+    },
+    {
+      "id": "domain-fm",
+      "from": "domain",
+      "to": "fm",
+      "label": "creates"
+    },
+    {
+      "id": "context-urn",
+      "from": "context",
+      "to": "urn",
+      "label": "bounds"
+    },
+    {
+      "id": "urn-ucm",
+      "from": "urn",
+      "to": "ucm",
+      "label": "has"
+    },
+    {
+      "id": "urn-grl",
+      "from": "urn",
+      "to": "grl",
+      "label": "has"
+    },
+    {
+      "id": "fm-grl",
+      "from": "fm",
+      "to": "grl",
+      "label": "special case of",
+      "variant": "emphasis"
+    },
+    {
+      "id": "fm-ucm",
+      "from": "fm",
+      "to": "ucm",
+      "label": "refined into"
+    },
+    {
+      "id": "fm-urnrep",
+      "from": "fm",
+      "to": "urnrep",
+      "label": "in URN"
+    },
+    {
+      "id": "grl-strategy",
+      "from": "grl",
+      "to": "strategy",
+      "label": "runs"
+    },
+    {
+      "id": "strategy-urnrep",
+      "from": "strategy",
+      "to": "urnrep",
+      "label": "sets values on"
+    },
+    {
+      "id": "strategy-urnvalid",
+      "from": "strategy",
+      "to": "urnvalid",
+      "label": "checks"
+    },
+    {
+      "id": "urnvalid-impact",
+      "from": "urnvalid",
+      "to": "impact",
+      "label": "then compare by"
+    },
+    {
+      "id": "fm-mand",
+      "from": "fm",
+      "to": "mand"
+    },
+    {
+      "id": "fm-opt",
+      "from": "fm",
+      "to": "opt"
+    },
+    {
+      "id": "fm-xor",
+      "from": "fm",
+      "to": "xor"
+    },
+    {
+      "id": "fm-or",
+      "from": "fm",
+      "to": "or"
+    },
+    {
+      "id": "fm-cross",
+      "from": "fm",
+      "to": "cross"
+    },
+    {
+      "id": "fm-ext",
+      "from": "fm",
+      "to": "ext"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Examples: URN and model types",
+      "items": [
+        "URN: commuting goal, feature and workflow models linked in one view",
+        "Goal model (GRL): commuting stakeholder dependencies and travel-option impacts",
+        "Workflow (UCM): the commute; PFD crew setup UCM",
+        "Feature model: OrderProcessing tree with two cross-tree constraints",
+        "Context diagram: hurricane app, researchers and public outside the boundary"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Examples: product lines and notation",
+      "items": [
+        "Product line: printer firmware, 75% cheaper, 96% fewer defects",
+        "Variability: more variants than atoms in the universe",
+        "Break-even: family costs more at first, cheaper after ~3 systems",
+        "Domain eng.: builds feature, goal, impact and scenario models",
+        "Application eng.: picks Take own car, Alarm System, Stairs",
+        "Mandatory: Transaction, Fulfillment. Optional: Approval, Basket",
+        "XOR: Invoice = Online or Printed. OR: any mix of payment methods",
+        "Cross-tree: ElectronicDelivery excludes ShipmentCost, implies Online",
+        "Extensions: [n,m] cardinality, cost attribute (illustrative)"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Examples: configurations",
+      "items": [
+        "Valid + complete: ...Invoice, Online, Fulfillment, ElectronicDelivery (p.22)",
+        "Valid, incomplete: groups Payment, Invoice, Fulfillment still open (p.21)",
+        "Invalid, complete: both Online and Printed chosen (p.24)",
+        "Invalid, incomplete: ShipmentCost with ElectronicDelivery (p.23)"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Examples: feature models in URN",
+      "items": [
+        "As GRL: commuting features drawn as task hexagons",
+        "Strategy: Regular Bus, Elevator, Stairs = 100, rest 0, root 100",
+        "Validity: two buses gives root 100 plus an XOR warning, so invalid",
+        "Impact: sensors +25 throughput vs Press Button -50 (Via Verde)"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Exam one-liners",
+      "items": [
+        "Typology: structural/behavioral (UCM), intentional (goal), configuration (feature)",
+        "A feature model is a special case of a goal model",
+        "Feature models: created in domain engineering, used in application engineering",
+        "Valid = no rule broken; complete = nothing undecided; independent",
+        "URN validity: root 100 AND no warnings; root 100 alone is not enough",
+        "Relationships describe which products exist, not run-time behavior"
+      ]
+    }
+  ]
+}

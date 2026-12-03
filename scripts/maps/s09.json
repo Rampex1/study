@@ -1,0 +1,688 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "ECSE 326 Section 9: GRL and UCM concept map",
+    "output": ".archify/maps/s09-concepts.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "legend": {
+      "entries": {
+        "frontend": {
+          "label": "Languages and links"
+        },
+        "backend": {
+          "label": "GRL elements"
+        },
+        "external": {
+          "label": "GRL links"
+        },
+        "database": {
+          "label": "GRL evaluation"
+        },
+        "cloud": {
+          "label": "UCM notation"
+        },
+        "security": {
+          "label": "UCM analysis"
+        }
+      }
+    },
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "grid",
+    "cols": 6,
+    "cellW": 158,
+    "gapX": 66,
+    "gapY": 72
+  },
+  "components": [
+    {
+      "id": "actor",
+      "type": "backend",
+      "label": "Actor",
+      "sublabel": "stakeholder boundary",
+      "explanation": "Example: Commuter, City and Colleague in the commuting model (08 URN p.31); Driver, Organizer and Spectator for the Formula 1 bridge (08 Lecture Exercises results p.6).\n\nA stakeholder: the holder of intentions, drawn as a boundary around the elements it owns (pp.31, 35). Pattern: the system has functional goals with alternative tasks, and stakeholders hold, often non-functional, softgoals that the options affect (p.32).",
+      "row": 0,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "depend",
+      "type": "external",
+      "label": "Dependency",
+      "sublabel": "depender, dependum",
+      "explanation": "Example: Commuter depends on City to provide public transport (08 URN p.31); a business owner depends on the online shopper for payment (p.35).\n\nLinks a depender to a dependee for a dependum, which is optional (p.35). In evaluation the dependee's value is a ceiling: the depender can never be more satisfied than what it depends on (pp.51-52).",
+      "row": 0,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "grl",
+      "type": "frontend",
+      "label": "GRL goal model",
+      "sublabel": "why: goals, trade-offs",
+      "explanation": "Example: The Formula 1 bridge: should the railings be boarded up for race weekend? Driver, Organizer and Spectator softgoals weigh two tasks (08 Lecture Exercises results p.6).\n\nGoal-oriented Requirement Language: i* concepts and syntax plus the NFR Framework's evaluation (08 URN p.33). Models business goals, stakeholder priorities, alternatives and decisions, mainly for NFRs and trade-offs; conflicts are negotiated on the model with the rationale documented (pp.33, 36).",
+      "row": 0,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ],
+      "emphasis": true
+    },
+    {
+      "id": "softgoal",
+      "type": "backend",
+      "label": "Softgoal",
+      "sublabel": "satisficed, not measured",
+      "explanation": "Example: Safety (Driver), Improve traffic flow for pedestrians (Organizer), See as much as possible of the race (Spectator) (08 Lecture Exercises results p.6).\n\nA quality or concern whose achievement is qualifiable but not measurable. It is satisficed, satisfied well enough, rather than fully achieved (08 URN p.35).",
+      "row": 1,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "indicator",
+      "type": "backend",
+      "label": "Indicator (KPI)",
+      "sublabel": "real value to 100..-100",
+      "explanation": "Example: Average Travel Time: target 20 min, threshold 40, worst 80. Regular Bus takes 56 min: -100 x 16 / 40 = -40, fed to Minimize travel time (08 URN pp.90-92).\n\nMeasures a property in domain units, drawn as a stretched hexagon (pp.87, 109). A conversion function gives satisfaction: linear interpolation (target 100, threshold 0, worst -100) or mapping, e.g. Yes 100, No 0 (pp.88-95). A lecture exercise, not a Review key topic.",
+      "row": 1,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "goal",
+      "type": "backend",
+      "label": "Goal",
+      "sublabel": "quantifiable objective",
+      "explanation": "Example: In the p.8 exercise Main Goal is fed by Subgoal One (weight 40) and Subgoal Two (60), and Subgoal Three is an OR of Solutions A and B (08 Lecture Exercises results p.8).\n\nAn objective whose achievement is quantifiable (08 URN p.35). High-level goals are decomposed into alternative tasks, called operationalization (p.33).",
+      "row": 1,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "contrib",
+      "type": "external",
+      "label": "Contribution",
+      "sublabel": "impact; dashed: side",
+      "explanation": "Example: Bridge with boards: + to Safety and Traffic flow, - to See the race; Bridge without boards: the reverse (08 Lecture Exercises results p.6).\n\nAn arrow from source to target giving the desired impact; a correlation is its dashed relative and shows side effects (08 URN pp.35, 109). Evaluated as a weighted sum: source value x contribution / 100, clamped to [-100, 100] (pp.51-52).",
+      "row": 2,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "task",
+      "type": "backend",
+      "label": "Task",
+      "sublabel": "an alternative solution",
+      "explanation": "Example: Bridge with boards and Bridge without boards, both owned by the Organizer (08 Lecture Exercises results p.6). PFD features such as Pull Inflator Cord used directly as tasks (p.7; 08 URN p.63).\n\nA proposed solution that achieves a goal or satisfices a softgoal: the alternatives you choose between (08 URN p.35). Strategies put their initial values on tasks.",
+      "row": 2,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "decomp",
+      "type": "external",
+      "label": "Decomposition",
+      "sublabel": "AND, OR, XOR",
+      "explanation": "Example: Subgoal Three is an OR of Solutions A and B; Subgoal Four is an AND of Solutions C and D (08 Lecture Exercises results p.8).\n\nJoins a parent to its children with AND, OR or XOR; the children are the ways to achieve the parent (08 URN p.28). Evaluation: AND takes the minimum of the children, OR and XOR the maximum (pp.51-52).",
+      "row": 2,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "values",
+      "type": "external",
+      "label": "Contribution values",
+      "sublabel": "four options",
+      "explanation": "Example: Quantitative: Subgoal Three contributes -40 to Subgoal One (08 Lecture Exercises results p.8). Qualitative: Make, Help, Some+, Unknown, Some-, Hurt, Break.\n\nThe four approaches (08 URN p.58): quantitative ([-100, 100]); qualitative (Make to Break, importance High/Medium/Low/None); mixed (qualitative contributions, quantitative importance and satisfaction); relative (any number, satisfaction [0, 100]). Drawn as icons, text, numbers or icon plus label (p.109).",
+      "row": 3,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "strategy",
+      "type": "database",
+      "label": "Strategy",
+      "sublabel": "initial values on tasks",
+      "explanation": "Example: Commuting has four strategies: Regular Bus, Express Bus, Take own car and Hitch a ride. Regular Bus gives the Commuter 20 for time and 80 for cost (08 URN pp.43-46).\n\nOne possible solution: a user-defined set of initial satisfaction values on chosen elements, kept separate from the model, and compared for trade-off analysis (pp.56-57). GRL variables can feed UCM conditions (p.57).",
+      "row": 3,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ],
+      "emphasis": true
+    },
+    {
+      "id": "resbel",
+      "type": "backend",
+      "label": "Resource and belief",
+      "sublabel": "rectangle; rationale",
+      "explanation": "Example: Belief: \"It is possible to throw things from the bridge onto the race track\" explains why an open bridge hurts safety (08 Lecture Exercises results p.6). Resource: a life raft the crew needs for evacuation (illustrative).\n\nThe other two intentional elements (08 URN p.35). A resource is drawn as a plain rectangle (pp.35, 109); a belief captures rationale.",
+      "row": 3,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "importance",
+      "type": "database",
+      "label": "Importance and ranking",
+      "sublabel": "rank, not raw numbers",
+      "explanation": "Example: Importance 100 for time and 50 for cost scores the strategies 40, 28, 2 and 22: Regular Bus, Express Bus, Hitch a ride, own car. At 100 and 20, Hitch a ride moves to second (08 URN pp.47-48).\n\nImportance weights stakeholder goals so strategies can be ranked. The ranking, not 37 versus 39, is the useful output; contribution values are simplistic and hard to define (p.50).",
+      "row": 4,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "propagation",
+      "type": "database",
+      "label": "Propagation rules",
+      "sublabel": "AND min, OR max, sum",
+      "explanation": "Example: Solution A = 100: Three = max(100, 0) = 100, Four = min(0, 0) = 0, One = -40, Two = 40, Main = (40 x -40 + 60 x 40) / 100 = 8, the best of the four (08 Lecture Exercises results p.8).\n\nUsually bottom-up from tasks to stakeholder goals: AND = min, OR/XOR = max, contributions = weighted sum / 100 clamped to [-100, 100], dependency = ceiling (08 URN pp.51-52). Top-down search for the best result is the other direction (p.57).",
+      "row": 4,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ],
+      "emphasis": true
+    },
+    {
+      "id": "aggregate",
+      "type": "database",
+      "label": "Aggregate contribution",
+      "sublabel": "fixes double counting",
+      "explanation": "Example: Task A (AND of A.1 and A.2, both 100) contributes 40 to a Goal: 40. Add 20 from A.1 and from A.2 directly and the Goal reads 80, though nothing real changed (08 URN p.54).\n\nRefining a model can double count, so a higher-level contribution may need removing, or the reverse. Aggregate contributions separate what comes from an element's children from its own individual contribution (p.55).",
+      "row": 4,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "urnlinks",
+      "type": "frontend",
+      "label": "URN links",
+      "sublabel": "GRL task to UCM plug-in",
+      "explanation": "Example: The Regular Bus plug-in in the UCM links to the GRL task of the same name, and a GRL strategy sets variables that become UCM conditions (08 URN pp.37, 57).\n\nConnect GRL and UCM for traceability, completeness, alignment, compliance and what-if analysis (p.37). The goal model says why an alternative is preferred; the scenario model says what happens when it is chosen.",
+      "row": 0,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "ucm",
+      "type": "frontend",
+      "label": "Use Case Map (UCM)",
+      "sublabel": "when, what, who",
+      "explanation": "Example: The commuting map: secure home, commute and take elevator stubs inside home, transport and elevator components (08 URN pp.5-6).\n\nCausal relationships between responsibilities, drawn as paths over components, for operational and functional requirements and business processes (p.15). One picture gives when (path), what (responsibilities) and who (components) (p.5).",
+      "row": 0,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ],
+      "emphasis": true
+    },
+    {
+      "id": "component",
+      "type": "cloud",
+      "label": "Component",
+      "sublabel": "who: owns elements",
+      "explanation": "Example: The Crew component owns inspect PFD, keep, replace, add and the demo in the setup plug-in (08 Lecture Exercises results p.2); the commuter is an actor component (08 URN p.9).\n\nA rectangle (team, process, object, agent, actor) that owns the responsibilities and stubs drawn inside it (pp.5, 111).",
+      "row": 0,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "stub",
+      "type": "cloud",
+      "label": "Stub and plug-in",
+      "sublabel": "static or dynamic",
+      "explanation": "Example: commute is a dynamic stub with plug-ins Car, Hitch a Ride, Regular Bus and Express Bus; secure home is a static stub (08 URN pp.6-10).\n\nA diamond that hides a plug-in map. Static (solid): one plug-in. Dynamic (dashed): several, chosen by selection conditions; a synchronizing variant waits for a threshold of in-paths (pp.6, 19). Keeps the root map small.",
+      "row": 1,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "path",
+      "type": "cloud",
+      "label": "Path",
+      "sublabel": "start point to end point",
+      "explanation": "Example: The PFD root map: start point begin journey, the Setup and Demonstration stub, an OR-fork, then end point rescued or reached destination (08 Lecture Exercises results p.5).\n\nThe causal route of a scenario: a start point (filled circle, optional precondition) begins it and an end point (bar, optional postcondition) ends it (08 URN pp.5, 110). Failure points raise a failure that failure and abort start points catch (pp.21-23).",
+      "row": 1,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "resp",
+      "type": "cloud",
+      "label": "Responsibility",
+      "sublabel": "what: a step (X)",
+      "explanation": "Example: inspect PFD, play safety video (08 Lecture Exercises results p.2); lock door, take #100, call elevator (p.10).\n\nA step or action performed along a path, drawn as an X (08 URN pp.5, 110). Optional features show up as responsibilities some products lack, such as blow whistle and flash light in Rescue (08 Lecture Exercises results p.4).",
+      "row": 1,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "binding",
+      "type": "cloud",
+      "label": "Binding",
+      "sublabel": "stub ends to plug-in",
+      "explanation": "Example: The arm system stub's in-path binds to the start of the Arm System map; its end point armed binds to out1 and not armed to out2 (08 URN p.14).\n\nConnects a stub's in-paths and out-paths to the plug-in map's start and end points (p.14). Several out-paths let secure home lead on to the commute or to stay home (p.6).",
+      "row": 2,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "orfork",
+      "type": "cloud",
+      "label": "OR-fork and OR-join",
+      "sublabel": "one branch; merge",
+      "explanation": "Example: In the PFD setup plug-in, inspect PFD forks on [PFD ok], [PFD defect] and [PFD missing] to keep, replace or add (08 Lecture Exercises results p.2).\n\nOR-fork: exclusive choice, exactly one outgoing branch, guarded by conditions. OR-join: simple merge, continue as soon as any incoming path arrives (08 URN pp.9, 18).",
+      "row": 2,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "andfork",
+      "type": "cloud",
+      "label": "AND-fork and AND-join",
+      "sublabel": "parallel; synchronize",
+      "explanation": "Example: Express Bus: an AND-fork runs deal with work email and take #100 in parallel, and the AND-join synchronizes them (08 Lecture Exercises results p.10).\n\nAND-fork: concurrency, always all outgoing paths. AND-join: wait for all incoming paths (08 URN pp.9, 18). A join waiting on a stuck branch never fires (08 Lecture Exercises results p.12).",
+      "row": 2,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "scendef",
+      "type": "security",
+      "label": "Scenario definition",
+      "sublabel": "starts, inits, ends",
+      "explanation": "Example: Start points ready to leave home and elevator arrived; initializations matched, not quit, Express Bus; expected end points not armed and in cubicle (08 Lecture Exercises results p.10).\n\nA UCM does not execute by itself. A scenario definition gives the triggered start points, initial variable values and expected end points (08 URN pp.39-41).",
+      "row": 3,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "traversal",
+      "type": "security",
+      "label": "Traversal",
+      "sublabel": "pass, wrong end, stuck",
+      "explanation": "Example: The p.10 scenario reaches armed, never not armed: fails. Quit with Car reaches both end points: passes (p.11). Regular Bus with no bus chosen is stuck at an OR-fork (p.12) (08 Lecture Exercises results).\n\nFollows paths from the start points: the true OR-fork branch, all AND branches, AND-joins wait, stubs enter their selected plug-in, waiting places need a trigger. Passes only if every expected end point is reached (08 URN pp.18-19, 39-41).",
+      "row": 3,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ],
+      "emphasis": true
+    },
+    {
+      "id": "waiting",
+      "type": "cloud",
+      "label": "Waiting place, timer",
+      "sublabel": "wait for a trigger",
+      "explanation": "Example: In Take Elevator, call elevator leads to a timer: start point elevator arrived is the trigger; without it the timer times out and the path takes the stairs (08 Lecture Exercises results pp.10-11).\n\nA path stops until a condition holds and a trigger arrives; a timer adds a timeout path (08 URN pp.11, 20). Triggers are transient (counted only if a scenario waits) or persistent (remembered) (p.20).",
+      "row": 3,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Goal model (GRL)",
+      "wraps": [
+        "softgoal",
+        "indicator",
+        "goal",
+        "contrib",
+        "task",
+        "decomp",
+        "values",
+        "strategy",
+        "resbel",
+        "importance",
+        "propagation",
+        "aggregate"
+      ]
+    },
+    {
+      "kind": "region",
+      "label": "Scenario model (UCM)",
+      "wraps": [
+        "stub",
+        "path",
+        "resp",
+        "binding",
+        "orfork",
+        "andfork",
+        "scendef",
+        "traversal",
+        "waiting"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "grl-depend",
+      "from": "grl",
+      "to": "depend",
+      "label": "has"
+    },
+    {
+      "id": "depend-actor",
+      "from": "depend",
+      "to": "actor",
+      "label": "links"
+    },
+    {
+      "id": "actor-softgoal",
+      "from": "actor",
+      "to": "softgoal",
+      "label": "holds"
+    },
+    {
+      "id": "grl-softgoal",
+      "from": "grl",
+      "to": "softgoal"
+    },
+    {
+      "id": "grl-indicator",
+      "from": "grl",
+      "to": "indicator"
+    },
+    {
+      "id": "grl-goal",
+      "from": "grl",
+      "to": "goal",
+      "label": "has"
+    },
+    {
+      "id": "indicator-goal",
+      "from": "indicator",
+      "to": "goal",
+      "label": "feeds"
+    },
+    {
+      "id": "goal-decomp",
+      "from": "goal",
+      "to": "decomp",
+      "label": "refined by"
+    },
+    {
+      "id": "decomp-task",
+      "from": "decomp",
+      "to": "task",
+      "label": "into"
+    },
+    {
+      "id": "task-contrib",
+      "from": "task",
+      "to": "contrib",
+      "label": "via"
+    },
+    {
+      "id": "contrib-softgoal",
+      "from": "contrib",
+      "to": "softgoal",
+      "label": "impacts"
+    },
+    {
+      "id": "values-contrib",
+      "from": "values",
+      "to": "contrib",
+      "label": "weights"
+    },
+    {
+      "id": "strategy-task",
+      "from": "strategy",
+      "to": "task",
+      "label": "sets values on"
+    },
+    {
+      "id": "resbel-task",
+      "from": "resbel",
+      "to": "task",
+      "label": "justifies"
+    },
+    {
+      "id": "strategy-propagation",
+      "from": "strategy",
+      "to": "propagation",
+      "label": "executed by",
+      "variant": "emphasis"
+    },
+    {
+      "id": "propagation-importance",
+      "from": "propagation",
+      "to": "importance",
+      "label": "ranks"
+    },
+    {
+      "id": "aggregate-propagation",
+      "from": "aggregate",
+      "to": "propagation",
+      "label": "fixes"
+    },
+    {
+      "id": "grl-urnlinks",
+      "from": "grl",
+      "to": "urnlinks",
+      "label": "via"
+    },
+    {
+      "id": "urnlinks-ucm",
+      "from": "urnlinks",
+      "to": "ucm",
+      "label": "to"
+    },
+    {
+      "id": "urnlinks-stub",
+      "from": "urnlinks",
+      "to": "stub",
+      "label": "plug-in = task"
+    },
+    {
+      "id": "ucm-component",
+      "from": "ucm",
+      "to": "component",
+      "label": "has"
+    },
+    {
+      "id": "ucm-path",
+      "from": "ucm",
+      "to": "path",
+      "label": "drawn as"
+    },
+    {
+      "id": "component-resp",
+      "from": "component",
+      "to": "resp",
+      "label": "owns"
+    },
+    {
+      "id": "path-resp",
+      "from": "path",
+      "to": "resp",
+      "label": "steps"
+    },
+    {
+      "id": "path-stub",
+      "from": "path",
+      "to": "stub",
+      "label": "has"
+    },
+    {
+      "id": "stub-binding",
+      "from": "stub",
+      "to": "binding",
+      "label": "connected by"
+    },
+    {
+      "id": "path-orfork",
+      "from": "path",
+      "to": "orfork",
+      "label": "branches at"
+    },
+    {
+      "id": "path-andfork",
+      "from": "path",
+      "to": "andfork"
+    },
+    {
+      "id": "scendef-traversal",
+      "from": "scendef",
+      "to": "traversal",
+      "label": "drives",
+      "variant": "emphasis"
+    },
+    {
+      "id": "traversal-orfork",
+      "from": "traversal",
+      "to": "orfork",
+      "label": "takes true branch"
+    },
+    {
+      "id": "traversal-waiting",
+      "from": "traversal",
+      "to": "waiting",
+      "label": "waits"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Examples: GRL elements and links",
+      "items": [
+        "Actor: Driver, Organizer, Spectator (F1 bridge)",
+        "Softgoal: Safety; See as much as possible of the race",
+        "Goal: Main Goal fed by Subgoals One (40) and Two (60)",
+        "Task: Bridge with boards vs Bridge without boards",
+        "Belief: things can be thrown onto the track. Resource: life raft (illustrative)",
+        "Indicator: travel time 56 min with target 20, threshold 40, worst 80 gives -40",
+        "Decomposition: Three = OR(A, B); Four = AND(C, D)",
+        "Contribution: boards + Safety, - See the race",
+        "Dependency: Commuter depends on City for public transport",
+        "Values: -40 (quantitative) or Make to Break (qualitative)"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Examples: GRL evaluation",
+      "items": [
+        "Strategy: Regular Bus = time 20, cost 80 for the Commuter",
+        "Propagation: Solution A gives Main Goal (40 x -40 + 60 x 40) / 100 = 8",
+        "Importance: time 100, cost 50 ranks Regular Bus, Express Bus, Hitch, car",
+        "Aggregate: adding A.1 and A.2 contributions lifts the Goal from 40 to 80"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Examples: UCM",
+      "items": [
+        "URN link: Regular Bus plug-in to the Regular Bus GRL task",
+        "Path: begin journey to rescued or reached destination",
+        "Responsibility: inspect PFD; lock door; call elevator",
+        "Component: Crew owns the setup steps; commuter is an actor",
+        "Stub: commute (dynamic: Car, Hitch, Regular, Express)",
+        "Binding: armed to out1, not armed to out2",
+        "OR-fork: [PFD ok] / [PFD defect] / [PFD missing]",
+        "AND-fork: work email and take #100 in parallel",
+        "Waiting place: elevator timer, trigger elevator arrived",
+        "Scenario definition: starts, initializations, expected ends",
+        "Traversal: fails (p.10), passes (p.11), stuck (p.12)"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Evaluating a goal model",
+      "items": [
+        "Start from the strategy's values on tasks; go bottom-up",
+        "AND = min, OR/XOR = max",
+        "Contribution = sum of value x weight / 100, clamp to [-100, 100]",
+        "Dependency caps at the dependee's value",
+        "Unset children count as 0; an AND with one unset child gives 0",
+        "Compare strategies and rank by importance"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Exam one-liners",
+      "items": [
+        "Five intentional elements: softgoal, goal, task, resource, belief",
+        "Four contribution options: quantitative, qualitative, mixed, relative",
+        "UCM: when = path, what = responsibilities, who = components",
+        "A scenario passes only if every expected end point is reached",
+        "GRL says why an alternative is preferred; UCM what happens when chosen"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,606 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "ECSE 326 Section 12: Management and traceability concept map",
+    "output": ".archify/maps/s12-concepts.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "legend": {
+      "entries": {
+        "frontend": {
+          "label": "Core idea"
+        },
+        "external": {
+          "label": "Change pressure"
+        },
+        "backend": {
+          "label": "Management activity"
+        },
+        "cloud": {
+          "label": "Baseline and change control"
+        },
+        "database": {
+          "label": "Traceability"
+        },
+        "security": {
+          "label": "Creating links"
+        }
+      }
+    },
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "grid",
+    "cols": 6,
+    "cellW": 158,
+    "gapX": 66,
+    "gapY": 72
+  },
+  "components": [
+    {
+      "id": "change",
+      "type": "external",
+      "label": "Change is inevitable",
+      "sublabel": "six pressures",
+      "explanation": "Example: Hospital system: a new privacy regulation (regulatory), a new mobile platform (technical), a partner lab changing its API (dependency), a misunderstood admission rule found in testing (error) (illustrative, causes from p.5).\n\nSix pressures: technical, business, regulatory, stakeholder, dependencies, errors (p.5).",
+      "row": 0,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "ident",
+      "type": "backend",
+      "label": "Identification",
+      "sublabel": "unique ID per req.",
+      "explanation": "Example: Chapter numbering (3.2.1) cannot be fixed until the document is complete; an incremental ID such as a GitHub issue number or Jira work item avoids that but carries little meaning (p.11).\n\nEvery requirement needs a unique ID (p.11). Missing project-wide unique IDs is one of the traceability mistakes (p.27).",
+      "row": 0,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "confidence",
+      "type": "backend",
+      "label": "Confidence",
+      "sublabel": "full, high ... very low",
+      "explanation": "Example: \"A nurse wants to enter specific patient information\" might be rated low confidence, so it is delayed until clearer and leaves designers freedom (illustrative, using p.6's volatile hospital requirement).\n\nSeparates fully certain requirements from the rest; otherwise a project has too many constraints or loses trust in all requirements (p.12).",
+      "row": 0,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "status",
+      "type": "backend",
+      "label": "Status",
+      "sublabel": "proposed ... verified",
+      "explanation": "Example: A requirement moves proposed, then approved, implemented, verified; one dropped by stakeholders ends as deleted or rejected (p.13).\n\nTracks the lifecycle of each requirement (p.13). Change requests also carry a status: proposed, rejected, accepted, included (p.39).",
+      "row": 0,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "version",
+      "type": "backend",
+      "label": "Version control",
+      "sublabel": "history and why",
+      "explanation": "Example: R7 goes from v1.2 to v1.3 when its response time changes; the revision history records the change, date, author and reason, and the text shows strikethrough and underline markers (illustrative, p.14).\n\nEvery version uniquely identified, latest available to all, changes documented and communicated; a tool can store the justification for each change (p.14).",
+      "row": 0,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "volatility",
+      "type": "external",
+      "label": "Volatility",
+      "sublabel": "changes per interval",
+      "explanation": "Example: The hospital system had 12 requirement additions, deletions or modifications last month (illustrative).\n\nThe number of requirement changes (additions, deletions, modifications) in a given time interval (p.6).",
+      "row": 1,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "challenges",
+      "type": "frontend",
+      "label": "Why RM is hard",
+      "sublabel": "scale, change, links",
+      "explanation": "Example: With thousands of hospital requirements, one changed admission rule silently invalidates others and breaks trace links nobody notices (illustrative, p.4).\n\nScalability (too many links, statuses, versions to handle manually), volatility (ripple effects), traceability (implicit, fragile links), tool (no single tool fits) (p.4).",
+      "row": 1,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "rm",
+      "type": "frontend",
+      "label": "Requirements mgmt",
+      "sublabel": "keep reqs accurate",
+      "explanation": "Example: Managing the hospital requirements: IDs, statuses and versions, links to design and tests, and a change process that keeps the hospital and the team agreed as needs evolve (illustrative, p.7).\n\nA systematic way to elicit, organize and document requirements, plus a process for keeping customer and team in agreement as they evolve (p.7). Covers changes, baselines, plans, versions, relationships and status (pp.8-10).",
+      "row": 1,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "baseline",
+      "type": "cloud",
+      "label": "Baseline",
+      "sublabel": "read-only snapshot",
+      "explanation": "Example: A baseline taken right after importing a new requirements document, so no later change is lost (p.35).\n\nA non-modifiable version of one or more documents at a moment, like a save point. Its change history shows objects, attributes and links created, deleted or edited since (p.35). Can be created, deleted, compared, copied and signed (p.37).",
+      "row": 1,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "reqbase",
+      "type": "cloud",
+      "label": "Requirements baseline",
+      "sublabel": "committed for a release",
+      "explanation": "Example: The functional and non-functional requirements the team commits to implement in release 2.0, after stakeholders review and approve them (illustrative, p.36).\n\nThe requirements committed for a specific release. After it is set, all changes go through the defined change control process (p.36).",
+      "row": 1,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "changemgmt",
+      "type": "cloud",
+      "label": "Change management",
+      "sublabel": "request, analyse, decide",
+      "explanation": "Example: A ward asks to add allergy alerts: the request is analysed for impact and cost through trace links, the change body accepts it, artifacts are updated and a new baseline is set (illustrative, flow from pp.36, 39-41).\n\nPolicies cover the request process and its information, impact and cost analysis using traces, the body that decides, and tool support (p.39).",
+      "row": 1,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "stablevol",
+      "type": "external",
+      "label": "Stable vs volatile",
+      "sublabel": "essence vs instance",
+      "explanation": "Example: Stable: a hospital always has doctors, nurses and patients. Volatile: a nurse wants to enter specific patient information (p.6).\n\nStable requirements come from the essence of the system and domain and change slowly; volatile ones are the instantiation for one customer, environment and moment (p.6).",
+      "row": 2,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "standards",
+      "type": "database",
+      "label": "Standards demand it",
+      "sublabel": "FDA, DO-178C",
+      "explanation": "Example: US FDA: traceability analysis must show the design implements all requirements and all code links to specifications and tests. FAA DO-178C: traceability of designs against requirements at every stage (p.22).\n\nTraceability is important for mission-critical systems and mandated by standards (pp.21-22).",
+      "row": 2,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "trace",
+      "type": "database",
+      "label": "Traceability",
+      "sublabel": "follow a req's life",
+      "explanation": "Example: Follow R1 forward to design D1, code C1 and test T1, and back from T1 to R1 and its origin (section page matrix).\n\nThe ability to describe and follow the life of a requirement forwards and backwards, from origin through specification and deployment to refinement (p.16). Links regulations, stakeholders, requirements, design, code, docs, faults, change requests, plans (p.17).",
+      "row": 2,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "tim",
+      "type": "database",
+      "label": "TIM",
+      "sublabel": "artifact and link types",
+      "explanation": "Example: Software requirement derived from system requirement; code implements software requirement; acceptance test tests it; test log documents results (p.20).\n\nTraceability information model: a UML class diagram, artifacts as classes, link types as associations with multiplicities, link attributes as association classes. Link types: satisfies, tests, refines, contains, contributes to, threatens, justifies (p.19).",
+      "row": 2,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "mistakes",
+      "type": "database",
+      "label": "Tracing mistakes",
+      "sublabel": "no plan, bad granularity",
+      "explanation": "Example: A team links every requirement to every file \"just in case\": wrong granularity and a massive unstructured dump that nobody can maintain (illustrative, p.27).\n\nNo TIM, ill-defined granularity, redundant paths, no unique IDs, missing links, unstructured dumps, traceability as an afterthought (p.27). Too many links become an inaccurate tangle (p.23).",
+      "row": 2,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "crform",
+      "type": "cloud",
+      "label": "Change request form",
+      "sublabel": "rationale, signatures",
+      "explanation": "Example: Date, customer, requester, product and version, description with rationale, change-analysis fields, signatures, status and comments (p.40).\n\nRecords a proposed change and passes to everyone who analyses it; tools can supply e-forms, a request database, notifications and signatures (pp.40-41).",
+      "row": 2,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "tlist",
+      "type": "database",
+      "label": "Traceability list",
+      "sublabel": "IDs per requirement",
+      "explanation": "Example: R1 depends on R3 and R4 (p.26).\n\nThe simplified form of a matrix: each requirement lists the identifiers it relates to, for when matrices grow large and sparse with hundreds or thousands of requirements (p.26).",
+      "row": 3,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "matrix",
+      "type": "database",
+      "label": "Traceability matrix",
+      "sublabel": "one per link type",
+      "explanation": "Example: Rows R1-R4, columns D1, D2, C1-C3, T1-T3, with an x at each link; R1 has D1, C1, T1 (section page). Slide: an R1-R6 \"depends on\" grid (p.24).\n\nRows and columns are artifacts, a mark is a link, one matrix per relationship (depends on, refines, prevents, implements, tests) (p.24). Large samples are mostly empty (p.25).",
+      "row": 3,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "verif",
+      "type": "database",
+      "label": "Verification support",
+      "sublabel": "every req built, tested",
+      "explanation": "Example: Row R4 of the section page matrix is empty: no design, code or test, so R4 is unimplemented and unverified.\n\nTraceability confirms every requirement is implemented and tested (p.21).",
+      "row": 3,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "creating",
+      "type": "security",
+      "label": "Creating links",
+      "sublabel": "four approaches",
+      "explanation": "Example: The same commit-to-requirement link could be drawn by hand, suggested by text similarity, inferred from a commit message, or forced by the tool (illustrative, pp.28-32).\n\nManual, just in time, project exhaust, process generated (pp.28-32). Maintenance is hard: traces support change yet add work, can impede change and break easily (p.33).",
+      "row": 3,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "impact",
+      "type": "database",
+      "label": "Impact analysis",
+      "sublabel": "what a change touches",
+      "explanation": "Example: Before changing R2, read its row: design D2, code C2 and test T2 are affected, and D2, C2 are shared with R3 (section page matrix).\n\nSee which artifacts a change affects before making it (p.21); change management analyses impact and cost using trace information (p.39).",
+      "row": 3,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "fwdbwd",
+      "type": "database",
+      "label": "Forward and backward",
+      "sublabel": "rows vs columns",
+      "explanation": "Example: Forward: row R1 gives D1, C1, T1. Backward: column T2 traces to R2 only; column C3 is empty, so that code is justified by no requirement (section page).\n\nForward trace goes from requirement to implementation; backward trace goes back to the origin (p.16).",
+      "row": 4,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "manual",
+      "type": "security",
+      "label": "Manual",
+      "sublabel": "drag and drop links",
+      "explanation": "Example: Hazard H2 (moving the patient's arm at excessive velocity) is linked by hand to fault F2.1 (velocity sensors fail) and to R2 \"All sensors must be duplicated\"; DOORS supports this by drag and drop (pp.28-29).\n\nVery demanding; the goal is full automation (pp.28-29).",
+      "row": 4,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "jit",
+      "type": "security",
+      "label": "Just in time (IR)",
+      "sublabel": "text similarity",
+      "explanation": "Example: Poirot or RETRO suggests that a requirement mentioning \"patient discharge\" relates to a design document using the same words (illustrative, tools from p.30).\n\nInformation retrieval finds related artifacts by textual similarity (p.30).",
+      "row": 4,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "exhaust",
+      "type": "security",
+      "label": "Project exhaust",
+      "sublabel": "commits, logs, clicks",
+      "explanation": "Example: A commit message \"Fixes REQ-42, see TEST-7\" lets a tool infer links to REQ-42 and TEST-7 (illustrative, p.31).\n\nUses tagged commits and monitored activity such as logs, email and clicks to infer links (p.31).",
+      "row": 4,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "process",
+      "type": "security",
+      "label": "Process generated",
+      "sublabel": "links forced on creation",
+      "explanation": "Example: The process requires each commit to be linked to a ticket when it is made (p.32).\n\nThe process forces links as artifacts are created (p.32).",
+      "row": 4,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "change-volatility",
+      "from": "change",
+      "to": "volatility",
+      "label": "measured as"
+    },
+    {
+      "id": "volatility-challenges",
+      "from": "volatility",
+      "to": "challenges",
+      "label": "is one"
+    },
+    {
+      "id": "rm-challenges",
+      "from": "rm",
+      "to": "challenges",
+      "label": "faces"
+    },
+    {
+      "id": "volatility-stablevol",
+      "from": "volatility",
+      "to": "stablevol",
+      "label": "rate differs"
+    },
+    {
+      "id": "rm-ident",
+      "from": "rm",
+      "to": "ident"
+    },
+    {
+      "id": "rm-confidence",
+      "from": "rm",
+      "to": "confidence"
+    },
+    {
+      "id": "rm-status",
+      "from": "rm",
+      "to": "status"
+    },
+    {
+      "id": "rm-version",
+      "from": "rm",
+      "to": "version"
+    },
+    {
+      "id": "rm-baseline",
+      "from": "rm",
+      "to": "baseline",
+      "label": "sets"
+    },
+    {
+      "id": "baseline-reqbase",
+      "from": "baseline",
+      "to": "reqbase",
+      "label": "kind"
+    },
+    {
+      "id": "changemgmt-reqbase",
+      "from": "changemgmt",
+      "to": "reqbase",
+      "label": "guards"
+    },
+    {
+      "id": "changemgmt-crform",
+      "from": "changemgmt",
+      "to": "crform",
+      "label": "records on"
+    },
+    {
+      "id": "rm-trace",
+      "from": "rm",
+      "to": "trace",
+      "label": "manages links",
+      "variant": "emphasis"
+    },
+    {
+      "id": "standards-trace",
+      "from": "standards",
+      "to": "trace",
+      "label": "demand"
+    },
+    {
+      "id": "trace-tim",
+      "from": "trace",
+      "to": "tim",
+      "label": "plan"
+    },
+    {
+      "id": "tim-mistakes",
+      "from": "tim",
+      "to": "mistakes",
+      "label": "avoids"
+    },
+    {
+      "id": "trace-matrix",
+      "from": "trace",
+      "to": "matrix",
+      "label": "shown in"
+    },
+    {
+      "id": "trace-verif",
+      "from": "trace",
+      "to": "verif",
+      "label": "supports"
+    },
+    {
+      "id": "trace-creating",
+      "from": "trace",
+      "to": "creating",
+      "label": "built by"
+    },
+    {
+      "id": "trace-impact",
+      "from": "trace",
+      "to": "impact",
+      "label": "enables"
+    },
+    {
+      "id": "impact-crform",
+      "from": "impact",
+      "to": "crform",
+      "label": "fills analysis"
+    },
+    {
+      "id": "matrix-tlist",
+      "from": "matrix",
+      "to": "tlist",
+      "label": "or"
+    },
+    {
+      "id": "matrix-fwdbwd",
+      "from": "matrix",
+      "to": "fwdbwd",
+      "label": "read as"
+    },
+    {
+      "id": "creating-manual",
+      "from": "creating",
+      "to": "manual"
+    },
+    {
+      "id": "creating-jit",
+      "from": "creating",
+      "to": "jit"
+    },
+    {
+      "id": "creating-exhaust",
+      "from": "creating",
+      "to": "exhaust"
+    },
+    {
+      "id": "creating-process",
+      "from": "creating",
+      "to": "process"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "orange",
+      "title": "Examples: change and management",
+      "items": [
+        "Change pressures: new privacy law, new platform, partner API change (illustrative)",
+        "Volatility: 12 requirement changes last month (illustrative)",
+        "Stable vs volatile: hospital has doctors, nurses, patients vs a nurse's data-entry wish",
+        "Hard: one changed rule silently breaks other reqs and links",
+        "Identification: chapter numbers vs Jira or GitHub issue IDs",
+        "Confidence: low-confidence req delayed, design left free",
+        "Status: proposed, approved, implemented, verified, deleted/rejected",
+        "Version control: v1.2 to v1.3 with who, when, why (illustrative)"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Examples: traceability",
+      "items": [
+        "Traceability: R1 forward to D1, C1, T1 and back",
+        "TIM: code implements SW req; acceptance test tests it",
+        "Standards: FDA guidance, FAA DO-178C",
+        "Matrix: R x (D, C, T) grid, one matrix per link type",
+        "Forward = read a row; backward = read a column",
+        "List: R1 depends on R3, R4",
+        "Verification: empty row R4 = unimplemented, untested",
+        "Impact: changing R2 hits D2, C2, T2 (D2, C2 shared with R3)",
+        "Mistakes: link everything to everything (illustrative)"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Examples: links, baselines, change",
+      "items": [
+        "Manual: hazard H2 to fault F2.1 to R2 by hand, or DOORS drag and drop",
+        "Just in time: Poirot, RETRO text similarity",
+        "Project exhaust: commit \"Fixes REQ-42\" (illustrative)",
+        "Process generated: each commit linked to a ticket",
+        "Baseline: snapshot after importing a document",
+        "Req. baseline: approved reqs for release 2.0 (illustrative)",
+        "Change request form: date, requester, version, rationale, signatures"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Exam one-liners",
+      "items": [
+        "RM is hard: scalability, volatility, fragile links, no one tool",
+        "Change is inevitable: technical, business, regulatory, stakeholder, dependencies, errors",
+        "Traceability: follow a req's life forwards and backwards",
+        "Why trace: impact analysis, verification; required by FDA, DO-178C",
+        "Baseline: non-modifiable snapshot; changes only via change control",
+        "Change mgmt: request form, impact and cost via traces, change body decides, update, re-baseline"
+      ]
+    }
+  ]
+}

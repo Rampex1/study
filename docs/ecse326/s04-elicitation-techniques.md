@@ -2,6 +2,12 @@
 
 *Lecture 04 — Elicitation Techniques (Part 1)*
 
+## Concept map
+
+How this section's ideas connect, with an example for each. Click a concept, then **Explain**, for its example and slide references; the example cards sit under the map. [Open full screen](maps/s04-concepts.html){target="_blank"}
+
+<iframe class="concept-map" src="../maps/s04-concepts.html" title="Section 4 concept map" loading="lazy"></iframe>
+
 ## The five groups of techniques
 
 The lecture lists many techniques: brainstorming and design thinking, workshops, interviewing, questionnaires, use cases/scenarios/user stories, analysis of existing systems (documentation, task observation, ethnography), prototyping (including a pilot system) and usage data analysis (04 Elicitation Techniques Part 1 p.4). It then sorts one master list into five groups, each with its own central idea (pp.5-9).

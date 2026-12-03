@@ -2,6 +2,12 @@
 
 *Lecture 08 — Evaluating Requirements Models with URN*
 
+## Concept map
+
+How this section's ideas connect, with an example for each. Click a concept, then **Explain**, for its example and slide references; the example cards sit under the map. [Open full screen](maps/s09-concepts.html){target="_blank"}
+
+<iframe class="concept-map" src="../maps/s09-concepts.html" title="Section 9 concept map" loading="lazy"></iframe>
+
 [Section 8](s08-urn-feature-models.md) introduced URN and its three kinds of model. This page covers the two main URN sub-languages in turn: first the Goal-oriented Requirement Language (GRL), which models why stakeholders want things and how to choose among alternatives, then Use Case Maps (UCM), which model scenarios.
 
 ## GRL: goal models

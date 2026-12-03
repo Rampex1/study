@@ -1,0 +1,549 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "ECSE 326 Section 13: Verification and validation concept map",
+    "output": ".archify/maps/s13-concepts.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "legend": {
+      "entries": {
+        "frontend": {
+          "label": "Core"
+        },
+        "backend": {
+          "label": "Technique"
+        },
+        "database": {
+          "label": "Review type"
+        },
+        "security": {
+          "label": "Fagan"
+        },
+        "cloud": {
+          "label": "Problem"
+        },
+        "external": {
+          "label": "Practice"
+        }
+      }
+    },
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "grid",
+    "cols": 6,
+    "cellW": 158,
+    "gapX": 66,
+    "gapY": 72
+  },
+  "components": [
+    {
+      "id": "verif",
+      "type": "frontend",
+      "label": "Verification",
+      "sublabel": "product built right?",
+      "explanation": "Example: \"Does this requirement contradict another one?\" (p.4). Kiosk: \"print the pass within 5 s of confirmation\" against \"print only after a payment check that can take 10 s\" (illustrative).\n\nChecks the specification is internally consistent, complete, unambiguous and correctly documented; focuses on process and document quality (pp.3-4).",
+      "row": 0,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "vv",
+      "type": "frontend",
+      "label": "Requirements V&V",
+      "sublabel": "check before design",
+      "explanation": "Example: Before design starts on the airline check-in kiosk, the requirements are checked two ways: are they written right, and are they the right requirements? (illustrative, pp.3-4)\n\nRequirements must be checked once written down, before design builds on them. A requirement can pass verification and still fail validation (pp.3-4).",
+      "row": 0,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "valid",
+      "type": "frontend",
+      "label": "Validation",
+      "sublabel": "right product built?",
+      "explanation": "Example: \"Does this requirement actually solve what the customer needs?\" (p.4). Kiosk: a well-written requirement for seat-map browsing that passengers never asked for fails validation (illustrative).\n\nChecks that requirements reflect the true needs of stakeholders and the real-world problem; focuses on stakeholder intent and real-world fit (pp.3-4).",
+      "row": 0,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "strengths",
+      "type": "external",
+      "label": "Review advantages",
+      "sublabel": "effective, buy-in",
+      "explanation": "Example: Reviewing the kiosk SRS finds that unclear printer timing comes from a missing stakeholder, the source and not just the symptom, and gets counter agents familiar with the requirements (illustrative, p.19).\n\nEffective even after cost; find sources of errors, not only symptoms; authors are more attentive and conform to standards; familiarize large groups with the requirements (buy-in) (p.19).",
+      "row": 0,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "risks",
+      "type": "external",
+      "label": "Review risks",
+      "sublabel": "dull, costly, politics",
+      "explanation": "Example: A three-hour review where a manager defends his own section turns into office politics and drains everyone (illustrative, p.19).\n\nReviews can be dull and draining, time consuming and expensive (but usually cheaper than the alternative), with personality problems and office politics (p.19).",
+      "row": 0,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "simple",
+      "type": "backend",
+      "label": "Simple checks",
+      "sublabel": "traceability-based",
+      "explanation": "Example: Confirm every elicitation note is covered by the requirements document, and check goals against tasks, features and requirements (p.6).\n\nChecks using traceability techniques: coverage of elicitation notes, tracing between levels, completeness and consistency, a traceability matrix, and writing-quality criteria (p.6).",
+      "row": 1,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "testdesign",
+      "type": "backend",
+      "label": "Functional test design",
+      "sublabel": "tests from the spec",
+      "explanation": "Example: Writing a system test for \"the kiosk shall respond quickly\" fails because no threshold is given, exposing an ambiguous requirement before anything is built (illustrative, p.8).\n\nSystem-level functional tests can and should be derived from the specification; designing them reveals missing or ambiguous information. Agile TDD starts with tests before programming (p.8).",
+      "row": 1,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "proto",
+      "type": "backend",
+      "label": "Prototyping",
+      "sublabel": "for users, customers",
+      "explanation": "Example: Paper prototypes of the kiosk screens walked through with passengers using chosen scenarios, such as checking in with two bags, rather than just playing around (illustrative, p.7).\n\nExcellent for validation: more accessible than a specification, demonstrates the requirements, helps stakeholders discover problems. Ranges from paper prototypes to formal executable models (p.7).",
+      "row": 1,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "reviews",
+      "type": "backend",
+      "label": "Reviews & inspections",
+      "sublabel": "group reads, meets",
+      "explanation": "Example: Semi-outsiders read the kiosk SRS, list potential problems, meet, and agree on action items (illustrative, p.9).\n\nA group reads and analyzes requirements, meets to discuss problems, and agrees on action items. Widely used for validation but expensive: planning, pre-review checking, checklists (p.9).",
+      "row": 1,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "tmatrix",
+      "type": "backend",
+      "label": "Traceability matrix",
+      "sublabel": "from Section 12",
+      "explanation": "Example: In the Section 12 matrix, row R4 is empty: no design, code or test, so the check flags it as unimplemented and unverified.\n\nSimple checks involve developing a traceability matrix (p.6).",
+      "row": 2,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "signoff",
+      "type": "database",
+      "label": "Reading and sign-off",
+      "sublabel": "reader signs",
+      "explanation": "Example: The airline's project sponsor reads the kiosk SRS and signs it (illustrative).\n\nThe least formal review: signing makes the reader more careful and responsible (p.10).",
+      "row": 2,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "walkthrough",
+      "type": "database",
+      "label": "Walkthrough",
+      "sublabel": "author presents",
+      "explanation": "Example: The kiosk requirements author walks counter agents through the check-in flow; they review based on the presentation (illustrative, p.10).\n\nLed by the author or an expert to educate others; the audience reviews based on the author's presentation (p.10).",
+      "row": 2,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "active",
+      "type": "database",
+      "label": "Active review",
+      "sublabel": "answer from the doc",
+      "explanation": "Example: Ask the testing team to design tests from the specification, or a technical writer to write the user's guide from it (p.10).\n\nThe author asks reviewers questions that can only be answered with the help of the reviewed document (p.10).",
+      "row": 2,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "formal",
+      "type": "database",
+      "label": "Formal inspection",
+      "sublabel": "roles, preparation",
+      "explanation": "Example: The Fagan inspection (p.10).\n\nThe most formal type: a structured and detailed review with defined roles and preparation (p.10).",
+      "row": 2,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "checklist",
+      "type": "external",
+      "label": "Review checklist",
+      "sublabel": "guides reviewers",
+      "explanation": "Example: \"Could a tester write a pass or fail test for each requirement?\" \"Does any pair of requirements contradict?\" (section page, from the Wiegers checklist, pp.15-18).\n\nLists common problem areas: comprehensibility, redundancy, completeness, ambiguity, consistency, organization, standards, traceability. Checklists evolve: they must be developed and maintained as the team learns, and as languages, domains and standards change (p.15).",
+      "row": 3,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "roles",
+      "type": "security",
+      "label": "Fagan rules",
+      "sublabel": "2 h, 3-5 reviewers",
+      "explanation": "Example: A kiosk SRS inspection: the author presents, a moderator leads, four reviewers come prepared with checklists, issues go on forms, and the airline manager stays away (illustrative, pp.11-12).\n\nAt most 2 hours a session; 3 to 5 reviewers; author presents; moderator initiates, leads and ensures fixes; reviewers prepare with checklists; issues on special forms; the boss is not involved (pp.11-12).",
+      "row": 3,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "fagan",
+      "type": "security",
+      "label": "Fagan inspection",
+      "sublabel": "formal, structured",
+      "explanation": "Example: Overview, then reviewers get the SRS and a checklist, then a 2-hour inspection finds about 70% of errors; the moderator's error report goes to rework within 24 hours (p.11).\n\nA formal, structured inspection process; the meeting is run like a brainstorming session to identify potential problems (pp.11-13).",
+      "row": 3,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "nasa",
+      "type": "external",
+      "label": "NASA practice",
+      "sublabel": "inspect early",
+      "explanation": "Example: NASA requires peer reviews and inspections of requirements, designs, code and test plans for software from human-rated space systems to safety-critical research software (p.16).\n\nFormal inspections for the most critical products, early (models, requirements, preliminary design) for the greatest return. Long checklists: interfaces, verifiability, traceability, timing, error handling, safety (pp.16-18).",
+      "row": 4,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "problems",
+      "type": "cloud",
+      "label": "Problem categories",
+      "sublabel": "four kinds",
+      "explanation": "Example: A kiosk review flags one unclear requirement, a missing refund rule, two contradicting timing rules and an impossible 0.01 s print time (illustrative, categories from p.14).\n\nTypical problems found in a review: clarification, missing information, conflict, unrealistic requirement (p.14).",
+      "row": 4,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "rework",
+      "type": "security",
+      "label": "Rework, 5% rule",
+      "sublabel": "redo if >5% changed",
+      "explanation": "Example: After rework, 8% of the kiosk SRS has changed, so it goes back to the reviewers for a new inspection; at 3% the moderator decides (illustrative numbers, p.13).\n\nRe-inspect if more than 5% of the document changes, because correcting errors easily introduces new ones; some variants are less tolerant (p.13). Below 5%, re-inspection is at the moderator's discretion (p.11).",
+      "row": 4,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "clarif",
+      "type": "cloud",
+      "label": "Clarification",
+      "sublabel": "badly expressed",
+      "explanation": "Example: \"The kiosk shall be fast\" omits the 5-second limit stated in an interview, so it is reworded using the elicited information (illustrative, p.14).\n\nBadly expressed, or accidentally omits information collected during elicitation (p.14).",
+      "row": 5,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "missing",
+      "type": "cloud",
+      "label": "Missing information",
+      "sublabel": "something absent",
+      "explanation": "Example: The kiosk SRS never says what happens when the printer runs out of paper (illustrative).\n\nSome information is missing from the requirements document; add it (p.14).",
+      "row": 5,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "conflict",
+      "type": "cloud",
+      "label": "Requirements conflict",
+      "sublabel": "stakeholders negotiate",
+      "explanation": "Example: The airline wants no counter staff; elderly passengers want help at the kiosk (illustrative, as in Section 1).\n\nA significant conflict between requirements; the stakeholders involved must negotiate (p.14).",
+      "row": 5,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "unreal",
+      "type": "cloud",
+      "label": "Unrealistic requirement",
+      "sublabel": "not implementable",
+      "explanation": "Example: \"The kiosk shall recognize every passenger by face with 100% accuracy\" is not implementable with available technology (illustrative).\n\nNot implementable with available technology or other constraints; consult stakeholders to make it realistic (p.14).",
+      "row": 5,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "vv-verif",
+      "from": "vv",
+      "to": "verif",
+      "label": "asks"
+    },
+    {
+      "id": "vv-valid",
+      "from": "vv",
+      "to": "valid",
+      "label": "asks"
+    },
+    {
+      "id": "vv-simple",
+      "from": "vv",
+      "to": "simple"
+    },
+    {
+      "id": "vv-testdesign",
+      "from": "vv",
+      "to": "testdesign"
+    },
+    {
+      "id": "vv-proto",
+      "from": "vv",
+      "to": "proto"
+    },
+    {
+      "id": "vv-reviews",
+      "from": "vv",
+      "to": "reviews"
+    },
+    {
+      "id": "simple-verif",
+      "from": "simple",
+      "to": "verif",
+      "label": "mostly verifies"
+    },
+    {
+      "id": "proto-valid",
+      "from": "proto",
+      "to": "valid",
+      "label": "validates"
+    },
+    {
+      "id": "reviews-strengths",
+      "from": "reviews",
+      "to": "strengths",
+      "label": "pros"
+    },
+    {
+      "id": "reviews-risks",
+      "from": "reviews",
+      "to": "risks",
+      "label": "cons"
+    },
+    {
+      "id": "simple-tmatrix",
+      "from": "simple",
+      "to": "tmatrix",
+      "label": "builds"
+    },
+    {
+      "id": "reviews-signoff",
+      "from": "reviews",
+      "to": "signoff"
+    },
+    {
+      "id": "reviews-walkthrough",
+      "from": "reviews",
+      "to": "walkthrough"
+    },
+    {
+      "id": "reviews-active",
+      "from": "reviews",
+      "to": "active"
+    },
+    {
+      "id": "reviews-formal",
+      "from": "reviews",
+      "to": "formal"
+    },
+    {
+      "id": "formal-fagan",
+      "from": "formal",
+      "to": "fagan",
+      "label": "e.g."
+    },
+    {
+      "id": "fagan-roles",
+      "from": "fagan",
+      "to": "roles",
+      "label": "rules"
+    },
+    {
+      "id": "roles-checklist",
+      "from": "roles",
+      "to": "checklist",
+      "label": "use"
+    },
+    {
+      "id": "checklist-nasa",
+      "from": "checklist",
+      "to": "nasa",
+      "label": "e.g. NASA"
+    },
+    {
+      "id": "fagan-problems",
+      "from": "fagan",
+      "to": "problems",
+      "label": "finds"
+    },
+    {
+      "id": "fagan-rework",
+      "from": "fagan",
+      "to": "rework",
+      "label": "then"
+    },
+    {
+      "id": "problems-clarif",
+      "from": "problems",
+      "to": "clarif",
+      "label": "reword"
+    },
+    {
+      "id": "problems-missing",
+      "from": "problems",
+      "to": "missing",
+      "label": "add it"
+    },
+    {
+      "id": "problems-conflict",
+      "from": "problems",
+      "to": "conflict",
+      "label": "negotiate"
+    },
+    {
+      "id": "problems-unreal",
+      "from": "problems",
+      "to": "unreal",
+      "label": "consult"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Examples: V&V and techniques",
+      "items": [
+        "Verification: \"does this requirement contradict another one?\"",
+        "Validation: \"does this requirement solve what the customer needs?\"",
+        "Simple checks: every elicitation note covered; goals traced to requirements",
+        "Traceability matrix: empty row R4 = unimplemented, untested",
+        "Prototyping: paper kiosk screens with chosen scenarios (illustrative)",
+        "Test design: \"respond quickly\" has no testable threshold (illustrative)",
+        "Reviews: semi-outsiders read, meet, agree on action items"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Examples: review types and Fagan",
+      "items": [
+        "Sign-off: sponsor signs the SRS (illustrative)",
+        "Walkthrough: author presents to counter agents (illustrative)",
+        "Active review: testers design tests from the spec; writer drafts the user's guide",
+        "Formal inspection: Fagan",
+        "Fagan: 2-hour sessions, about 70% of errors found in the inspection",
+        "Rules: 3-5 reviewers, author presents, moderator leads, no boss",
+        "Rework: over 5% changed means re-inspect"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Examples: problems and practice",
+      "items": [
+        "Clarification: \"fast\" loses the elicited 5 s limit (illustrative)",
+        "Missing: no rule for an empty printer (illustrative)",
+        "Conflict: no staff vs help for elderly passengers (illustrative)",
+        "Unrealistic: 100% face recognition (illustrative)",
+        "Checklist: could a tester write a pass/fail test for each requirement?",
+        "NASA: inspections required for requirements, design, code, test plans",
+        "Pros: finds sources not symptoms, buy-in. Risks: dull, costly, politics"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Exam one-liners",
+      "items": [
+        "Verification = product right (document quality); validation = right product (stakeholder needs)",
+        "Four techniques: simple checks, prototyping, functional test design, reviews and inspections",
+        "Fagan: re-inspect when more than 5% changed, since fixes introduce new errors",
+        "Checklists evolve: developed and maintained as problems, languages and standards change"
+      ]
+    }
+  ]
+}

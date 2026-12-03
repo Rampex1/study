@@ -2,6 +2,12 @@
 
 *Lecture 10 — Non-Functional Requirements and Quality Measures (with the lecture exercises handout)*
 
+## Concept map
+
+How this section's ideas connect, with an example for each. Click a concept, then **Explain**, for its example and slide references; the example cards sit under the map. [Open full screen](maps/s11-concepts.html){target="_blank"}
+
+<iframe class="concept-map" src="../maps/s11-concepts.html" title="Section 11 concept map" loading="lazy"></iframe>
+
 ## Why quality needs numbers
 
 Section 11 builds on the NFR taxonomy from [Section 1](s01-fundamentals.md). The lecture repeats the Kotonya and Sommerville classification (10 NFRs p.7): product requirements (efficiency, with performance and space; usability; reliability; portability), organizational requirements (delivery, implementation, standards) and external requirements (interoperability, ethical, legislative, with privacy and safety). The lecture then asks how to turn such categories into something a team can verify.

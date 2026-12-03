@@ -2,6 +2,12 @@
 
 *Lecture 04 — Elicitation Techniques (Part 3)*
 
+## Concept map
+
+How this section's ideas connect, with an example for each. Click a concept, then **Explain**, for its example and slide references; the example cards sit under the map. [Open full screen](maps/s06-concepts.html){target="_blank"}
+
+<iframe class="concept-map" src="../maps/s06-concepts.html" title="Section 6 concept map" loading="lazy"></iframe>
+
 ## Analysis of existing systems
 
 Studying an existing system is useful when the project is a new, improved version of it. The analyst wants to know what is used, unused or missing, what works well and what does not, and how the system is really used (how often, how important) compared with how it was meant to be used and how people would like to use it (04 Elicitation Techniques Part 3 p.9).

@@ -1,0 +1,592 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "ECSE 326 Section 6: Existing systems, prototyping and usage data concept map",
+    "output": ".archify/maps/s06-concepts.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "legend": {
+      "entries": {
+        "frontend": {
+          "label": "Technique"
+        },
+        "external": {
+          "label": "Reason or implication"
+        },
+        "backend": {
+          "label": "Evidence source"
+        },
+        "security": {
+          "label": "Pitfall or limit"
+        },
+        "database": {
+          "label": "Prototype choice"
+        },
+        "messagebus": {
+          "label": "HYPEX loop"
+        }
+      }
+    },
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "grid",
+    "cols": 6,
+    "cellW": 158,
+    "gapX": 66,
+    "gapY": 72
+  },
+  "components": [
+    {
+      "id": "hub",
+      "type": "frontend",
+      "label": "Elicitation techniques",
+      "sublabel": "Part 3: three more",
+      "row": 0,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: (illustrative) For the airline check-in kiosk: study the current counter check-in system, prototype the kiosk screens, then let usage data from deployed kiosks steer later features.\n\nPart 3 continues the elicitation techniques with analysis of existing systems, prototyping and usage data analysis (p.7). Each map example below applies them to the kiosk unless it cites a slide.",
+      "emphasis": true
+    },
+    {
+      "id": "nostalgia",
+      "type": "external",
+      "label": "Nostalgia risk",
+      "sublabel": "too different = rejected",
+      "row": 1,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: (illustrative) Frequent flyers used to choosing seats with an agent reject a kiosk that cannot change seats.\n\nUsers may become disillusioned with, or dislike, a new system that is too different from the old one or does not do what they want (p.10). Studying the existing system guards against it."
+    },
+    {
+      "id": "existing",
+      "type": "frontend",
+      "label": "Existing system analysis",
+      "sublabel": "used, unused, missing",
+      "row": 1,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: (illustrative) Before building kiosks, study counter check-in: which screens agents use, which they never touch, what is missing, and how often each task happens.\n\nUseful when building a new, improved version of an existing system. Learn what is used, unused or missing, what works and what does not, and how the system is used versus how it was meant to be and how people would like to use it (p.9). Brings real usage patterns and task importance into the design (p.10).",
+      "emphasis": true
+    },
+    {
+      "id": "improve",
+      "type": "external",
+      "label": "Obvious improvements",
+      "sublabel": "and legacy to keep/drop",
+      "row": 2,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: (illustrative) The counter system cannot reprint a lost boarding pass (missing feature to add); its telex-format export is never used (legacy feature that can be left out).\n\nAnalysis catches features that are missing or work poorly, and finds which legacy features can or cannot be left out (p.10)."
+    },
+    {
+      "id": "docs",
+      "type": "backend",
+      "label": "Reviewing documentation",
+      "sublabel": "good start, often wrong",
+      "row": 2,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: (illustrative) Read the counter system's user manual, bug reports, change history and the airline's check-in usage statistics; the manual turns out to describe a screen removed two years ago.\n\nSources: user and development documents, bug reports, change histories, requirements documents, memos, usage and marketing data, organization charts, business plans, textbooks, standards, regulations. Often out of date, poorly written or wrong, but a good starting point (p.11)."
+    },
+    {
+      "id": "hawthorne",
+      "type": "security",
+      "label": "Hawthorne effect",
+      "sublabel": "watched people change",
+      "row": 3,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: (illustrative) Agents follow every by-the-book step while the analyst watches, hiding the shortcuts they normally use at peak hours.\n\nObserved people are conscious of the observer and change their behaviour: the challenge of observation (p.12)."
+    },
+    {
+      "id": "observe",
+      "type": "backend",
+      "label": "Observation",
+      "sublabel": "watch and learn",
+      "row": 3,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: (illustrative) Watch counter agents check in passengers during a morning rush, silently or with agents narrating, and videotape the sessions.\n\nObserve specialists or important potential users at work (p.12). Benefit: complex tasks with subtle facets, and skilled work users do without thinking and cannot articulate. Challenge: the Hawthorne effect (p.12)."
+    },
+    {
+      "id": "ethno",
+      "type": "backend",
+      "label": "Ethnography",
+      "sublabel": "embedded, takes months",
+      "row": 4,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: 'What does a nuclear technician do during the day? What does his workspace look like?' (p.14). (illustrative) An observer spends weeks in the terminal noting queues, interruptions and how agents help confused passengers.\n\nFrom anthropology, 'writing the culture'. An embedded observer notes routines, layouts, interruptions, tools and social interactions over an extended period; workers are not asked to explain; makes the implicit explicit. Catches subtle nuances, can settle disagreements, may take months (pp.13-14)."
+    },
+    {
+      "id": "apprentice",
+      "type": "backend",
+      "label": "Apprenticeship",
+      "sublabel": "learn from a master",
+      "row": 4,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: (illustrative) The analyst works a shift at the counter under a senior agent, asking questions and checking in a few passengers under supervision.\n\nLearn the job from a master by observing, asking questions and doing some of the work under supervision (p.13)."
+    },
+    {
+      "id": "proto",
+      "type": "frontend",
+      "label": "Requirements prototype",
+      "sublabel": "mock-up or partial impl.",
+      "row": 1,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: 'Customers don't know what they want. It's very hard to envision the solution you want without actually seeing it' (Marty Cagan, p.16). (illustrative) Show passengers mock-ups of the kiosk screens.\n\nA mock-up or partial implementation that sketches the essence of a solution to draw out new requirement details. Answers 'I'll know it when I see it' early; helps find functionality, discuss usability, set priorities. Best for resolving uncertainty early, so focus it on the uncertain parts (p.16).",
+      "emphasis": true
+    },
+    {
+      "id": "realize",
+      "type": "database",
+      "label": "Prototype realizations",
+      "sublabel": "paper to pilot system",
+      "row": 1,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Paper prototypes, screen mock-ups, interactive prototypes in PowerPoint with hyperlinks, Moqups or Figma, and pilot systems (p.18). (illustrative) A Figma click-through of the kiosk's check-in flow.\n\nPrototypes take many forms, from static paper to a pilot system (p.18)."
+    },
+    {
+      "id": "evol",
+      "type": "database",
+      "label": "Evolutive prototype",
+      "sublabel": "grown into the product",
+      "row": 2,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: (illustrative) Boarding-pass printing is well understood, so its kiosk prototype is built properly and grown into the product, giving passengers a working kiosk sooner.\n\nTurned into the product incrementally; starts from better-understood requirements; gives users a working system more quickly (p.17)."
+    },
+    {
+      "id": "throw",
+      "type": "database",
+      "label": "Throw-away prototype",
+      "sublabel": "probe, then discard",
+      "row": 2,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: (illustrative) Nobody knows how passengers want to pick seats, so a paper seat-map mock-up is tried with passengers and then discarded.\n\nLess precise and thrown away; targets the less well-understood aspects; built to elicit or validate requirements (p.17). Its fidelity can vary (p.19)."
+    },
+    {
+      "id": "fidelity",
+      "type": "database",
+      "label": "Fidelity",
+      "sublabel": "how real and reactive",
+      "row": 3,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: (illustrative) A paper sketch of the seat map is low fidelity; a kiosk app where tapping a seat updates the booking is high fidelity.\n\nThe extent to which the prototype is real and, especially, reactive. It may vary for throw-away prototypes (p.19)."
+    },
+    {
+      "id": "hifi",
+      "type": "database",
+      "label": "High fidelity",
+      "sublabel": "works, but costly",
+      "row": 4,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: (illustrative) A working kiosk app where pressing Check in actually prints a pass.\n\nAn application that works, usually through programming or executable models. Pros: conveys functionality, reduces design risk, more precise verdicts. Cons: time and money, hard to change, false sense of security, focus on details over goals (p.19)."
+    },
+    {
+      "id": "lofi",
+      "type": "database",
+      "label": "Low fidelity",
+      "sublabel": "static, cheap, honest",
+      "row": 4,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: (illustrative) Hand-drawn kiosk screens on paper, shuffled by the analyst as a passenger 'taps' them.\n\nStatic, not operated. Pros: quick, cheap, excellent for interfaces, involves users before coding, encourages creativity. Cons: misses some interface aspects, not interactive, may look unprofessional (p.20). Users should feel sorry for the prototype; a polished one may stop them telling the truth (p.20)."
+    },
+    {
+      "id": "data",
+      "type": "frontend",
+      "label": "Data-driven experiments",
+      "sublabel": "data, not opinions",
+      "row": 1,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: The company that runs the most experiments with customers at the lowest cost per experiment wins; 2 to 4 week iterations ship customer-requested, strategy-driven and experimental functionality, and usage data picks the next hypotheses (Bosch, p.22).\n\nR&D as an experiment system: raise the number of experiments by an order of magnitude and decide on data, not opinions (p.22).",
+      "emphasis": true
+    },
+    {
+      "id": "kinds",
+      "type": "backend",
+      "label": "Kinds of data",
+      "sublabel": "qualitative to big data",
+      "row": 1,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Pre-development: dialogues, ethnographic study, user stories (small, rich, qualitative). Later: surveys, logs, A/B tests, crowdsourcing, and finally A/B tests and ads in products online (large, quantitative) (p.23).\n\nBosch-Sijtsema and Bosch: methods vary by innovation phase, type of data and amount of data; the customer moves from conscious to uninformed (p.23)."
+    },
+    {
+      "id": "hypex",
+      "type": "messagebus",
+      "label": "HYPEX model",
+      "sublabel": "goal, backlog, feature",
+      "row": 2,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: (illustrative) Strategic goal: cut counter costs. From the backlog the airline selects 'self-tag bags at the kiosk', expecting 30% of passengers with bags to use it.\n\nA strategic product goal generates a feature backlog; a selected feature has an expected behavior; it is implemented as a minimum viable feature, then gap analysis and hypotheses close the loop (p.24)."
+    },
+    {
+      "id": "implications",
+      "type": "external",
+      "label": "RE implications",
+      "sublabel": "minimal up-front, MVP",
+      "row": 2,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: (illustrative) Build a minimal check-in kiosk, log every tap, and decide the next feature from the logs instead of writing a full specification first.\n\n1. Elicit as few requirements as possible before the MVP. 2. Instrument the application and analyze data to keep validating priorities. 3. Model the expected value rather than state the requirement. 4. Minimize R&D investment between data-driven proofpoints (p.25)."
+    },
+    {
+      "id": "mvf",
+      "type": "messagebus",
+      "label": "Minimum viable feature",
+      "sublabel": "built into the product",
+      "row": 3,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: (illustrative) A bare-bones self-tag option on ten kiosks: print a bag tag, no weighing or payment yet.\n\nThe selected feature is implemented in its smallest useful form so its actual behavior can be measured against the expected behavior (p.24)."
+    },
+    {
+      "id": "limits",
+      "type": "security",
+      "label": "Where it fits poorly",
+      "sublabel": "few customers, non-SW",
+      "row": 3,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: (illustrative) The kiosk includes printers, scales and airport installation, so experiments are slower and costlier than in pure software.\n\nNot easily applicable with few customers, for systems that involve much more than software, or with limited control over deployment (p.25)."
+    },
+    {
+      "id": "gap",
+      "type": "messagebus",
+      "label": "Gap analysis",
+      "sublabel": "actual vs expected",
+      "row": 4,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: (illustrative) Logs show 5% of passengers with bags use self-tag against the expected 30%: a relevant gap.\n\nCompares the actual behavior of the product with the feature's expected behavior. No gap: return to the strategic goal. Relevant gap: develop hypotheses (p.24)."
+    },
+    {
+      "id": "hypo",
+      "type": "messagebus",
+      "label": "Hypotheses",
+      "sublabel": "alter, extend or drop",
+      "row": 4,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: (illustrative) Hypothesis: passengers cannot find the option. Try an alternative (a self-tag button on the first screen), extend the feature (add weighing), or abandon it.\n\nA relevant gap leads to hypotheses, which lead to an alternative minimum viable feature, an extension of the current one, or abandoning the feature (p.24)."
+    }
+  ],
+  "connections": [
+    {
+      "id": "hub-existing",
+      "from": "hub",
+      "to": "existing"
+    },
+    {
+      "id": "hub-proto",
+      "from": "hub",
+      "to": "proto"
+    },
+    {
+      "id": "hub-data",
+      "from": "hub",
+      "to": "data"
+    },
+    {
+      "id": "existing-nostalgia",
+      "from": "existing",
+      "to": "nostalgia",
+      "label": "avoids"
+    },
+    {
+      "id": "existing-improve",
+      "from": "existing",
+      "to": "improve",
+      "label": "finds"
+    },
+    {
+      "id": "existing-docs",
+      "from": "existing",
+      "to": "docs",
+      "label": "starts with"
+    },
+    {
+      "id": "docs-observe",
+      "from": "docs",
+      "to": "observe",
+      "label": "complement with"
+    },
+    {
+      "id": "observe-hawthorne",
+      "from": "observe",
+      "to": "hawthorne",
+      "label": "risk"
+    },
+    {
+      "id": "observe-apprentice",
+      "from": "observe",
+      "to": "apprentice",
+      "label": "learn by doing"
+    },
+    {
+      "id": "observe-ethno",
+      "from": "observe",
+      "to": "ethno",
+      "label": "over months"
+    },
+    {
+      "id": "proto-realize",
+      "from": "proto",
+      "to": "realize",
+      "label": "forms"
+    },
+    {
+      "id": "proto-evol",
+      "from": "proto",
+      "to": "evol",
+      "label": "type"
+    },
+    {
+      "id": "proto-throw",
+      "from": "proto",
+      "to": "throw",
+      "label": "type"
+    },
+    {
+      "id": "throw-fidelity",
+      "from": "throw",
+      "to": "fidelity",
+      "label": "varies in"
+    },
+    {
+      "id": "fidelity-hifi",
+      "from": "fidelity",
+      "to": "hifi",
+      "label": "high"
+    },
+    {
+      "id": "fidelity-lofi",
+      "from": "fidelity",
+      "to": "lofi",
+      "label": "low"
+    },
+    {
+      "id": "data-kinds",
+      "from": "data",
+      "to": "kinds",
+      "label": "uses"
+    },
+    {
+      "id": "data-hypex",
+      "from": "data",
+      "to": "hypex",
+      "label": "modelled by"
+    },
+    {
+      "id": "data-implications",
+      "from": "data",
+      "to": "implications",
+      "label": "implies"
+    },
+    {
+      "id": "implications-limits",
+      "from": "implications",
+      "to": "limits",
+      "label": "not for"
+    },
+    {
+      "id": "hypex-mvf",
+      "from": "hypex",
+      "to": "mvf",
+      "label": "implements"
+    },
+    {
+      "id": "mvf-gap",
+      "from": "mvf",
+      "to": "gap",
+      "label": "measured by"
+    },
+    {
+      "id": "gap-hypo",
+      "from": "gap",
+      "to": "hypo",
+      "label": "if gap"
+    },
+    {
+      "id": "hypo-mvf",
+      "from": "hypo",
+      "to": "mvf",
+      "label": "new or extended",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Examples: existing systems",
+      "items": [
+        "Analysis: which counter screens agents use, ignore or lack (illustrative)",
+        "Nostalgia: flyers reject a kiosk that cannot change seats (illustrative)",
+        "Improvements: add pass reprint; drop unused legacy export (illustrative)",
+        "Documentation: manual, bug reports, usage statistics; often out of date",
+        "Observation: watch agents in the morning rush (illustrative)",
+        "Hawthorne: agents go by the book while watched (illustrative)",
+        "Apprenticeship: analyst works a counter shift (illustrative)",
+        "Ethnography: what does a nuclear technician do all day? (p.14)"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Examples: prototyping",
+      "items": [
+        "Prototype: Cagan, customers don't know what they want until they see it",
+        "Realizations: paper, screen mock-ups, Figma, Moqups, pilot systems",
+        "Evolutive: boarding-pass printing grown into the product (illustrative)",
+        "Throw-away: paper seat map, tried then discarded (illustrative)",
+        "High fidelity: kiosk app that really prints (illustrative)",
+        "Low fidelity: hand-drawn screens; users feel sorry for it"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Examples: usage data",
+      "items": [
+        "Experiments: most experiments at lowest cost wins; 2-4 week iterations",
+        "Kinds of data: dialogues and stories early; logs and A/B tests later",
+        "HYPEX: goal 'cut counter costs', feature 'self-tag bags' (illustrative)",
+        "Minimum viable feature: bare-bones self-tag on ten kiosks (illustrative)",
+        "Gap: 5% actual vs 30% expected (illustrative)",
+        "Hypotheses: move the button, add weighing, or abandon (illustrative)",
+        "Implications: minimal kiosk with logging first (illustrative)",
+        "Fits poorly: hardware-heavy kiosk, few customers, no deployment control"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Advantage vs disadvantage",
+      "items": [
+        "Observation: reveals tacit, complex work; but the Hawthorne effect",
+        "Documentation: a good starting point; but often outdated, poorly written or wrong",
+        "Evolutive: grown into the product from understood requirements; throw-away: probes unclear parts, then discarded",
+        "High fidelity is not always good: costly, hard to change, false security, details over goals, less honest feedback"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Exam one-liners",
+      "items": [
+        "Data-based elicitation: let measured usage from frequent experiments, not opinions, decide what to build",
+        "HYPEX: feature, minimum viable feature, gap analysis, hypotheses (alternative, extend, abandon)"
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Existing systems",
+      "wraps": [
+        "nostalgia",
+        "existing",
+        "improve",
+        "docs",
+        "hawthorne",
+        "observe",
+        "ethno",
+        "apprentice"
+      ]
+    },
+    {
+      "kind": "region",
+      "label": "Usage data",
+      "wraps": [
+        "data",
+        "kinds",
+        "hypex",
+        "implications",
+        "mvf",
+        "limits",
+        "gap",
+        "hypo"
+      ]
+    }
+  ]
+}

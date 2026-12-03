@@ -2,6 +2,12 @@
 
 *Lectures 06 (URN Overview) and 07 (Feature Modeling)*
 
+## Concept map
+
+How this section's ideas connect, with an example for each. Click a concept, then **Explain**, for its example and slide references; the example cards sit under the map. [Open full screen](maps/s08-concepts.html){target="_blank"}
+
+<iframe class="concept-map" src="../maps/s08-concepts.html" title="Section 8 concept map" loading="lazy"></iframe>
+
 ## What URN is for
 
 The User Requirements Notation (URN) is a graphical, semi-formal and lightweight language for modeling and analyzing requirements. It can be used during elicitation, analysis, specification and validation (06 URN Overview p.4). A URN model is meant to show business objectives and constraints, plus high-level functional requirements, to every stakeholder in one picture (p.5). URN is an ITU standard (the Z.15x series) with Canadian roots, and its place in model-driven engineering is the early phases: requirements elicitation, specification and analysis, and architecture design (pp.7-8).

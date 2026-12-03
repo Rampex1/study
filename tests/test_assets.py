@@ -94,5 +94,16 @@ class TestCribSheet(unittest.TestCase):
         self.assertIn("(crib-sheet.pdf)", (DOCS / "index.md").read_text(encoding="utf-8"))
 
 
+class TestConceptMaps(unittest.TestCase):
+    def test_each_section_embeds_its_map(self):
+        from test_content import PAGES
+        for page in PAGES:
+            sid = page[:3]
+            with self.subTest(page=page):
+                self.assertTrue((REPO / "scripts" / "maps" / f"{sid}.json").is_file())
+                self.assertTrue((DOCS / "maps" / f"{sid}-concepts.html").is_file())
+                self.assertIn(f'src="../maps/{sid}-concepts.html"', (DOCS / page).read_text(encoding="utf-8"))
+
+
 if __name__ == "__main__":
     unittest.main()

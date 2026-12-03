@@ -2,6 +2,12 @@
 
 *Lecture 12 — Requirements Verification and Validation*
 
+## Concept map
+
+How this section's ideas connect, with an example for each. Click a concept, then **Explain**, for its example and slide references; the example cards sit under the map. [Open full screen](maps/s13-concepts.html){target="_blank"}
+
+<iframe class="concept-map" src="../maps/s13-concepts.html" title="Section 13 concept map" loading="lazy"></iframe>
+
 ## Verification versus validation
 
 Once requirements are written down, they must be checked before design builds on them. The lecture splits that checking into two questions (12 V and V pp.3-4).

@@ -1,0 +1,618 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "ECSE 326 Section 11: NFRs and quality measures concept map",
+    "output": ".archify/maps/s11-concepts.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "legend": {
+      "entries": {
+        "frontend": {
+          "label": "Core idea"
+        },
+        "backend": {
+          "label": "Quantifying a quality"
+        },
+        "database": {
+          "label": "Quality attribute"
+        },
+        "security": {
+          "label": "Test-outcome measure"
+        },
+        "cloud": {
+          "label": "Hard cases"
+        }
+      }
+    },
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "grid",
+    "cols": 6,
+    "cellW": 158,
+    "gapX": 66,
+    "gapY": 72
+  },
+  "components": [
+    {
+      "id": "nfrcat",
+      "type": "frontend",
+      "label": "NFR categories",
+      "sublabel": "product, org., external",
+      "explanation": "Example: Product: efficiency (performance, space), usability, reliability, portability. Organizational: delivery, implementation, standards. External: interoperability, ethical, legislative (privacy, safety) (p.7).\n\nThe Kotonya and Sommerville taxonomy, repeated from Section 1 (p.7).",
+      "row": 0,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "nfr",
+      "type": "frontend",
+      "label": "Non-functional req.",
+      "sublabel": "quality, not function",
+      "explanation": "Example: \"Production of a simple report shall take less than 20 seconds for 95% of the cases\" (p.16): it constrains how well the system works, not what it does.\n\nA quality requirement on the system. To be verifiable it must be measurable, so the lecture is about turning quality goals into numbers (pp.11-12).",
+      "row": 0,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "quantify",
+      "type": "backend",
+      "label": "Quantification",
+      "sublabel": "no good, optimal, better",
+      "explanation": "Example: \"The system shall be user friendly\" cannot be tested; \"at least 80% of users book a guest within 5 minutes after a 2-hour introduction\" can (p.26).\n\nNFRs must be measurable; subjective words such as good, optimal or better are not acceptable (p.11). Values need a rationale and can be negotiated later (p.12).",
+      "row": 0,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "metric",
+      "type": "backend",
+      "label": "Metric",
+      "sublabel": "what you measure",
+      "explanation": "Example: For availability, the metric is mean time between failures (p.13).\n\nThe quantity chosen to express a quality. Distinct from a measure, which is one observation of it (p.13).",
+      "row": 0,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "fit",
+      "type": "backend",
+      "label": "Fit criterion",
+      "sublabel": "outstanding/target/min",
+      "explanation": "Example: Response time: outstanding 0.1 s, target 0.5 s, minimum 1 s. CPU utilization: 20% / 25% / 30%. Usability: 40 / 30 / 20 tasks per hour (p.11).\n\nQuantifies the extent to which a quality requirement must be met. Richer fit criteria give three levels instead of one number (p.11).",
+      "row": 0,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "measreq",
+      "type": "backend",
+      "label": "Measurable requirement",
+      "sublabel": "measure + threshold",
+      "explanation": "Example: \"The system shall be able to process 100 payment transactions per second in peak load\" (p.16): measure (transactions/s), threshold (100), condition (peak load).\n\nThe exam pattern: attribute, measure, threshold, condition, so someone can run a test, user study or analysis and say pass or fail (Review p.20).",
+      "row": 0,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "iso",
+      "type": "frontend",
+      "label": "ISO 9126 model",
+      "sublabel": "6 characteristics",
+      "explanation": "Example: Usability splits into understandability, learnability, operability and attractiveness; maintainability into analyzability, changeability, stability and testability (p.9).\n\nSix characteristics: functionality, reliability, usability, efficiency, maintainability, portability, each with subcharacteristics. Replaced by ISO/IEC 25002/25010/25019, which add compatibility and security (p.9).",
+      "row": 1,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "conflicts",
+      "type": "cloud",
+      "label": "Quality conflicts",
+      "sublabel": "so prioritize them",
+      "explanation": "Example: Performance vs. unlimited undo (a quality against a feature); maintainability vs. robustness: a simple design against one that monitors run time and recovers from errors (p.37).\n\nMany quality requirements conflict with each other (performance vs. security, reuse, portability) or with functional requirements, so they must be ranked and prioritized (pp.12, 37).",
+      "row": 1,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "fun",
+      "type": "cloud",
+      "label": "Fun, cool, beautiful",
+      "sublabel": "still needs a measure",
+      "explanation": "Example: At least 80% of polled players rate a game 4 or more out of 5 for fun after one month (section page, using the p.26 satisfaction pattern; no official answer was posted).\n\nThe exercise: existing attribute lists are not complete. Matters in games, consumer apps and devices; refine the word into a fit criterion via ratings, comparison with a reference, proxy indicators or a prototype (handout p.2; pp.11, 26, 33-34).",
+      "row": 1,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "measure",
+      "type": "backend",
+      "label": "Measure",
+      "sublabel": "one observation",
+      "explanation": "Example: \"23 days between failures\": a specific observation of the MTBF metric (p.13).\n\nA concrete measured value, as opposed to the metric it instantiates (p.13).",
+      "row": 1,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "rationale",
+      "type": "backend",
+      "label": "Rationale, trade-offs",
+      "sublabel": "values are negotiated",
+      "explanation": "Example: Do not stall early elicitation arguing 0.5 s vs 1 s response time; record that response time matters and negotiate the value later, with stakeholders aware of the cost (illustrative, p.12).\n\nValues are never picked at random: they need a rationale, stakeholders must understand trade-offs, and requirements should be ranked. Precise numbers are rarely known at the start (p.12).",
+      "row": 1,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "untestable",
+      "type": "cloud",
+      "label": "Untestable pre-delivery",
+      "sublabel": "prototype, proxy, fee",
+      "explanation": "Example: \"The mean time to failure shall be at least 1 year\" or \"unavailable for no more than 3 minutes per 365 days\" cannot be checked before delivery (p.34).\n\nFour approaches: measure a prototype, measure secondary indicators (user errors for usability), estimate the attributes, or deliver and pay a penalty if missed (p.34).",
+      "row": 1,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "attrs",
+      "type": "database",
+      "label": "Measures by attribute",
+      "sublabel": "each has its own",
+      "explanation": "Example: Integrability: mean time to integrate with a new interfacing system. Reusability: percentage of reused requirements, design, code and tests (p.31). Scalability: workload, users, data size, peak use (p.39).\n\nEach quality attribute has its own measures (pp.15-32); the summary slides add adaptability, accuracy/precision and other constraints such as design, operating and process requirements (pp.38-40).",
+      "row": 2,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "domain",
+      "type": "database",
+      "label": "Domain-specific",
+      "sublabel": "measure fits the domain",
+      "explanation": "Example: Performance is requests per second for a web system but 3D images per second for a video game; accessibility is WCAG compliance for the web but age or content ratings for games (p.33).\n\nThe most appropriate quality measures vary from one application domain to another (p.33).",
+      "row": 2,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "confusion",
+      "type": "security",
+      "label": "Confusion matrix",
+      "sublabel": "TP, FP, FN, TN",
+      "explanation": "Example: A defect detector runs on 200 modules and flags 50; 40 flags are real (TP = 40, FP = 10), 20 defective modules are missed (FN = 20), 130 are correctly passed (TN = 130) (section page worked example).\n\nCompares a test's outcome with the real condition. FP is a type I error, FN a type II error (p.14).",
+      "row": 2,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "montecarlo",
+      "type": "cloud",
+      "label": "Monte Carlo estimate",
+      "sublabel": "seed known errors",
+      "explanation": "Example: Seed 20 errors. Testers find 15 of them and 60 errors in total, so total bugs ≈ 60 × 20 / 15 = 80 (section page worked example).\n\nEstimate an unknown quantity from a known one: detected seeded / seeded ≈ detected total / total bugs. The testers must not know which errors were seeded (pp.35-36).",
+      "row": 2,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "precision",
+      "type": "security",
+      "label": "Precision",
+      "sublabel": "TP / flagged",
+      "explanation": "Example: Detector flags 50 modules, 40 truly defective: precision = 40 / 50 = 0.80 (section page).\n\nPrecision = TP / test outcome positive = TP / (TP + FP): how many flagged items were right (p.14).",
+      "row": 3,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "recall",
+      "type": "security",
+      "label": "Recall",
+      "sublabel": "TP / truly positive",
+      "explanation": "Example: 60 modules are truly defective and the detector found 40: recall = 40 / 60 ≈ 0.67 (section page).\n\nRecall = TP / condition positive = TP / (TP + FN): how many real items were found (p.14).",
+      "row": 3,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "accuracy",
+      "type": "security",
+      "label": "Accuracy",
+      "sublabel": "(TP + TN) / total",
+      "explanation": "Example: (40 + 130) / 200 = 0.85 for the defect detector (section page).\n\nAccuracy = (TP + TN) / total population (p.14). Not to be confused with recall.",
+      "row": 3,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "perf",
+      "type": "database",
+      "label": "Performance",
+      "sublabel": "response time, load",
+      "explanation": "Example: \"Scrolling one page up or down in a 200 page document shall take at most 1 second\"; \"in standard workload, CPU usage shall be less than 50%\" (p.16).\n\nMeasures: response time, events processed or denied per interval, throughput, capacity, usage ratio, latency. Predictable early with queueing models. State load, location, period, platform, scope and assumptions (pp.15, 19).",
+      "row": 4,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "reliab",
+      "type": "database",
+      "label": "Reliability",
+      "sublabel": "defect rate, precision",
+      "explanation": "Example: \"The system defect rate shall be less than 1 failure per 1000 hours of operation\"; \"precision of calculations at least 1/10^6\" (p.20). MTTF at least 1 year (p.34).\n\nAbility to perform a required function under stated conditions for a specified time; key for critical, continuous or scientific systems (p.20).",
+      "row": 4,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "security",
+      "type": "database",
+      "label": "Security",
+      "sublabel": "resist attacks",
+      "explanation": "Example: \"The application shall detect at least 99% of intrusions within 10 seconds\" (p.24).\n\nResist unauthorized use and keep serving legitimate users under DoS. Measures: authentication success rate, resistance to known attacks, effort to find a key, detection probability and time, services kept during attack, share of successful attacks, password/session lifespan, encryption level (p.23).",
+      "row": 4,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "usability",
+      "type": "database",
+      "label": "Usability",
+      "sublabel": "learn, use, satisfaction",
+      "explanation": "Example: \"The system shall enable at least 80% of users to book a guest within 5 minutes after a 2-hour introduction to the system\" (p.26).\n\nMeasures: learnability, efficiency (task time, tasks per hour, clicks), memorability, error avoidance (errors per period and user class, support calls), user satisfaction (pp.25-26).",
+      "row": 4,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "maintain",
+      "type": "database",
+      "label": "Maintainability",
+      "sublabel": "change fast and cheaply",
+      "explanation": "Example: \"No method in any class may exceed 200 lines of code\"; at least 70% of modules assessed by procedure XYZ rate \"highly maintainable\" (p.28).\n\nMeasures: coupling/cohesion, anti-patterns, cyclomatic complexity, mean time to fix a defect or add a function, documentation quality; tools like Infer or Checkstyle (p.27).",
+      "row": 4,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "portab",
+      "type": "database",
+      "label": "Portability",
+      "sublabel": "run on other platforms",
+      "explanation": "Example: \"No more than 5% of the system implementation shall be specific to the operating system\" (p.30).\n\nMeasures: number of targeted platforms, proportion of platform-specific components, mean time to port (p.30).",
+      "row": 4,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "robust",
+      "type": "database",
+      "label": "Robustness",
+      "sublabel": "cope with the unexpected",
+      "explanation": "Example: \"Handle up to 10000 concurrent users with all requirements and up to 25000 with browsing only\"; data loss in a disk crash under 0.01% (p.32).\n\nMeasures: percentage of failures on invalid input, degree of service degradation (minimum performance under extreme load, active services during faults), time managing stress (p.32).",
+      "row": 5,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "avail",
+      "type": "database",
+      "label": "Availability",
+      "sublabel": "MTBF / (MTBF + MTTR)",
+      "explanation": "Example: MTBF 99 h, MTTR 1 h: availability = 99 / 100 = 99%, about 3.65 days down a year (pp.21-22). Slide requirement: \"meet or exceed 99.99% uptime\" (p.22).\n\nPercentage of time the system is up, or the probability it is up when needed. Redundancy raises MTBF; modifiable components lower MTTR (p.21).",
+      "row": 5,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "testab",
+      "type": "database",
+      "label": "Testability",
+      "sublabel": "detect, isolate, fix",
+      "explanation": "Example: \"The delivered system shall include unit tests that ensure 95% branch coverage\"; full regression retest in under 12 hours (p.29).\n\nMeasures: time to run tests, time to set up the test environment, probability a defect shows as a failure, test coverage (p.29). ISO 9126 lists it under maintainability (p.9).",
+      "row": 5,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "nfr-nfrcat",
+      "from": "nfr",
+      "to": "nfrcat",
+      "label": "kinds"
+    },
+    {
+      "id": "nfrcat-iso",
+      "from": "nfrcat",
+      "to": "iso",
+      "label": "or ISO model"
+    },
+    {
+      "id": "nfr-quantify",
+      "from": "nfr",
+      "to": "quantify",
+      "label": "needs",
+      "variant": "emphasis"
+    },
+    {
+      "id": "quantify-metric",
+      "from": "quantify",
+      "to": "metric",
+      "label": "picks"
+    },
+    {
+      "id": "metric-fit",
+      "from": "metric",
+      "to": "fit",
+      "label": "target"
+    },
+    {
+      "id": "fit-measreq",
+      "from": "fit",
+      "to": "measreq",
+      "label": "yields",
+      "variant": "emphasis"
+    },
+    {
+      "id": "nfr-conflicts",
+      "from": "nfr",
+      "to": "conflicts",
+      "label": "often conflict"
+    },
+    {
+      "id": "fun-quantify",
+      "from": "fun",
+      "to": "quantify",
+      "label": "must be refined"
+    },
+    {
+      "id": "metric-measure",
+      "from": "metric",
+      "to": "measure",
+      "label": "observed as"
+    },
+    {
+      "id": "fit-rationale",
+      "from": "fit",
+      "to": "rationale",
+      "label": "justified by"
+    },
+    {
+      "id": "measreq-untestable",
+      "from": "measreq",
+      "to": "untestable",
+      "label": "if untestable early",
+      "variant": "dashed"
+    },
+    {
+      "id": "untestable-montecarlo",
+      "from": "untestable",
+      "to": "montecarlo",
+      "label": "e.g. estimate"
+    },
+    {
+      "id": "measure-confusion",
+      "from": "measure",
+      "to": "confusion",
+      "label": "some come from"
+    },
+    {
+      "id": "confusion-precision",
+      "from": "confusion",
+      "to": "precision",
+      "label": "TP/(TP+FP)"
+    },
+    {
+      "id": "confusion-recall",
+      "from": "confusion",
+      "to": "recall",
+      "label": "TP/(TP+FN)"
+    },
+    {
+      "id": "confusion-accuracy",
+      "from": "confusion",
+      "to": "accuracy",
+      "label": "(TP+TN)/all"
+    },
+    {
+      "id": "iso-attrs",
+      "from": "iso",
+      "to": "attrs",
+      "label": "characteristics"
+    },
+    {
+      "id": "domain-attrs",
+      "from": "domain",
+      "to": "attrs",
+      "label": "shapes"
+    },
+    {
+      "id": "attrs-perf",
+      "from": "attrs",
+      "to": "perf"
+    },
+    {
+      "id": "attrs-reliab",
+      "from": "attrs",
+      "to": "reliab"
+    },
+    {
+      "id": "attrs-security",
+      "from": "attrs",
+      "to": "security"
+    },
+    {
+      "id": "attrs-usability",
+      "from": "attrs",
+      "to": "usability"
+    },
+    {
+      "id": "attrs-maintain",
+      "from": "attrs",
+      "to": "maintain"
+    },
+    {
+      "id": "attrs-portab",
+      "from": "attrs",
+      "to": "portab"
+    },
+    {
+      "id": "perf-robust",
+      "from": "perf",
+      "to": "robust",
+      "label": "under stress"
+    },
+    {
+      "id": "reliab-avail",
+      "from": "reliab",
+      "to": "avail",
+      "label": "plus repair time"
+    },
+    {
+      "id": "maintain-testab",
+      "from": "maintain",
+      "to": "testab",
+      "label": "ISO subchar."
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Examples: core and quantifying",
+      "items": [
+        "NFR: simple report in under 20 s for 95% of cases",
+        "Categories: product, organizational, external",
+        "ISO 9126: usability = understandability, learnability, operability, attractiveness",
+        "Quantification: \"user friendly\" becomes 80% book a guest in 5 min",
+        "Metric: MTBF. Measure: 23 days between failures",
+        "Fit criterion: response time 0.1 / 0.5 / 1 s",
+        "Rationale: negotiate exact values later (illustrative)",
+        "Measurable req.: 100 payment transactions/s at peak load"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Examples: attributes",
+      "items": [
+        "Performance: scroll a page in a 200-page doc in at most 1 s",
+        "Reliability: under 1 failure per 1000 hours",
+        "Availability: 99/(99+1) = 99%, about 3.65 days down a year",
+        "Security: detect at least 99% of intrusions within 10 s",
+        "Usability: 80% book a guest in 5 min after 2 h intro",
+        "Maintainability: no method over 200 lines",
+        "Testability: 95% branch coverage",
+        "Portability: at most 5% OS-specific code",
+        "Robustness: 10000 full users, 25000 browsing",
+        "Domain: requests/s for web, 3D images/s for games"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Examples: test measures and hard cases",
+      "items": [
+        "Confusion matrix: detector on 200 modules, TP 40, FP 10, FN 20, TN 130",
+        "Precision 40/50 = 0.80; recall 40/60 = 0.67; accuracy 170/200 = 0.85",
+        "Untestable: MTTF at least 1 year",
+        "Monte Carlo: 60 × 20 / 15 = 80 bugs",
+        "Conflicts: performance vs unlimited undo",
+        "Fun: 80% of players rate it 4/5 or more (no official answer)"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Exam one-liners",
+      "items": [
+        "Quantify because vague words cannot be verified; levels expose trade-offs",
+        "Precision = TP/(TP+FP); recall = TP/(TP+FN); accuracy = (TP+TN)/total",
+        "Availability = MTBF/(MTBF+MTTR); reliability: failure rate, precision, MTTF",
+        "Write NFRs as attribute, measure, threshold, condition"
+      ]
+    }
+  ]
+}

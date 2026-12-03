@@ -1,0 +1,591 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "ECSE 326 Section 1: Fundamentals concept map",
+    "output": ".archify/maps/s01-concepts.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "legend": {
+      "entries": {
+        "frontend": {
+          "label": "Core concept"
+        },
+        "external": {
+          "label": "Why it matters"
+        },
+        "database": {
+          "label": "Requirement level"
+        },
+        "security": {
+          "label": "Requirement type and quality"
+        },
+        "backend": {
+          "label": "RE activity"
+        },
+        "cloud": {
+          "label": "Coping with change"
+        }
+      }
+    },
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "grid",
+    "cols": 6,
+    "cellW": 158,
+    "gapX": 66,
+    "gapY": 72
+  },
+  "components": [
+    {
+      "id": "why",
+      "type": "external",
+      "label": "Why requirements matter",
+      "sublabel": "most defects start here",
+      "icon": "flag",
+      "explanation": "Example: Mars Climate Orbiter was lost because one team used metric units and the other English units (p.4). Phoenix payroll and the Canadian Gun Registry (over 2000 change requests) also failed on requirements (pp.6-7).\n\n56% of defects originate in requirements, and 82% of the effort to fix defects goes to those (p.16). Failures: Mars Climate Orbiter units, GIRES, Gun Registry, Phoenix (pp.4-7). Agile still needs requirements: user stories, acceptance tests, wireframes.",
+      "row": 0,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "re",
+      "type": "frontend",
+      "label": "Requirements engineering",
+      "sublabel": "activities, not a phase",
+      "emphasis": true,
+      "explanation": "Example: For the airline check-in kiosk, RE means finding out what the airline and passengers need, writing it down, checking it with them, and handling changes for the whole project, not just at the start (illustrative).\n\nA set of activities for eliciting, analyzing and communicating the purpose of a system and its contexts of use. Explicitly not a phase or stage (p.11). RE is a social activity.",
+      "row": 0,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "stakeholder",
+      "type": "frontend",
+      "label": "Stakeholder",
+      "sublabel": "anyone affected",
+      "icon": "person",
+      "explanation": "Example: For the kiosk: passengers, counter agents, airline managers, the kiosk vendor's developers, and aviation regulators (illustrative, using the roles on p.11).\n\nAnyone affected by the system-to-be or with a stake in its development: customers, users, owners, domain experts, developers, regulators (p.11).",
+      "row": 2,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "goal",
+      "type": "frontend",
+      "label": "Goal",
+      "sublabel": "intent, not verifiable",
+      "explanation": "Example: \"Easy to use by experienced controllers, with few user errors\" (p.34). It guides RE but cannot be tested as written.\n\nAn intention of one or many stakeholders that guides RE. Not yet a requirement and not verifiable. Goals can appear at any level (p.33).",
+      "row": 2,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "req",
+      "type": "frontend",
+      "label": "Requirement",
+      "sublabel": "verifiable stated need",
+      "emphasis": true,
+      "explanation": "Example: \"The kiosk shall print boarding passes after successful check-in\" (p.24): about the system, short, and verifiable by a test.\n\nStates a need with its constraints and conditions (IEEE 29148, p.10). Short, about the system, agreed by stakeholders, helps solve the problem. Must be verifiable by test, inspection, audit (p.33). Says what, not how, and not cost.",
+      "row": 2,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "fr",
+      "type": "security",
+      "label": "Functional requirement",
+      "sublabel": "what the system does",
+      "explanation": "Example: The kiosk prints a boarding pass after check-in: an output the system produces (p.24). Others: accepting a booking code (input), storing the check-in record (data).\n\nInputs accepted, outputs produced, data stored, computations, order and synchronization (p.35).",
+      "row": 2,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "nfr",
+      "type": "security",
+      "label": "Non-functional req.",
+      "sublabel": "a quality of the system",
+      "explanation": "Example: \"No more than two user errors per day on average\" (p.34): a quality of the system, not a function.\n\nAlso called quality requirements or quality of service. If unmet, the system is useless; hard to state precisely early (p.37).",
+      "row": 3,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "nfrcat",
+      "type": "security",
+      "label": "NFR categories",
+      "sublabel": "product, org., external",
+      "explanation": "Example: Product: response time under 2 seconds. Organizational: delivered by a fixed date, or built to a mandated standard. External: Ontario's health information privacy act (legislative) (pp.31, 39).\n\nKotonya and Sommerville taxonomy (p.39). Product: usability, efficiency, reliability, portability. Organizational: delivery, implementation, standards. External: interoperability, ethical, legislative (privacy, safety).",
+      "row": 3,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "measure",
+      "type": "security",
+      "label": "Measurable property",
+      "sublabel": "e.g. response time, MTTF",
+      "explanation": "Example: \"Over 90% of functions usable after three hours of training\" (p.34). Other measures: transactions per second, mean time to failure, time to restart after failure (p.41).\n\nSpeed, size, ease of use, reliability, robustness, portability, each with measures (p.41). Example: over 90% of functions usable after 3 hours of training (p.34).",
+      "row": 4,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "emergent",
+      "type": "security",
+      "label": "Emergent property",
+      "sublabel": "whole-system quality",
+      "explanation": "Example: Kiosk reliability: the printer, card reader and software can each work alone, yet only the integrated kiosk is reliable or not. Security and performance behave the same way (p.42).\n\nNo single component satisfies it; appears after integration and depends on architecture: reliability, performance, usability, security, safety (p.42).",
+      "row": 4,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "business",
+      "type": "database",
+      "label": "Business requirement",
+      "sublabel": "benefit the org expects",
+      "icon": "briefcase",
+      "explanation": "Example: The airline wants to cut counter staff costs by 25% (p.24). Flotation device: the transport agency wants better survival odds after a water landing.\n\nAirline wants to cut counter staff costs by 25% (p.24).",
+      "row": 3,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "user",
+      "type": "database",
+      "label": "User requirement",
+      "sublabel": "what users expect to do",
+      "icon": "person",
+      "explanation": "Example: Passengers check in at a kiosk (p.24). Flotation device: passengers wear an inflated device when leaving the aircraft.\n\nPassengers check in at a kiosk (p.24). Does not always become a system requirement.",
+      "row": 4,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "system",
+      "type": "database",
+      "label": "System requirement",
+      "sublabel": "HW, SW and people",
+      "explanation": "Example: The kiosk shall print boarding passes after successful check-in (p.24). Flotation device: when inflated, the adult device keeps the head of a 40 to 200 kg person above water.\n\nKiosk shall print boarding passes after successful check-in (p.24).",
+      "row": 5,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "software",
+      "type": "database",
+      "label": "Software requirement",
+      "sublabel": "derived from system reqs",
+      "explanation": "Example: The check-in software shall send the boarding pass to the printer once the passenger confirms check-in (illustrative). The printer hardware sits in the software's environment.\n\nHardware and often the OS sit in the software's environment (pp.25-26). System requirements may also be refined into hardware requirements.",
+      "row": 6,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "domain",
+      "type": "database",
+      "label": "Domain requirement",
+      "sublabel": "rules, laws, standards",
+      "explanation": "Example: A library system must follow the Z39.50 database standard; a health system must follow Ontario's health information privacy act (pp.29-31). Seal tags: fur moults every 9 months, so a longer-lived tag is wasted.\n\nComes from industry practice, regulation or standards; if unmet the system may be unworkable. Problems: domain language and tacit knowledge (pp.29-32). Seal tags: fur moults every 9 months, so a longer-lived tag is wasted.",
+      "row": 5,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "inception",
+      "type": "backend",
+      "label": "Inception",
+      "sublabel": "business case, scope",
+      "row": 1,
+      "col": 0,
+      "explanation": "Example: The airline's need to cut staff costs starts the project: a business case for kiosks, preliminary feasibility, and a first scope, often via brainstorming or JAD meetings (illustrative, p.53).\n\nStarts the process from a business need, market opportunity or idea: builds the business case (business requirements), preliminary feasibility and scope (pp.52-53).",
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "elicitation",
+      "type": "backend",
+      "label": "Elicitation",
+      "sublabel": "gather needs",
+      "row": 1,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Interview counter agents, observe passengers checking in, send a questionnaire to frequent flyers, and study the existing check-in system (illustrative, techniques from p.54)."
+    },
+    {
+      "id": "analysis",
+      "type": "backend",
+      "label": "Analysis",
+      "sublabel": "conflicts, SW reqs",
+      "row": 1,
+      "col": 2,
+      "explanation": "Example: The airline wants no counter staff, but elderly passengers want help; negotiation settles on one agent per kiosk bank. Then software requirements are derived from the kiosk's system requirements (illustrative).\n\nStudies stakeholder needs to arrive at a solution: resolves conflicts between requirements (e.g. by negotiation), finds the system boundary, and derives software requirements from system requirements. Often linked to modeling (pp.55-57).",
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "spec",
+      "type": "backend",
+      "label": "Specification",
+      "sublabel": "precise written spec",
+      "explanation": "Example: Each requirement written precisely with a check: \"The kiosk shall print the boarding pass within 5 seconds of confirmation\", verified by test (illustrative, p.58).\n\nDefines the behavior of the new system precisely; each requirement objectively verifiable by inspection, demonstration, analysis or test (p.58).",
+      "row": 1,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "vv",
+      "type": "backend",
+      "label": "Validate & verify",
+      "sublabel": "right thing, built right",
+      "explanation": "Example: Validation: show passengers a kiosk prototype and ask if it meets their needs (right thing). Verification: review the specification for conflicting or inconsistent requirements (built right) (illustrative, p.59).\n\nValidation: building the right product, checked with stakeholders; the main concern in RE. Verification: building it right; in RE, consistency and conflict checks (p.52).",
+      "row": 1,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "mgmt",
+      "type": "backend",
+      "label": "Management",
+      "sublabel": "change, traceability",
+      "row": 1,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Mid-project the airline asks for baggage-tag printing: the change goes through change control, and traceability shows which requirements and designs it affects (illustrative)."
+    },
+    {
+      "id": "baseline",
+      "type": "cloud",
+      "label": "Requirements baseline",
+      "sublabel": "agreed + change control",
+      "explanation": "Example: The kiosk requirements are reviewed and signed off; after that, changes need approval. Healthy churn is under 0.5% per month, about 6% per year (p.15).\n\nGood enough to start design at acceptable risk, formally reviewed and agreed. Rough guide: under 0.5% change per month (p.15).",
+      "row": 2,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "scope",
+      "type": "cloud",
+      "label": "Project scope",
+      "sublabel": "in, out, or backlog",
+      "explanation": "Example: Kiosk scope: check-in and boarding passes. A request to sell seat upgrades is judged out of scope or put in the backlog (illustrative, p.15).\n\nWith business requirements, lets each new request be judged in scope, out of scope, or backlog (p.15).",
+      "row": 2,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Levels: how general",
+      "wraps": [
+        "business",
+        "user",
+        "system",
+        "software",
+        "domain"
+      ]
+    },
+    {
+      "kind": "region",
+      "label": "RE activities",
+      "wraps": [
+        "inception",
+        "elicitation",
+        "analysis",
+        "spec",
+        "vv",
+        "mgmt"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "why-re",
+      "from": "why",
+      "to": "re",
+      "label": "drives"
+    },
+    {
+      "id": "re-inception",
+      "from": "re",
+      "to": "inception"
+    },
+    {
+      "id": "re-elicitation",
+      "from": "re",
+      "to": "elicitation"
+    },
+    {
+      "id": "re-analysis",
+      "from": "re",
+      "to": "analysis"
+    },
+    {
+      "id": "re-spec",
+      "from": "re",
+      "to": "spec"
+    },
+    {
+      "id": "re-vv",
+      "from": "re",
+      "to": "vv"
+    },
+    {
+      "id": "re-mgmt",
+      "from": "re",
+      "to": "mgmt"
+    },
+    {
+      "id": "elicit-stake",
+      "from": "elicitation",
+      "to": "stakeholder",
+      "label": "gathers needs from"
+    },
+    {
+      "id": "stake-goal",
+      "from": "stakeholder",
+      "to": "goal",
+      "label": "holds"
+    },
+    {
+      "id": "goal-req",
+      "from": "goal",
+      "to": "req",
+      "label": "derives",
+      "variant": "emphasis"
+    },
+    {
+      "id": "req-fr",
+      "from": "req",
+      "to": "fr",
+      "label": "type"
+    },
+    {
+      "id": "req-nfr",
+      "from": "req",
+      "to": "nfr",
+      "label": "type"
+    },
+    {
+      "id": "nfr-cat",
+      "from": "nfr",
+      "to": "nfrcat",
+      "label": "grouped as"
+    },
+    {
+      "id": "nfr-measure",
+      "from": "nfr",
+      "to": "measure",
+      "label": "verified by"
+    },
+    {
+      "id": "nfr-emergent",
+      "from": "nfr",
+      "to": "emergent",
+      "label": "often"
+    },
+    {
+      "id": "req-business",
+      "from": "req",
+      "to": "business",
+      "label": "sits at a level"
+    },
+    {
+      "id": "business-user",
+      "from": "business",
+      "to": "user",
+      "label": "refined into"
+    },
+    {
+      "id": "user-system",
+      "from": "user",
+      "to": "system",
+      "label": "refined into"
+    },
+    {
+      "id": "system-software",
+      "from": "system",
+      "to": "software",
+      "label": "refined into"
+    },
+    {
+      "id": "domain-system",
+      "from": "domain",
+      "to": "system",
+      "label": "constrains"
+    },
+    {
+      "id": "spec-req",
+      "from": "spec",
+      "to": "req",
+      "label": "documents"
+    },
+    {
+      "id": "vv-req",
+      "from": "vv",
+      "to": "req",
+      "label": "checks"
+    },
+    {
+      "id": "inception-scope",
+      "from": "inception",
+      "to": "scope",
+      "label": "sets"
+    },
+    {
+      "id": "mgmt-baseline",
+      "from": "mgmt",
+      "to": "baseline",
+      "label": "controls changes",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Examples: core concepts",
+      "items": [
+        "Why it matters: Mars Climate Orbiter lost to metric vs English units",
+        "RE: finding, writing, checking and changing the kiosk's needs all project long",
+        "Stakeholder: passengers, counter agents, airline managers, regulators",
+        "Goal: \"easy to use by experienced controllers, few user errors\"",
+        "Requirement: \"The kiosk shall print boarding passes after successful check-in\""
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Examples: levels",
+      "items": [
+        "Business: airline cuts counter staff costs by 25%",
+        "User: passengers check in at a kiosk",
+        "System: kiosk prints boarding passes after check-in",
+        "Software: check-in software sends the pass to the printer (illustrative)",
+        "Domain: Z39.50 library standard; Ontario health privacy act; seals moult every 9 months"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Examples: types and qualities",
+      "items": [
+        "Functional: kiosk prints a boarding pass (an output)",
+        "Non-functional: at most two user errors per day",
+        "Categories: product (response time), organizational (delivery date), external (privacy law)",
+        "Measurable: over 90% of functions usable after 3 hours of training",
+        "Emergent: kiosk reliability exists only once printer, reader and software are integrated"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Examples: activities and change",
+      "items": [
+        "Inception: business case for kiosks to cut staff costs",
+        "Elicitation: interview agents, observe passengers, questionnaires",
+        "Analysis: airline wants no staff vs elderly want help, negotiate one agent per kiosk bank",
+        "Specification: \"print the pass within 5 s of confirmation\", verified by test",
+        "Validation: passengers try a prototype. Verification: review spec for conflicts",
+        "Management: baggage-tag request goes through change control, traced to affected reqs",
+        "Baseline: signed-off set; healthy churn under 0.5% per month",
+        "Scope: seat-upgrade sales judged out of scope or backlog"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Levels and types are independent",
+      "items": [
+        "Every requirement has a level (business to software) and a type (functional or non-functional)",
+        "Both types appear at every level; goals can appear at any level"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Writing a good requirement",
+      "items": [
+        "About the system, short",
+        "Verifiable: test, inspection, audit",
+        "Measure and threshold for qualities",
+        "Name who acts; record assumptions",
+        "Make domain knowledge explicit"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Exam one-liners",
+      "items": [
+        "RE activities: inception, elicitation, analysis, specification, V&V, management",
+        "Validation = right product; verification = product right",
+        "NFR categories: product, organizational, external"
+      ]
+    }
+  ]
+}

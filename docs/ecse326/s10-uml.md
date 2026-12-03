@@ -2,6 +2,12 @@
 
 *Lecture 09 — Requirements Modeling with UML (09 UML pp.3-34; Lecture Exercises handout PDF pp.2-6; Practice Polling handout PDF p.5 and results PDF p.6)*
 
+## Concept map
+
+How this section's ideas connect, with an example for each. Click a concept, then **Explain**, for its example and slide references; the example cards sit under the map. [Open full screen](maps/s10-concepts.html){target="_blank"}
+
+<iframe class="concept-map" src="../maps/s10-concepts.html" title="Section 10 concept map" loading="lazy"></iframe>
+
 [Section 9](s09-grl-ucm.md) covered URN, which is built for requirements. UML was not, so this lecture is about using a restricted, simplified subset of it to model requirements: a domain model, message exchanges, lifecycles and workflows. The last third compares UML activity diagrams with Use Case Maps.
 
 ## Models and effective models

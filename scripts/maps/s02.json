@@ -1,0 +1,570 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "ECSE 326 Section 2: Inception concept map",
+    "output": ".archify/maps/s02-concepts.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "legend": {
+      "entries": {
+        "frontend": {
+          "label": "Core concept"
+        },
+        "database": {
+          "label": "Business requirements"
+        },
+        "backend": {
+          "label": "Problem to vision and scope"
+        },
+        "external": {
+          "label": "Project viability"
+        },
+        "security": {
+          "label": "Context diagram"
+        }
+      }
+    },
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "grid",
+    "cols": 6,
+    "cellW": 158,
+    "gapX": 66,
+    "gapY": 72
+  },
+  "components": [
+    {
+      "id": "stakeholders",
+      "type": "frontend",
+      "label": "Stakeholders",
+      "sublabel": "who has the problem",
+      "icon": "person",
+      "explanation": "Example: For the restaurant management application: customers, waiting and kitchen staff, the franchise owner, and the Canadian tax authority (pp.9, 27).\n\nInception identifies the stakeholders and their needs or problems, and gathers the business requirements from them (pp.4, 30).",
+      "row": 0,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "inception",
+      "type": "frontend",
+      "label": "Inception",
+      "sublabel": "is it worth building?",
+      "emphasis": true,
+      "explanation": "Example: Before building the restaurant management application, the team finds why the restaurant runs inefficiently, who it affects, and what the app will and will not cover (illustrative, using p.9).\n\nEarly investigation of a problem before development starts, to judge whether the system is worth building and deeper exploration worth paying for. Finds root causes, stakeholders and the solution boundary; results in a product vision and a project scope (pp.4, 30).",
+      "row": 0,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "viability",
+      "type": "external",
+      "label": "Project viability",
+      "sublabel": "worth doing?",
+      "explanation": "Example: Decision makers ask for investment, expenses, revenues, market size and payback period; architects ask who participates and which services (p.23).\n\nAsks whether the project is worth doing. The slides give two views: the Lean Business Model Canvas and the product business model with value exchange (pp.17-23).",
+      "row": 0,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "canvas",
+      "type": "external",
+      "label": "Lean canvas",
+      "sublabel": "one-page business model",
+      "explanation": "Example: The restaurant app's whole business model summarized on one page before any detailed planning (illustrative).\n\nThe Lean Business Model Canvas: a one-page template for summarizing a business model. The slide is a single canvas figure with a source link and no explanatory text; the course uses it as the first viability tool (p.17).",
+      "row": 0,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "bizmodel",
+      "type": "external",
+      "label": "Product business model",
+      "sublabel": "create, deliver, capture",
+      "explanation": "Example: Music streaming creates value with streams, podcasts and recommendations, delivers it over a CDN to user devices, and captures it with ad fees, subscriptions and user data. Requirements on streaming speed, formats and recommendation algorithms follow (p.19).\n\nHow the product creates value for the user, delivers it, and how the provider captures value. Product requirements must align with it (p.18). Value means desirability; a goal is a desire the stakeholder will sacrifice something for, which makes an exchange possible (p.20).",
+      "row": 0,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "e3value",
+      "type": "external",
+      "label": "e3value",
+      "sublabel": "value exchange network",
+      "explanation": "Example: GitHub: participants are developer, enterprise, GitHub, IDE and cloud providers; the developer pays a subscription to GitHub in return for project management functions and proof of subscription (02 Lecture Exercises p.3).\n\nModels requirements from value exchanges: a value network of participants, value objects, exchanges and goals. A business value interface can be described as use cases and grounds the data model, APIs and protocols (pp.21-22).",
+      "row": 0,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "br",
+      "type": "database",
+      "label": "Business requirements",
+      "sublabel": "why the project exists",
+      "icon": "briefcase",
+      "emphasis": true,
+      "explanation": "Example: Build a product that exploits a competitor's poor security record, aiming at positive cash flow within 6 months (p.5).\n\nWhy the project exists: opportunity, objectives and success criteria, risks (p.5). They keep everyone working for the same reasons; user, system and software requirements must align with them, and a requirement that does not help reach a business objective is left out (p.6).",
+      "row": 1,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "opportunity",
+      "type": "database",
+      "label": "Business opportunity",
+      "sublabel": "market, problem, edge",
+      "explanation": "Example: Exploit the poor security record of a competing product (p.5).\n\nThe market opportunity, competing products, the business problem and the advantage of the proposed solution (p.5).",
+      "row": 2,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "objectives",
+      "type": "database",
+      "label": "Objectives & criteria",
+      "sublabel": "measurable benefits",
+      "explanation": "Example: Positive cash flow within 6 months; 50% or more of the market (p.5).\n\nBusiness objectives and success criteria: the measurable benefits and how success will be judged (p.5).",
+      "row": 3,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "risks",
+      "type": "database",
+      "label": "Business risks",
+      "sublabel": "of building, or not",
+      "explanation": "Example: Competition, timing, user acceptance, implementation issues (p.5).\n\nThe major risks of building the product, and of not building it (p.5). Risks also go in the vision and scope document (p.29).",
+      "row": 4,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "rca",
+      "type": "backend",
+      "label": "Root-cause analysis",
+      "sublabel": "problem behind problem",
+      "explanation": "Example: An unprofitable e-commerce site: is the cause poor site design, bad pricing, poor after-sale customer management, or several of these? (p.7)\n\nRecursively asks which factors contribute to the problem. Root causes differ in impact and some are not worth fixing yet (pp.7-8).",
+      "row": 1,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "pareto",
+      "type": "backend",
+      "label": "Pareto chart",
+      "sublabel": "20% causes, 80% problems",
+      "explanation": "Example: Bars for the e-commerce causes show poor site design behind most lost sales, so it is fixed first and after-sale management waits (illustrative, using p.7).\n\nA bar chart that estimates the relative impact of root causes; rule of thumb: about 20% of the causes produce 80% of the problems (p.8).",
+      "row": 2,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "ps",
+      "type": "backend",
+      "label": "Problem statement",
+      "sublabel": "problem, affects, impact",
+      "explanation": "Example: The problem of inefficient running of the restaurant affects customers; its impact is lower service levels and food quality; a successful solution gives waiting and kitchen staff current information on orders and inventory (p.9).\n\nWritten for the root cause worth solving with a computer solution (p.8). Template: the problem of ... affects ... the impact of which is ... a successful solution would be ... (p.9).",
+      "row": 1,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "vision",
+      "type": "backend",
+      "label": "Product vision",
+      "sublabel": "what it may become",
+      "emphasis": true,
+      "explanation": "Example: The Chemical Tracking System: a single point of access to the chemical stockroom and vendors, saving the company 25% on chemical costs (p.14).\n\nWhat the product is about and what it might eventually become; aligns all stakeholders in one direction (p.12). Evolves slowly over years and may span many projects (p.16).",
+      "row": 1,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "visionstmt",
+      "type": "backend",
+      "label": "Vision statement",
+      "sublabel": "For, who, the, is, that",
+      "explanation": "Example: For a mid-sized company's marketing and sales departments who need basic CRM functionality, the CRM-Innovator is a Web-based service that provides sales tracking and lead generation. Unlike other services, our product provides very capable services at a moderate cost (p.15).\n\nGeoffrey Moore template: For [customer] who [need] the [product] is [category] that [key benefit]. Unlike [alternative], our product [differentiation] (p.13).",
+      "row": 2,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "scope",
+      "type": "backend",
+      "label": "Project scope",
+      "sublabel": "this project's slice",
+      "emphasis": true,
+      "explanation": "Example: University registration: from course browser, room allocation, registration, exam schedule and payment, the reduced scope keeps course browser, registration and payment (p.25).\n\nThe part of the long-term vision the current project covers; the line between in and out for each release (p.12). List everything the system might do, then exclude as much as possible; feeds cost and time estimates (p.25). Project specific and more dynamic than the vision (p.16).",
+      "row": 1,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "backlog",
+      "type": "backend",
+      "label": "Prioritized backlog",
+      "sublabel": "handles scope creep",
+      "explanation": "Example: A request for exam scheduling in the registration system goes into the backlog for a later release instead of growing the current one (illustrative, using p.25).\n\nIn agile projects, scope creep is handled by keeping prioritized requirements in a backlog and allocating a few to each release (p.12).",
+      "row": 2,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "boundary",
+      "type": "security",
+      "label": "System boundary",
+      "sublabel": "system vs environment",
+      "explanation": "Example: Room allocation and exam schedule are left to other systems or a later stage, so they sit outside the registration system's boundary (p.25).\n\nSeparates the system from its environment; defining it clearly is extremely important. Moving it changes what must be built, and stakeholders assuming different boundaries talk about different systems (p.26).",
+      "row": 1,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "context",
+      "type": "security",
+      "label": "Context diagram",
+      "sublabel": "work, entities, flows",
+      "emphasis": true,
+      "explanation": "Example: The hurricane forecasting application in the centre, with Satellite System, National Hurricane Center, Sensors, GPS, Advanced Simulator, Researcher and General Public around it (02 Lecture Exercises p.4).\n\nA graphic of the boundary between the work and its external entities, and the information flows between them (p.26). One central node with no internals; every user appears directly or indirectly.",
+      "row": 2,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "work",
+      "type": "security",
+      "label": "The work",
+      "sublabel": "SW, HW and people",
+      "explanation": "Example: The HF Application as the single central node of the hurricane diagram (02 Lecture Exercises p.4); the RM Application in the restaurant diagram (p.27).\n\nThe system being built: some combination of software, hardware and human components (p.26).",
+      "row": 3,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "entity",
+      "type": "security",
+      "label": "External entity",
+      "sublabel": "user or other system",
+      "explanation": "Example: The Advanced Simulator is shown as an external entity, which makes clear that building a simulator is not part of the application (02 Lecture Exercises p.4).\n\nUsers or interacting systems outside the boundary (p.26). Name it by role (General Public), not technology (SMS), unless that choice is well informed.",
+      "row": 3,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "flow",
+      "type": "security",
+      "label": "Information flow",
+      "sublabel": "labelled with data",
+      "explanation": "Example: Researcher sends \"Query\" to the HF Application; the application sends \"Warning message (SMS)\" to the General Public (02 Lecture Exercises p.4).\n\nArrows crossing the boundary, with direction, each labelled with the data that moves, not actions; separate arrows when data flows both ways (p.26).",
+      "row": 4,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "vsdoc",
+      "type": "frontend",
+      "label": "Vision & scope document",
+      "sublabel": "inception's output",
+      "explanation": "Example: The restaurant app's document: business objectives, the vision with major features, release 1 scope and what is deferred, the operating environment, and risks (illustrative, using p.29).\n\nGathers business requirements; the vision of the solution with major features and dependencies; scope and limitations for initial and later releases; business context (priorities, operating environment); risks (p.29).",
+      "row": 2,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Business requirements",
+      "wraps": [
+        "br",
+        "opportunity",
+        "objectives",
+        "risks"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "inc-stake",
+      "from": "inception",
+      "to": "stakeholders",
+      "label": "finds"
+    },
+    {
+      "id": "stake-br",
+      "from": "stakeholders",
+      "to": "br",
+      "label": "provide"
+    },
+    {
+      "id": "inc-rca",
+      "from": "inception",
+      "to": "rca",
+      "label": "starts with"
+    },
+    {
+      "id": "inc-via",
+      "from": "inception",
+      "to": "viability",
+      "label": "asks"
+    },
+    {
+      "id": "via-canvas",
+      "from": "viability",
+      "to": "canvas",
+      "label": "tool"
+    },
+    {
+      "id": "canvas-model",
+      "from": "canvas",
+      "to": "bizmodel",
+      "label": "sums"
+    },
+    {
+      "id": "e3-model",
+      "from": "e3value",
+      "to": "bizmodel",
+      "label": "models"
+    },
+    {
+      "id": "br-opp",
+      "from": "br",
+      "to": "opportunity",
+      "label": "part"
+    },
+    {
+      "id": "opp-obj",
+      "from": "opportunity",
+      "to": "objectives",
+      "label": "measured as"
+    },
+    {
+      "id": "risk-obj",
+      "from": "risks",
+      "to": "objectives",
+      "label": "threaten"
+    },
+    {
+      "id": "br-rca",
+      "from": "br",
+      "to": "rca",
+      "label": "feeds"
+    },
+    {
+      "id": "rca-pareto",
+      "from": "rca",
+      "to": "pareto",
+      "label": "ranks causes by"
+    },
+    {
+      "id": "rca-ps",
+      "from": "rca",
+      "to": "ps",
+      "label": "frames",
+      "variant": "emphasis"
+    },
+    {
+      "id": "ps-vision",
+      "from": "ps",
+      "to": "vision",
+      "label": "guides",
+      "variant": "emphasis"
+    },
+    {
+      "id": "vision-scope",
+      "from": "vision",
+      "to": "scope",
+      "label": "cut to",
+      "variant": "emphasis"
+    },
+    {
+      "id": "vision-stmt",
+      "from": "vision",
+      "to": "visionstmt",
+      "label": "written as"
+    },
+    {
+      "id": "vision-doc",
+      "from": "vision",
+      "to": "vsdoc",
+      "label": "recorded in"
+    },
+    {
+      "id": "scope-boundary",
+      "from": "scope",
+      "to": "boundary",
+      "label": "draws"
+    },
+    {
+      "id": "scope-backlog",
+      "from": "scope",
+      "to": "backlog",
+      "label": "defers creep to",
+      "variant": "dashed"
+    },
+    {
+      "id": "boundary-context",
+      "from": "boundary",
+      "to": "context",
+      "label": "drawn in"
+    },
+    {
+      "id": "context-work",
+      "from": "context",
+      "to": "work",
+      "label": "centre"
+    },
+    {
+      "id": "context-entity",
+      "from": "context",
+      "to": "entity",
+      "label": "around"
+    },
+    {
+      "id": "work-flow",
+      "from": "work",
+      "to": "flow",
+      "label": "exchanges"
+    },
+    {
+      "id": "flow-entity",
+      "from": "flow",
+      "to": "entity",
+      "label": "with"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Examples: business requirements and viability",
+      "items": [
+        "Stakeholders: restaurant customers, waiting and kitchen staff, franchise owner",
+        "Opportunity: exploit a competitor's poor security record",
+        "Objectives: positive cash flow in 6 months; 50%+ of the market",
+        "Risks: competition, timing, user acceptance, implementation",
+        "Viability: payback period, market size, revenues for decision makers",
+        "Lean canvas: whole business model on one page (illustrative)",
+        "Business model: music streaming creates, delivers (CDN), captures (ads, subscriptions)",
+        "e3value: developer pays GitHub a subscription for project management functions"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Examples: problem to vision and scope",
+      "items": [
+        "Root cause: unprofitable e-commerce site, design vs pricing vs after-sale",
+        "Pareto: fix the cause behind most lost sales first (illustrative)",
+        "Problem statement: inefficient restaurant affects customers, lowers service",
+        "Vision: Chemical Tracking System, one access point, 25% savings",
+        "Vision statement: \"For ... who ... the CRM-Innovator is ... Unlike ...\"",
+        "Scope: registration keeps course browser, registration, payment",
+        "Backlog: exam scheduling deferred to a later release (illustrative)",
+        "V&S document: objectives, features, release scope, risks (illustrative)"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Examples: context diagram",
+      "items": [
+        "Boundary: room allocation and exam schedule left to other systems",
+        "Context diagram: hurricane forecasting app with seven entities",
+        "The work: the HF Application as one central node",
+        "External entity: Advanced Simulator, so the app does not build one",
+        "Information flow: \"Query\" in from Researcher, \"Warning message\" out to the public"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Exam essentials",
+      "items": [
+        "Context diagram = work + external entities + information flows across the boundary (p.26); be ready to draw one",
+        "Vision: many projects, changes slowly. Scope: one project, more dynamic. Requirements: change rapidly (p.16)",
+        "Problem statement: problem of, affects, impact of which is, successful solution would be (p.9)",
+        "Business requirements: opportunity, objectives and success criteria, risks (p.5)",
+        "Business model: value creation, delivery, capture (p.18)"
+      ]
+    },
+    {
+      "dot": "slate",
+      "title": "Drawing a context diagram",
+      "items": [
+        "One central node, no internals",
+        "Every user role and interacting system is an entity",
+        "Arrows labelled with data, with direction; one per direction",
+        "No entity-to-entity flows",
+        "Things you will not build become entities"
+      ]
+    }
+  ]
+}

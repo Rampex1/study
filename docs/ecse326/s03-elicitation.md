@@ -2,6 +2,12 @@
 
 *Lecture 03 — Elicitation*
 
+## Concept map
+
+How this section's ideas connect, with an example for each. Click a concept, then **Explain**, for its example and slide references; the example cards sit under the map. [Open full screen](maps/s03-concepts.html){target="_blank"}
+
+<iframe class="concept-map" src="../maps/s03-concepts.html" title="Section 3 concept map" loading="lazy"></iframe>
+
 ## What elicitation is
 
 Requirements elicitation is the process of discovering what a system must do by communicating with customers, users and anyone else with a stake in its development. The word itself means to bring out or call forth, and the slides add that it can even require provoking people. It is a human activity between very different kinds of people (03 Elicitation p.4).

@@ -1,0 +1,654 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "ECSE 326 Section 5: Use cases, user stories and misuse cases concept map",
+    "output": ".archify/maps/s05-concepts.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "legend": {
+      "entries": {
+        "external": {
+          "label": "Scenarios"
+        },
+        "frontend": {
+          "label": "Use case text"
+        },
+        "backend": {
+          "label": "Use case diagram"
+        },
+        "database": {
+          "label": "User stories"
+        },
+        "security": {
+          "label": "Misuse cases"
+        },
+        "cloud": {
+          "label": "What analysis yields"
+        }
+      }
+    },
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "grid",
+    "cols": 6,
+    "cellW": 158,
+    "gapX": 66,
+    "gapY": 72
+  },
+  "components": [
+    {
+      "id": "threat",
+      "type": "security",
+      "label": "Threatens / mitigates",
+      "sublabel": "+ aggravates, conflicts",
+      "row": 0,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Car security (p.76): Steal the Car threatens Drive the Car; Lock the Car mitigates Steal the Car; Short the Ignition threatens Lock the Car; Lock the Transmission mitigates Short the Ignition.\n\nNew relations: threatens (misuse case to use case) and mitigates (use case to misuse case) (p.76). For trade-offs, aggravates and conflicts with: strict controls frustrate legitimate service users (p.81)."
+    },
+    {
+      "id": "misuse",
+      "type": "security",
+      "label": "Misuse case",
+      "sublabel": "what to protect against",
+      "row": 0,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Steal the Car, performed by a Car Thief, threatens the Driver's Drive the Car (pp.75-76).\n\nA negative scenario: goal undesirable for the organization, desirable to a hostile agent (pp.73-74). Sindre and Opdahl; also called abuse case; inverted-colour ellipse (p.75). Elicits security and safety requirements; risks: premature design during mitigation, missed misactors (p.80).",
+      "emphasis": true
+    },
+    {
+      "id": "steps",
+      "type": "security",
+      "label": "Finding misuse cases",
+      "sublabel": "misactors, threats, fix",
+      "row": 1,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Car security run through the steps (p.76): 1. misactor Car Thief; 2. misuse case Steal the Car, threatens Drive the Car; 3. mitigate with the included use case Lock the Car.\n\nStart from a normal use case diagram. Step 1: find misactors. Step 2: find misuse cases and add threatens links. Step 3: mitigate with a new included use case, extension or secondary scenario (pp.77-79)."
+    },
+    {
+      "id": "misactor",
+      "type": "security",
+      "label": "Misactor",
+      "sublabel": "hostile agent",
+      "row": 1,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Car Thief (p.76); Competitor and Crook (p.77); Hacker and Rogue Employee (p.81).\n\nA hostile agent, not necessarily human, who wants to harm the system, its stakeholders or their resources, or has goals incompatible with the system's (pp.74, 77). It performs misuse cases as an actor performs use cases."
+    },
+    {
+      "id": "kinds",
+      "type": "external",
+      "label": "Scenario kinds",
+      "sublabel": "as-is, to-be, and more",
+      "row": 0,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Elevator (illustrative): as-is, how riders call today's elevator; visionary, how a replacement system would work; evaluation, 'ride from floor 1 to 7' tasks to judge the finished system; training, a step-by-step guide for a new user.\n\nAs-is (current situation, told by the user, re-engineering); visionary or to-be (future system, greenfield or re-engineering); evaluation (tasks to judge the system); training (guides a novice) (p.10)."
+    },
+    {
+      "id": "sbe",
+      "type": "external",
+      "label": "Scenario elicitation",
+      "sublabel": "vertical slices of work",
+      "row": 0,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: The elevator's work splits into vertical slices, Call Elevator and Ride Elevator, each end-to-end and triggered by an external event, a button press (exercises pp.2-4).\n\nStart from the user's work, not the product; cut it into vertical slices, each a use case, as independent as possible (pp.6-7). Fits interactive, functionally dominated problems; poor fit for embedded systems and NFRs such as scalability (p.8).",
+      "emphasis": true
+    },
+    {
+      "id": "represent",
+      "type": "external",
+      "label": "Scenario representations",
+      "sublabel": "text, diagrams, video",
+      "row": 0,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: A storyboard, borrowed from film, shows situations, roles and task sequences compactly (pp.4-5).\n\nText (informal or formal), diagrams (workflow, state, interaction), video, animation, comics and storyboards, workshops; notations: UML use case, sequence, activity diagrams, ITU Use Case Maps and Message Sequence Charts, Live Sequence Charts (pp.4-5)."
+    },
+    {
+      "id": "gen",
+      "type": "backend",
+      "label": "Generalization",
+      "sublabel": "genuine is-a, inherits",
+      "row": 0,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Hotel: Member can reserve a room like Customer, but Customer cannot earn credits (p.28). Coffee maker: Maintainer is an Employee, so it inherits Prepare Coffee (exercises p.8).\n\nActor or use case generalization; needs a genuine is-a. A child actor inherits its parent's use case relationships. Use case generalization has unclear semantics (p.28). Solid line, hollow triangle at the general element."
+    },
+    {
+      "id": "actor",
+      "type": "frontend",
+      "label": "Actor",
+      "sublabel": "external role",
+      "row": 1,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Call Elevator's actors: User, Exterior Floor Button, Motor, Floor Sensor, Door (exercises p.2). In Deposit Money the Client acts through the Teller (pp.14, 40).\n\nAny agent that interacts with the system to reach a useful goal: a person, another software system, a timer or hardware. A role, and a subset of the stakeholders (p.18). Name roles, not people: 'Pension Clerk', not 'Clerk' (p.46). The primary actor starts the use case; participants (secondary actors) provide services."
+    },
+    {
+      "id": "usecase",
+      "type": "frontend",
+      "label": "Use case",
+      "sublabel": "actor goal, black box",
+      "row": 1,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Call Elevator: the User wants the elevator to come to her floor; the case runs from pressing the exterior button to the door opening (exercises pp.2-3).\n\nA sequence of interactions between the system and external actors that lets an actor reach a goal, a result of value (Jacobson, p.13). Black box: interactions, not internal computation (p.17). A set of related scenarios (p.7).",
+      "emphasis": true
+    },
+    {
+      "id": "ucd",
+      "type": "backend",
+      "label": "Use case diagram",
+      "sublabel": "table of contents",
+      "row": 1,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: University Registration: Applicant, Registrar, International Applicant and RCMP Security System around Enroll in University, Enroll in Course, Perform Security Check and Enroll Family Member of Staff (pp.39-42).\n\nUML diagram of boundary, actors and use cases. Relationships: association (actor to use case, plain line), include, extend, generalization (p.27). The content lives in the text; the diagram is a table of contents, not a functional decomposition (pp.24, 38; exercises p.8)."
+    },
+    {
+      "id": "boundary",
+      "type": "backend",
+      "label": "System boundary",
+      "sublabel": "inside vs environment",
+      "row": 1,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Elevator Control System keeps buttons, Motor, Floor Sensor and Door outside as actors. Rename it Elevator System and the hardware moves inside: one actor, User, one use case, Take Elevator (exercises pp.5-6).\n\nSeparates system from environment; moving it changes what gets built, and stakeholders often fight over it. Same 'bubble' as a context diagram (p.25)."
+    },
+    {
+      "id": "threeC",
+      "type": "database",
+      "label": "Three Cs",
+      "sublabel": "card, talk, confirmation",
+      "row": 2,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: (illustrative) The flotation-device story goes on a sticky note (card), is discussed by flight attendants, passengers and developers (conversation), and is closed by 'ready for demonstration within 45 seconds' (confirmation).\n\nRon Jeffries: Card, a tangible token following a template; Conversation, mostly verbal talks among customers, users, developers and testers; Confirmation, acceptance criteria or tests showing the goal was met (p.52)."
+    },
+    {
+      "id": "story",
+      "type": "database",
+      "label": "User story",
+      "sublabel": "who, what, why",
+      "row": 2,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: 'As a passenger, I want the personal flotation device to be durable and sufficiently buoyant so that my chances of survival increase' (exercises p.16).\n\nA sentence in simple business language: who wants what functionality and why, usually from the user's view; popular in agile (p.51). Key idea: shift from documentation to discussion, postponing detail until just before development (p.70).",
+      "emphasis": true
+    },
+    {
+      "id": "accept",
+      "type": "database",
+      "label": "Acceptance criteria",
+      "sublabel": "when a story is done",
+      "row": 2,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Flotation story 2: 'Verify that an able-bodied passenger puts on their device in under one minute' (exercises pp.21-23). Train route search: a past date cannot be entered (exercises pp.24-25).\n\nA story is too vague to test; criteria state what to verify: input handling, outputs, non-functional limits. Defined before story points, they improve estimates (pp.61, 64-65, 71). When more detail is needed they feed the use case specification (p.68)."
+    },
+    {
+      "id": "spec",
+      "type": "frontend",
+      "label": "Use case specification",
+      "sublabel": "the textual description",
+      "row": 2,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Call Elevator: actors User, buttons, Motor, Floor Sensor, Door; intention: the elevator comes to her floor; precondition: User outside, cabin elsewhere; seven main steps; postcondition: cabin at her floor (exercises pp.2-3).\n\nKey parts: identifier, name ('verb object'), authors, intention, preconditions, postconditions (minimal guarantee), primary actor, participants, related requirements and use cases, description of events (pp.32-33)."
+    },
+    {
+      "id": "include",
+      "type": "backend",
+      "label": "Include",
+      "sublabel": "shared, always runs",
+      "row": 2,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Enroll in University always includes Enroll in Course; UC19 step 10 reads 'Registrar enrolls the Applicant in courses (UC25)' (p.39; exercises p.13).\n\nPuts shared behaviour in one place and breaks a task into lower-level goals. The base references it explicitly, cannot run without it, and regains control afterwards; readers must look in several places (p.29). Arrow points from base to included case."
+    },
+    {
+      "id": "extend",
+      "type": "backend",
+      "label": "Extend",
+      "sublabel": "optional, at a point",
+      "row": 2,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Perform Security Check extends Enroll in University at extension point XPCheck, after the Registrar enters the applicant's details (pp.39-41). Handle Emergency extends Take Elevator (exercises p.6).\n\nMakes optional or exceptional interactions explicit while the base stays simple; the base runs without it. Arrow points to the base; often guarded by a condition. Use sparingly: semantics disputed (pp.30-31)."
+    },
+    {
+      "id": "stTempl",
+      "type": "database",
+      "label": "Story templates",
+      "sublabel": "role-goal-benefit, more",
+      "row": 3,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: 'As a user, I want to indicate folders not to backup so that my backup drive is not filled up with things I do not need saved' (p.54).\n\nRole-goal-benefit (Connextra 2001; benefit optional per Cohn); benefit first, 'In order to ... as a ..., I want ...' (Matts); who-when-where, '... because ...'; can-do, 'As a ..., I can ... so that ...' (Capital One 2004) (pp.53-54)."
+    },
+    {
+      "id": "invest",
+      "type": "database",
+      "label": "INVEST",
+      "sublabel": "good-story checklist",
+      "row": 3,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: 'As a team member, I can view iteration status' is too broad; naming a table with ranks and a red expand button is too detailed; 'view the iteration's stories and their status with main fields' is right (p.57).\n\nIndependent, Negotiable, Valuable, Estimable, Small (a few person-days), Testable (Bill Wake, p.56). Effort is estimated in story points (p.71)."
+    },
+    {
+      "id": "interact",
+      "type": "frontend",
+      "label": "System interaction",
+      "sublabel": "input, output, reference",
+      "row": 3,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Ride Elevator: 'User presses the Interior Floor Button' is input; 'System tells the Motor to stop' is output, since hardware is an actor; 'System schedules arrival' is system processing (exercises p.4). Take Elevator step 1 references Call Elevator (p.23).\n\nEach step is an input (actor is the subject), an output (System is the subject), or a reference to another use case or processing step. Each step mentions System and/or an actor (p.21)."
+    },
+    {
+      "id": "scenario",
+      "type": "frontend",
+      "label": "Scenario (instance)",
+      "sublabel": "one path, specific data",
+      "row": 3,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: (illustrative) A User on floor 3 presses Up while the cabin waits on floor 1; it arrives and the door opens: one path through Call Elevator. A different run that hits 7a (door fails) is another scenario.\n\nIn UML usage, one instance of a use case: a specific path, actor, time and data. One use case yields many scenarios; each may need many test cases (pp.7, 19)."
+    },
+    {
+      "id": "templates",
+      "type": "frontend",
+      "label": "Use case templates",
+      "sublabel": "narrative, simple, multi",
+      "row": 3,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: ATM card entry written three ways (pp.34-36): a narrative paragraph; a simple column of numbered steps with lettered alternatives; multiple columns with user actions beside system responses.\n\nNarrative: a paragraph on the main and some secondary scenarios, useful when stakeholders first meet. Simple column: linear numbered steps and alternatives. Multiple column: one column per actor, more detail (pp.33-36)."
+    },
+    {
+      "id": "guide",
+      "type": "frontend",
+      "label": "Good use case rules",
+      "sublabel": "what, not how; no UI",
+      "row": 3,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Faulty price-alert UC14: no title, step 4 missing, a real TV model named, target price never entered, alternative numbered 2.1/2.1a with no continuation. Fixes: 'Sign up for Price Alerts', 'product specification', 2a/2a.1, 'continue at step 2' (exercises pp.9-11).\n\nMain flow within a page; what, not how; no concrete data (p.44). Cover variations, exceptions, invalid input; avoid deep include hierarchies (p.45). Write use cases before the diagram; do not describe the UI (p.47)."
+    },
+    {
+      "id": "alts",
+      "type": "frontend",
+      "label": "Alternatives",
+      "sublabel": "3a, 3a.1, continue/fail",
+      "row": 4,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Call Elevator 2a: same request already exists, System ignores it, ends in success; 7a: door fails to open, System marks the elevator out of service, ends in failure (exercises pp.2-3). Take Elevator 2b: elevator full, continue at step 1 (exercises p.3).\n\nKept apart from the main scenario, numbered after the step where the condition is checked ('3a'; '3a.1' its substep; '2-7a' a range), each saying where the case continues or that it fails (pp.15, 22)."
+    },
+    {
+      "id": "frtests",
+      "type": "cloud",
+      "label": "Requirements and tests",
+      "sublabel": "what analysis yields",
+      "row": 4,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: (illustrative) From Call Elevator: 'The system shall stop the cabin at the floor reported by the Floor Sensor', plus test cases for the main path and for alternatives 5a (sensor fails) and 7a (door fails).\n\nAnalysis of a use case specification yields functional requirements and tests (p.68). Each scenario may need many test cases (p.19)."
+    },
+    {
+      "id": "essential",
+      "type": "frontend",
+      "label": "Essential vs concrete",
+      "sublabel": "tech-free vs UI-bound",
+      "row": 4,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Essential: 'customer identifies herself'. Concrete: 'customer inserts a card' (p.9).\n\nEssential use cases are abstract and technology-free; concrete ones are tied to a user interface (p.9). The rule 'do not describe the user interface' (p.47) favours the essential style."
+    }
+  ],
+  "connections": [
+    {
+      "id": "sbe-kinds",
+      "from": "sbe",
+      "to": "kinds",
+      "label": "kinds"
+    },
+    {
+      "id": "sbe-represent",
+      "from": "sbe",
+      "to": "represent",
+      "label": "shown"
+    },
+    {
+      "id": "sbe-usecase",
+      "from": "sbe",
+      "to": "usecase",
+      "label": "each slice is a",
+      "variant": "emphasis"
+    },
+    {
+      "id": "actor-usecase",
+      "from": "actor",
+      "to": "usecase",
+      "label": "starts"
+    },
+    {
+      "id": "ucd-usecase",
+      "from": "ucd",
+      "to": "usecase",
+      "label": "lists"
+    },
+    {
+      "id": "ucd-boundary",
+      "from": "ucd",
+      "to": "boundary",
+      "label": "sets"
+    },
+    {
+      "id": "ucd-gen",
+      "from": "ucd",
+      "to": "gen",
+      "label": "is-a"
+    },
+    {
+      "id": "ucd-include",
+      "from": "ucd",
+      "to": "include",
+      "label": "reuse"
+    },
+    {
+      "id": "ucd-extend",
+      "from": "ucd",
+      "to": "extend",
+      "label": "option"
+    },
+    {
+      "id": "usecase-spec",
+      "from": "usecase",
+      "to": "spec",
+      "label": "detailed in",
+      "variant": "emphasis"
+    },
+    {
+      "id": "spec-interact",
+      "from": "spec",
+      "to": "interact",
+      "label": "steps"
+    },
+    {
+      "id": "spec-scenario",
+      "from": "spec",
+      "to": "scenario",
+      "label": "covers many"
+    },
+    {
+      "id": "spec-templates",
+      "from": "spec",
+      "to": "templates",
+      "label": "format"
+    },
+    {
+      "id": "guide-spec",
+      "from": "guide",
+      "to": "spec",
+      "label": "rules"
+    },
+    {
+      "id": "interact-alts",
+      "from": "interact",
+      "to": "alts",
+      "label": "branch into"
+    },
+    {
+      "id": "scenario-frtests",
+      "from": "scenario",
+      "to": "frtests",
+      "label": "yields"
+    },
+    {
+      "id": "guide-essential",
+      "from": "guide",
+      "to": "essential",
+      "label": "favours"
+    },
+    {
+      "id": "threeC-story",
+      "from": "threeC",
+      "to": "story",
+      "label": "basis"
+    },
+    {
+      "id": "threeC-stTempl",
+      "from": "threeC",
+      "to": "stTempl",
+      "label": "card follows"
+    },
+    {
+      "id": "story-accept",
+      "from": "story",
+      "to": "accept",
+      "label": "needs"
+    },
+    {
+      "id": "story-invest",
+      "from": "story",
+      "to": "invest",
+      "label": "checked by"
+    },
+    {
+      "id": "accept-spec",
+      "from": "accept",
+      "to": "spec",
+      "label": "feeds",
+      "variant": "dashed"
+    },
+    {
+      "id": "misuse-threat",
+      "from": "misuse",
+      "to": "threat",
+      "label": "uses"
+    },
+    {
+      "id": "misactor-misuse",
+      "from": "misactor",
+      "to": "misuse",
+      "label": "performs"
+    },
+    {
+      "id": "steps-misactor",
+      "from": "steps",
+      "to": "misactor",
+      "label": "finds"
+    },
+    {
+      "id": "misactor-actor",
+      "from": "misactor",
+      "to": "actor",
+      "label": "is a"
+    },
+    {
+      "id": "misuse-usecase",
+      "from": "misuse",
+      "to": "usecase",
+      "label": "threatens",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Examples: scenarios and use cases",
+      "items": [
+        "Scenario elicitation: elevator work sliced into Call Elevator and Ride Elevator",
+        "Kinds: as-is, visionary, evaluation, training (illustrative elevator versions)",
+        "Representations: storyboards, text, UML diagrams, Use Case Maps, MSCs",
+        "Use case: Call Elevator, the User wants the cabin at her floor",
+        "Actor: User, Exterior Floor Button, Motor, Floor Sensor, Door",
+        "Specification: intention, pre/postconditions, actors, 7 main steps",
+        "Interaction: 'User presses button' input; 'System tells Motor to stop' output",
+        "Alternatives: 2a duplicate request, success; 7a door fails, failure",
+        "Scenario: one run, floor 3, Up, cabin on 1 (illustrative)",
+        "Templates: ATM card entry as narrative, simple column, multiple column",
+        "Rules: price-alert UC14 had nine mistakes (no title, real TV model, 2.1/2.1a)",
+        "Essential: 'customer identifies herself'; concrete: 'inserts a card'",
+        "Requirements and tests: stop at sensed floor; test 5a and 7a (illustrative)"
+      ]
+    },
+    {
+      "dot": "orange",
+      "title": "Examples: use case diagram",
+      "items": [
+        "Diagram: University Registration, four use cases, four actors",
+        "Boundary: Elevator Control System vs Elevator System, hardware in or out",
+        "Include: Enroll in University always includes Enroll in Course",
+        "Extend: Perform Security Check at extension point XPCheck",
+        "Generalization: Member is-a Customer; Maintainer is-a Employee"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Examples: stories and misuse",
+      "items": [
+        "Story: passenger wants a durable, buoyant flotation device",
+        "Three Cs: sticky note, discussion, 45-second check (illustrative)",
+        "Templates: backup folders in four forms",
+        "INVEST: 'view iteration status' too broad; add main fields",
+        "Acceptance: device on in under one minute; no past dates",
+        "Misuse case: Steal the Car threatens Drive the Car",
+        "Misactor: Car Thief, Competitor, Crook, Hacker",
+        "Mitigates: Lock the Car mitigates Steal the Car",
+        "Steps: misactors, misuse cases + threatens, mitigations"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Include vs extend",
+      "items": [
+        "Include: arrow to the included case; base cannot run without it; shared lower-level goal",
+        "Extend: arrow to the base; base runs without it; optional or exceptional, at an extension point",
+        "Diagram relationships: association, include, extend, actor and use case generalization"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Exam one-liners",
+      "items": [
+        "Use case diagram lists use cases; specification details each; a scenario is one path through it",
+        "Stories are refined by conversations and acceptance tests into specifications; analysis yields requirements and tests",
+        "Actor: person, other software system, timer or hardware playing an external role",
+        "INVEST: independent, negotiable, valuable, estimable, small, testable",
+        "Misuse cases analyze security and safety requirements"
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Misuse cases",
+      "wraps": [
+        "threat",
+        "misuse",
+        "steps",
+        "misactor"
+      ]
+    },
+    {
+      "kind": "region",
+      "label": "User stories",
+      "wraps": [
+        "threeC",
+        "story",
+        "stTempl",
+        "invest"
+      ]
+    }
+  ]
+}

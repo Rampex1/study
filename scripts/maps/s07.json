@@ -1,0 +1,527 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "ECSE 326 Section 7: Specification concept map",
+    "output": ".archify/maps/s07-concepts.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "legend": {
+      "entries": {
+        "frontend": {
+          "label": "Specification"
+        },
+        "backend": {
+          "label": "IEEE 830"
+        },
+        "database": {
+          "label": "SRS section"
+        },
+        "cloud": {
+          "label": "ISO/IEC 12207 link"
+        },
+        "security": {
+          "label": "29148 standard"
+        },
+        "external": {
+          "label": "29148 document"
+        }
+      }
+    },
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "grid",
+    "cols": 6,
+    "cellW": 158,
+    "gapX": 66,
+    "gapY": 72
+  },
+  "components": [
+    {
+      "id": "iso12207",
+      "type": "cloud",
+      "label": "ISO/IEC 12207",
+      "sublabel": "life cycle processes",
+      "row": 0,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: (illustrative) A defence agency requires every supplier to follow 12207 life cycle processes, so the kiosk vendor's requirements document must also meet 12207.1.\n\nA common framework for software life cycle processes, the same as IEEE/EIA 12207. Its 12207.1 part, like IEEE 830, imposes requirements on documents describing software requirements (p.15)."
+    },
+    {
+      "id": "audience",
+      "type": "frontend",
+      "label": "Audiences",
+      "sublabel": "users, devs, QA, PMs",
+      "row": 0,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: (illustrative) Airline managers check the kiosk SRS captures their needs; developers implement it; QA tests against it; the project manager tracks progress with it.\n\nCustomers and users (validation, contract), systems analysts (maintain, analyse), developers (implement), QA staff (check requirements are met), project managers (measure and control). Each needs a different level of detail and formality (p.4)."
+    },
+    {
+      "id": "spec",
+      "type": "frontend",
+      "label": "Requirements spec",
+      "sublabel": "what the system must do",
+      "row": 0,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: (illustrative) The airline check-in kiosk SRS, written from the elicitation notes: what the kiosk must do, its interfaces to the reservation system and printer, and what is out of scope.\n\nThe document that states each essential requirement with external interfaces, scope and boundaries; each feasible and verifiable. Elaborated from elicitation notes; the basis for supplier-customer contracts (p.3). The main product of the specification activity (Section 1).",
+      "emphasis": true
+    },
+    {
+      "id": "content",
+      "type": "frontend",
+      "label": "Essential requirements",
+      "sublabel": "feasible and verifiable",
+      "row": 0,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: (illustrative) 'The kiosk shall print the boarding pass within 5 seconds of confirmation', verified by test; plus functions, performance, design constraints and quality attributes, and the interface to the airline's reservation system.\n\nEach essential requirement: functions, performance, design constraints, quality attributes, plus external interfaces. Every requirement feasible and objectively verifiable by inspection, demonstration, analysis or test (p.3)."
+    },
+    {
+      "id": "mapping",
+      "type": "cloud",
+      "label": "830 to 12207 mapping",
+      "sublabel": "annex, dual compliance",
+      "row": 1,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: To meet 12207.1 an 830-compliant SRS must add date of issue and status, the issuing organization and a change history (p.16). (illustrative) A call for tenders demanding both standards.\n\nAn annex of 830 maps its clauses onto 12207.1, clause by clause, for organizations that must comply with both, which a customer may demand in a call for tenders (pp.15-16)."
+    },
+    {
+      "id": "contract",
+      "type": "frontend",
+      "label": "Contract basis",
+      "sublabel": "supplier and customer",
+      "row": 1,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: (illustrative) The airline and the kiosk vendor sign a contract that references the agreed SRS; disputes over 'is this in scope?' are settled by it.\n\nThe specification serves as the basis for contracts between suppliers and customers (p.3); customers and users use it as the contract (p.4)."
+    },
+    {
+      "id": "templates",
+      "type": "frontend",
+      "label": "Templates",
+      "sublabel": "from standards",
+      "row": 1,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: (illustrative) The airline adopts the 830 outline as its in-house SRS template, adding a checklist for reviewers.\n\nBecause readers' needs differ, organizations rely on templates (p.4). IEEE 830 helps organizations create their own SRS template and supporting material such as quality checklists or a writer's handbook (p.6); 29148 gives example outlines (pp.18-21)."
+    },
+    {
+      "id": "benefits",
+      "type": "backend",
+      "label": "Benefits of a standard",
+      "sublabel": "agreement, less rework",
+      "row": 2,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: (illustrative) From the kiosk SRS the vendor gives a realistic quote and schedule, and the airline later uses it as the baseline for a baggage-tag enhancement request.\n\nShared basis for customer-supplier agreement; less redesign, recoding and retesting; realistic cost and schedule estimates; basis for validation and verification; easier transfer to new users or machines; basis for enhancements (p.7)."
+    },
+    {
+      "id": "ieee830",
+      "type": "backend",
+      "label": "IEEE 830-1998",
+      "sublabel": "SRS recommended practice",
+      "row": 2,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: (illustrative) The kiosk vendor writes its SRS following 830's sample outline: introduction, overall description, specific requirements.\n\n'IEEE Recommended Practice for Software Requirements Specifications': content and qualities of a good SRS, with sample outlines (p.5). Objectives: help customers describe what they want and suppliers understand it; help organizations build their own templates (p.6). One document type: the SRS.",
+      "emphasis": true
+    },
+    {
+      "id": "ieee29148",
+      "type": "security",
+      "label": "ISO/IEC/IEEE 29148",
+      "sublabel": "RE processes + products",
+      "row": 2,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: (illustrative) A kiosk project following 29148 produces a BRS for the airline's business case, a StRS for passenger and agent needs, a SyRS for the whole kiosk, and an SRS for its software.\n\n'Systems and software engineering - Life cycle processes - Requirements engineering' (2011, revised 2018). Harmonizes IEEE 830, SWEBOK and seven other standards; consistent with ISO/IEC 15288 and 12207. Stresses good requirement characteristics, RE processes, operations and context, and information items (p.17).",
+      "emphasis": true
+    },
+    {
+      "id": "goodSRS",
+      "type": "backend",
+      "label": "Good SRS guidance",
+      "sublabel": "external behaviour only",
+      "row": 3,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: (illustrative) The kiosk SRS says 'print the pass within 5 seconds' but not which printer driver or class design to use; design goes in another document.\n\nCovers SRS goals (functionality, interfaces, performance, qualities, design constraints), its place in the project, characteristics of a good SRS, evolution (change management) and prototyping to reach closure. Stick to external behaviour; leave design and production process out (p.8)."
+    },
+    {
+      "id": "structure",
+      "type": "backend",
+      "label": "SRS structure",
+      "sublabel": "intro, overall, specific",
+      "row": 3,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: (illustrative) Kiosk SRS: 1 Introduction, 2 Overall Description, 3 Specific Requirements, then appendices and an index.\n\nIntroduction, general (overall) description, specific requirements, optional appendices and index (p.9)."
+    },
+    {
+      "id": "brs",
+      "type": "external",
+      "label": "BRS",
+      "sublabel": "business requirements",
+      "row": 3,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: (illustrative placement) 'The airline wants to cut counter staff costs by 25%', the business requirement from Section 1 (01-Fundamentals p.24).\n\nBusiness requirements specification: the organization and its needs. Outline: business purpose, scope, management and operational requirements, preliminary operational concept, project constraints (p.18)."
+    },
+    {
+      "id": "strs",
+      "type": "external",
+      "label": "StRS",
+      "sublabel": "stakeholder requirements",
+      "row": 3,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: (illustrative placement) 'Passengers check in at a kiosk', the user requirement from Section 1 (01-Fundamentals p.24).\n\nStakeholder requirements specification: what stakeholders need from the system. Outline: stakeholders, business management and system operational requirements, user requirements, detailed life-cycle concepts, project constraints (p.19)."
+    },
+    {
+      "id": "syrs",
+      "type": "external",
+      "label": "SyRS",
+      "sublabel": "system requirements",
+      "row": 3,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: (illustrative placement) 'The kiosk shall print boarding passes after successful check-in', the system requirement from Section 1 (01-Fundamentals p.24).\n\nSystem requirements specification: the whole system. Requirements split into functional, usability, performance, interface, security, environmental and other types, plus a parallel verification section (p.20)."
+    },
+    {
+      "id": "srs",
+      "type": "external",
+      "label": "SRS (29148)",
+      "sublabel": "software requirements",
+      "row": 3,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: (illustrative) 'The check-in software shall send the boarding pass to the printer once the passenger confirms check-in'.\n\nSoftware requirements specification: the software element. Outline: introduction, references, requirements (functions, performance, usability, interface, logical database, design constraints), plus a parallel verification section (p.21)."
+    },
+    {
+      "id": "intro",
+      "type": "database",
+      "label": "Introduction",
+      "sublabel": "purpose, scope, terms",
+      "row": 4,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: (illustrative) Kiosk SRS 1.3 defines 'PNR' and 'boarding pass'; 1.4 references the use case model and problem statement (references of that kind, p.10).\n\nPurpose, scope, definitions, acronyms and abbreviations, references (all referenced documents and sources), overview of the rest and how it is organized (p.10)."
+    },
+    {
+      "id": "overall",
+      "type": "database",
+      "label": "Overall description",
+      "sublabel": "context, users, limits",
+      "row": 4,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: (illustrative) Product perspective: the kiosk talks to the reservation system; user characteristics: first-time and frequent flyers; constraints: airport accessibility rules and the target platform (constraint kinds from p.11).\n\nBusiness case and operational concept: product perspective and external interfaces, product functions (use case diagram), user characteristics, constraints (regulatory policies, target platform, protocols), assumptions and dependencies (p.11)."
+    },
+    {
+      "id": "specific",
+      "type": "database",
+      "label": "Specific requirements",
+      "sublabel": "the heart of the SRS",
+      "row": 4,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: (illustrative) 3.1 External interfaces: the check-in GUI screens and boarding-pass file format (GUI screens and file formats are the slide's examples, p.12). 3.2 Functions: each use case's detailed specification.\n\nExternal interfaces, functions, performance, logical database, design constraints (standards compliance, auditing), quality attributes, optional OO models. Every input, output and function; each requirement uniquely identifiable, traced to its source, readable (pp.12-13)."
+    },
+    {
+      "id": "verifsec",
+      "type": "external",
+      "label": "Verification section",
+      "sublabel": "parallel to the reqs",
+      "row": 4,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: (illustrative) Beside 'print the pass within 5 seconds of confirmation' sits its verification: test, timing 50 check-ins on the kiosk.\n\nThe SyRS and SRS outlines of 29148 pair the requirements section with a verification section parallel to it (pp.20-21), matching the rule that each requirement is verifiable by inspection, demonstration, analysis or test (p.3)."
+    },
+    {
+      "id": "organize",
+      "type": "database",
+      "label": "Organizing section 3",
+      "sublabel": "mode, user, feature",
+      "row": 5,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: (illustrative) The kiosk's specific requirements organized by feature: check-in, seat selection, baggage tag.\n\nThe annex of 830 offers alternative organizations of the specific requirements section: by mode, user class, feature or functional hierarchy, among others (p.14)."
+    }
+  ],
+  "connections": [
+    {
+      "id": "spec-audience",
+      "from": "spec",
+      "to": "audience",
+      "label": "for"
+    },
+    {
+      "id": "spec-content",
+      "from": "spec",
+      "to": "content",
+      "label": "states"
+    },
+    {
+      "id": "spec-contract",
+      "from": "spec",
+      "to": "contract",
+      "label": "basis for"
+    },
+    {
+      "id": "spec-templates",
+      "from": "spec",
+      "to": "templates",
+      "label": "built from",
+      "variant": "emphasis"
+    },
+    {
+      "id": "templates-ieee830",
+      "from": "templates",
+      "to": "ieee830",
+      "label": "e.g."
+    },
+    {
+      "id": "templates-ieee29148",
+      "from": "templates",
+      "to": "ieee29148",
+      "label": "e.g."
+    },
+    {
+      "id": "ieee830-ieee29148",
+      "from": "ieee830",
+      "to": "ieee29148",
+      "label": "harmonized into",
+      "variant": "emphasis"
+    },
+    {
+      "id": "ieee830-benefits",
+      "from": "ieee830",
+      "to": "benefits",
+      "label": "gives"
+    },
+    {
+      "id": "ieee830-goodSRS",
+      "from": "ieee830",
+      "to": "goodSRS",
+      "label": "guides"
+    },
+    {
+      "id": "ieee830-structure",
+      "from": "ieee830",
+      "to": "structure",
+      "label": "outlines"
+    },
+    {
+      "id": "ieee830-mapping",
+      "from": "ieee830",
+      "to": "mapping",
+      "label": "annex"
+    },
+    {
+      "id": "mapping-iso12207",
+      "from": "mapping",
+      "to": "iso12207",
+      "label": "maps to 12207.1"
+    },
+    {
+      "id": "structure-intro",
+      "from": "structure",
+      "to": "intro"
+    },
+    {
+      "id": "structure-overall",
+      "from": "structure",
+      "to": "overall"
+    },
+    {
+      "id": "structure-specific",
+      "from": "structure",
+      "to": "specific"
+    },
+    {
+      "id": "specific-organize",
+      "from": "specific",
+      "to": "organize",
+      "label": "organized by"
+    },
+    {
+      "id": "ieee29148-brs",
+      "from": "ieee29148",
+      "to": "brs"
+    },
+    {
+      "id": "ieee29148-strs",
+      "from": "ieee29148",
+      "to": "strs"
+    },
+    {
+      "id": "ieee29148-syrs",
+      "from": "ieee29148",
+      "to": "syrs"
+    },
+    {
+      "id": "ieee29148-srs",
+      "from": "ieee29148",
+      "to": "srs"
+    },
+    {
+      "id": "syrs-verifsec",
+      "from": "syrs",
+      "to": "verifsec",
+      "label": "has"
+    },
+    {
+      "id": "srs-verifsec",
+      "from": "srs",
+      "to": "verifsec",
+      "label": "has"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Examples: specification",
+      "items": [
+        "Requirements spec: the check-in kiosk SRS, from elicitation notes (illustrative)",
+        "Essential requirements: print the pass within 5 s, verified by test (illustrative)",
+        "Audiences: managers validate, developers build, QA tests, PM tracks (illustrative)",
+        "Contract: airline and kiosk vendor sign against the SRS (illustrative)",
+        "Templates: airline adopts the 830 outline in-house (illustrative)"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Examples: IEEE 830 and 12207",
+      "items": [
+        "830: vendor follows the sample outline (illustrative)",
+        "Benefits: realistic quote; baseline for enhancements (illustrative)",
+        "Good SRS: 'within 5 s', not which printer driver (illustrative)",
+        "Introduction: defines PNR; references use case model (illustrative)",
+        "Overall: reservation system link, flyer classes, accessibility rules (illustrative)",
+        "Specific: GUI screens and file formats as interfaces (p.12)",
+        "Organizing: by feature: check-in, seats, bag tags (illustrative)",
+        "Mapping: add date of issue, status, issuing org, change history (p.16)",
+        "12207: supplier must follow life cycle processes (illustrative)"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Examples: 29148 documents",
+      "items": [
+        "BRS: cut counter staff costs by 25% (Section 1 example)",
+        "StRS: passengers check in at a kiosk (Section 1 example)",
+        "SyRS: kiosk prints boarding passes after check-in (Section 1 example)",
+        "SRS: software sends the pass to the printer (illustrative)",
+        "Verification section: time 50 check-ins against the 5 s limit (illustrative)"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "830 vs 29148",
+      "items": [
+        "830: recommended practice for one document, the SRS",
+        "29148: harmonizes 830 and others; RE processes plus BRS, StRS, SyRS, SRS outlines",
+        "12207: life cycle process framework; 830's annex maps to 12207.1"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Exam one-liners",
+      "items": [
+        "Spec: precise, verifiable statement of requirements, interfaces and scope; contract basis",
+        "Readers: customers and users, analysts, developers, QA, project managers",
+        "Benefits: agreement, less rework, estimates, V&V basis, transfer, enhancements",
+        "Content of the standards need not be memorized (Review p.6)"
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "IEEE 830",
+      "wraps": [
+        "benefits",
+        "ieee830",
+        "goodSRS",
+        "structure"
+      ]
+    },
+    {
+      "kind": "region",
+      "label": "29148 documents",
+      "wraps": [
+        "brs",
+        "strs",
+        "syrs",
+        "srs"
+      ]
+    }
+  ]
+}

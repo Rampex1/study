@@ -2,6 +2,12 @@
 
 *Lecture 05 — Requirements Specification with the IEEE 830 and IEEE 29148 Standards*
 
+## Concept map
+
+How this section's ideas connect, with an example for each. Click a concept, then **Explain**, for its example and slide references; the example cards sit under the map. [Open full screen](maps/s07-concepts.html){target="_blank"}
+
+<iframe class="concept-map" src="../maps/s07-concepts.html" title="Section 7 concept map" loading="lazy"></iframe>
+
 ## What a requirements specification is
 
 A requirements specification is the written document that states what a system must do. It describes each essential requirement (functions, performance, design constraints and quality attributes) together with the external interfaces, and it fixes the scope and boundaries of the system. Every requirement must be feasible and verifiable by a stated method such as inspection, demonstration, analysis or test. The document is elaborated from the notes taken during elicitation and serves as the basis for contracts between suppliers and customers (05 Specification p.3). In terms of [Section 1](s01-fundamentals.md), it is the main product of the specification activity, sitting after elicitation and analysis and before validation.

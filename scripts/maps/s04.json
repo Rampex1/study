@@ -1,0 +1,277 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "ECSE 326 Section 4: Elicitation techniques concept map",
+    "output": ".archify/maps/s04-concepts.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "legend": {
+      "entries": {
+        "frontend": {"label": "Core concept"},
+        "cloud": {"label": "Technique group"},
+        "backend": {"label": "Brainstorming"},
+        "database": {"label": "Interviews"},
+        "security": {"label": "Questionnaires"}
+      }
+    },
+    "feedback_links": false
+  },
+  "layout": {"mode": "grid", "cols": 6, "cellW": 158, "gapX": 66, "gapY": 72},
+  "components": [
+    {
+      "id": "techniques",
+      "type": "frontend",
+      "label": "Elicitation techniques",
+      "sublabel": "five groups",
+      "emphasis": true,
+      "explanation": "Example: For a new university course registration system, the team reads the old system's manuals, interviews advisors, surveys students, sketches mockups, brainstorms new features and mines past registration logs (illustrative).\n\nMany techniques: brainstorming and design thinking, workshops, interviewing, questionnaires, use cases and scenarios, analysis of existing systems, prototyping, usage data analysis (p.4). Sorted into five groups, each with its own central idea (pp.5-9).",
+      "row": 0, "col": 2, "size": [158, 64]
+    },
+    {
+      "id": "artifact",
+      "type": "cloud",
+      "label": "Artifact-based",
+      "sublabel": "learn from documents",
+      "explanation": "Example: Study the old registration system's manuals, its database, and how similar universities register students before asking anyone's time (illustrative).\n\nIdea: learn as much as possible by studying documentation, systems and other artifacts before asking for stakeholders' time. Document studies, similar companies, domain analysis, requirements taxonomies (p.5).",
+      "row": 1, "col": 0, "size": [158, 64]
+    },
+    {
+      "id": "creativity",
+      "type": "cloud",
+      "label": "Creativity-based",
+      "sublabel": "invent the undreamed-of",
+      "explanation": "Example: A brainstorm invents automatic timetable suggestions that no student or advisor had asked for (illustrative).\n\nIdea: invent undreamed-of requirements that bring innovative change and competitive advantage. Brainstorming, design thinking, creativity workshop, constraint relaxation (p.8).",
+      "row": 1, "col": 1, "size": [158, 64]
+    },
+    {
+      "id": "model",
+      "type": "cloud",
+      "label": "Model-based",
+      "sublabel": "restate, new questions",
+      "explanation": "Example: Drawing the registration scenario as a model raises a question nobody had asked: what happens when a course fills while a student is checking out? (illustrative)\n\nIdea: re-express the requirements in a different language, which can raise new questions. Modeling, scenarios and stories, mockups and prototyping (p.7).",
+      "row": 1, "col": 2, "size": [158, 64]
+    },
+    {
+      "id": "stakeholder",
+      "type": "cloud",
+      "label": "Stakeholder-based",
+      "sublabel": "problem-specific detail",
+      "explanation": "Example: Interview academic advisors and survey students about registration problems (illustrative).\n\nIdea: acquire detailed information about the system-to-be that is problem specific or stakeholder specific. Questionnaires and interviews, observation, task demo, personas (p.6).",
+      "row": 1, "col": 3, "size": [158, 64]
+    },
+    {
+      "id": "data",
+      "type": "cloud",
+      "label": "Data-based",
+      "sublabel": "data drives decisions",
+      "explanation": "Example: Usage logs show that almost nobody uses the old waitlist screen, so its redesign is a low priority (illustrative).\n\nIdea: use data as much as possible to drive decisions about which requirements or features are relevant to stakeholders. Usage data analysis (p.9).",
+      "row": 1, "col": 4, "size": [158, 64]
+    },
+    {
+      "id": "designthinking",
+      "type": "backend",
+      "label": "Design thinking",
+      "sublabel": "user-centered, creative",
+      "explanation": "Example: The slides cite Romana Oehmig's keynote \"How Design Thinking Works (@ SAP)\" (2017) (p.20).\n\nA user-centered creative strategy for solving problems: divergent thinking, then convergent thinking, the same shape as the storm and the calm (p.20).",
+      "row": 2, "col": 0, "size": [158, 64]
+    },
+    {
+      "id": "brainstorming",
+      "type": "backend",
+      "label": "Brainstorming",
+      "sublabel": "storm, then calm",
+      "emphasis": true,
+      "explanation": "Example: Early in a project with little expertise in this kind of application, the team gathers students, advisors and developers to invent registration features (illustrative, using p.11).\n\nUsed to invent new ways of doing things or when much is unknown: early stages, uncertain terrain, innovation (p.11). Two activities, storm and calm; roles of scribe, moderator, participants. Encourage creativity with a provocative project name, a distraction-free room with whiteboards, and props (p.12). Can run by email, wiki or Miro with a good moderator (p.19).",
+      "row": 2, "col": 1, "size": [158, 64]
+    },
+    {
+      "id": "bschallenges",
+      "type": "backend",
+      "label": "Brainstorm challenges",
+      "sublabel": "groupthink, dominance",
+      "explanation": "Example: Everyone agrees with the department head's first idea to keep the peace: groupthink (illustrative).\n\nUncomfortable clusters of participants; groupthink, the desire for harmony or conformity; superficial responses to technical issues; bias and dominance (p.22).",
+      "row": 2, "col": 2, "size": [158, 64]
+    },
+    {
+      "id": "roles",
+      "type": "backend",
+      "label": "Brainstorming roles",
+      "sublabel": "scribe, moderator, all",
+      "icon": "person",
+      "explanation": "Example: When ideas dry up, an agent provocateur moderator throws in a wild one (\"what if registration happened by itself?\"); a traffic cop would only enforce the rules (illustrative, styles from p.13).\n\nScribe: writes every idea down, may contribute and ask clarifying questions without criticizing. Moderator: cannot be the scribe; traffic cop or agent provocateur (p.13). Participants: virtually any stakeholder (p.14).",
+      "row": 3, "col": 0, "size": [158, 64]
+    },
+    {
+      "id": "storm",
+      "type": "backend",
+      "label": "The storm",
+      "sublabel": "diverge: many ideas",
+      "explanation": "Example: Forty registration ideas on the whiteboard in half an hour, from waitlist alerts to a registration chatbot, none criticized (illustrative).\n\nQuantity, not quality. Combine and vary others' ideas. No criticism or debate; nothing said is held against anyone. The scribe writes all ideas where everyone sees them. Wild is good (p.15).",
+      "row": 3, "col": 1, "size": [158, 64]
+    },
+    {
+      "id": "calm",
+      "type": "backend",
+      "label": "The calm",
+      "sublabel": "converge: pick winners",
+      "explanation": "Example: The group clarifies each of the forty ideas, labels them maybe or no by a 50%+1 vote agreed beforehand, merges the waitlist ideas, and ranks the survivors (illustrative).\n\nClarify, label maybe or no with a consensus method fixed beforehand (informal, 50%+1, clear majority, veto, Dutch auction); consolidate, combine, prioritize, choose winners. Break after 90 to 120 minutes; avoid offending people (p.16).",
+      "row": 4, "col": 1, "size": [158, 64]
+    },
+    {
+      "id": "voting",
+      "type": "backend",
+      "label": "Eliminating and voting",
+      "sublabel": "threshold, campaign",
+      "explanation": "Example: Threshold voting: each person votes up to 5 times, ideas with more than 3 votes survive, then repeat with smaller numbers (illustrative values, method from p.18).\n\nBlend similar ideas, apply acceptance criteria prepared beforehand, score per criterion (maybe weighted), or vote (p.17). Threshold: up to n votes, keep ideas with more than m. Campaign speeches: up to j < n votes, keep ideas with at least one vote, a voter defends each, repeat with smaller j (p.18).",
+      "row": 5, "col": 1, "size": [158, 64]
+    },
+    {
+      "id": "interview",
+      "type": "database",
+      "label": "Interviews",
+      "sublabel": "targeted, in depth",
+      "emphasis": true,
+      "explanation": "Example: Ask whether the person wants word processing, computation or both, not which named product they want: problem-oriented, not solution-specific (p.25).\n\nFor needs and opinions, details only that person has, and isolating conflicts. Open questions (who, what, when, where, why); listen and give time (p.24). Interview many stakeholders (p.25). Advantage: rich, probing, follow-up, nonverbal clues. Disadvantage: hard to analyze and compare; needs a skilled interviewer (p.48). Suited to depth, hard to scale (p.55).",
+      "row": 2, "col": 3, "size": [158, 64]
+    },
+    {
+      "id": "kinds",
+      "type": "database",
+      "label": "Kinds of questions",
+      "sublabel": "context-free to specific",
+      "explanation": "Example: Calibration: \"Are you the right person to answer? Who else should I talk to? Is there anything I should have asked?\" (p.36)\n\nContext-free start-up: who is behind the request, the business problem, how success is judged (p.33). Constraints and schedule (p.34). Problem and solution (p.35). Calibration and tracking (p.36). Indirect only, for sensitive motives (p.37). Specific, by topic: functions, constraints, performance, usability, security (pp.38-46). Watch for unanswerable questions like how you tie your shoelaces (p.47).",
+      "row": 3, "col": 2, "size": [158, 64]
+    },
+    {
+      "id": "process",
+      "type": "database",
+      "label": "Interview process",
+      "sublabel": "plan, session, follow-up",
+      "explanation": "Example: Before interviewing a registrar: learn the domain, prepare questions by subject, get permission to record, and send the agenda; afterwards revise notes soon and resolve inconsistencies in a follow-up (illustrative, steps from pp.27-29).\n\nObjectives: record input, discover information accurately and efficiently, reassure the interviewee they were heard. Four steps: planning and preparation, session, consolidation, follow-up (p.26). Use the interviewee's terminology; build a glossary (p.29).",
+      "row": 3, "col": 3, "size": [158, 64]
+    },
+    {
+      "id": "mistakes",
+      "type": "database",
+      "label": "Interview mistakes",
+      "sublabel": "five common ones",
+      "explanation": "Example: To \"my elevators are too slow\", reply \"tell me why you feel that\", not a lecture on throughput (p.32). Ask how many passengers, how far, how fast, not how much horsepower (p.30).\n\nNot interviewing all the right people; direct questions too early (p.30); one at a time instead of small groups; assuming stated needs are exactly right (p.31); trying to look smart instead of showing empathy (p.32).",
+      "row": 4, "col": 3, "size": [158, 64]
+    },
+    {
+      "id": "questionnaire",
+      "type": "security",
+      "label": "Questionnaires",
+      "sublabel": "cheap, scales widely",
+      "emphasis": true,
+      "explanation": "Example: An anonymous online survey sent to every student about the registration system (illustrative).\n\nBenefits: cheap, asynchronous, distributed, reaches many people possibly anonymously, quick to answer. Challenges: preparation time, concrete questions yield data not insights, statistical significance, validity (bias, ambiguity), keeping people answering (p.52). Easy to scale, poor for open-ended answers (p.55). Plan the analysis and run a pilot study (p.54).",
+      "row": 2, "col": 4, "size": [158, 64]
+    },
+    {
+      "id": "qtypes",
+      "type": "security",
+      "label": "Question types, scales",
+      "sublabel": "attitudinal, Likert",
+      "explanation": "Example: \"Do you agree that registration is easy?\" on a 4-6 point scale with no centre, or 5-7 points with a neutral value (p.53).\n\nDemography (classifies, but risks re-identification), attitudinal, supplementary open, optional or alternative per population, redundant for robustness (p.53). Scales: nominal, interval, Likert, avoiding central and left-choice tendencies (p.52).",
+      "row": 2, "col": 5, "size": [158, 64]
+    },
+    {
+      "id": "wording",
+      "type": "security",
+      "label": "Question wording errors",
+      "sublabel": "leading, loaded, ...",
+      "explanation": "Example: Leading: \"Why is your product the best in the market?\" Fix: ask to describe its features (04 Lecture Exercises Part 1 p.2).\n\nLoaded: \"Where do you like to drink beer?\" assumes they drink; add a screening question (p.3). Double-barreled: tuition fees and curriculum in one question; split it (p.4). Absolute: \"Do you always shower before bed?\"; ask how many nights a week (p.5).",
+      "row": 3, "col": 4, "size": [158, 64]
+    },
+    {
+      "id": "choices",
+      "type": "security",
+      "label": "Answer choice errors",
+      "sublabel": "overlap, unbalanced",
+      "explanation": "Example: Overlapping: 0-1, 1-3, 3-4 days, so 1 and 3 fit two options; use 0-1, 2-3, 4-5, 6-7 (04 Lecture Exercises Part 1 p.6).\n\nPut the most negative option on the left, since people favour the left (p.6). Unbalanced scale: Fair, Good, Very Good, Excellent has no negative; use Poor, Mediocre, Good, Excellent (p.7). Incomplete scale: Van, Sedan or SUV; add Other and a screening question (p.8).",
+      "row": 3, "col": 5, "size": [158, 64]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Five groups",
+      "wraps": ["artifact", "creativity", "model", "stakeholder", "data"]
+    }
+  ],
+  "connections": [
+    {"id": "t-art", "from": "techniques", "to": "artifact"},
+    {"id": "t-cre", "from": "techniques", "to": "creativity"},
+    {"id": "t-mod", "from": "techniques", "to": "model"},
+    {"id": "t-stk", "from": "techniques", "to": "stakeholder"},
+    {"id": "t-dat", "from": "techniques", "to": "data"},
+    {"id": "cre-bs", "from": "creativity", "to": "brainstorming", "label": "e.g.", "variant": "emphasis"},
+    {"id": "cre-dt", "from": "creativity", "to": "designthinking", "label": "e.g."},
+    {"id": "stk-int", "from": "stakeholder", "to": "interview", "label": "e.g.", "variant": "emphasis"},
+    {"id": "stk-q", "from": "stakeholder", "to": "questionnaire", "label": "e.g."},
+    {"id": "bs-ch", "from": "brainstorming", "to": "bschallenges", "label": "risks"},
+    {"id": "bs-roles", "from": "brainstorming", "to": "roles", "label": "run by"},
+    {"id": "bs-storm", "from": "brainstorming", "to": "storm", "label": "1. diverge"},
+    {"id": "storm-calm", "from": "storm", "to": "calm", "label": "2. converge"},
+    {"id": "calm-vote", "from": "calm", "to": "voting", "label": "eliminates by"},
+    {"id": "int-q", "from": "interview", "to": "questionnaire", "label": "vs", "variant": "dashed"},
+    {"id": "int-kinds", "from": "interview", "to": "kinds", "label": "asks"},
+    {"id": "int-proc", "from": "interview", "to": "process", "label": "4 steps"},
+    {"id": "proc-mist", "from": "process", "to": "mistakes", "label": "pitfalls"},
+    {"id": "q-types", "from": "questionnaire", "to": "qtypes", "label": "uses"},
+    {"id": "q-wording", "from": "questionnaire", "to": "wording", "label": "pitfalls"},
+    {"id": "types-choices", "from": "qtypes", "to": "choices", "label": "pitfalls"}
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Examples: the five groups",
+      "items": [
+        "Artifact-based: read the old registration system's manuals first (illustrative)",
+        "Stakeholder-based: interview advisors, survey students (illustrative)",
+        "Model-based: a scenario model asks what happens when a course fills (illustrative)",
+        "Creativity-based: invent automatic timetable suggestions (illustrative)",
+        "Data-based: usage logs show the waitlist screen is unused (illustrative)"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Examples: brainstorming",
+      "items": [
+        "Brainstorming: early project, little expertise, innovation matters",
+        "Roles: agent provocateur throws in a wild idea; traffic cop only keeps order",
+        "Storm: forty ideas, none criticized (illustrative)",
+        "Calm: clarify, maybe/no by 50%+1, merge, rank (illustrative)",
+        "Voting: threshold, up to n votes, keep ideas with more than m",
+        "Design thinking: diverge then converge, SAP keynote",
+        "Challenges: groupthink, bias and dominance"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Examples: interviews and questionnaires",
+      "items": [
+        "Interview: word processing or computation, not which product",
+        "Kinds: calibration, \"who else should I talk to?\"",
+        "Process: prepare, get permission to record, revise notes soon",
+        "Mistakes: horsepower vs passengers, how far, how fast; elevators too slow",
+        "Questionnaire: anonymous survey of all students (illustrative)",
+        "Types: attitudinal on a 4-6 point scale without a centre",
+        "Wording: leading, loaded (beer), double-barreled (fees and curriculum), absolute (always shower)",
+        "Choices: overlapping ranges, unbalanced Fair-Excellent, incomplete Van/Sedan/SUV"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Exam essentials",
+      "items": [
+        "Five groups: artifact, stakeholder, model, creativity, data (pp.5-9)",
+        "Storm = diverge: many ideas, wild is good, no criticism. Calm = converge: clarify, combine, prioritize, vote (pp.15-16)",
+        "Interview: in depth, adaptable; hard to scale and analyze (pp.48, 55)",
+        "Questionnaire: cheap, scalable, anonymous; data not insights, bias (pp.52, 55)",
+        "Survey errors: leading, loaded, double-barreled, absolute, overlapping, unbalanced, incomplete"
+      ]
+    }
+  ]
+}

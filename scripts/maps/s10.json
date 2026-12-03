@@ -1,0 +1,526 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "ECSE 326 Section 10: UML for requirements concept map",
+    "output": ".archify/maps/s10-concepts.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "legend": {
+      "entries": {
+        "frontend": {
+          "label": "Models and UML diagrams"
+        },
+        "database": {
+          "label": "Domain modeling"
+        },
+        "security": {
+          "label": "Modularity"
+        },
+        "backend": {
+          "label": "Activity notation"
+        },
+        "cloud": {
+          "label": "Activity diagrams vs UCMs"
+        }
+      }
+    },
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "grid",
+    "cols": 6,
+    "cellW": 158,
+    "gapX": 66,
+    "gapY": 72
+  },
+  "components": [
+    {
+      "id": "questions",
+      "type": "frontend",
+      "label": "Model per question",
+      "sublabel": "who/what, when, why",
+      "explanation": "Example: For the Amazon order, the class diagram names Order and Invoice (who and what), the activity diagram says when and how they flow, and a goal model would say why (illustrative, 09 UML p.6).\n\nDomain model (class diagram): who and what. Scenario or workflow models (UCM, BPMN, activity, sequence, state machine): when and how. Goal model (GRL, i*): why. Feature model: variability (p.6).",
+      "row": 0,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "model",
+      "type": "frontend",
+      "label": "Effective model",
+      "sublabel": "abstract, accurate",
+      "explanation": "Example: Re-expressing the owner's requirements in several modeling languages, such as a class diagram and an activity diagram, often exposes holes in your understanding (09 UML p.4).\n\nA reduced representation of one aspect of a system for a specific purpose: to understand, communicate and direct implementation. Good models are abstract, understandable, accurate, predictive and inexpensive (p.3). For the current system, limit the detail but not the scope (p.5).",
+      "row": 0,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "uml4re",
+      "type": "frontend",
+      "label": "UML for RE",
+      "sublabel": "5 of 13 diagram types",
+      "explanation": "Example: For the Amazon warehouse: a class diagram of Order and Invoice, an activity diagram of the order workflow, a state machine for the order's lifecycle (illustrative).\n\nUML was not built for requirements, so RE uses a restricted, simplified subset. Of the 13 UML 2.x diagrams, five matter most: use case, activity, class, sequence and state machine (09 UML pp.8-9). They answer different questions about the same system.",
+      "row": 0,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ],
+      "emphasis": true
+    },
+    {
+      "id": "usecase",
+      "type": "frontend",
+      "label": "Use case diagram",
+      "sublabel": "structures use cases",
+      "explanation": "Example: University Registration System: Applicant, Registrar, International Applicant and RCMP Security System around four use cases (04 Elicitation Techniques Part 2 p.39).\n\nStructures use cases: system boundary, actors, use cases and their relationships. Covered in Section 5 (09 UML p.9).",
+      "row": 0,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "adadv",
+      "type": "cloud",
+      "label": "Activity diagram pros",
+      "sublabel": "data flow, UML links",
+      "explanation": "Example: The Amazon order's Order and Invoice object flow, with states such as [Filled], is rich data flow that a UCM cannot show (illustrative, from 09 UML p.23).\n\nUnique to activity diagrams: data flow modeling with rich data, and integration with the other UML models (09 UML p.23). Their disadvantages are the UCM-only features.",
+      "row": 0,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "ucmadv",
+      "type": "cloud",
+      "label": "Use Case Map pros",
+      "sublabel": "stubs, layout, testing",
+      "explanation": "Example: The commute dynamic stub picks Car, Hitch a Ride, Regular Bus or Express Bus, and a scenario definition tests the path; an activity diagram has neither (09 UML p.23; Section 9).\n\nUnique to UCMs: dynamic stubs with several plug-ins, plug-ins continuing in parallel with the parent, 2D layout of components, scenario definitions (integrated testing), integration with feature models and GRL in URN (p.23). Their disadvantage: no rich data flow or UML integration.",
+      "row": 0,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "absocc",
+      "type": "database",
+      "label": "Abstraction-occurrence",
+      "sublabel": "Book vs BookCopy",
+      "explanation": "Example: libraryBarcodeNumber belongs to a BookCopy, not to the Book (Practice Polling results PDF p.6).\n\nSplits the abstract thing (Book: name, pages) from its many concrete occurrences (BookCopy: barcode), linked one to many. The slides only name the pattern; this meaning is general OO knowledge.",
+      "row": 1,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "classdiag",
+      "type": "frontend",
+      "label": "Class diagram",
+      "sublabel": "domain model: vocabulary",
+      "explanation": "Example: Course, Offering and Student: Offering (*) to Course (1) as offerings, Offering (0..*) to Student (0..*) as assistants (09 UML p.11). Book (*) to Author (1) in the polling exercise.\n\nA domain model defines the concepts in the domain, their attributes and relationships (generalization, composition and more specific ones), giving the basic vocabulary: who and what (pp.6, 10).",
+      "row": 1,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ],
+      "emphasis": true
+    },
+    {
+      "id": "seq",
+      "type": "frontend",
+      "label": "Sequence diagram",
+      "sublabel": "requirements level only",
+      "explanation": "Example: Medical Receptionist sends ViewInfo(PID) to PatientInfo, which asks Mentcare-DB, which asks Authorization; an alt fragment returns patient info or an error (09 UML p.18).\n\nDraw for requirements, not design: do not restrict the design space or use internal objects. Participants are actors and major components already known at the requirements level (p.18). HTS exercise: user, HTS, database, simulation and visualization modules only (Handout PDF p.3).",
+      "row": 1,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "sm",
+      "type": "frontend",
+      "label": "State machine",
+      "sublabel": "artefact lifecycles",
+      "explanation": "Example: A tracker bug: New, Assigned, Resolved, then Verified or Reopened, Closed; Resolved goes to Reopened on \"fix fails test\" (illustrative: suggested answer to Handout PDF p.4, not official).\n\nIn RE, popular for the lifecycle of documents and artefacts, with a simpler subset: states, transitions with events and optional [conditions], few actions, hierarchical states or orthogonal regions only if they simplify (09 UML p.20).",
+      "row": 1,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "activity",
+      "type": "frontend",
+      "label": "Activity diagram",
+      "sublabel": "control + data flow",
+      "explanation": "Example: The Amazon order: Receive Order, accept or reject, Fill Order, ship and invoice in parallel, join, Close Order (Handout PDF p.5; suggested solution, not official).\n\nModels control flow and data flow: an action starts when others finish, when objects or data become available, or on an external event (09 UML p.22). Workflow: sequence, alternative, parallel and data flow (p.24). Closely related to UCMs (pp.9, 23).",
+      "row": 1,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ],
+      "emphasis": true
+    },
+    {
+      "id": "ucm",
+      "type": "cloud",
+      "label": "Use Case Map (URN)",
+      "sublabel": "the UCM counterpart",
+      "explanation": "Example: Responsibility maps to action, a stub with plug-in to an action with a sub-activity diagram, a component to a partition; both have start and end points, alternatives and concurrency (09 UML p.23).\n\nThe URN scenario notation from Section 9, which the slides present as closely related to activity diagrams (pp.9, 23).",
+      "row": 1,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "playerrole",
+      "type": "database",
+      "label": "Player-role",
+      "sublabel": "role, not subclass",
+      "explanation": "Example: An author may be freelance at one point and full-time at another, so FreelanceAuthor and FullTimeAuthor must not be subclasses of Author (Practice Polling results PDF p.6).\n\nKeep the player (Author) as one class and move the kinds that can change into a separate role hierarchy; the author changes kind by getting a new role object. The slides only name the pattern; this meaning is general OO knowledge.",
+      "row": 2,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "rules",
+      "type": "database",
+      "label": "RE class subset",
+      "sublabel": "no ops, typed, assoc.",
+      "explanation": "Example: Book's author attribute is wrong, because the Book (*) to Author (1) association already covers it (Practice Polling results PDF p.6).\n\nFor requirements: no operations, attributes with types, an association instead of an attribute when the type is another class, and precise multiplicities (09 UML p.11).",
+      "row": 2,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "crosscut",
+      "type": "security",
+      "label": "Crosscutting concern",
+      "sublabel": "scattering, tangling",
+      "explanation": "Example: Banking: charge interest and allow withdrawals both demand a fully completed transaction and an audit history (09 UML pp.13-15).\n\nRequirements units cannot readily be encapsulated in OO units: scattering spreads one requirement over many classes, tangling puts many requirements in one class (p.12). Spot them as behavioral terms in more than one place. Typical: security, logging, auditing, transactions (p.17). Sequence diagrams suffer too (suggested answer, Handout PDF p.2).",
+      "row": 2,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "soc",
+      "type": "security",
+      "label": "Separation of concerns",
+      "sublabel": "own statement + rule",
+      "explanation": "Example: Write \"complete the transaction\" and \"maintain an audit history\" as their own statements, plus a composition rule: when charging interest or withdrawing, they apply (09 UML pp.14-16).\n\nModel each crosscutting concern once and add a composition rule saying where it applies (pp.14-16). The same fix applies to sequence diagrams: model authorization once, applied whenever patient data is accessed (suggested answer).",
+      "row": 2,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "forkjoin",
+      "type": "backend",
+      "label": "Fork and join",
+      "sublabel": "parallel; synchronize",
+      "explanation": "Example: A fork after Fill Order starts Ship Order and Send Invoice in parallel; a join waits for shipping and payment before Close Order (Handout PDF p.5; suggested solution, not official).\n\nFork: start all outgoing actions concurrently, optionally guarded. Join: start only after all incoming actions complete (09 UML p.25). Implicit forms: an action with several incoming edges waits for all; several outgoing edges run in parallel (p.27).",
+      "row": 3,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "decision",
+      "type": "backend",
+      "label": "Decision and merge",
+      "sublabel": "one branch; no sync",
+      "explanation": "Example: After Receive Order a decision splits rejected from accepted; a merge lets the rejected branch and the join output share one Close Order (Handout PDF p.5; suggested solution, not official).\n\nDecision: exactly one outgoing branch by guard, nondeterministic if several guards hold; may carry a decision input note. Merge: continue after any one incoming flow, no synchronization (09 UML p.26).",
+      "row": 3,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "finals",
+      "type": "backend",
+      "label": "Activity vs flow final",
+      "sublabel": "end all vs end one flow",
+      "explanation": "Example: In the slides a flow final drops the \"no more components to be built\" loop branch without ending the activity; in the Amazon order, Close Order leads to the activity final (09 UML p.28).\n\nActivity final: terminates the entire activity, returning to a parent activity if any. Flow final: terminates only its own flow; the activity continues if parallel flows are unfinished (p.28).",
+      "row": 3,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "objflow",
+      "type": "backend",
+      "label": "Object flow and pins",
+      "sublabel": "e.g. Order [Filled]",
+      "explanation": "Example: Order flows as Order [Requested], [Filled], [Shipped], [Closed]; Send Invoice produces an Invoice that Make Payment consumes (Handout PDF p.5; suggested solution, not official).\n\nObjects pass along edges as object nodes or action pins. Actions may have several pins, selection (FIFO, LIFO) or transformation behavior, and objects can carry a state such as [Filled] (09 UML p.29).",
+      "row": 3,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "partitions",
+      "type": "backend",
+      "label": "Partitions",
+      "sublabel": "swimlanes: who acts",
+      "explanation": "Example: Make Payment sits in the customer's lane, the order actions in Amazon's (Handout PDF p.5; suggested solution, not official).\n\nSwimlanes assign actions to responsible parties; they can be hierarchical and multi-dimensional (09 UML p.31). They correspond to UCM components (p.23).",
+      "row": 3,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "exceptions",
+      "type": "backend",
+      "label": "Exceptions, regions",
+      "sublabel": "zigzag interrupt",
+      "explanation": "Example: A cancel request inside the region from Receive Order to Ship Order interrupts to Cancel Order, then an activity final (Handout PDF p.6; suggested answer, not official).\n\nAn activity zone can raise exceptions, drawn as zigzag lines, handled by other activities through input pins (09 UML p.33). \"Interruptible region\" and the event node are general UML terms, not on the slides.",
+      "row": 3,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Activity notation",
+      "wraps": [
+        "forkjoin",
+        "decision",
+        "finals",
+        "objflow",
+        "partitions",
+        "exceptions"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "model-questions",
+      "from": "model",
+      "to": "questions",
+      "label": "answer"
+    },
+    {
+      "id": "model-uml4re",
+      "from": "model",
+      "to": "uml4re",
+      "label": "subset"
+    },
+    {
+      "id": "uml4re-usecase",
+      "from": "uml4re",
+      "to": "usecase",
+      "label": "has"
+    },
+    {
+      "id": "uml4re-classdiag",
+      "from": "uml4re",
+      "to": "classdiag"
+    },
+    {
+      "id": "uml4re-seq",
+      "from": "uml4re",
+      "to": "seq"
+    },
+    {
+      "id": "uml4re-sm",
+      "from": "uml4re",
+      "to": "sm"
+    },
+    {
+      "id": "uml4re-activity",
+      "from": "uml4re",
+      "to": "activity",
+      "label": "has"
+    },
+    {
+      "id": "classdiag-absocc",
+      "from": "classdiag",
+      "to": "absocc",
+      "label": "fix"
+    },
+    {
+      "id": "classdiag-rules",
+      "from": "classdiag",
+      "to": "rules",
+      "label": "RE subset"
+    },
+    {
+      "id": "classdiag-playerrole",
+      "from": "classdiag",
+      "to": "playerrole",
+      "label": "fix"
+    },
+    {
+      "id": "seq-crosscut",
+      "from": "seq",
+      "to": "crosscut",
+      "label": "suffers"
+    },
+    {
+      "id": "classdiag-crosscut",
+      "from": "classdiag",
+      "to": "crosscut",
+      "label": "suffers"
+    },
+    {
+      "id": "crosscut-soc",
+      "from": "crosscut",
+      "to": "soc",
+      "label": "fix"
+    },
+    {
+      "id": "activity-ucm",
+      "from": "activity",
+      "to": "ucm",
+      "label": "maps"
+    },
+    {
+      "id": "activity-adadv",
+      "from": "activity",
+      "to": "adadv",
+      "label": "unique"
+    },
+    {
+      "id": "ucm-ucmadv",
+      "from": "ucm",
+      "to": "ucmadv",
+      "label": "unique"
+    },
+    {
+      "id": "activity-forkjoin",
+      "from": "activity",
+      "to": "forkjoin"
+    },
+    {
+      "id": "activity-decision",
+      "from": "activity",
+      "to": "decision"
+    },
+    {
+      "id": "activity-finals",
+      "from": "activity",
+      "to": "finals"
+    },
+    {
+      "id": "activity-objflow",
+      "from": "activity",
+      "to": "objflow"
+    },
+    {
+      "id": "activity-partitions",
+      "from": "activity",
+      "to": "partitions"
+    },
+    {
+      "id": "activity-exceptions",
+      "from": "activity",
+      "to": "exceptions"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Examples: models and diagrams",
+      "items": [
+        "Effective model: re-expressing requirements exposes holes",
+        "Per question: class = who/what, activity = when/how, GRL = why",
+        "Use case: University Registration System, four use cases",
+        "Class: Course, Offering, Student; Book (*) to Author (1)",
+        "Sequence: receptionist ViewInfo(PID) via Mentcare-DB and Authorization",
+        "State machine: bug New, Assigned, Resolved, Verified, Closed (suggested)",
+        "Activity: the Amazon order workflow (suggested solution)"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Examples: domain model and modularity",
+      "items": [
+        "RE subset: drop Book.author, the association covers it",
+        "Abstraction-occurrence: barcode belongs to BookCopy",
+        "Player-role: freelance vs full-time is a role, not a subclass",
+        "Crosscutting: interest and withdrawals both need audit history",
+        "Separation: audit statement once, plus a composition rule"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Examples: activity notation (Amazon order)",
+      "items": [
+        "Fork/join: ship and invoice in parallel, join before Close Order",
+        "Decision/merge: rejected vs accepted; merge before Close Order",
+        "Finals: activity final after Close Order; flow final ends one loop",
+        "Object flow: Order [Requested] to [Filled] to [Shipped] to [Closed]",
+        "Partitions: customer lane holds Make Payment",
+        "Exceptions: cancel request interrupts to Cancel Order"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Activity diagrams vs UCMs",
+      "items": [
+        "Shared: action = responsibility, start/end, alternatives, concurrency",
+        "Sub-activity = stub with plug-in; partition = component",
+        "AD only: rich data flow; integration with other UML models",
+        "UCM only: dynamic stubs, parallel plug-ins, 2D components, scenario definitions, GRL and feature links"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Exam one-liners",
+      "items": [
+        "Five RE diagrams: use case, activity, class, sequence, state machine",
+        "Class diagrams for RE: no operations, typed attributes, associations, multiplicities",
+        "Sequence diagrams: actors and known major components only, no design",
+        "Decision picks one branch; fork starts all; join waits for all; merge waits for any",
+        "Activity final ends everything; flow final ends one flow"
+      ]
+    }
+  ]
+}

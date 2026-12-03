@@ -1,0 +1,292 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "ECSE 326 Section 3: Elicitation basics concept map",
+    "output": ".archify/maps/s03-concepts.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "legend": {
+      "entries": {
+        "frontend": {"label": "Core concept"},
+        "backend": {"label": "Elicitation process"},
+        "cloud": {"label": "Sources"},
+        "database": {"label": "Stakeholder role"},
+        "external": {"label": "Outer-ring role"},
+        "security": {"label": "Understanding users"}
+      }
+    },
+    "feedback_links": false
+  },
+  "layout": {"mode": "grid", "cols": 6, "cellW": 158, "gapX": 66, "gapY": 72},
+  "components": [
+    {
+      "id": "challenges",
+      "type": "backend",
+      "label": "Risks and challenges",
+      "sublabel": "scope, understanding",
+      "icon": "flag",
+      "explanation": "Example: Exercise #3's model answer named three key challenges: scope, stakeholder understanding and changing requirements (03 Lecture Exercises p.15).\n\nScope: boundaries set badly or too early. Understanding: stakeholders unsure what they need, unable to express it, contradicting each other. Volatility: no commitment to written requirements. Other: experts unavailable, resistance to change, no shared vocabulary (pp.6-7). Some requirements are hidden, others too obvious to mention (p.7).",
+      "row": 0, "col": 0, "size": [158, 64]
+    },
+    {
+      "id": "elicitation",
+      "type": "frontend",
+      "label": "Elicitation",
+      "sublabel": "discover what's needed",
+      "emphasis": true,
+      "explanation": "Example: For a personal flotation device, the team talks to travelers, cabin crew, rescuers, the airline and the transportation agency to learn what the device must do (illustrative, stakeholders from 03 Lecture Exercises p.2).\n\nDiscovering what a system must do by communicating with customers, users and anyone else with a stake; to bring out, call forth, even provoke. A human activity between very different people (p.4). Goals: choose sources and techniques, collect domain, problem and constraint information, produce a first document (p.5).",
+      "row": 0, "col": 1, "size": [158, 64]
+    },
+    {
+      "id": "tasks",
+      "type": "backend",
+      "label": "Elicitation tasks",
+      "sublabel": "plan, during, after",
+      "explanation": "Example: During flotation-device sessions, the team asks travelers why they want a feature and brainstorms needs nobody mentioned; afterwards it negotiates priorities and records them in the specification (illustrative, using pp.36-37).\n\nPlan: why, who, when, how, risks. During: confirm viability, empathize, extract the essence, build models (gaps reveal unknowns), invent, ask why, brainstorm. After: analyse, negotiate and prioritize, record in the specification. Incremental; elicitation, analysis, specification and verification happen together (pp.36-38).",
+      "row": 0, "col": 2, "size": [158, 64]
+    },
+    {
+      "id": "plan",
+      "type": "backend",
+      "label": "Elicitation plan",
+      "sublabel": "objectives, strategies",
+      "explanation": "Example: Objective: explore usage scenarios. Strategy: a mix of surveys, workshops and interviews chosen by stakeholder types and numbers. Products: rough requirements and written, audio or video notes (p.39).\n\nStates objectives (validate market data, explore usage scenarios, develop a set of requirements), strategies and processes, and resulting products, generally unorganized, redundant and incomplete (p.39).",
+      "row": 0, "col": 3, "size": [158, 64]
+    },
+    {
+      "id": "firstdoc",
+      "type": "backend",
+      "label": "First document",
+      "sublabel": "rough, but a start",
+      
+      "explanation": "Example: Notes from flotation-device interviews: life vest instructions unclear, jacket hard to reach under the seat, strap hard to buckle (pain points from 03 Lecture Exercises pp.10-11).\n\nMostly user requirements plus elicitation notes. It may be incomplete, disorganized and inconsistent, but a start has to be made (p.5).",
+      "row": 0, "col": 4, "size": [158, 64]
+    },
+    {
+      "id": "telis",
+      "type": "cloud",
+      "label": "TELIS taxonomy",
+      "sublabel": "5 branches of sources",
+      "explanation": "Example: For the flotation device: People (travelers' experience), Environment (the airline market), Vision (the value proposition), Infrastructure (existing manuals as business artifacts), Activities (the evacuation process) (illustrative).\n\nTaxonomy of elicitation information sources (Burnay, 2016). Top level: People, Environment, Vision, Infrastructure, Activities (p.12).",
+      "row": 1, "col": 1, "size": [158, 64]
+    },
+    {
+      "id": "sources",
+      "type": "cloud",
+      "label": "Sources of requirements",
+      "sublabel": "not only stakeholders",
+      "emphasis": true,
+      "explanation": "Example: For the flotation device: the current life vest and its manual, competing devices, aviation safety standards and legislation, and the aircraft seat it is stored under (illustrative, categories from p.11).\n\nStakeholders, the environment, the current situation, existing documents, similar and previous systems, the PIECES checklist (p.10); pre-existing and competing systems, documentation of interfacing systems, standards, policies, collective agreements and legislation (p.11).",
+      "row": 1, "col": 2, "size": [158, 64]
+    },
+    {
+      "id": "sweng",
+      "type": "external",
+      "label": "Software engineer",
+      "sublabel": "feasibility, estimates",
+      "explanation": "Example: Niantic, the Pokemon Go developer, judges whether AR features are technically and economically feasible and estimates their cost (illustrative, Niantic listed in 03 Lecture Exercises p.16).\n\nKnows technology and process, represents the development team, judges technical and economic feasibility, estimates cost and time, advises on new technology (p.17). Core team in the Robertson model (p.13).",
+      "row": 1, "col": 3, "size": [158, 64]
+    },
+    {
+      "id": "interacting",
+      "type": "external",
+      "label": "Interacting-sys. expert",
+      "sublabel": "knows the interfaces",
+      "explanation": "Example: For Pokemon Go, the smartphone AR kit developer knows the demands of the AR kit the game connects to (illustrative role, stakeholder from 03 Lecture Exercises p.16).\n\nExpert of interacting systems: knows the interfaces and special demands of systems that connect to yours (p.19). Interfacing technology sits in the outer ring (p.13).",
+      "row": 1, "col": 4, "size": [158, 64]
+    },
+    {
+      "id": "values",
+      "type": "security",
+      "label": "Human values",
+      "sublabel": "Schwartz value map",
+      "explanation": "Example: Flotation device: the manufacturer picked successful, healthy and wealth; the industrial designer picked creativity, a world of beauty and successful (03 Lecture Exercises pp.3-6).\n\nSchwartz's theory: ten categories (self-direction, stimulation, hedonism, achievement, power, security, conformity, tradition, benevolence, universalism) on a circular map (p.22). Different values point to different requirements; the traveler was too broad, so users must be split into finer classes (LE p.7).",
+      "row": 2, "col": 1, "size": [158, 64]
+    },
+    {
+      "id": "stakeholder",
+      "type": "frontend",
+      "label": "Stakeholder",
+      "sublabel": "anyone with a stake",
+      "icon": "person",
+      "emphasis": true,
+      "explanation": "Example: Pokemon Go: player, Niantic, Nintendo (32% shareholder), OS providers, AR kit developer, usability expert, privacy consultant, app stores, a restaurant owner adding a PokeStop (03 Lecture Exercises p.16).\n\nClients, customers, past and future users, managers, domain experts, developers, marketing, lawyers, anyone who can add value (p.11). Busy, so get their managers' commitment and do not seem to threaten jobs, autonomy or recognition (p.20).",
+      "row": 2, "col": 2, "size": [158, 64]
+    },
+    {
+      "id": "robertson",
+      "type": "frontend",
+      "label": "Robertson model",
+      "sublabel": "stakeholder rings",
+      "explanation": "Example: Flotation device: cabin crew in the operational work area, the airline in the containing business, the transportation agency (regulator) and the saboteur (negative) in the outside world (illustrative).\n\nRings: intended product at the centre, then the operational work area, the containing business, the outside world. Regulators, negative stakeholders and interfacing technology sit in the outer ring (p.13).",
+      "row": 2, "col": 3, "size": [158, 64]
+    },
+    {
+      "id": "inspector",
+      "type": "external",
+      "label": "Inspector and lawyer",
+      "sublabel": "regulations and laws",
+      "explanation": "Example: A certification inspector checks the flotation device against aviation safety regulations; a lawyer checks liability law (illustrative).\n\nInspector: expert in government and safety regulations (auditors, certification inspectors). Lawyer: knows the relevant laws (p.18). Regulators are in the outer ring; lawyers are internal consultants of the containing business (p.13).",
+      "row": 2, "col": 4, "size": [158, 64]
+    },
+    {
+      "id": "owner",
+      "type": "database",
+      "label": "Owner / client",
+      "sublabel": "pays, has last word",
+      "icon": "briefcase",
+      "explanation": "Example: For in-house software, the owner is probably the users' manager; for mass-market software, the company or its marketing department (p.14).\n\nPays for the software and usually has the last word; for custom work, whoever holds the budget (p.14).",
+      "row": 3, "col": 0, "size": [158, 64]
+    },
+    {
+      "id": "customer",
+      "type": "database",
+      "label": "Customer / buyer",
+      "sublabel": "buys the product",
+      "explanation": "Example: An office manager buying software for staff (p.15).\n\nBuys the product once built; may be the client, the user or someone else. Must take part actively or through a representative such as a marketing person (p.15).",
+      "row": 3, "col": 1, "size": [158, 64]
+    },
+    {
+      "id": "user",
+      "type": "database",
+      "label": "User",
+      "sublabel": "current and future",
+      "icon": "person",
+      "explanation": "Example: The Pokemon Go player (03 Lecture Exercises p.16); the traveler who wears a flotation device (LE p.2).\n\nUser of the current and future system; knows what to keep or improve. Includes expert users and users with disabilities. Choose users with care: different seniority, speaking with authority, motivated (p.21).",
+      "row": 3, "col": 2, "size": [158, 64]
+    },
+    {
+      "id": "domainexpert",
+      "type": "database",
+      "label": "Domain expert",
+      "sublabel": "knows the domain",
+      "explanation": "Example: A meteorologist for a weather forecasting system (p.16).\n\nKnows the problem domain, typical users, the environment and relevant standards (p.16).",
+      "row": 3, "col": 3, "size": [158, 64]
+    },
+    {
+      "id": "negative",
+      "type": "external",
+      "label": "Negative stakeholder",
+      "sublabel": "wants it to fail",
+      "explanation": "Example: The saboteur listed among the flotation-device stakeholders (03 Lecture Exercises p.2).\n\nDoes not want the project to succeed. Understand why: they may hold competing requirements worth considering (p.19). Outer ring of the Robertson model (p.13).",
+      "row": 3, "col": 4, "size": [158, 64]
+    },
+    {
+      "id": "market",
+      "type": "database",
+      "label": "Market researcher",
+      "sublabel": "knows market trends",
+      "explanation": "Example: For a mass-market game like Pokemon Go there is no single customer to ask, so a market research specialist speaks for players' needs (illustrative).\n\nMarket research specialist: knows market trends and needs; can stand in for the customer in mass-market products (p.18).",
+      "row": 4, "col": 1, "size": [158, 64]
+    },
+    {
+      "id": "userclass",
+      "type": "security",
+      "label": "User classes",
+      "sublabel": "split users by traits",
+      "explanation": "Example: Flotation-device users split into frequent, novice, elderly, pregnant and non-swimming travelers, travelers with small children or disabilities, cabin crew, maintenance crew and rescuers (03 Lecture Exercises p.8).\n\nClassify by access privilege, tasks, features used, frequency, domain and computer expertise, platform, language or culture, direct or indirect interaction, disfavored users, software agents (p.24).",
+      "row": 4, "col": 2, "size": [158, 64]
+    },
+    {
+      "id": "persona",
+      "type": "security",
+      "label": "Persona",
+      "sublabel": "probable fictitious user",
+      "emphasis": true,
+      "explanation": "Example: Cab, flight attendant (\"Safety comes first!\"): safety knowledge 10/10; goal to make all passengers familiar with safety procedures; pain points unclear life vest instructions and an unreliable vest (03 Lecture Exercises p.10).\n\nFictitious but probable user of an important user class, not an outlier; used when real users are unavailable or too many (p.25). Built from real data; a name and photo give focus and empathy, but it cannot interact (p.26).",
+      "row": 4, "col": 3, "size": [158, 64]
+    },
+    {
+      "id": "varied",
+      "type": "security",
+      "label": "VARIED",
+      "sublabel": "persona quality check",
+      "explanation": "Example: Martin, the traveler who cannot swim, fails Actionable: his activities, drivers and goals all describe his archaeology career, nothing about the vest (03 Lecture Exercises p.14).\n\nVivid, Actionable, Real, Identifiable, Exact, Detailed (p.28).",
+      "row": 4, "col": 4, "size": [158, 64]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Typical stakeholder roles",
+      "wraps": ["owner", "customer", "user", "domainexpert", "negative"]
+    }
+  ],
+  "connections": [
+    {"id": "el-ch", "from": "elicitation", "to": "challenges", "label": "faces"},
+    {"id": "el-tasks", "from": "elicitation", "to": "tasks", "label": "steps"},
+    {"id": "tasks-plan", "from": "tasks", "to": "plan", "label": "before"},
+    {"id": "plan-doc", "from": "plan", "to": "firstdoc", "label": "yields"},
+    {"id": "el-src", "from": "elicitation", "to": "sources", "label": "draws on", "variant": "emphasis"},
+    {"id": "telis-src", "from": "telis", "to": "sources", "label": "sorts"},
+    {"id": "src-stake", "from": "sources", "to": "stakeholder", "label": "includes", "variant": "emphasis"},
+    {"id": "stake-values", "from": "stakeholder", "to": "values", "label": "hold"},
+    {"id": "stake-rob", "from": "stakeholder", "to": "robertson", "label": "rings"},
+    {"id": "rob-sweng", "from": "robertson", "to": "sweng", "label": "core team"},
+    {"id": "rob-int", "from": "robertson", "to": "interacting", "label": "outer ring"},
+    {"id": "rob-insp", "from": "robertson", "to": "inspector", "label": "outer"},
+    {"id": "rob-neg", "from": "robertson", "to": "negative", "label": "outer ring"},
+    {"id": "stake-owner", "from": "stakeholder", "to": "owner"},
+    {"id": "stake-customer", "from": "stakeholder", "to": "customer"},
+    {"id": "stake-user", "from": "stakeholder", "to": "user"},
+    {"id": "stake-domain", "from": "stakeholder", "to": "domainexpert"},
+    {"id": "market-customer", "from": "market", "to": "customer", "label": "stands in for"},
+    {"id": "user-class", "from": "user", "to": "userclass", "label": "split into", "variant": "emphasis"},
+    {"id": "persona-class", "from": "persona", "to": "userclass", "label": "of a"},
+    {"id": "varied-persona", "from": "varied", "to": "persona", "label": "checks"}
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Examples: process and sources",
+      "items": [
+        "Elicitation: ask travelers, cabin crew, rescuers what the flotation device must do (illustrative)",
+        "Challenges: scope, stakeholder understanding, changing requirements",
+        "Tasks: ask why, brainstorm unmentioned needs, then negotiate and record (illustrative)",
+        "Plan: explore usage scenarios via surveys, workshops, interviews",
+        "First document: \"life vest instructions unclear\", \"jacket hard to reach\"",
+        "Sources: current vest manual, competing devices, aviation standards (illustrative)",
+        "TELIS: People, Environment, Vision, Infrastructure, Activities"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Examples: stakeholders",
+      "items": [
+        "Stakeholder: Pokemon Go player, Niantic, Nintendo, app stores, PokeStop restaurant owner",
+        "Robertson: cabin crew in work area, agency and saboteur outside (illustrative)",
+        "Owner: users' manager for in-house software",
+        "Customer: office manager buying for staff",
+        "User: Pokemon Go player; flotation-device traveler",
+        "Domain expert: meteorologist for weather forecasting",
+        "Software engineer: Niantic estimates AR feature cost (illustrative)",
+        "Inspector / lawyer: certification against aviation rules (illustrative)",
+        "Market researcher: speaks for players of a mass-market game (illustrative)",
+        "Interacting-system expert: AR kit developer (illustrative role)",
+        "Negative: the saboteur"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Examples: understanding users",
+      "items": [
+        "Values: manufacturer = successful, healthy, wealth; designer = creativity, beauty",
+        "User classes: elderly, pregnant, non-swimming travelers, cabin crew, rescuers",
+        "Persona: Cab, flight attendant, \"Safety comes first!\"",
+        "VARIED: Martin the archaeologist fails Actionable"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Exam essentials",
+      "items": [
+        "Elicitation: discover what the system must do by communicating with stakeholders; first document may be incomplete (pp.4-5)",
+        "Sources: stakeholders, existing docs, existing and competing systems, interfacing systems, standards and legislation (p.11)",
+        "Ten stakeholders: client, customer, user, domain expert, software engineer, inspector, market researcher, lawyer, interacting-system expert, negative",
+        "Personas: stand in for absent or too-many users; focus and empathy (pp.25-26)",
+        "VARIED: Vivid, Actionable, Real, Identifiable, Exact, Detailed"
+      ]
+    }
+  ]
+}

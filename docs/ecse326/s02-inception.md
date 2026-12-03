@@ -2,6 +2,12 @@
 
 *Lecture 02 — Inception*
 
+## Concept map
+
+How this section's ideas connect, with an example for each. Click a concept, then **Explain**, for its example and slide references; the example cards sit under the map. [Open full screen](maps/s02-concepts.html){target="_blank"}
+
+<iframe class="concept-map" src="../maps/s02-concepts.html" title="Section 2 concept map" loading="lazy"></iframe>
+
 ## Purpose of inception
 
 Inception is the early investigation of a problem before development starts. The goal is to understand the problem well enough to form a justified opinion on whether the system is worth building, and whether deeper exploration is worth paying for (02 Inception pp.4, 30). The activities are:

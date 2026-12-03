@@ -2,6 +2,12 @@
 
 *Lecture 01 — Fundamentals*
 
+## Concept map
+
+How this section's ideas connect, with an example for each. Click a concept, then **Explain**, for its example and slide references; the example cards sit under the map. [Open full screen](maps/s01-concepts.html){target="_blank"}
+
+<iframe class="concept-map" src="../maps/s01-concepts.html" title="Section 1 concept map" loading="lazy"></iframe>
+
 ## What a requirement is
 
 A requirement states a need together with the constraints and conditions attached to it (the IEEE 29148 wording, 01-Fundamentals p.10). The lecture breaks that down into properties:

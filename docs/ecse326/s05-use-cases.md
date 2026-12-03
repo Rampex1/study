@@ -2,6 +2,12 @@
 
 *Lecture 04 — Elicitation Techniques (Part 2)*
 
+## Concept map
+
+How this section's ideas connect, with an example for each. Click a concept, then **Explain**, for its example and slide references; the example cards sit under the map. [Open full screen](maps/s05-concepts.html){target="_blank"}
+
+<iframe class="concept-map" src="../maps/s05-concepts.html" title="Section 5 concept map" loading="lazy"></iframe>
+
 ## Scenarios and why they help
 
 Scenario-based elicitation starts from the user's work, not the product: understand the existing work and its externally observable behaviour first (04 Elicitation Techniques Part 2 p.6). The work is cut into vertical slices, each an end-to-end piece of functionality triggered by an external event. Each slice is a use case, and the slices should be as independent of one another as possible (p.7).
