@@ -23,4 +23,5 @@ This guide covers ECSE 326 Software Requirements Engineering for someone who mis
 13. [Verification and validation](s13-vv.md)
 14. [Lecture exercises](exercises.md): every exercise from the lecture decks, with answers
 15. [Assignments](assignments.md): A1-A4 restated, with model answers
-16. [Final exam](final-exam.md)
+16. [Tutorials](tutorials.md): tutorials 1-9 restated, with the official solutions
+17. [Final exam](final-exam.md)
