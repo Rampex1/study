@@ -1,0 +1,561 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "ECSE 316 S5: Fourier transform concept map",
+    "output": ".archify/maps/ecse316/s05-concepts.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "legend": {
+      "entries": {
+        "frontend": {
+          "label": "From series to FT"
+        },
+        "backend": {
+          "label": "Standard pairs"
+        },
+        "database": {
+          "label": "Reading a spectrum"
+        },
+        "cloud": {
+          "label": "Impulse pairs"
+        },
+        "security": {
+          "label": "Properties"
+        },
+        "external": {
+          "label": "Modulation"
+        }
+      }
+    },
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "grid",
+    "cols": 6,
+    "cellW": 158,
+    "gapX": 66,
+    "gapY": 72
+  },
+  "components": [
+    {
+      "id": "ext",
+      "type": "frontend",
+      "label": "Periodic extension",
+      "sublabel": "Dn = X(nω0)/T0",
+      "explanation": "Example: Example 6: w(t) = 2 on |t| < 1, W(ω) = 4·sinc ω, repeated every 3 s: Dn = W(2πn/3)/3 = (4/3)·sinc(2πn/3), D0 = 4/3, D1 ≈ 0.551.\n\nRepeat a pulse every T0 > its width. Its coefficients are samples of X(ω), spaced ω0 apart and scaled by 1/T0; X depends only on the pulse, not on T0 (L6 pp.1–2).",
+      "row": 0,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "limit",
+      "type": "frontend",
+      "label": "Limit T0 → ∞",
+      "sublabel": "sum becomes an integral",
+      "explanation": "Example: Repeating a pulse every 3 s puts harmonic lines 2π/3 ≈ 2.09 rad/s apart; every 30 s, 0.209 rad/s apart. As T0 → ∞ they fill in X(ω) (illustrative).\n\nΔω = ω0 = 2π/T0 shrinks and 1/T0 = Δω/2π, so the synthesis sum is a Riemann sum that tends to (1/2π)∫ X(ω)e^(jωt) dω (L6 pp.2–3).",
+      "row": 0,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "synth",
+      "type": "frontend",
+      "label": "Synthesis integral",
+      "sublabel": "x = (1/2π)∫ X·e^(jωt) dω",
+      "explanation": "Example: Synthesis of 2πδ(ω − ω0) sifts at ω0 and gives e^(jω0t); synthesis of δ(ω) gives 1/2π (L6 p.6).\n\nPlus sign and the 1/2π. At a jump it gives the midpoint, as for the series (L6 p.3).",
+      "row": 0,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "anal",
+      "type": "frontend",
+      "label": "Analysis integral",
+      "sublabel": "X(ω) = ∫ x·e^(−jωt) dt",
+      "explanation": "Example: x(t) = 2 on 0 < t < 1: X(ω) = 2(1 − e^(−jω))/(jω) = 2·sinc(ω/2)·e^(−jω/2); X(0) = 2, the area; |X(π)| = 4/π ≈ 1.273, ∠X(π) = −π/2 (Example 1).\n\nMinus sign, ω in rad/s; the course writes X(ω), not X(jω). X(ω) is a spectral density over every real ω, where the series had lines at nω0 (L6 pp.2–3).",
+      "row": 0,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ],
+      "emphasis": true
+    },
+    {
+      "id": "exist",
+      "type": "frontend",
+      "label": "Existence",
+      "sublabel": "∫|x| dt < ∞ suffices",
+      "explanation": "Example: e^(−2t)u(t) has ∫|x| = 1/2, so its integral exists; the constant 1 and cos(ωc·t) are not absolutely integrable and get transforms with impulses.\n\nIf ∫|x(t)| dt is finite the analysis integral exists. Constants and sinusoids need generalized transforms (L6 pp.3, 6).",
+      "row": 0,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "causal",
+      "type": "backend",
+      "label": "Causal exponential",
+      "sublabel": "e^(−at)u(t) ↔ 1/(a + jω)",
+      "explanation": "Example: 5e^(−2t)u(t) ↔ 5/(2 + jω), with X(0) = 2.5, the area of the signal (Example 3).\n\n∫ from 0 to ∞ of e^(−(a + jω)t) dt = 1/(a + jω); the upper limit vanishes because e^(−at) → 0, which is where a > 0 is needed (L6 p.4).",
+      "row": 1,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "rect",
+      "type": "backend",
+      "label": "Rectangular pulse",
+      "sublabel": "P·sinc(ωP/2)",
+      "explanation": "Example: w(t) = 2 on |t| < 1 (P = 2): W(ω) = 2·2·sinc(ω) = 4·sinc ω, W(0) = 4 (Example 4a). Midterm 1 asked for this from the definition, with the value at ω = 0.\n\nP(0) = P, the area. Zeros at ω = 2πk/P, k ≠ 0: a wider pulse has a narrower spectrum. Real, changes sign; phase π where negative (L6 p.11 practice 2).",
+      "row": 1,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "twosided",
+      "type": "backend",
+      "label": "Two-sided exponential",
+      "sublabel": "e^(−a|t|) ↔ 2a/(a² + ω²)",
+      "explanation": "Example: e^(−3|t|) ↔ 1/(3 − jω) + 1/(3 + jω) = 6/(9 + ω²); G(0) = 2/3 = the area, and G halves at ω = 3 rad/s (Example 2).\n\nSplit the analysis integral at t = 0. Real and even signal, real and even transform (L6 p.11 practice 1).",
+      "row": 1,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "tri",
+      "type": "backend",
+      "label": "Triangle",
+      "sublabel": "τ·sinc²(ωτ/2)",
+      "explanation": "Example: τ = 1: the unit triangle on |t| ≤ 1 has X(ω) = sinc²(ω/2), X(0) = 1, zeros at ω = 2πk, never negative (illustrative).\n\nTwo equal rectangles of width τ convolve to τ − |t|; divide by τ and use the convolution property: R(ω)²/τ = τ·sinc²(ωτ/2) (L6 p.11 practice 4).",
+      "row": 2,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "magphase",
+      "type": "database",
+      "label": "Magnitude and phase",
+      "sublabel": "|X(ω)| even, ∠X(ω) odd",
+      "explanation": "Example: 5/(2 + jω): at ω = 6, |X| = 5/√40 ≈ 0.791 and ∠X = −tan⁻¹3 ≈ −1.249; at ω = −6 the phase is +1.249 (Example 3).\n\nFor 1/(a + jω): |X| = 1/√(a² + ω²), ∠X = −tan⁻¹(ω/a). Phase is angle of numerator minus angle of denominator. Magnitude alone does not fix the waveform (L6 pp.4–5).",
+      "row": 1,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "bw",
+      "type": "database",
+      "label": "Bandwidth",
+      "sublabel": "extent at ω > 0",
+      "explanation": "Example: Example 5: the message is baseband with B = 2000 rad/s ≈ 318.3 Hz; the modulated signal is bandpass on [8000, 12000], B = 4000 rad/s.\n\nBaseband: B = ωB. Bandpass: B = ωH − ωL; the centre frequency is not the bandwidth. Divide rad/s by 2π for Hz. Higher |ω| means faster oscillation (L6 p.5).",
+      "row": 2,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "db3",
+      "type": "database",
+      "label": "−3 dB bandwidth",
+      "sublabel": "|X| = |X(0)|/√2",
+      "explanation": "Example: 5/(2 + jω): |X| = 2.5/√2 at ω = 2 rad/s ≈ 0.318 Hz. A 10% threshold gives √396 ≈ 19.90 rad/s instead (Example 3).\n\n1/√(a² + ω²) never reaches zero, so an effective bandwidth needs a stated threshold; −3 dB is 20·log10(1/√2) ≈ −3.01 dB, at ω = a for 1/(a + jω) (L6 p.5).",
+      "row": 3,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "delta",
+      "type": "cloud",
+      "label": "Impulse δ(t) ↔ 1",
+      "sublabel": "every frequency equally",
+      "explanation": "Example: Sift the analysis integral at t = 0: ∫ δ(t)e^(−jωt) dt = 1. With the delay rule, δ(t − 2) ↔ e^(−j2ω) (illustrative).\n\nAn impulse contains every frequency with the same weight (L6 p.6).",
+      "row": 0,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "constexp",
+      "type": "cloud",
+      "label": "Constant, exponential",
+      "sublabel": "1 ↔ 2πδ(ω)",
+      "explanation": "Example: 3 ↔ 6πδ(ω): a constant has only DC. e^(jω0t) ↔ 2πδ(ω − ω0) (L6 p.6).\n\nSynthesis of δ(ω) gives 1/2π, so scale by 2π. The weight is 2π times the coefficient of the exponential (L6 p.6).",
+      "row": 1,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "cos",
+      "type": "cloud",
+      "label": "Cosine and sine",
+      "sublabel": "π[δ(ω − ωc) + δ(ω + ωc)]",
+      "explanation": "Example: 4·cos(2t) ↔ 4π[δ(ω − 2) + δ(ω + 2)]. sin(ωc·t) ↔ (π/j)[δ(ω − ωc) − δ(ω + ωc)].\n\nEuler's identity plus linearity on the exponential pair (L6 p.6).",
+      "row": 2,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "perft",
+      "type": "cloud",
+      "label": "FT of periodic signal",
+      "sublabel": "2π Σ Dn·δ(ω − nω0)",
+      "explanation": "Example: 3 + 4cos(2t) ↔ 6πδ(ω) + 4πδ(ω − 2) + 4πδ(ω + 2). Example 6: weights 8π/3, 2√3, −√3, 0 at ω = 0, ±2π/3, ±4π/3, ±2π.\n\nImpulses at the harmonics with weights 2πDn = ω0·Xp(nω0). Keep Xp(ω), Dn and the impulse train apart; a harmonic on a zero of Xp is missing (L6 p.10).",
+      "row": 2,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "lin",
+      "type": "security",
+      "label": "Linearity",
+      "sublabel": "Ax + Bh ↔ AX + BH",
+      "explanation": "Example: w(t) = x(t) + x(−t) with X = 2·sinc(ω/2)e^(−jω/2): W = 2·sinc(ω/2)(e^(−jω/2) + e^(jω/2)) = 4·sinc ω (Example 4a).\n\nTransforms of sums add (L6 p.7). It turns a periodic signal's exponentials into a row of impulses (L6 p.10).",
+      "row": 3,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "delay",
+      "type": "security",
+      "label": "Delay",
+      "sublabel": "× e^(−jω·td)",
+      "explanation": "Example: e^(−3|t − 2|) ↔ 6e^(−j2ω)/(9 + ω²): magnitude unchanged, phase gains −2ω (Example 2c).\n\nSubstitute v = t − td. Only the phase changes (L6 p.7).",
+      "row": 2,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "scale",
+      "type": "security",
+      "label": "Scaling and reversal",
+      "sublabel": "x(bt) ↔ X(ω/b)/|b|",
+      "explanation": "Example: x(3t − 1) = x(3(t − 1/3)): scale to (1/3)X(ω/3), then delay by 1/3, not 1: Z = (2/3)·sinc(ω/6)e^(−jω/2) (Example 4c). Reversal: x(−t) ↔ X(−ω).\n\nCompressing in time stretches the spectrum and lowers it by 1/|b|. Reversal is b = −1. For x(bt − c), scale first, then delay by c/b (L6 p.7).",
+      "row": 2,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "convprod",
+      "type": "security",
+      "label": "Convolution ↔ product",
+      "sublabel": "x * h ↔ X(ω)H(ω)",
+      "explanation": "Example: The triangle (r * r)(t)/τ has transform R(ω)²/τ. For an LTI system Y(ω) = X(ω)H(ω).\n\nSubstitute the convolution integral into the analysis integral and swap the order: a convolution becomes a multiplication (L6 p.8).",
+      "row": 3,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "multconv",
+      "type": "security",
+      "label": "Product ↔ convolution",
+      "sublabel": "x·h ↔ (1/2π)(X * H)",
+      "explanation": "Example: m(t)·cos(ωc·t) ↔ (1/2π)·M * π[δ(ω − ωc) + δ(ω + ωc)] = ½M(ω − ωc) + ½M(ω + ωc) (L6 p.9).\n\nThe 1/2π comes from the synthesis formula. Do not mix up the two: convolution in time is a product in frequency, and a product in time is a convolution in frequency (L6 p.8).",
+      "row": 3,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "fshift",
+      "type": "security",
+      "label": "Frequency shift",
+      "sublabel": "x·e^(jωc·t) ↔ X(ω − ωc)",
+      "explanation": "Example: e^(−t)u(t)·e^(j5t) ↔ 1/(1 + j(ω − 5)) (illustrative).\n\nFrom the Midterm 1 formula sheet, not the slides: ∫ x(t)e^(jωc·t)e^(−jωt) dt = X(ω − ωc). Modulation is this rule on the two halves of cos(ωc·t).",
+      "row": 4,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "mod",
+      "type": "external",
+      "label": "Modulation (DSB-SC)",
+      "sublabel": "½M(ω − ωc) + ½M(ω + ωc)",
+      "explanation": "Example: M(ω) = 1 − |ω|/2000 on |ω| < 2000, carrier 10⁴ rad/s: positive band [8000, 12000], B = 4000 rad/s; Y(10⁴) = 0.5, Y(9000) = 0.25, Y(0) = 0 (Example 5).\n\nTwo half-height copies of M at ±ωc; bandwidth 2W, twice the message's W. No overlap if ωc > W. No carrier impulse appears: double-sideband suppressed carrier (L6 p.9). Midterm 1 asked for the formula and the band edges.",
+      "row": 4,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "ext-limit",
+      "from": "ext",
+      "to": "limit",
+      "label": "T0 → ∞"
+    },
+    {
+      "id": "limit-synth",
+      "from": "limit",
+      "to": "synth",
+      "label": "sum→∫"
+    },
+    {
+      "id": "anal-synth",
+      "from": "anal",
+      "to": "synth",
+      "label": "invert"
+    },
+    {
+      "id": "anal-exist",
+      "from": "anal",
+      "to": "exist",
+      "label": "needs"
+    },
+    {
+      "id": "exist-constexp",
+      "from": "exist",
+      "to": "constexp",
+      "label": "else impulses"
+    },
+    {
+      "id": "delta-constexp",
+      "from": "delta",
+      "to": "constexp",
+      "label": "δ in frequency"
+    },
+    {
+      "id": "anal-causal",
+      "from": "anal",
+      "to": "causal",
+      "label": "e^(−at)u(t)"
+    },
+    {
+      "id": "anal-rect",
+      "from": "anal",
+      "to": "rect",
+      "label": "∫ over |t| < P/2",
+      "variant": "emphasis"
+    },
+    {
+      "id": "anal-twosided",
+      "from": "anal",
+      "to": "twosided",
+      "label": "split at t = 0"
+    },
+    {
+      "id": "causal-magphase",
+      "from": "causal",
+      "to": "magphase",
+      "label": "plot"
+    },
+    {
+      "id": "magphase-bw",
+      "from": "magphase",
+      "to": "bw",
+      "label": "extent, ω > 0"
+    },
+    {
+      "id": "bw-db3",
+      "from": "bw",
+      "to": "db3",
+      "label": "threshold"
+    },
+    {
+      "id": "rect-scale",
+      "from": "rect",
+      "to": "scale",
+      "label": "wider pulse, narrower X"
+    },
+    {
+      "id": "scale-delay",
+      "from": "scale",
+      "to": "delay",
+      "label": "then"
+    },
+    {
+      "id": "delay-magphase",
+      "from": "delay",
+      "to": "magphase",
+      "label": "phase only"
+    },
+    {
+      "id": "rect-tri",
+      "from": "rect",
+      "to": "tri",
+      "label": "r * r"
+    },
+    {
+      "id": "convprod-tri",
+      "from": "convprod",
+      "to": "tri",
+      "label": "R²/τ"
+    },
+    {
+      "id": "multconv-convprod",
+      "from": "multconv",
+      "to": "convprod",
+      "label": "dual"
+    },
+    {
+      "id": "lin-perft",
+      "from": "lin",
+      "to": "perft",
+      "label": "Σ Dn·e^(jnω0t)"
+    },
+    {
+      "id": "lin-cos",
+      "from": "lin",
+      "to": "cos",
+      "label": "sum of two"
+    },
+    {
+      "id": "constexp-cos",
+      "from": "constexp",
+      "to": "cos",
+      "label": "Euler"
+    },
+    {
+      "id": "constexp-perft",
+      "from": "constexp",
+      "to": "perft",
+      "label": "weights 2πDn"
+    },
+    {
+      "id": "multconv-mod",
+      "from": "multconv",
+      "to": "mod",
+      "label": "× cos(ωc·t)",
+      "variant": "emphasis"
+    },
+    {
+      "id": "fshift-mod",
+      "from": "fshift",
+      "to": "mod",
+      "label": "halves"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Examples: from series to transform",
+      "items": [
+        "Periodic extension: W(ω) = 4·sinc ω every 3 s gives Dn = (4/3)sinc(2πn/3)",
+        "Limit: lines 2π/3 apart for T0 = 3 s merge as T0 → ∞",
+        "Analysis: 2 on (0, 1) gives 2·sinc(ω/2)e^(−jω/2)",
+        "Synthesis: 2πδ(ω − ω0) gives back e^(jω0t)",
+        "Existence: e^(−2t)u(t) yes; constant and cosine need impulses"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Examples: pairs and spectra",
+      "items": [
+        "Causal exp: 5e^(−2t)u(t) ↔ 5/(2 + jω)",
+        "Rect: 2 on |t| < 1 ↔ 4·sinc ω",
+        "Two-sided: e^(−3|t|) ↔ 6/(9 + ω²)",
+        "Triangle: τ = 1 gives sinc²(ω/2)",
+        "Magnitude, phase: |X(6)| ≈ 0.791, ∠X(6) ≈ −1.249",
+        "Bandwidth: message 2000 rad/s, modulated 4000 rad/s",
+        "−3 dB: ω = 2 rad/s ≈ 0.318 Hz for 5/(2 + jω)"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Examples: impulses, properties, modulation",
+      "items": [
+        "δ(t) ↔ 1; 3 ↔ 6πδ(ω); 4cos 2t ↔ 4π[δ(ω − 2) + δ(ω + 2)]",
+        "Periodic: 3 + 4cos 2t ↔ 6πδ(ω) + 4πδ(ω ∓ 2)",
+        "Linearity: x + x(−t) gives 4·sinc ω",
+        "Delay: e^(−3|t − 2|) gains phase −2ω only",
+        "Scaling: x(3t − 1) = x(3(t − 1/3)), delay 1/3 not 1",
+        "Convolution ↔ product: triangle = R²/τ",
+        "Product ↔ convolution: m·cos gives ½M(ω ∓ ωc)",
+        "Modulation: band [8000, 12000] rad/s, B = 4000"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Exam essentials",
+      "items": [
+        "X(ω) = ∫ x e^(−jωt) dt; x = (1/2π)∫ X e^(jωt) dω",
+        "X(0) = area; rect P·sinc(ωP/2) zeros at 2πk/P (Midterm 1)",
+        "Dn = X(nω0)/T0; periodic FT weights 2πDn",
+        "Convolution in time = product in frequency, and back with 1/2π",
+        "m·cos(ωc·t): band [ωc − W, ωc + W], bandwidth 2W"
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Standard pairs",
+      "wraps": [
+        "causal",
+        "rect",
+        "twosided"
+      ]
+    },
+    {
+      "kind": "region",
+      "label": "Impulse pairs",
+      "wraps": [
+        "delta",
+        "constexp",
+        "cos"
+      ]
+    }
+  ]
+}

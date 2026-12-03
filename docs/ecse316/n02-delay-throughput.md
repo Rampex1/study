@@ -4,6 +4,12 @@
 
 How long does a packet take to cross a network, how fast can a file get through, and which layer of the protocol stack does what? This page works the delay calculations that Midterm 1 spent 12 marks on: one packet over two links, several packets through a router with a timing table, and throughput before and after a link upgrade. It ends with the five-layer stack and encapsulation. No networking formulas were on the midterm formula sheets, so learn the ones here.
 
+## Concept map
+
+How this section's ideas connect, with an example for each. Click a concept, then **Explain**, for its example and lecture references; the example cards sit under the map. [Open full screen](maps/n02-concepts.html){target="_blank"}
+
+<iframe class="concept-map" src="../maps/n02-concepts.html" title="N2 concept map" loading="lazy"></iframe>
+
 ## How delay and loss occur
 
 Packets wait in router buffers for their turn on the output link. The queue grows whenever the arrival rate to a link temporarily exceeds the link's capacity. The buffer is finite: when it is full, an arriving packet is **dropped** (lost) (L01 p.37).

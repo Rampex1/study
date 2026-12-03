@@ -1,0 +1,674 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "ECSE 316 S6: Discrete-time signals and the DTFT concept map",
+    "output": ".archify/maps/ecse316/s06-concepts.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "legend": {
+      "entries": {
+        "frontend": {
+          "label": "Sequences"
+        },
+        "backend": {
+          "label": "Index operations"
+        },
+        "database": {
+          "label": "Impulse and step"
+        },
+        "security": {
+          "label": "Convolution"
+        },
+        "cloud": {
+          "label": "DT exponentials"
+        },
+        "external": {
+          "label": "DTFT"
+        },
+        "messagebus": {
+          "label": "DTFT properties"
+        }
+      }
+    },
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "grid",
+    "cols": 6,
+    "cellW": 158,
+    "gapX": 66,
+    "gapY": 72
+  },
+  "components": [
+    {
+      "id": "dts",
+      "type": "frontend",
+      "label": "Discrete-time signal",
+      "sublabel": "sequence x[n], n ∈ ℤ",
+      "explanation": "Example: Example 2's x[n]: x[−1] = 1, x[0] = 3, x[1] = 2, x[2] = −1, x[3] = 2, and 0 elsewhere, drawn as a stem plot with one stem per sample and no curve joining them.\n\nA sequence x[n] defined only at integers n; values may be real or complex and are not rounded (discrete time is about the index, not the amplitudes). There is nothing between n and n + 1 (L7 p.1).",
+      "row": 0,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ],
+      "emphasis": true
+    },
+    {
+      "id": "energy",
+      "type": "frontend",
+      "label": "Energy E_x",
+      "sublabel": "Σ |x[n]|²",
+      "explanation": "Example: x₁[n] = 3δ[n+1] − 2δ[n−1] + δ[n−4] has E = 9 + 4 + 1 = 14 and P = 0: an energy signal. (0.8)ⁿu[n] has E = Σ(0.64)ⁿ = 1/(1 − 0.64) = 25/9 ≈ 2.778, an energy signal that never ends (Example 1).\n\nE_x = Σ|x[n]|². An energy signal has 0 < E_x < ∞, and then P_x = 0. A finite sequence always has finite energy (L7 p.1).",
+      "row": 0,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "power",
+      "type": "frontend",
+      "label": "Average power P_x",
+      "sublabel": "mean over 2N + 1 samples",
+      "explanation": "Example: 3cos(πn/2) repeats 3, 0, −3, 0 (N₀ = 4), so P = (9 + 0 + 9 + 0)/4 = 4.5 and E = ∞: a power signal. u[n] has P = lim (N + 1)/(2N + 1) = 1/2 (Example 1).\n\nP_x = lim 1/(2N + 1)·Σ_{n=−N}^{N} |x[n]|²; the window holds 2N + 1 samples. A power signal has 0 < P_x < ∞ and E_x = ∞; some signals are neither. Periodic: average |x|² over one period (L7 p.1).",
+      "row": 0,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "shift",
+      "type": "backend",
+      "label": "Shift",
+      "sublabel": "x[n − n₀]: delay/advance",
+      "explanation": "Example: x[n − 1] moves the peak 3 of Example 2's x from n = 0 to n = 1; x[n + 1] moves it to n = −1. All five samples survive, so the energy stays 19 (illustrative, using Example 2's x).\n\nDelay by n₀ > 0: the sample at k moves to k + n₀. Advance x[n + n₀]: it moves to k − n₀. Keeps every sample and the energy (L7 p.2).",
+      "row": 1,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "reversal",
+      "type": "backend",
+      "label": "Reversal",
+      "sublabel": "x[−n]: mirror about 0",
+      "explanation": "Example: w[n] = x[1 − n] = x[−(n − 1)]: reverse, then delay by 1. For Example 2's x it gives 2, −1, 2, 3, 1 at n = −2, …, 2, with E_w = E_x = 19.\n\nThe sample at k moves to −k; no samples are lost (L7 p.2). For a combined x[c − n], reverse first and then shift, or read each output sample directly: w at n is x at c − n.",
+      "row": 1,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "decim",
+      "type": "backend",
+      "label": "Decimation",
+      "sublabel": "x[Mn]: drops samples",
+      "explanation": "Example: d[n] = x[2n] of Example 2's x keeps only d[0] = 3 and d[1] = −1, so E_d = 10 < E_x = 19. The samples at odd n (values 1, 2, 2) are gone (Example 2).\n\nKeeps only the samples at multiples of M and moves Mk to k. Decimation generally loses information: unlike continuous-time compression it cannot be undone (L7 p.3).",
+      "row": 2,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "expand",
+      "type": "backend",
+      "label": "Expansion",
+      "sublabel": "x[n/L]: inserts zeros",
+      "explanation": "Example: expanding d by 2 gives z[0] = 3, z[2] = −1 and zeros elsewhere, so z ≠ x because x[−1], x[1], x[3] ≠ 0. Expanding x by 3 and then decimating by 3 returns x exactly (Example 2).\n\nz[n] = x[n/L] when L divides n, else 0: L − 1 zeros between samples, and every value kept (z[Lk] = x[k]). Decimating by the same factor gives x back (L7 p.3).",
+      "row": 2,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "impulse",
+      "type": "database",
+      "label": "Unit impulse δ[n]",
+      "sublabel": "1 at n = 0, else 0",
+      "explanation": "Example: δ[n] + 2δ[n − 1] − δ[n − 2] is the sequence 1, 2, −1 at n = 0, 1, 2. Aδ[n − k] is a single sample of value A at n = k.\n\nδ[n] = 1 at n = 0 and 0 elsewhere: an ordinary sequence, with no limit or area argument needed, unlike δ(t) (L7 p.5).",
+      "row": 1,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ],
+      "emphasis": true
+    },
+    {
+      "id": "decomp",
+      "type": "database",
+      "label": "Impulse decomposition",
+      "sublabel": "x[n] = Σ x[k]δ[n − k]",
+      "explanation": "Example: Example 3's input is x[n] = 2δ[n] − δ[n − 1] + 3δ[n − 2]: three weighted, shifted impulses.\n\nEvery sequence is a sum of weighted, shifted impulses (L7 p.5). Writing a short sequence this way is the fastest route to its energy, its DTFT and its convolutions.",
+      "row": 2,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "step",
+      "type": "database",
+      "label": "Unit step u[n]",
+      "sublabel": "1 for n ≥ 0; u[0] = 1",
+      "explanation": "Example: δ[n] = u[n] − u[n − 1] and u[n] = Σ_{k≤n} δ[k]. u[n] itself has E = ∞ and P = 1/2 (Example 1).\n\nu[n] = 1 for n ≥ 0 and 0 for n < 0; in particular u[0] = 1. A difference of steps gives the impulse, and a running sum of impulses gives the step (L7 p.6).",
+      "row": 3,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "pulse",
+      "type": "database",
+      "label": "Pulse from two steps",
+      "sublabel": "u[n − a] − u[n − b]",
+      "explanation": "Example: g[n] = u[n + 2] − u[n − 3] is 1 for n = −2, …, 2: five samples, energy 5, power 0 (Example 5).\n\nu[n] − u[n − K] is 1 for n = 0, …, K − 1: K samples (L7 p.6). In general u[n − a] − u[n − b] with a < b is 1 for a ≤ n ≤ b − 1; the second step switches off at b, so b is excluded (generalising L7 p.6).",
+      "row": 4,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "conv",
+      "type": "security",
+      "label": "DT convolution",
+      "sublabel": "y[n] = Σ x[k]h[n − k]",
+      "explanation": "Example: h[n] = δ[n+1] + 2δ[n] − δ[n−1] and x[n] = 2δ[n] − δ[n−1] + 3δ[n−2] give y[n] = 2δ[n+1] + 3δ[n] − δ[n−1] + 7δ[n−2] − 3δ[n−3] (Example 3).\n\nThe output of an LTI system is the input convolved with the impulse response (L7 p.4). Evaluate by flip and shift, by a sum of shifted impulse responses, or by multiplying DTFT polynomials (L7 p.13); use one as a check on another.",
+      "row": 3,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ],
+      "emphasis": true
+    },
+    {
+      "id": "flip",
+      "type": "security",
+      "label": "Flip and shift",
+      "sublabel": "reverse h, slide, sum",
+      "explanation": "Example: y[1] = x[0]h[1] + x[1]h[0] + x[2]h[−1] = 2(−1) + (−1)(2) + 3(1) = −1 for Example 3's x and h.\n\nKeep x[k] fixed, reverse h[k] to h[−k], slide it to h[n − k], multiply sample by sample and add. Repeat for each n (L7 p.4).",
+      "row": 3,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "shiftedIR",
+      "type": "security",
+      "label": "Shifted-response sum",
+      "sublabel": "scaled copies of h",
+      "explanation": "Example: y[n] = 2h[n] − h[n − 1] + 3h[n − 2]: rows (2, 4, −2), (−1, −2, 1) and (3, 6, −3), each starting one place further right; the column sums are 2, 3, −1, 7, −3 (Example 3).\n\nEach x[k]δ[n − k] produces x[k]h[n − k], a copy of h moved to start at k and scaled by x[k]; add the copies column by column. The cleanest presentation of a short convolution on the exam.",
+      "row": 4,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "support",
+      "type": "security",
+      "label": "Support and length",
+      "sublabel": "L₁ + L₂ − 1 samples",
+      "explanation": "Example: x on 0 ≤ n ≤ 2 and h on −1 ≤ n ≤ 1 give y on −1 ≤ n ≤ 3: 3 + 3 − 1 = 5 samples (Example 3).\n\nIf x lives on a₁…b₁ and h on a₂…b₂, then y can be nonzero only on a₁ + a₂ … b₁ + b₂, so L₁ and L₂ samples give L₁ + L₂ − 1 (generalising L7 p.4). Write the support first; it tells you which n to compute.",
+      "row": 4,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "dtexp",
+      "type": "cloud",
+      "label": "DT exponential",
+      "sublabel": "e^(jΩn), Ω in rad/sample",
+      "explanation": "Example: e^(jπn) = (−1)ⁿ flips sign at every sample: the fastest possible discrete-time oscillation.\n\ne^(jΩn) = cos(Ωn) + j·sin(Ωn); the phase advances by Ω per sample. |e^(jΩn)| = 1, so its power is 1 and its energy infinite (L7 p.7).",
+      "row": 0,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "labels",
+      "type": "cloud",
+      "label": "Labels repeat every 2π",
+      "sublabel": "Ω and Ω + 2πm: same x[n]",
+      "explanation": "Example: 7π/4 − 2π = −π/4, so e^(j7πn/4) = e^(−jπn/4). For a cosine the sign does not matter, cos(7πn/4) = cos(πn/4); for a sine it flips, sin(7πn/4) = −sin(πn/4).\n\ne^(j2πmn) = 1 at every integer n, so Ω and Ω + 2πm are the same sequence. Only one interval of length 2π matters, usually [−π, π), and the largest distinct frequency is |Ω| = π (L7 p.8).",
+      "row": 0,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "periodic",
+      "type": "cloud",
+      "label": "Periodicity test",
+      "sublabel": "Ω/2π = p/q ⇒ N = q",
+      "explanation": "Example: cos(πn/3) has Ω/2π = 1/6, so N = 6. cos(6πn/5) has Ω/2π = 3/5, so N = 5 (Example 4). cos(n) has Ω/2π = 1/(2π), irrational, so it never repeats exactly.\n\nx[n + N] = x[n] for all n; the smallest such positive N is the fundamental period. e^(jΩn) is periodic only if ΩN = 2πk, i.e. Ω/2π is rational; in lowest terms p/q, N = q (L7 p.9).",
+      "row": 0,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "sumperiod",
+      "type": "cloud",
+      "label": "Period of a sum",
+      "sublabel": "lcm(N₁, N₂)",
+      "explanation": "Example: e^(j(2π/3)n) + e^(j(3π/4)n) has N = lcm(3, 8) = 24 (L7 p.10). cos(6πn/5) + sin(πn/4) repeats every lcm(5, 8) = 40; cos(2n) + sin(πn/4) never repeats (Example 4).\n\nIf x₁ has period N₁ and x₂ has N₂, both repeat after lcm(N₁, N₂) samples. A periodic sequence plus one non-periodic sinusoid is not periodic (L7 p.10).",
+      "row": 1,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "dtft",
+      "type": "external",
+      "label": "DTFT pair",
+      "sublabel": "analysis Σ, synthesis ∫",
+      "explanation": "Example: x[n] = δ[n] + 2δ[n − 1] − δ[n − 2] has X_d(Ω) = 1 + 2e^(−jΩ) − e^(−j2Ω), with X_d(0) = 2 and X_d(π) = −2.\n\nAnalysis X_d(Ω) = Σ x[n]e^(−jΩn); synthesis x[n] = (1/2π)∫_{−π}^{π} X_d(Ω)e^(jΩn) dΩ, over one interval of length 2π (L7 p.11). n is an integer but Ω is continuous, in rad/sample; the subscript d separates it from X(ω) in rad/s.",
+      "row": 1,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ],
+      "emphasis": true
+    },
+    {
+      "id": "dtftper",
+      "type": "external",
+      "label": "2π-periodic spectrum",
+      "sublabel": "X_d(Ω + 2π) = X_d(Ω)",
+      "explanation": "Example: x[n] = (−0.6)ⁿu[n] never repeats in time, yet |X_d(Ω)| has peaks of 2.5 at ±π and minima of 0.625 at 0 and ±2π, repeating every 2π (Example 6).\n\ne^(−j(Ω + 2π)n) = e^(−jΩn) at integer n, so every DTFT is 2π-periodic, even when x[n] does not repeat in time (L7 p.11).",
+      "row": 1,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "geometric",
+      "type": "external",
+      "label": "Causal geometric",
+      "sublabel": "aⁿu[n] ↔ 1/(1 − ae^−jΩ)",
+      "explanation": "Example: (−0.6)ⁿu[n] ↔ 1/(1 + 0.6e^(−jΩ)); |X_d| = 1/√(1.36 + 1.2cosΩ) is largest, 2.5, at Ω = ±π and smallest, 0.625, at Ω = 0 (Example 6).\n\nFor |a| < 1 the series Σ(ae^(−jΩ))ⁿ converges since |ae^(−jΩ)| = |a| < 1 (L7 p.12). Real a > 0: peak 1/(1 − a) at Ω = 0, minimum 1/(1 + a) at ±π (L7 p.12: a = 1/2 gives 2 and 2/3). a < 0: the peak moves to ±π.",
+      "row": 2,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "finite",
+      "type": "external",
+      "label": "DTFT of a finite x",
+      "sublabel": "a few e^(−jΩn) terms",
+      "explanation": "Example: g[n] = u[n + 2] − u[n − 3] (five ones) gives G_d(Ω) = 1 + 2cosΩ + 2cos2Ω, real because g is symmetric about 0, with zeros at Ω = ±2π/5 and ±4π/5 (Example 5).\n\nOnly the nonzero samples contribute: a sample at n₀ adds x[n₀]e^(−jΩn₀), so negative n gives a positive exponent. Symmetric samples pair as e^(jΩk) + e^(−jΩk) = 2cos(Ωk) (L7 p.12).",
+      "row": 2,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "checks",
+      "type": "external",
+      "label": "Checks at Ω = 0 and π",
+      "sublabel": "Σ x[n] and Σ (−1)ⁿx[n]",
+      "explanation": "Example: for g = 1 on n = −2, …, 2, G_d(0) = 5 (the number of samples) and G_d(π) = 1 − 2 + 2 = 1 = 1 − 1 + 1 − 1 + 1 (Example 5).\n\nX_d(0) = Σ x[n] and X_d(π) = Σ (−1)ⁿx[n], because e^(−jπn) = (−1)ⁿ (L7 pp.8, 12). They also check a convolution: Σ y = (Σ x)(Σ h).",
+      "row": 2,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "convprop",
+      "type": "messagebus",
+      "label": "Convolution → product",
+      "sublabel": "(x * h) ↔ X_d·H_d",
+      "explanation": "Example: with q = e^(−jΩ), (2 − q + 3q²)(q⁻¹ + 2 − q) = 2q⁻¹ + 3 − q + 7q² − 3q³; the coefficients 2, 3, −1, 7, −3 are y[−1], …, y[3] of Example 3.\n\n(x * h)[n] ↔ X_d(Ω)H_d(Ω) (L7 p.13). For finite sequences X_d and H_d are polynomials in e^(−jΩ), so multiplying them convolves the coefficient lists: the polynomial method.",
+      "row": 3,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "shiftrev",
+      "type": "messagebus",
+      "label": "Shift, reversal props",
+      "sublabel": "e^(−jΩn₀)X_d, X_d(−Ω)",
+      "explanation": "Example: v[n] = g[n − 2] − g[−n − 2] has V_d(Ω) = (e^(−j2Ω) − e^(j2Ω))G_d(Ω) = −2j·sin(2Ω)·G_d(Ω); V_d(π/4) = −2j(1 + √2), magnitude ≈ 4.828, phase −π/2 (Example 5).\n\nx[n − n₀] ↔ e^(−jΩn₀)X_d(Ω): the magnitude is unchanged, only the phase moves. x[−n] ↔ X_d(−Ω). Together, x[c − n] ↔ e^(−jΩc)X_d(−Ω) (L7 p.13).",
+      "row": 3,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "multprop",
+      "type": "messagebus",
+      "label": "Multiplication property",
+      "sublabel": "periodic convolution",
+      "explanation": "Example: windowing x[n] by the five-sample pulse g[n] gives x[n]g[n] ↔ (1/2π)∫_{−π}^{π} X_d(θ)G_d(Ω − θ) dθ: X_d smeared by 1 + 2cosθ + 2cos2θ (illustrative).\n\nx[n]h[n] ↔ (1/2π)∫_{−π}^{π} X_d(θ)H_d(Ω − θ) dθ. The integral runs over one period only, H_d(Ω − θ) is read from its periodic repetition, and the 1/2π comes from synthesis (L7 p.13).",
+      "row": 4,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "modulation",
+      "type": "messagebus",
+      "label": "Modulation",
+      "sublabel": "e^(jΩ₀n)x ↔ X_d(Ω − Ω₀)",
+      "explanation": "Example: (−0.6)ⁿu[n] = (−1)ⁿ(0.6)ⁿu[n], so shifting 1/(1 − 0.6e^(−jΩ)) by π gives 1/(1 + 0.6e^(−jΩ)), as in Example 6.\n\nNot on the slides: on the Midterm 2 formula sheet but not stated in Lecture 7. It follows from the analysis sum. With Ω₀ = π, (−1)ⁿx[n] ↔ X_d(Ω − π): alternating signs move the spectrum by half a period.",
+      "row": 4,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Index operations",
+      "wraps": [
+        "shift",
+        "reversal",
+        "decim",
+        "expand"
+      ]
+    },
+    {
+      "kind": "region",
+      "label": "DTFT properties",
+      "wraps": [
+        "convprop",
+        "shiftrev",
+        "multprop",
+        "modulation"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "dts-energy",
+      "from": "dts",
+      "to": "energy",
+      "label": "Σ|x|²"
+    },
+    {
+      "id": "dts-power",
+      "from": "dts",
+      "to": "power",
+      "label": "mean"
+    },
+    {
+      "id": "dts-reversal",
+      "from": "dts",
+      "to": "reversal",
+      "label": "re-indexed by"
+    },
+    {
+      "id": "reversal-shift",
+      "from": "reversal",
+      "to": "shift",
+      "label": "x[c−n]"
+    },
+    {
+      "id": "dts-decim",
+      "from": "dts",
+      "to": "decim",
+      "label": "index"
+    },
+    {
+      "id": "decim-expand",
+      "from": "decim",
+      "to": "expand",
+      "label": "undoes",
+      "variant": "dashed"
+    },
+    {
+      "id": "dts-impulse",
+      "from": "dts",
+      "to": "impulse",
+      "label": "built from"
+    },
+    {
+      "id": "impulse-decomp",
+      "from": "impulse",
+      "to": "decomp",
+      "label": "weighted shifts"
+    },
+    {
+      "id": "step-impulse",
+      "from": "step",
+      "to": "impulse",
+      "label": "difference gives"
+    },
+    {
+      "id": "step-pulse",
+      "from": "step",
+      "to": "pulse",
+      "label": "two steps"
+    },
+    {
+      "id": "decomp-conv",
+      "from": "decomp",
+      "to": "conv",
+      "label": "+ LTI gives",
+      "variant": "emphasis"
+    },
+    {
+      "id": "conv-flip",
+      "from": "conv",
+      "to": "flip",
+      "label": "method"
+    },
+    {
+      "id": "conv-shiftedIR",
+      "from": "conv",
+      "to": "shiftedIR",
+      "label": "method"
+    },
+    {
+      "id": "conv-support",
+      "from": "conv",
+      "to": "support",
+      "label": "predicts"
+    },
+    {
+      "id": "labels-dtexp",
+      "from": "labels",
+      "to": "dtexp",
+      "label": "≡"
+    },
+    {
+      "id": "dtexp-periodic",
+      "from": "dtexp",
+      "to": "periodic",
+      "label": "test"
+    },
+    {
+      "id": "periodic-sumperiod",
+      "from": "periodic",
+      "to": "sumperiod",
+      "label": "for sums"
+    },
+    {
+      "id": "dtexp-dtft",
+      "from": "dtexp",
+      "to": "dtft",
+      "label": "building block",
+      "variant": "emphasis"
+    },
+    {
+      "id": "dtft-dtftper",
+      "from": "dtft",
+      "to": "dtftper",
+      "label": "always"
+    },
+    {
+      "id": "dtft-geometric",
+      "from": "dtft",
+      "to": "geometric",
+      "label": "aⁿu[n]"
+    },
+    {
+      "id": "dtft-finite",
+      "from": "dtft",
+      "to": "finite",
+      "label": "short x"
+    },
+    {
+      "id": "finite-checks",
+      "from": "finite",
+      "to": "checks",
+      "label": "check"
+    },
+    {
+      "id": "conv-convprop",
+      "from": "conv",
+      "to": "convprop",
+      "label": "DTFT",
+      "variant": "emphasis"
+    },
+    {
+      "id": "dtft-shiftrev",
+      "from": "dtft",
+      "to": "shiftrev",
+      "label": "obeys"
+    },
+    {
+      "id": "convprop-multprop",
+      "from": "convprop",
+      "to": "multprop",
+      "label": "dual"
+    },
+    {
+      "id": "shiftrev-modulation",
+      "from": "shiftrev",
+      "to": "modulation",
+      "label": "dual"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Examples: sequences and index operations",
+      "items": [
+        "Signal: x = 1, 3, 2, −1, 2 at n = −1…3, drawn as stems",
+        "Energy: 3δ[n+1] − 2δ[n−1] + δ[n−4] has E = 14, P = 0",
+        "Power: 3cos(πn/2) has P = 4.5; u[n] has P = 1/2",
+        "Shift: x[n − 1] moves the peak from n = 0 to n = 1 (illustrative)",
+        "Reversal: x[1 − n] = reverse, then delay by 1",
+        "Decimation: x[2n] keeps 3, −1; E drops from 19 to 10",
+        "Expansion: expand x[2n] by 2 ≠ x; expand by 3 then decimate by 3 = x"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Examples: impulse, step, convolution",
+      "items": [
+        "Impulse: δ[n] + 2δ[n−1] − δ[n−2] = 1, 2, −1 at n = 0, 1, 2",
+        "Decomposition: x = 2δ[n] − δ[n−1] + 3δ[n−2]",
+        "Step: δ[n] = u[n] − u[n−1]",
+        "Pulse: u[n+2] − u[n−3] = five ones, n = −2…2",
+        "Convolution: (2, −1, 3) * (1, 2, −1) = 2, 3, −1, 7, −3 from n = −1",
+        "Flip and shift: y[1] = 2(−1) + (−1)(2) + 3(1) = −1",
+        "Shifted responses: rows 2h[n], −h[n−1], 3h[n−2], add columns",
+        "Support: 0…2 and −1…1 give −1…3, 3 + 3 − 1 = 5 samples"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Examples: exponentials and the DTFT",
+      "items": [
+        "DT exponential: e^(jπn) = (−1)ⁿ, the fastest oscillation",
+        "Labels: e^(j7πn/4) = e^(−jπn/4)",
+        "Periodicity: cos(6πn/5) has N = 5; cos(n) never repeats",
+        "Sum: cos(6πn/5) + sin(πn/4) has N = lcm(5, 8) = 40",
+        "DTFT: 1, 2, −1 ↔ 1 + 2e^(−jΩ) − e^(−j2Ω)",
+        "2π-periodic: |X_d| of (−0.6)ⁿu[n] peaks at ±π, ±3π, …",
+        "Geometric: (−0.6)ⁿu[n] ↔ 1/(1 + 0.6e^(−jΩ)), max 2.5, min 0.625",
+        "Finite: five ones ↔ 1 + 2cosΩ + 2cos2Ω, zeros ±2π/5, ±4π/5",
+        "Checks: G_d(0) = 5, G_d(π) = 1"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Examples: DTFT properties",
+      "items": [
+        "Convolution: multiply polynomials in q = e^(−jΩ), read y[n] off",
+        "Shift and reversal: g[n−2] − g[−n−2] ↔ −2j·sin(2Ω)·G_d(Ω)",
+        "Multiplication: x·g ↔ (1/2π)∫ X_d(θ)G_d(Ω − θ)dθ (illustrative)",
+        "Modulation: (−1)ⁿ(0.6)ⁿu[n] ↔ 1/(1 + 0.6e^(−jΩ))"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Formulas to know",
+      "items": [
+        "E = Σ|x[n]|²; P = lim Σ_{−N}^{N}|x|²/(2N + 1); periodic: mean over one period",
+        "Pulse u[n−a] − u[n−b] = 1 for a ≤ n ≤ b − 1",
+        "y = x * h: support a₁ + a₂ … b₁ + b₂, length L₁ + L₂ − 1",
+        "X_d(Ω) = Σ x[n]e^(−jΩn); x[n] = (1/2π)∫_{−π}^{π} X_d(Ω)e^(jΩn)dΩ",
+        "aⁿu[n] ↔ 1/(1 − ae^(−jΩ)), |a| < 1",
+        "x[c − n] ↔ e^(−jΩc)X_d(−Ω)"
+      ]
+    },
+    {
+      "dot": "slate",
+      "title": "Exam one-liners",
+      "items": [
+        "Decimation loses samples; expansion does not",
+        "e^(jΩn) is periodic only if Ω/2π = p/q is rational; then N = q",
+        "Frequency repeats every 2π; time repeats only for rational Ω/2π",
+        "Every DTFT is 2π-periodic, even for a non-repeating x[n]",
+        "Check every DTFT at Ω = 0 (Σx) and Ω = π (Σ(−1)ⁿx)"
+      ]
+    }
+  ]
+}

@@ -4,6 +4,12 @@
 
 The transport layer turns the network's host-to-host delivery into delivery between **processes**. This page covers what the transport layer does at each end, how a host uses port numbers to hand each arriving segment to the right socket (UDP and TCP do this differently), and UDP itself: its 8-byte header and the Internet checksum. Midterm 2 tested the question of reliability over UDP. The services of TCP and UDP are summarised in [N3](n03-http.md#tcp-and-udp-services), and the socket calls in [N5](n05-p2p-video-sockets.md#socket-programming).
 
+## Concept map
+
+How this section's ideas connect, with an example for each. Click a concept, then **Explain**, for its example and lecture references; the example cards sit under the map. [Open full screen](maps/n06-concepts.html){target="_blank"}
+
+<iframe class="concept-map" src="../maps/n06-concepts.html" title="N6 concept map" loading="lazy"></iframe>
+
 ## What the transport layer does
 
 Transport protocols provide **logical communication between application processes** running on different hosts (L08 p.2). They run only in the end systems:

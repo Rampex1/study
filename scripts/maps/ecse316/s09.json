@@ -1,0 +1,558 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "ECSE 316 S9: The Laplace transform concept map",
+    "output": ".archify/maps/ecse316/s09-concepts.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "legend": {
+      "entries": {
+        "frontend": {
+          "label": "Transform and ROC"
+        },
+        "cloud": {
+          "label": "Pairs and properties"
+        },
+        "backend": {
+          "label": "Transfer function"
+        },
+        "database": {
+          "label": "Partial fractions"
+        },
+        "security": {
+          "label": "Solving ODEs"
+        }
+      }
+    },
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "grid",
+    "cols": 6,
+    "cellW": 158,
+    "gapX": 66,
+    "gapY": 72
+  },
+  "components": [
+    {
+      "id": "laplace",
+      "type": "frontend",
+      "label": "Laplace transform",
+      "sublabel": "∫ from 0⁻ of x(t)e^(−st)",
+      "explanation": "Example: L{e^(at)u(t)} = ∫₀^∞ e^(−(s−a)t) dt = 1/(s − a) for Re(s) > a. So e^(t)u(t), which has no Fourier transform, has Laplace transform 1/(s − 1) for Re(s) > 1.\n\nUnilateral: X(s) = ∫_{0⁻}^∞ x(t)e^(−st) dt with s = σ + jω (L9 p.9). The 0⁻ limit includes an impulse at t = 0, so L{δ} = 1. σ is an exponential weight that tames growth; ω is the Fourier frequency in rad/s.",
+      "row": 0,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ],
+      "emphasis": true
+    },
+    {
+      "id": "roc",
+      "type": "frontend",
+      "label": "Region of convergence",
+      "sublabel": "right half-plane",
+      "explanation": "Example: x₁ = 3e^(−2t)u(t) − 2u(t) has ROC = overlap of Re(s) > −2 and Re(s) > 0, i.e. Re(s) > 0: the boundary passes through the rightmost pole, at 0 (Example 1a).\n\nThe set of s where the integral converges. Unilateral: a right half-plane Re(s) > σ₀, or the whole plane for δ(t) (L9 p.9). For rational X(s), Re(s) > max Re(p) (L9 p.11). A sum's ROC contains the overlap of the terms' ROCs.",
+      "row": 0,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "fourier",
+      "type": "frontend",
+      "label": "Fourier from Laplace",
+      "sublabel": "s = jω if axis in ROC",
+      "explanation": "Example: e^(−2t)u(t) has ROC Re(s) > −2, so X(ω) = 1/(2 + jω); t·e^(−3t)u(t) gives X(ω) = 1/(3 + jω)² (Example 1f). Example 2's H(ω) = (3 + jω)/(10 − ω² + 2jω) has H(0) = 0.3 and |H(3)| ≈ 0.697.\n\nX(ω) = X(s) at s = jω when the imaginary axis lies inside the ROC (L9 pp.9, 11). It fails for e^(t)u(t) (ROC misses the axis) and for u(t) (pole on the axis).",
+      "row": 0,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "pairs",
+      "type": "cloud",
+      "label": "Transform pairs",
+      "sublabel": "six pairs, with ROCs",
+      "explanation": "Example: t·e^(−3t)u(t) ↔ 1/(s + 3)², the tᵐ⁻¹e^(at)u(t)/(m − 1)! row with m = 2, a = −3; ROC Re(s) > −3 (Example 1b).\n\nδ ↔ 1; u ↔ 1/s; e^(at)u ↔ 1/(s − a); tᵐ⁻¹e^(at)u/(m − 1)! ↔ 1/(s − a)ᵐ; cos(ω₀t)u ↔ s/(s² + ω₀²); sin(ω₀t)u ↔ ω₀/(s² + ω₀²) (L9 p.10). Not on the midterm formula sheets: learn them.",
+      "row": 2,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "linearity",
+      "type": "cloud",
+      "label": "Linearity",
+      "sublabel": "aX₁ + bX₂",
+      "explanation": "Example: 3e^(−2t)u(t) − 2u(t) ↔ 3/(s + 2) − 2/s = (s − 4)/(s(s + 2)), ROC Re(s) > 0 (Example 1a).\n\nax₁ + bx₂ ↔ aX₁ + bX₂ wherever the transforms converge (L9 p.10). It is also why partial fractions can be inverted term by term.",
+      "row": 1,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "delay",
+      "type": "cloud",
+      "label": "Delay",
+      "sublabel": "x(t−T)u(t−T) ↔ e^(−sT)X",
+      "explanation": "Example: e^(−(t − 1))u(t − 1) is e^(−t)u(t) delayed by 1, so it transforms to e^(−s)/(s + 1), ROC Re(s) > −1 (Example 1d).\n\nx(t − T)u(t − T) ↔ e^(−sT)X(s) for T ≥ 0 (L9 p.10). The whole signal must be shifted, including its step: x(t − T)u(t − T), not x(t − T)u(t).",
+      "row": 1,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "expweight",
+      "type": "cloud",
+      "label": "Exponential weighting",
+      "sublabel": "e^(at)x(t) ↔ X(s − a)",
+      "explanation": "Example: e^(−t)cos(2t)u(t): replace s by s + 1 in s/(s² + 4) to get (s + 1)/(s² + 2s + 5), poles −1 ± 2j, ROC Re(s) > −1 (Example 1c).\n\ne^(at)x(t) ↔ X(s − a), and the ROC boundary moves right by a (L9 p.10). Applied to cos and sin it gives the damped pairs e^(−at)cos(ω₀t)u ↔ (s + a)/((s + a)² + ω₀²) and e^(−at)sin(ω₀t)u ↔ ω₀/((s + a)² + ω₀²).",
+      "row": 1,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "timescale",
+      "type": "cloud",
+      "label": "Time scaling",
+      "sublabel": "x(ct) ↔ (1/c)X(s/c)",
+      "explanation": "Example: x₅ = x₃(2t) = e^(−2t)cos(4t)u(t): (1/2)X₃(s/2) = (s + 2)/((s + 2)² + 16), the same as the damped-cosine pair with a = 2, ω₀ = 4 (Example 1e).\n\nx(ct) ↔ (1/c)X(s/c) for c > 0 (L9 p.10).",
+      "row": 1,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "convprop",
+      "type": "cloud",
+      "label": "Convolution",
+      "sublabel": "∫₀ᵗ x₁x₂ ↔ X₁(s)X₂(s)",
+      "explanation": "Example: Example 3 with b = 1: a step X = 1/s through H = 3/(s + 1) gives Y = 3/(s(s + 1)), so y = 3(1 − e^(−t))u(t).\n\n∫₀ᵗ x₁(τ)x₂(t − τ) dτ ↔ X₁(s)X₂(s) (L9 p.10). The limits are 0 to t because both signals are zero for negative time.",
+      "row": 1,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "deriv",
+      "type": "cloud",
+      "label": "Derivative rule",
+      "sublabel": "sY − y(0⁻)",
+      "explanation": "Example: ÿ + y = f(t) with y(0⁻) = c, ẏ(0⁻) = v becomes (s² + 1)Y(s) = F(s) + sc + v (L9 p.10).\n\nL{ẏ} = sY − y(0⁻) and L{ÿ} = s²Y − s·y(0⁻) − ẏ(0⁻), from integration by parts (L9 p.10). The initial conditions enter the algebra directly, which is what makes the method useful.",
+      "row": 2,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "tf",
+      "type": "backend",
+      "label": "Transfer function H(s)",
+      "sublabel": "Y = X·H, zero state",
+      "explanation": "Example: the spring mÿ + ky = f gives (ms² + k)Y = F, so H(s) = 1/(ms² + k) (L9 p.11).\n\nH(s) = L{h(t)}. With zero initial state, y = x * h becomes Y(s) = X(s)H(s), so H = Y/X (L9 p.11).",
+      "row": 1,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ],
+      "emphasis": true
+    },
+    {
+      "id": "fromode",
+      "type": "backend",
+      "label": "H(s) from an ODE",
+      "sublabel": "zero ICs, then divide",
+      "explanation": "Example: ÿ + 2ẏ + 10y = ẋ + 3x gives (s² + 2s + 10)Y = (s + 3)X, so H(s) = (s + 3)/(s² + 2s + 10) (Example 2a).\n\nTransform both sides with all initial conditions zero, then divide: left-side coefficients form the denominator, right-side ones the numerator (generalising L9 p.11). H(s) never depends on the initial conditions.",
+      "row": 2,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "polezero",
+      "type": "backend",
+      "label": "Poles and zeros",
+      "sublabel": "roots of D (×), N (○)",
+      "explanation": "Example: H(s) = (s + 3)/(s² + 2s + 10) has a zero at −3 and poles at −1 ± 3j; nothing cancels, and the ROC is Re(s) > −1 (Example 2b).\n\nWrite H = N/D and cancel common factors first. Zeros are roots of N (○), poles roots of D (×); the ROC is Re(s) > max Re(p) (L9 p.11).",
+      "row": 0,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "stability",
+      "type": "backend",
+      "label": "Stability from poles",
+      "sublabel": "BIBO ⇔ every Re(p) < 0",
+      "explanation": "Example: (s + 3)/((s + 1)(s + 2)) is stable, h = (2e^(−t) − e^(−2t))u(t). 1/(s² + 1) has poles ±j on the axis: h = sin(t)u(t), not stable. 1/(s − 1): h = e^(t)u(t), unstable (L9 p.11).\n\nFor proper H(s), BIBO stable iff every pole has Re(p) < 0, the same as the ROC containing the imaginary axis (L9 p.11). A pole p contributes e^(pt) to h(t), absolutely integrable only if Re(p) < 0.",
+      "row": 0,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "feedback",
+      "type": "backend",
+      "label": "Feedback gain range",
+      "sublabel": "H = G/(1 + GB)",
+      "explanation": "Example: plant ẏ − 2y = 3e with e = x − by gives H(s) = 3/(s + 3b − 2): pole 2 − 3b, stable iff b > 2/3. At b = 2/3 a step gives the ramp 3t·u(t) (Example 3).\n\nThe S8 feedback formula holds with s in place of ω (generalising L9 p.7). Feedback moves the poles: find the closed-loop pole as a function of the gain, then impose Re(p) < 0 (practice on L9 p.14).",
+      "row": 0,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "pf",
+      "type": "database",
+      "label": "Partial fractions",
+      "sublabel": "cancel, divide, expand",
+      "explanation": "Example: Example 4(a) expands to 2/s − (5/2)/(s + 1) + (3/2)/(s + 3); check at s = 1: X(1) = 9/8 = 2 − 1.25 + 0.375.\n\nWrite a rational X(s) as a sum of table entries (L9 p.12): cancel common factors, divide if improper, then expand by the type of each denominator factor. Check every expansion by recombining at one test value of s.",
+      "row": 2,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ],
+      "emphasis": true
+    },
+    {
+      "id": "improper",
+      "type": "database",
+      "label": "Improper: divide first",
+      "sublabel": "constant term → δ(t)",
+      "explanation": "Example: (s² + 5s + 5)/(s² + 3s + 2) = 1 + 1/(s + 1) + 1/(s + 2), so x(t) = δ(t) + (e^(−t) + e^(−2t))u(t) (Example 4d).\n\nIf deg N ≥ deg D, divide first into a polynomial plus a strictly proper fraction. A constant term gives an impulse; higher powers of s give derivatives of impulses (L9 p.12).",
+      "row": 2,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "distinct",
+      "type": "database",
+      "label": "Distinct real poles",
+      "sublabel": "cover-up: (s − p)X at p",
+      "explanation": "Example: (s² + 2s + 6)/(s(s + 1)(s + 3)): A₁ = 6/3 = 2, A₂ = 5/(−2) = −5/2, A₃ = 9/6 = 3/2, so x = [2 − (5/2)e^(−t) + (3/2)e^(−3t)]u(t) (Example 4a).\n\nEach (s − pᵢ) gives Aᵢ/(s − pᵢ) with Aᵢ = (s − pᵢ)X(s) at s = pᵢ, inverting to Aᵢe^(pᵢt)u(t) (L9 p.12).",
+      "row": 3,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "repeated",
+      "type": "database",
+      "label": "Repeated pole",
+      "sublabel": "A_k/(s − p)^k terms",
+      "explanation": "Example: 1/(s(s + 1)²) = 1/s − 1/(s + 1) − 1/(s + 1)², so x = [1 − e^(−t) − te^(−t)]u(t) (L9 p.12).\n\n(s − p)ᵐ needs A₁/(s − p) + … + Aₘ/(s − p)ᵐ; A_k/(s − p)^k inverts to A_k·t^(k−1)e^(pt)u(t)/(k − 1)! (L9 p.12). Cover-up gives the top coefficient Aₘ; matching the highest power of s usually gives the rest.",
+      "row": 3,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "quadratic",
+      "type": "database",
+      "label": "Complex-pole quadratic",
+      "sublabel": "(Bs + C)/((s+a)² + ω₀²)",
+      "explanation": "Example: (2s + 10)/(s(s² + 4s + 8)) with s² + 4s + 8 = (s + 2)² + 4: A = 5/4, B = −5/4, C = −3, so x = [5/4 − e^(−2t)((5/4)cos2t + (1/4)sin2t)]u(t) (Example 4c).\n\nAn irreducible quadratic gets (Bs + C)/((s + a)² + ω₀²), inverting to e^(−at)[B·cos ω₀t + ((C − aB)/ω₀)·sin ω₀t]u(t), by matching the damped pairs (L9 p.12).",
+      "row": 3,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "odesolve",
+      "type": "security",
+      "label": "Solving an ODE",
+      "sublabel": "transform, solve, invert",
+      "explanation": "Example: ÿ + 5ẏ + 4y = 8u(t) with y(0⁻) = 1, ẏ(0⁻) = −2 gives (s² + 5s + 4)Y = (s + 3) + 8/s and y(t) = 2 − 2e^(−t) + e^(−4t), t ≥ 0 (Example 5).\n\nTransform both sides including every initial-condition term, solve for Y(s), split into partial fractions, read y(t) off the table, then check the initial values and substitute back (L9 p.13). A step input causes no jump in y or ẏ for a second-order equation.",
+      "row": 3,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ],
+      "emphasis": true
+    },
+    {
+      "id": "zizs",
+      "type": "security",
+      "label": "Zero-input + zero-state",
+      "sublabel": "Y = IC terms/D + H·X",
+      "explanation": "Example: in Example 5, y_zi = (2/3)e^(−t) + (1/3)e^(−4t) carries y(0) = 1, ẏ(0) = −2, and y_zs = 2 − (8/3)e^(−t) + (2/3)e^(−4t) starts at rest. Spring: y = c·cos t + v·sin t + (1 − cos t) (L9 p.13).\n\nAfter solving, Y(s) separates into the initial-condition terms over D(s), the zero-input part, and H(s)X(s), the zero-state part of S8 (L9 p.13).",
+      "row": 3,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "buffer",
+      "type": "security",
+      "label": "Rate balance (buffer)",
+      "sublabel": "rate in − rate out",
+      "explanation": "Example: q̇ + 3q = 6e^(−t)u(t), q(0⁻) = 1 gives q = 3e^(−t) − 2e^(−3t): filling at 3 units/s just after 0, peak √2 ≈ 1.414 units at t = ½ln2 ≈ 0.347 s (Example 6).\n\nRate of change = rate in − rate out: a first-order equation solved the same way, with q_zi and q_zs (practice on L9 pp.13–14).",
+      "row": 3,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Properties",
+      "wraps": [
+        "linearity",
+        "delay",
+        "expweight",
+        "timescale",
+        "convprop"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "laplace-roc",
+      "from": "laplace",
+      "to": "roc",
+      "label": "where"
+    },
+    {
+      "id": "roc-fourier",
+      "from": "roc",
+      "to": "fourier",
+      "label": "jω in"
+    },
+    {
+      "id": "laplace-pairs",
+      "from": "laplace",
+      "to": "pairs",
+      "label": "table"
+    },
+    {
+      "id": "laplace-linearity",
+      "from": "laplace",
+      "to": "linearity"
+    },
+    {
+      "id": "laplace-delay",
+      "from": "laplace",
+      "to": "delay"
+    },
+    {
+      "id": "laplace-expweight",
+      "from": "laplace",
+      "to": "expweight",
+      "label": "properties"
+    },
+    {
+      "id": "laplace-timescale",
+      "from": "laplace",
+      "to": "timescale"
+    },
+    {
+      "id": "laplace-convprop",
+      "from": "laplace",
+      "to": "convprop"
+    },
+    {
+      "id": "convprop-tf",
+      "from": "convprop",
+      "to": "tf",
+      "label": "Y = XH",
+      "variant": "emphasis"
+    },
+    {
+      "id": "tf-polezero",
+      "from": "tf",
+      "to": "polezero",
+      "label": "roots"
+    },
+    {
+      "id": "polezero-stability",
+      "from": "polezero",
+      "to": "stability",
+      "label": "Re<0?"
+    },
+    {
+      "id": "feedback-stability",
+      "from": "feedback",
+      "to": "stability",
+      "label": "range"
+    },
+    {
+      "id": "deriv-fromode",
+      "from": "deriv",
+      "to": "fromode",
+      "label": "ICs=0"
+    },
+    {
+      "id": "fromode-tf",
+      "from": "fromode",
+      "to": "tf",
+      "label": "gives"
+    },
+    {
+      "id": "deriv-odesolve",
+      "from": "deriv",
+      "to": "odesolve",
+      "label": "ICs enter",
+      "variant": "emphasis"
+    },
+    {
+      "id": "odesolve-pf",
+      "from": "odesolve",
+      "to": "pf",
+      "label": "invert by"
+    },
+    {
+      "id": "odesolve-zizs",
+      "from": "odesolve",
+      "to": "zizs",
+      "label": "splits"
+    },
+    {
+      "id": "odesolve-buffer",
+      "from": "odesolve",
+      "to": "buffer",
+      "label": "e.g."
+    },
+    {
+      "id": "linearity-pf",
+      "from": "linearity",
+      "to": "pf",
+      "label": "term by term"
+    },
+    {
+      "id": "pf-improper",
+      "from": "pf",
+      "to": "improper",
+      "label": "divide"
+    },
+    {
+      "id": "pf-distinct",
+      "from": "pf",
+      "to": "distinct"
+    },
+    {
+      "id": "pf-repeated",
+      "from": "pf",
+      "to": "repeated",
+      "label": "factor"
+    },
+    {
+      "id": "pf-quadratic",
+      "from": "pf",
+      "to": "quadratic"
+    },
+    {
+      "id": "expweight-pairs",
+      "from": "expweight",
+      "to": "pairs",
+      "label": "damped pairs"
+    },
+    {
+      "id": "pf-pairs",
+      "from": "pf",
+      "to": "pairs",
+      "label": "reads"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Examples: transform, pairs, properties",
+      "items": [
+        "Laplace: e^(t)u(t) ↔ 1/(s − 1), Re(s) > 1, though it has no FT",
+        "ROC: 3e^(−2t)u(t) − 2u(t) converges for Re(s) > 0",
+        "Fourier: e^(−2t)u(t) → 1/(2 + jω); e^(t)u(t) has none",
+        "Pairs: t·e^(−3t)u(t) ↔ 1/(s + 3)²",
+        "Linearity: 3/(s + 2) − 2/s = (s − 4)/(s(s + 2))",
+        "Delay: e^(−(t−1))u(t−1) ↔ e^(−s)/(s + 1)",
+        "Weighting: e^(−t)cos2t·u(t) ↔ (s + 1)/(s² + 2s + 5)",
+        "Scaling: x₃(2t) ↔ (s + 2)/((s + 2)² + 16)",
+        "Convolution: 1/s · 3/(s + 1) = 3/(s(s + 1))",
+        "Derivative: ÿ + y = f → (s² + 1)Y = F + sc + v"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Examples: transfer function",
+      "items": [
+        "H(s): spring → 1/(ms² + k)",
+        "From ODE: ÿ + 2ẏ + 10y = ẋ + 3x → (s + 3)/(s² + 2s + 10)",
+        "Poles/zeros: zero −3, poles −1 ± 3j",
+        "Stability: poles ±j → sin(t)u(t), not stable",
+        "Feedback: pole 2 − 3b, stable iff b > 2/3"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Examples: partial fractions and ODEs",
+      "items": [
+        "Procedure: check Example 4(a) at s = 1, 9/8 both ways",
+        "Improper: (s² + 5s + 5)/(s² + 3s + 2) → δ(t) + e^(−t) + e^(−2t)",
+        "Distinct: cover-up A₁ = 2, A₂ = −5/2, A₃ = 3/2",
+        "Repeated: 1/(s(s + 1)²) → 1 − e^(−t) − te^(−t)",
+        "Quadratic: (2s + 10)/(s(s² + 4s + 8)) → 5/4 − e^(−2t)(…)",
+        "ODE: ÿ + 5ẏ + 4y = 8u, y(0⁻) = 1, ẏ(0⁻) = −2 → 2 − 2e^(−t) + e^(−4t)",
+        "zi + zs: (2/3)e^(−t) + (1/3)e^(−4t) plus 2 − (8/3)e^(−t) + (2/3)e^(−4t)",
+        "Buffer: q = 3e^(−t) − 2e^(−3t), peak √2 at t ≈ 0.347 s"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Exam essentials",
+      "items": [
+        "X(ω) = X(s) at s = jω only if the jω axis is inside the ROC",
+        "Delay needs x(t − T)u(t − T); weighting shifts s and the ROC",
+        "L{ÿ} = s²Y − s·y(0⁻) − ẏ(0⁻)",
+        "H(s): zero ICs; cancel common factors before reading poles",
+        "BIBO ⇔ all poles in the open left half-plane; poles on the axis are unstable",
+        "Quadratic: e^(−at)[B·cos ω₀t + ((C − aB)/ω₀)·sin ω₀t]"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,501 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "ECSE 316 N8: TCP segments, sequence numbers, timeouts and connections concept map",
+    "output": ".archify/maps/ecse316/n08-concepts.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "legend": {
+      "entries": {
+        "frontend": {
+          "label": "TCP basics"
+        },
+        "backend": {
+          "label": "Seq and ACK numbers"
+        },
+        "database": {
+          "label": "Timeout (RTT)"
+        },
+        "security": {
+          "label": "Retransmission"
+        },
+        "cloud": {
+          "label": "Flow control"
+        },
+        "external": {
+          "label": "Connections"
+        }
+      }
+    },
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "grid",
+    "cols": 6,
+    "cellW": 158,
+    "gapX": 66,
+    "gapY": 72
+  },
+  "components": [
+    {
+      "id": "mss",
+      "type": "frontend",
+      "label": "MSS",
+      "sublabel": "max data per segment",
+      "row": 0,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Example 1: A writes 2,400 bytes with an MSS of 600, so it sends four full 600-byte segments (page).\n\nThe maximum segment size caps the application data in one segment (L08 p.62)."
+    },
+    {
+      "id": "bytes",
+      "type": "frontend",
+      "label": "Byte stream",
+      "sublabel": "no message boundaries",
+      "row": 0,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Two writes of 20 and 50 bytes may be read as one 70-byte read, or as 45 and 25 (page). Midterm 1 Q1(b): the receiver's reads need not match the writes.\n\nTCP delivers bytes reliably and in order, nothing about how they were grouped; an application needing records marks them itself (L08 p.62, derived)."
+    },
+    {
+      "id": "tcp",
+      "type": "frontend",
+      "label": "TCP",
+      "sublabel": "reliable, full duplex",
+      "row": 0,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Example 1: host A's 2,400 bytes reach B reliably and in order, and B sends 250 bytes back on the same connection (page).\n\nPoint-to-point, reliable in-order byte stream, full duplex, cumulative ACKs, pipelined, connection-oriented and flow controlled (L08 p.62).",
+      "emphasis": true
+    },
+    {
+      "id": "hdr",
+      "type": "frontend",
+      "label": "TCP segment",
+      "sublabel": "20-byte header",
+      "row": 0,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Five 32-bit rows with no options: 5 × 4 = 20 bytes, against UDP's 8 (page, derived). Fields: ports, 32-bit Seq and ACK, flags C E U A P R S F, 16-bit rwnd, checksum, options (L08 p.63).\n\nThe segment format, with field widths from RFC 793 (L08 p.63)."
+    },
+    {
+      "id": "seq",
+      "type": "backend",
+      "label": "Sequence number",
+      "sublabel": "first byte's number",
+      "row": 0,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Example 1: four 600-byte segments starting at byte 8301 carry Seq = 8301, 8901, 9501, 10101 (page).\n\nThe byte-stream number of the first byte in the segment's data; it counts bytes, not segments. Next Seq = Seq + payload bytes (L08 p.64)."
+    },
+    {
+      "id": "ack",
+      "type": "backend",
+      "label": "ACK number",
+      "sublabel": "next byte expected",
+      "row": 0,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Example 1: ACKs 8901, 9501, 10101, 10701. If the second segment is lost: 8901, 8901, 8901, then 10701 after the retransmission (page). Midterm 2 Q1(c): ACK = Seq + payload length.\n\nThe sequence number of the next byte expected; cumulative. Out-of-order handling is left to the implementor (L08 p.64).",
+      "emphasis": true
+    },
+    {
+      "id": "conn",
+      "type": "external",
+      "label": "Connection setup",
+      "sublabel": "agree, then ESTAB",
+      "row": 1,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: The slides' climbing version: \"On belay?\", \"Belay on.\", \"Climbing.\" (L08 p.79). In code, connect() starts the handshake and accept() returns the connection socket.\n\nBoth sides agree to connect and on parameters such as the starting sequence numbers, then hold state ESTAB, both sequence numbers and buffer sizes (L08 p.77)."
+    },
+    {
+      "id": "flow",
+      "type": "cloud",
+      "label": "Flow control",
+      "sublabel": "don't overflow receiver",
+      "row": 1,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: If the receiving application stops reading, rwnd shrinks to 0 and the sender must stop sending new data (page).\n\nThe receiver controls the sender so it won't overflow the receive buffer by sending too much, too fast (L08 pp.72-75)."
+    },
+    {
+      "id": "timer",
+      "type": "security",
+      "label": "Retransmission timer",
+      "sublabel": "oldest unACKed, SendBase",
+      "row": 1,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Scenario (a): Seq = 500, 40 bytes; ACK = 540 is lost; the timer expires and A resends; B, already holding 500-539, ACKs 540 again (page, after L08 p.69).\n\nThe timer runs for the oldest unACKed segment; SendBase is the oldest unACKed byte and a cumulative ACK of n moves it to n (L08 pp.69-70)."
+    },
+    {
+      "id": "prem",
+      "type": "security",
+      "label": "Premature timeout",
+      "sublabel": "needless resend",
+      "row": 1,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Scenario (b): ACKs 540 and 600 are slow, A resends Seq = 500; the slow ACKs move SendBase to 540 then 600; B answers the duplicate with ACK = 600 (page, after L08 p.70).\n\nOnly the oldest segment is resent, so a late cumulative ACK can cover the rest (L08 pp.69-70)."
+    },
+    {
+      "id": "fast",
+      "type": "security",
+      "label": "Fast retransmit",
+      "sublabel": "3 duplicate ACKs",
+      "row": 1,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Seq = 1100 is lost; B sends ACK = 1100 and then three duplicates; A resends Seq = 1100 at once and gets ACK = 1500 (page, after L08 p.71). With only four segments there would be just two duplicates: no fast retransmit (Example 3).\n\nOn 3 additional ACKs for the same data, resend the unACKed segment with the smallest sequence number before the timeout (L08 p.71)."
+    },
+    {
+      "id": "piggy",
+      "type": "backend",
+      "label": "Piggybacked ACK",
+      "sublabel": "ACK rides on data",
+      "row": 1,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: A sends Seq = 1730, ACK = 640, 'K'; B echoes Seq = 640, ACK = 1731, 'K'; A replies Seq = 1731, ACK = 641 with no data (page, after L08 p.65).\n\nTCP is full duplex: each direction has its own numbering, and a data segment one way carries the ACK for the other (L08 p.65)."
+    },
+    {
+      "id": "syn",
+      "type": "external",
+      "label": "SYN",
+      "sublabel": "client picks ISN x",
+      "row": 2,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Example 4: the client sends SYN = 1, Seq = 27000 and enters SYNSENT (page).\n\nStep 1 of the 3-way handshake: SYNbit = 1, Seq = x, the client's initial sequence number (L08 p.78)."
+    },
+    {
+      "id": "rwnd",
+      "type": "cloud",
+      "label": "rwnd",
+      "sublabel": "free receive buffer",
+      "row": 2,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Example 4: RcvBuffer = 4096 bytes with 1000 unread gives rwnd = 4096 − 1000 = 3096, so the client may have at most 3096 bytes in flight (page).\n\nThe receiver advertises its free buffer space in every segment; the sender keeps unACKed data ≤ the last rwnd. RcvBuffer is set by socket options, typical default 4096 (L08 p.76)."
+    },
+    {
+      "id": "sample",
+      "type": "database",
+      "label": "SampleRTT",
+      "sublabel": "skip retransmissions",
+      "row": 2,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Example 2(c): an ACK arrives 300 ms after the first copy of a retransmitted segment; it is not used, since it may answer either copy (page).\n\nTime from sending a segment until its ACK; ignores retransmitted segments. The timeout must exceed the RTT: too short gives premature timeouts, too long reacts slowly (L08 p.66)."
+    },
+    {
+      "id": "dev",
+      "type": "database",
+      "label": "DevRTT",
+      "sublabel": "β·|Sample − Est|",
+      "row": 2,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Example 2: DevRTT = 0.75(10) + 0.25|136 − 122| = 11 ms (page).\n\nDevRTT = (1 − β)·DevRTT + β·|SampleRTT − EstimatedRTT|, β = 0.25 typical (L08 p.68)."
+    },
+    {
+      "id": "synack",
+      "type": "external",
+      "label": "SYNACK",
+      "sublabel": "ISN y, ACKnum x + 1",
+      "row": 3,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Example 4: SYN = 1, ACK = 1, Seq = 91500, ACKnum = 27001; the server enters SYN RCVD (page).\n\nStep 2: the server picks its own initial sequence number y; receiving it tells the client the server is live, so the client enters ESTAB. The SYN used number x (L08 p.78)."
+    },
+    {
+      "id": "est",
+      "type": "database",
+      "label": "EstimatedRTT",
+      "sublabel": "EWMA, α = 0.125",
+      "row": 3,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Example 2: EstimatedRTT = 0.875(120) + 0.125(136) = 122 ms; after 104 and 152 ms samples it is about 123.8 ms (page).\n\nEstimatedRTT = (1 − α)·EstimatedRTT + α·SampleRTT, α = 0.125 typical; a past sample's influence decays exponentially (L08 p.67)."
+    },
+    {
+      "id": "ack3",
+      "type": "external",
+      "label": "Third ACK",
+      "sublabel": "ACKnum y + 1, + data",
+      "row": 4,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Example 4: ACK = 1, Seq = 27001, ACKnum = 91501, carrying 1000 bytes numbered 27001 to 28000; the server then ACKs 28001 (page).\n\nStep 3: may already carry client-to-server data; receiving it tells the server the client is live, so the server enters ESTAB (L08 p.78)."
+    },
+    {
+      "id": "tout",
+      "type": "database",
+      "label": "TimeoutInterval",
+      "sublabel": "Est + 4·Dev",
+      "row": 4,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Example 2: 122 + 4·11 = 166 ms, then 168.5 ms, then about 188.6 ms. The 104 ms sample lowered EstimatedRTT yet raised the timeout, because DevRTT grew (page).\n\nTimeoutInterval = EstimatedRTT + 4·DevRTT: a safety margin that grows with RTT variation (L08 p.68).",
+      "emphasis": true
+    },
+    {
+      "id": "fin",
+      "type": "external",
+      "label": "FIN close",
+      "sublabel": "each side closes a half",
+      "row": 5,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Example 4(d): FIN, ACK, FIN, ACK is 4 segments; 3 if the server combines its ACK with its own FIN (page, L08 p.80).\n\nEach side sends a segment with FIN = 1 and the other ACKs it; simultaneous FINs can be handled. A FIN uses one sequence number (L08 p.80; RFC 793)."
+    }
+  ],
+  "connections": [
+    {
+      "id": "bytes-mss",
+      "from": "bytes",
+      "to": "mss",
+      "label": "cut by"
+    },
+    {
+      "id": "tcp-bytes",
+      "from": "tcp",
+      "to": "bytes",
+      "label": "sends"
+    },
+    {
+      "id": "tcp-hdr",
+      "from": "tcp",
+      "to": "hdr",
+      "label": "format"
+    },
+    {
+      "id": "hdr-seq",
+      "from": "hdr",
+      "to": "seq",
+      "label": "field"
+    },
+    {
+      "id": "seq-ack",
+      "from": "seq",
+      "to": "ack",
+      "label": "+ len"
+    },
+    {
+      "id": "tcp-conn",
+      "from": "tcp",
+      "to": "conn",
+      "label": "connection-oriented"
+    },
+    {
+      "id": "tcp-flow",
+      "from": "tcp",
+      "to": "flow",
+      "label": "flow controlled"
+    },
+    {
+      "id": "tcp-timer",
+      "from": "tcp",
+      "to": "timer",
+      "label": "reliable via"
+    },
+    {
+      "id": "ack-piggy",
+      "from": "ack",
+      "to": "piggy",
+      "label": "carried in data"
+    },
+    {
+      "id": "ack-fast",
+      "from": "ack",
+      "to": "fast",
+      "label": "duplicates trigger"
+    },
+    {
+      "id": "timer-prem",
+      "from": "timer",
+      "to": "prem",
+      "label": "early"
+    },
+    {
+      "id": "timer-sample",
+      "from": "timer",
+      "to": "sample",
+      "label": "timeout from"
+    },
+    {
+      "id": "conn-syn",
+      "from": "conn",
+      "to": "syn",
+      "label": "1"
+    },
+    {
+      "id": "syn-synack",
+      "from": "syn",
+      "to": "synack",
+      "label": "2"
+    },
+    {
+      "id": "synack-ack3",
+      "from": "synack",
+      "to": "ack3",
+      "label": "3"
+    },
+    {
+      "id": "ack3-fin",
+      "from": "ack3",
+      "to": "fin",
+      "label": "later, each side",
+      "variant": "dashed"
+    },
+    {
+      "id": "flow-rwnd",
+      "from": "flow",
+      "to": "rwnd",
+      "label": "advertises"
+    },
+    {
+      "id": "sample-est",
+      "from": "sample",
+      "to": "est",
+      "label": "EWMA"
+    },
+    {
+      "id": "sample-dev",
+      "from": "sample",
+      "to": "dev"
+    },
+    {
+      "id": "est-dev",
+      "from": "est",
+      "to": "dev",
+      "label": "feeds"
+    },
+    {
+      "id": "est-tout",
+      "from": "est",
+      "to": "tout",
+      "label": "+ 4·DevRTT"
+    },
+    {
+      "id": "dev-tout",
+      "from": "dev",
+      "to": "tout"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Examples: TCP basics and numbering",
+      "items": [
+        "Byte stream: writes of 20 and 50 may be read as 70, or 45 and 25",
+        "MSS: 2,400 bytes with MSS 600 → 4 segments",
+        "Header: 5 rows × 4 bytes = 20 bytes (UDP: 8)",
+        "Seq: 8301, 8901, 9501, 10101",
+        "ACK: 8901, 9501, 10101, 10701 (next byte expected)",
+        "Piggyback: Seq = 640, ACK = 1731, data 'K'"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Examples: timeouts and retransmission",
+      "items": [
+        "Lost ACK: ACK = 540 lost → timeout → resend Seq = 500",
+        "Premature: slow ACKs, resend 500, B answers ACK = 600",
+        "Fast retransmit: ACK = 1100 + 3 duplicates → resend 1100 → ACK = 1500",
+        "EstimatedRTT: 0.875(120) + 0.125(136) = 122 ms",
+        "DevRTT: 0.75(10) + 0.25(14) = 11 ms",
+        "Timeout: 122 + 4·11 = 166 ms",
+        "SampleRTT: ignore the ACK of a retransmitted segment"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Examples: flow and connections",
+      "items": [
+        "rwnd: 4096 − 1000 unread = 3096 bytes in flight at most",
+        "SYN: Seq = 27000",
+        "SYNACK: Seq = 91500, ACKnum = 27001",
+        "Third ACK: Seq = 27001, ACKnum = 91501, 1000 data bytes",
+        "Close: FIN, ACK, FIN, ACK (or 3 if ACK+FIN combined)"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Exam essentials",
+      "items": [
+        "ACK for an in-order segment = Seq + payload bytes",
+        "SYN and FIN each use one sequence number: first data byte is x + 1",
+        "Est = 0.875·Est + 0.125·Sample; Dev = 0.75·Dev + 0.25·|Sample − Est|",
+        "TimeoutInterval = EstimatedRTT + 4·DevRTT",
+        "Fast retransmit needs 3 duplicates, i.e. 4 identical ACKs",
+        "rwnd = RcvBuffer − unread bytes; sender in-flight ≤ rwnd"
+      ]
+    }
+  ]
+}

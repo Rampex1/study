@@ -1,0 +1,575 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "ECSE 316 N10: Network layer data plane and router architecture concept map",
+    "output": ".archify/maps/ecse316/n10-concepts.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "legend": {
+      "entries": {
+        "frontend": {
+          "label": "Network layer"
+        },
+        "backend": {
+          "label": "Router parts"
+        },
+        "database": {
+          "label": "Lookup"
+        },
+        "security": {
+          "label": "Switching fabric"
+        },
+        "cloud": {
+          "label": "Queues, scheduling"
+        },
+        "external": {
+          "label": "Net neutrality"
+        }
+      }
+    },
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "grid",
+    "cols": 6,
+    "cellW": 158,
+    "gapX": 66,
+    "gapY": 72
+  },
+  "components": [
+    {
+      "id": "rt",
+      "type": "frontend",
+      "label": "Routing",
+      "sublabel": "plan the whole trip",
+      "row": 0,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: In the trip analogy, routing is planning the whole trip from source to destination (L10 p.3).\n\nDetermine the route packets take from source to destination, using routing algorithms (L10 p.3)."
+    },
+    {
+      "id": "nl",
+      "type": "frontend",
+      "label": "Network layer",
+      "sublabel": "in every host and router",
+      "row": 0,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Host A wraps a segment in a datagram and passes it to the link layer; every router on the path examines its IP header and moves it from an input port to an output port; host B delivers the segment up to transport (L10 p.2).\n\nUnlike the transport layer, it runs in every host and router (L10 p.2).",
+      "emphasis": true
+    },
+    {
+      "id": "fwd",
+      "type": "frontend",
+      "label": "Forwarding",
+      "sublabel": "through one interchange",
+      "row": 0,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: In the trip analogy, forwarding is getting through one interchange: input link in, right output link out (L10 p.3).\n\nMove a packet from a router's input link to the appropriate output link (L10 p.3)."
+    },
+    {
+      "id": "router",
+      "type": "backend",
+      "label": "Router architecture",
+      "sublabel": "4 parts",
+      "row": 0,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: N input ports feed a high-speed switching fabric that delivers to N output ports; a routing processor above them runs the control plane and installs the forwarding tables (L10 pp.7-8).\n\nInput ports, switching fabric, output ports and routing processor (L10 p.7).",
+      "emphasis": true
+    },
+    {
+      "id": "neut",
+      "type": "external",
+      "label": "Network neutrality",
+      "sublabel": "technical, social, legal",
+      "row": 0,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: An ISP's scheduler could put one company's traffic in the high-priority queue; whether it may is the neutrality question (illustrative, from L10 pp.23, 28).\n\nPacket scheduling and buffer management are its mechanisms. Technical: how an ISP shares resources; social and economic: free speech, innovation, competition; legal: rules differ by country (L10 p.28)."
+    },
+    {
+      "id": "fcc",
+      "type": "external",
+      "label": "FCC bright-line rules",
+      "sublabel": "no block, throttle, pay",
+      "row": 0,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: The 2015 US FCC Open Internet order: no blocking, no throttling, no paid prioritisation. Rolled back in 2017, reversed in 2024, rolled back again in 2025 (L10 p.29).\n\nThe first two are subject to \"reasonable network management\" (L10 p.29)."
+    },
+    {
+      "id": "cp",
+      "type": "frontend",
+      "label": "Control plane",
+      "sublabel": "network-wide, ms, SW",
+      "row": 1,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Routing algorithms decide the end-to-end path and produce each router's forwarding table; this takes milliseconds, in software (L10 pp.4, 7).\n\nNetwork-wide logic: how a datagram is routed among routers along the end-to-end path. In a router, the routing processor runs it (L10 pp.4, 7)."
+    },
+    {
+      "id": "dp",
+      "type": "frontend",
+      "label": "Data plane",
+      "sublabel": "local, ns, HW",
+      "row": 1,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: A datagram arrives on an input port; the router reads its header and forwards it to an output port within nanoseconds, in hardware (L10 pp.4, 7).\n\nLocal, per-router function, working from the values in the arriving packet's header. It is the same under either control plane (L10 p.4)."
+    },
+    {
+      "id": "inport",
+      "type": "backend",
+      "label": "Input port",
+      "sublabel": "lookup at line speed",
+      "row": 1,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Bits are received (line termination), an Ethernet frame is decoded (link layer), the header matches a table entry whose action is \"send to output k\", and the datagram waits in the input queue for the fabric (L10 p.8).\n\nDecentralised switching: the forwarding table sits in the input port's memory; the goal is processing at line speed (L10 p.8)."
+    },
+    {
+      "id": "fabric",
+      "type": "security",
+      "label": "Switching fabric",
+      "sublabel": "rate NR is desirable",
+      "row": 1,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Example 2: 8 input ports at 1 Gb/s need a switching rate of NR = 8 × 1 = 8 Gb/s (page, L10 p.16).\n\nTransfers each packet from input link to the right output link; switching rate is often a multiple of the line rate (L10 p.16). Three types: memory, bus, interconnection network (L10 p.17).",
+      "emphasis": true
+    },
+    {
+      "id": "outport",
+      "type": "backend",
+      "label": "Output port",
+      "sublabel": "queue, link layer, line",
+      "row": 1,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Packets from the fabric wait in the output queue, are framed by the link layer and sent on the line (L10 p.23 figure).\n\nThe mirror of the input port; in the abstract it is a queue in front of a link of rate R (L10 pp.23, 25)."
+    },
+    {
+      "id": "sched",
+      "type": "cloud",
+      "label": "Packet scheduling",
+      "sublabel": "FCFS (FIFO)",
+      "row": 1,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Example 4 under FCFS: packets leave in arrival order 1, 2, 3, 4, 5, 6 at times 1, 2, 3, 4, 5, 6.5; the H packets average a delay of 2 time units (page).\n\nDecides which packet to send next on the link. The slides list FCFS, priority, round robin and weighted fair queueing; FCFS sends in order of arrival (L10 p.26)."
+    },
+    {
+      "id": "perr",
+      "type": "frontend",
+      "label": "Per-router control",
+      "sublabel": "traditional",
+      "row": 2,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: A routing-algorithm component in each and every router talks to the components in the others, and together they compute each router's forwarding table (L10 p.5).\n\nThe traditional way to build the control plane (L10 p.5)."
+    },
+    {
+      "id": "inq",
+      "type": "cloud",
+      "label": "Input queueing",
+      "sublabel": "fabric too slow",
+      "row": 2,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Example 2: a memory fabric limited to 6 Gb/s faces 8 Gb/s of input, so at full load packets queue at the inputs (page).\n\nIf the fabric is slower than the input ports combined: queueing delay, and loss when an input buffer overflows (L10 p.22)."
+    },
+    {
+      "id": "dest",
+      "type": "database",
+      "label": "Destination-based fwd",
+      "sublabel": "vs generalised",
+      "row": 2,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: The router of Example 1 picks the link from the destination IP address alone, e.g. 151.64.50.1 → interface 3 (page).\n\nTraditional forwarding on the destination IP address only; generalised forwarding uses any set of header field values (L10 p.9). Ranges per link break when a small range sits inside a large one (L10 p.10)."
+    },
+    {
+      "id": "mem",
+      "type": "security",
+      "label": "Memory fabric",
+      "sublabel": "2 bus crossings each",
+      "row": 2,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Example 2: 12 Gb/s of memory bandwidth ÷ 2 crossings = 6 Gb/s < 8 Gb/s, so not enough; 16 Gb/s would be; at 1500 B, 6 Gb/s is 500,000 datagrams/s (page).\n\nFirst-generation routers: the CPU copies each packet into system memory and out again; limited by memory bandwidth (L10 p.18)."
+    },
+    {
+      "id": "outq",
+      "type": "cloud",
+      "label": "Output queueing",
+      "sublabel": "arrivals faster than R",
+      "row": 2,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Example 3(c): with a fabric at NR, all packets cross in 2 slots, but output A gets two packets in slot 1 and one waits in its buffer (page, L10 p.24).\n\nBuffering when datagrams arrive from the fabric faster than the link rate: queueing delay and loss from buffer overflow. \"A really important slide\" (L10 pp.23-24).",
+      "emphasis": true
+    },
+    {
+      "id": "prio",
+      "type": "cloud",
+      "label": "Priority scheduling",
+      "sublabel": "highest class first",
+      "row": 2,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Example 4: order 1, 2, 4, 5, 3, 6; H packets average 4/3 ≈ 1.33 time units instead of 2, while L packet 3 waits 3.8 instead of 1.8 (page).\n\nClassify by any header fields; send from the highest-priority non-empty queue; FCFS within a class; a packet in service finishes first (L10 p.27)."
+    },
+    {
+      "id": "sdn",
+      "type": "frontend",
+      "label": "SDN",
+      "sublabel": "remote controller",
+      "row": 3,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: A remote controller on servers computes every forwarding table and installs it; each router keeps only a small control agent (CA) (L10 p.6).\n\nSoftware-defined networking: the control plane moves out of the routers (L10 p.6)."
+    },
+    {
+      "id": "hol",
+      "type": "cloud",
+      "label": "HOL blocking",
+      "sublabel": "head blocks the rest",
+      "row": 3,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Example 3: in slot 1, inputs 1 and 2 both have an A packet at the head; input 1 wins, and input 2's C packet waits although output C is idle; it crosses only in slot 3 (page).\n\nThe datagram at the front of an input queue stops the others behind it from moving forward (L10 p.22)."
+    },
+    {
+      "id": "lpm",
+      "type": "database",
+      "label": "Longest prefix match",
+      "sublabel": "longest matching wins",
+      "row": 3,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: 151.64.43.9 matches /19 (a) and /21 (b): b wins, interface 1. 151.64.40.77 also matches /24 (c): interface 2. 151.64.64.1 matches none: default, interface 4 (page Example 1).\n\nUse the longest address prefix that matches the destination address (L10 p.11). It lets a small block route differently from the large block around it (L10 p.15).",
+      "emphasis": true
+    },
+    {
+      "id": "bus",
+      "type": "security",
+      "label": "Bus fabric",
+      "sublabel": "one packet at a time",
+      "row": 3,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: A 32 Gb/s bus (Cisco 5600) is fast enough for access routers (L10 p.19).\n\nInput-port memory to output-port memory over one shared bus; bus contention means the bus bandwidth caps the switching speed (L10 p.19)."
+    },
+    {
+      "id": "bufm",
+      "type": "cloud",
+      "label": "Buffer management",
+      "sublabel": "drop or mark",
+      "row": 3,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Tail drop: when the output buffer is full, the arriving packet is dropped. Marking: the router sets the IP header's ECN bits to signal congestion (L10 pp.25, 31).\n\nDrop: tail drop or priority-based drop. Marking: which packets to mark, as in ECN and RED (L10 p.25)."
+    },
+    {
+      "id": "tcam",
+      "type": "database",
+      "label": "TCAM",
+      "sublabel": "one clock cycle",
+      "row": 4,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: A Cisco Catalyst holds about 1M routing table entries in TCAM (L10 p.15).\n\nTernary content addressable memory: present the address and it retrieves the matching entry in one clock cycle, regardless of table size (L10 p.15)."
+    },
+    {
+      "id": "xnet",
+      "type": "security",
+      "label": "Interconnection network",
+      "sublabel": "crossbar, Clos, cells",
+      "row": 4,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: The Cisco CRS runs 8 switching planes in parallel, each a 3-stage interconnection network, for up to hundreds of Tb/s (L10 p.21).\n\nCrossbar, Clos or multistage switch built from smaller switches; datagrams are cut into fixed-length cells, switched in parallel and reassembled (L10 pp.20-21)."
+    }
+  ],
+  "connections": [
+    {
+      "id": "nl-rt",
+      "from": "nl",
+      "to": "rt",
+      "label": "does"
+    },
+    {
+      "id": "nl-fwd",
+      "from": "nl",
+      "to": "fwd",
+      "label": "does"
+    },
+    {
+      "id": "fwd-router",
+      "from": "fwd",
+      "to": "router",
+      "label": "inside"
+    },
+    {
+      "id": "neut-fcc",
+      "from": "neut",
+      "to": "fcc",
+      "label": "rules"
+    },
+    {
+      "id": "rt-cp",
+      "from": "rt",
+      "to": "cp",
+      "label": "control plane"
+    },
+    {
+      "id": "fwd-dp",
+      "from": "fwd",
+      "to": "dp",
+      "label": "data plane"
+    },
+    {
+      "id": "cp-dp",
+      "from": "cp",
+      "to": "dp",
+      "label": "tables"
+    },
+    {
+      "id": "cp-perr",
+      "from": "cp",
+      "to": "perr",
+      "label": "built as"
+    },
+    {
+      "id": "perr-sdn",
+      "from": "perr",
+      "to": "sdn",
+      "label": "or instead",
+      "variant": "dashed"
+    },
+    {
+      "id": "router-fabric",
+      "from": "router",
+      "to": "fabric",
+      "label": "core"
+    },
+    {
+      "id": "inport-fabric",
+      "from": "inport",
+      "to": "fabric",
+      "label": "feeds"
+    },
+    {
+      "id": "fabric-outport",
+      "from": "fabric",
+      "to": "outport",
+      "label": "feeds"
+    },
+    {
+      "id": "inport-inq",
+      "from": "inport",
+      "to": "inq",
+      "label": "queues if slow"
+    },
+    {
+      "id": "inq-hol",
+      "from": "inq",
+      "to": "hol",
+      "label": "plus"
+    },
+    {
+      "id": "inport-dest",
+      "from": "inport",
+      "to": "dest",
+      "label": "looks up"
+    },
+    {
+      "id": "dest-lpm",
+      "from": "dest",
+      "to": "lpm",
+      "label": "rule"
+    },
+    {
+      "id": "lpm-tcam",
+      "from": "lpm",
+      "to": "tcam",
+      "label": "in hardware"
+    },
+    {
+      "id": "fabric-mem",
+      "from": "fabric",
+      "to": "mem",
+      "label": "type 1"
+    },
+    {
+      "id": "mem-bus",
+      "from": "mem",
+      "to": "bus",
+      "label": "type 2"
+    },
+    {
+      "id": "bus-xnet",
+      "from": "bus",
+      "to": "xnet",
+      "label": "type 3"
+    },
+    {
+      "id": "outport-outq",
+      "from": "outport",
+      "to": "outq",
+      "label": "buffers"
+    },
+    {
+      "id": "outq-bufm",
+      "from": "outq",
+      "to": "bufm",
+      "label": "drop or mark"
+    },
+    {
+      "id": "outport-sched",
+      "from": "outport",
+      "to": "sched",
+      "label": "orders"
+    },
+    {
+      "id": "sched-prio",
+      "from": "sched",
+      "to": "prio",
+      "label": "or"
+    },
+    {
+      "id": "sched-neut",
+      "from": "sched",
+      "to": "neut",
+      "label": "mechanism of"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Examples: planes and router parts",
+      "items": [
+        "Routing: plan the trip; forwarding: one interchange",
+        "Control plane: routing algorithms, ms, software",
+        "Data plane: header lookup, ns, hardware",
+        "Per-router: routing components talk to each other",
+        "SDN: remote controller installs tables; router keeps a CA",
+        "Input port: line → link layer → match plus action → queue"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Examples: lookup and fabrics",
+      "items": [
+        "151.64.43.9: /19 and /21 match, /21 wins → interface 1",
+        "151.64.40.77: /24 wins → interface 2",
+        "151.64.64.1: no match → default interface 4",
+        "TCAM: ~1M entries, one clock cycle",
+        "Fabric: 8 ports × 1 Gb/s → NR = 8 Gb/s",
+        "Memory: 12 Gb/s ÷ 2 = 6 Gb/s, too slow; 16 Gb/s needed",
+        "Bus: 32 Gb/s Cisco 5600; crossbar: Cisco CRS, 8 planes"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Examples: queues and scheduling",
+      "items": [
+        "HOL: input 2's C packet waits behind A, output C idle",
+        "Input queueing: queues empty after 3 slots; at NR, 2 slots",
+        "Output queueing: two A packets in one slot, one waits",
+        "FCFS: 1, 2, 3, 4, 5, 6; H average delay 2",
+        "Priority: 1, 2, 4, 5, 3, 6; H average delay 1.33",
+        "Neutrality: no blocking, throttling or paid prioritisation"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Exam essentials",
+      "items": [
+        "Forwarding = local data plane; routing = network-wide control plane",
+        "Longest prefix match: of all matching entries, the longest wins",
+        "Desirable switching rate NR; memory fabric needs 2·NR bandwidth",
+        "HOL blocking is an input-queue problem; output queues form even at NR",
+        "Drop policy and scheduling discipline are the output port's decisions"
+      ]
+    }
+  ]
+}

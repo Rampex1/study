@@ -1,0 +1,582 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "ECSE 316 S4: Fourier series concept map",
+    "output": ".archify/maps/ecse316/s04-concepts.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "legend": {
+      "entries": {
+        "frontend": {
+          "label": "Periodicity"
+        },
+        "backend": {
+          "label": "Series equations"
+        },
+        "security": {
+          "label": "Inspection, symmetry"
+        },
+        "database": {
+          "label": "Rectangular pulse"
+        },
+        "cloud": {
+          "label": "Properties"
+        }
+      }
+    },
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "grid",
+    "cols": 6,
+    "cellW": 158,
+    "gapX": 66,
+    "gapY": 72
+  },
+  "components": [
+    {
+      "id": "commens",
+      "type": "frontend",
+      "label": "Sum-of-sinusoids test",
+      "sublabel": "ratios must be rational",
+      "explanation": "Example: cos 6t + sin 15t: 6 = 2·3 and 15 = 5·3, so ω0 = 3 rad/s, T0 = 2π/3 s. cos 2t + cos √3·t has an irrational ratio: not periodic, no Fourier series.\n\nA sum of sinusoids is periodic only if every frequency is an integer multiple of one ω0; ω0 is the largest such value (L5 p.8 example; p.9 practice 4).",
+      "row": 0,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "w0",
+      "type": "frontend",
+      "label": "Fundamental ω0",
+      "sublabel": "ω0 = 2π/T0, F0 = 1/T0",
+      "explanation": "Example: 16 + 12·cos(3t − π/4): ω0 = 3 rad/s, T0 = 2π/3 s, F0 = 3/(2π) Hz (L5 p.2).\n\nT0 is the smallest shift with x(t + T0) = x(t). F0 = 1/T0 Hz and ω0 = 2πF0 = 2π/T0 rad/s (L5 p.1).",
+      "row": 0,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "harm",
+      "type": "frontend",
+      "label": "Harmonics nω0",
+      "sublabel": "integer multiples of ω0",
+      "explanation": "Example: With ω0 = 3, cos 6t is harmonic 2 and sin 15t is harmonic 5; there is no first harmonic, and the fundamental need not appear (Example 1).\n\nn = 1 is the fundamental, n = 2 the second harmonic, and so on (L5 p.1).",
+      "row": 0,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "synth",
+      "type": "backend",
+      "label": "Synthesis equation",
+      "sublabel": "x = Σ Dn·e^(jnω0t)",
+      "explanation": "Example: x(t) = 2 + 10·cos(6t + π/6) − 4·sin(15t) = 2 + 5e^(jπ/6)e^(j6t) + 5e^(−jπ/6)e^(−j6t) + 2j·e^(j15t) − 2j·e^(−j15t) (Example 1).\n\nA periodic signal is a weighted sum of harmonics; Dn is the coefficient at frequency nω0 (L5 p.1).",
+      "row": 0,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ],
+      "emphasis": true
+    },
+    {
+      "id": "midpt",
+      "type": "backend",
+      "label": "Value at a jump",
+      "sublabel": "midpoint; Gibbs ripple",
+      "explanation": "Example: Example 3 pulse train jumps from 3 to 0 at t = 0.5: the series gives 1.5 there. Partial sums at the edge: 1.70, 1.39, 1.52 for N = 1, 3, 25.\n\nThe series equals x(t) where x is continuous and (x(t⁻) + x(t⁺))/2 at a jump (L5 p.1). The ripple near each edge is the Gibbs overshoot (L5 p.5). Endpoint values never change the coefficients.",
+      "row": 0,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "euler",
+      "type": "security",
+      "label": "Euler's identity",
+      "sublabel": "cos θ = (e^jθ + e^−jθ)/2",
+      "explanation": "Example: 12·cos(3t − π/4) = 6e^(j(3t − π/4)) + 6e^(−j(3t − π/4)): the amplitude is 12 but each exponential has magnitude 6 (L5 p.2).\n\ncos θ = (e^(jθ) + e^(−jθ))/2 and sin θ = (e^(jθ) − e^(−jθ))/(2j) turn real sinusoids into exponentials (L5 pp.1–2).",
+      "row": 1,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "cospair",
+      "type": "security",
+      "label": "Cosine pair rule",
+      "sublabel": "half amplitude at ±k",
+      "explanation": "Example: 10·cos(6t + π/6) with ω0 = 3: D2 = 5e^(jπ/6), D−2 = 5e^(−jπ/6). −4·sin(15t) = 4·cos(15t + π/2): D5 = 2j, D−5 = −2j (Example 1).\n\nA·cos(kω0t + φ) puts (A/2)e^(jφ) in Dk and (A/2)e^(−jφ) in D−k. Rewrite sines first: B·sin θ = B·cos(θ − π/2) (L5 pp.1–2).",
+      "row": 1,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "orth",
+      "type": "backend",
+      "label": "Orthogonality",
+      "sublabel": "∫ over T0 = T0 iff n = m",
+      "explanation": "Example: e^(j2ω0t)·e^(−jω0t) completes one whole turn in a period, so its integral over T0 is 0; only the matching harmonic survives (illustrative).\n\n∫ over one period of e^(jnω0t)e^(−jmω0t) dt is T0 if n = m and 0 otherwise. Multiplying the synthesis sum by e^(−jmω0t) and integrating leaves T0·Dm (L5 p.3).",
+      "row": 1,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "anal",
+      "type": "backend",
+      "label": "Analysis integral",
+      "sublabel": "Dn from one period",
+      "explanation": "Example: Example 3: Dn = (1/4)∫ from −½ to ½ of 3e^(−jnπt/2) dt = (3/4)·sinc(nπ/4).\n\nDn = (1/T0)·∫ over any interval of length T0 of x(t)e^(−jnω0t) dt. Use it when no sinusoids are visible (L5 p.3).",
+      "row": 1,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ],
+      "emphasis": true
+    },
+    {
+      "id": "d0",
+      "type": "backend",
+      "label": "D0 = average value",
+      "sublabel": "constant term",
+      "explanation": "Example: 16 + 12·cos(3t − π/4) has D0 = 16 (L5 p.2). x(t) = 2 + 3p(t − T0/4) with P/T0 = ½ has D0 = 2 + 3/2 = 7/2 (L5 p.7).\n\nD0 is the average of x over one period. Adding a constant changes only D0 (L5 pp.1, 4).",
+      "row": 1,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "spectra",
+      "type": "security",
+      "label": "Magnitude and phase",
+      "sublabel": "lines |Dn| and ∠Dn",
+      "explanation": "Example: Example 1: lines of height 2, 5, 2, 5, 2 at −15, −6, 0, 6, 15 rad/s; phases −π/2, −π/6, 0, π/6, π/2.\n\nA magnitude spectrum draws |Dn| at each nω0; a phase spectrum draws ∠Dn in (−π, π]. A zero coefficient has no phase (L5 p.8).",
+      "row": 2,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "recon",
+      "type": "security",
+      "label": "Real-form reconstruction",
+      "sublabel": "D0 + Σ 2|Dn|cos(...)",
+      "explanation": "Example: ω0 = 5, D0 = −1, D1 = 2 − 2j = 2√2·e^(−jπ/4), D3 = 3j: x(t) = −1 + 4√2·cos(5t − π/4) − 6·sin(15t); x(0) = 3 (Example 2).\n\nFor a real signal pair Dn with D−n = Dn* and write Dn = |Dn|e^(jφn) (L5 p.6).",
+      "row": 2,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "sinc",
+      "type": "database",
+      "label": "Unnormalised sinc",
+      "sublabel": "sinc v = sin v / v",
+      "explanation": "Example: Example 3: Dn = (3/4)·sinc(nπ/4) gives D1 ≈ 0.675, D2 ≈ 0.477, D3 ≈ 0.225, D4 = 0, D5 ≈ −0.135 (phase π).\n\nThe course uses sinc(v) = sin v / v with sinc(0) = 1, so the zeros sit at v = kπ (L5 p.4).",
+      "row": 2,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "rect",
+      "type": "database",
+      "label": "Periodic rect pulse",
+      "sublabel": "Dn = (P/T0)·sinc(nπP/T0)",
+      "explanation": "Example: Height 3, width 1, period 4: Dn = (3/4)·sinc(nπ/4); series ≈ 0.75 + 1.350cos(πt/2) + 0.955cos(πt) + 0.450cos(3πt/2) (Example 3).\n\nUnit height, width P, centred, period T0: Dn = sin(nπP/T0)/(nπ) = (P/T0)·sinc(nπP/T0). Height A multiplies every Dn by A (L5 p.4).",
+      "row": 2,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "duty",
+      "type": "database",
+      "label": "Duty ratio P/T0",
+      "sublabel": "D0 of a unit pulse train",
+      "explanation": "Example: Example 3: one pulse of area 3·1 over period 4 gives D0 = 0.75 (duty ratio ¼, times height 3).\n\nFor a unit-height pulse train D0 = P/T0, the area of one pulse divided by the period (L5 p.4).",
+      "row": 2,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "missing",
+      "type": "database",
+      "label": "Missing harmonics",
+      "sublabel": "zero when nP/T0 ∈ ℤ, ≠ 0",
+      "explanation": "Example: Duty ratio ¼ removes n = ±4, ±8, ±12, ...; duty ratio ½ removes every even harmonic: D±1 = 1/π, D±2 = 0, D±3 = −1/(3π) (L5 p.5).\n\nDn = 0 when nP/T0 is a nonzero integer, since sin(nπP/T0) = 0 there (L5 p.4).",
+      "row": 2,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "conj",
+      "type": "security",
+      "label": "Conjugate symmetry",
+      "sublabel": "real x: D−n = Dn*",
+      "explanation": "Example: Example 2: D−1 = (2 − 2j)* = 2 + 2j and D−3 = (3j)* = −3j, so the coefficients can belong to a real signal.\n\nA real signal has |D−n| = |Dn| and opposite phases; its Dn can still be complex if it is not even. Conjugation: x*(t) ↔ D−n* (L5 pp.5–6).",
+      "row": 3,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "realeven",
+      "type": "security",
+      "label": "Real and even",
+      "sublabel": "Dn real, D−n = Dn",
+      "explanation": "Example: The centred pulse train has real coefficients with D−n = Dn; Example 4's 2p(t) − 2p(t − 2.5) is also real and even.\n\nA real, even signal has real, even coefficients. A negative real coefficient has phase π (L5 pp.4–6).",
+      "row": 3,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "reuse",
+      "type": "cloud",
+      "label": "Reuse by properties",
+      "sublabel": "no new integral",
+      "explanation": "Example: 2 + 3p(t − T0/4) with P/T0 = ½: Dn = (3P/T0)·sinc(nπP/T0)·e^(−jnπ/2), so D1 = −3j/π, D2 = 0 (L5 p.7).\n\nWith x ↔ Dn and y ↔ En on the same T0, transform known coefficients instead of integrating again (L5 pp.5–6).",
+      "row": 3,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "rev",
+      "type": "cloud",
+      "label": "Time reversal",
+      "sublabel": "x(−t) ↔ D−n",
+      "explanation": "Example: If x(t) ↔ Dn, then x(−t) has coefficient D1 at n = −1 (illustrative).\n\nx(−t) ↔ D−n (L5 p.6).",
+      "row": 4,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "lin",
+      "type": "cloud",
+      "label": "Linearity",
+      "sublabel": "ax + by ↔ aDn + bEn",
+      "explanation": "Example: x(t) = 2p(t) − 2p(t − 2.5) gives Dn = 2Cn − 2Cn·e^(−jnπ) (Example 4b).\n\nNeeds a common harmonic grid (same T0). Adding a constant changes only D0 (L5 p.5).",
+      "row": 4,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "shift",
+      "type": "cloud",
+      "label": "Time shift",
+      "sublabel": "× e^(−jnω0·ts)",
+      "explanation": "Example: Example 4f: a T0/4 shift multiplies by e^(−jnπ/2): D1 = 1.211 becomes 1.211e^(−jπ/2); magnitudes stay 1.211 and 0.249.\n\nMagnitudes unchanged, phases change. Half a period gives (−1)^n; a quarter period gives e^(−jnπ/2) (L5 p.6).",
+      "row": 4,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "scale",
+      "type": "cloud",
+      "label": "Time scaling",
+      "sublabel": "x(at) ↔ Dn at aω0",
+      "explanation": "Example: p(2t − T0/4) = p(2(t − T0/8)): period T0/2, fundamental 2ω0; apply the delay T0/8 with the new fundamental (L5 p.7 practice).\n\nCoefficients unchanged, only the frequencies they sit at: new fundamental aω0, period T0/a. For x(at − c) write a(t − c/a) first (L5 p.6).",
+      "row": 4,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "derived",
+      "type": "cloud",
+      "label": "Half-period subtraction",
+      "sublabel": "Dn = Cn[1 − (−1)^n]",
+      "explanation": "Example: Example 4: 2p(t) − 2p(t − 2.5), P = 2, T0 = 5: Dn = 2Cn[1 − (−1)^n]. Zeros: every even n (shift factor) and odd multiples of 5 (sinc); D1 ≈ 1.211, D3 ≈ −0.249.\n\np(t) − p(t − T0/2) has Dn = Cn[1 − (−1)^n]: all even harmonics (including D0) vanish and odd ones double (generalising L5 p.7). Midterm 1 asked which factor makes each Dn zero.",
+      "row": 5,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "commens-w0",
+      "from": "commens",
+      "to": "w0",
+      "label": "gives"
+    },
+    {
+      "id": "w0-harm",
+      "from": "w0",
+      "to": "harm",
+      "label": "× n"
+    },
+    {
+      "id": "harm-synth",
+      "from": "harm",
+      "to": "synth",
+      "label": "sum"
+    },
+    {
+      "id": "synth-midpt",
+      "from": "synth",
+      "to": "midpt",
+      "label": "jumps"
+    },
+    {
+      "id": "synth-anal",
+      "from": "synth",
+      "to": "anal",
+      "label": "Dn from ∫ over T0",
+      "variant": "emphasis"
+    },
+    {
+      "id": "orth-anal",
+      "from": "orth",
+      "to": "anal",
+      "label": "why"
+    },
+    {
+      "id": "anal-d0",
+      "from": "anal",
+      "to": "d0",
+      "label": "n = 0"
+    },
+    {
+      "id": "euler-cospair",
+      "from": "euler",
+      "to": "cospair",
+      "label": "splits"
+    },
+    {
+      "id": "synth-cospair",
+      "from": "synth",
+      "to": "cospair",
+      "label": "read by inspection"
+    },
+    {
+      "id": "cospair-recon",
+      "from": "cospair",
+      "to": "recon",
+      "label": "run backwards"
+    },
+    {
+      "id": "recon-spectra",
+      "from": "recon",
+      "to": "spectra",
+      "label": "plot"
+    },
+    {
+      "id": "recon-conj",
+      "from": "recon",
+      "to": "conj",
+      "label": "pairs D±n"
+    },
+    {
+      "id": "conj-realeven",
+      "from": "conj",
+      "to": "realeven",
+      "label": "+even"
+    },
+    {
+      "id": "anal-rect",
+      "from": "anal",
+      "to": "rect",
+      "label": "pulse train"
+    },
+    {
+      "id": "rect-sinc",
+      "from": "rect",
+      "to": "sinc",
+      "label": "form"
+    },
+    {
+      "id": "d0-duty",
+      "from": "d0",
+      "to": "duty",
+      "label": "unit pulse: P/T0"
+    },
+    {
+      "id": "duty-missing",
+      "from": "duty",
+      "to": "missing",
+      "label": "zeros"
+    },
+    {
+      "id": "rect-realeven",
+      "from": "rect",
+      "to": "realeven",
+      "label": "is"
+    },
+    {
+      "id": "rect-reuse",
+      "from": "rect",
+      "to": "reuse",
+      "label": "known Cn"
+    },
+    {
+      "id": "reuse-rev",
+      "from": "reuse",
+      "to": "rev"
+    },
+    {
+      "id": "reuse-lin",
+      "from": "reuse",
+      "to": "lin"
+    },
+    {
+      "id": "reuse-shift",
+      "from": "reuse",
+      "to": "shift"
+    },
+    {
+      "id": "reuse-scale",
+      "from": "reuse",
+      "to": "scale"
+    },
+    {
+      "id": "scale-shift",
+      "from": "scale",
+      "to": "shift",
+      "label": "first"
+    },
+    {
+      "id": "lin-derived",
+      "from": "lin",
+      "to": "derived",
+      "label": "p − p(t − T0/2)"
+    },
+    {
+      "id": "shift-derived",
+      "from": "shift",
+      "to": "derived",
+      "label": "T0/2 gives (−1)^n"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Examples: periodicity and the series",
+      "items": [
+        "Test: cos 6t + sin 15t has ω0 = 3; cos 2t + cos √3t is not periodic",
+        "Fundamental: 16 + 12cos(3t − π/4) has T0 = 2π/3 s",
+        "Harmonics: cos 6t is n = 2, sin 15t is n = 5 when ω0 = 3",
+        "Synthesis: 2 + 10cos(6t + π/6) − 4sin 15t has D2 = 5e^(jπ/6), D5 = 2j",
+        "Analysis: (1/4)∫ 3e^(−jnπt/2) dt = (3/4)sinc(nπ/4)",
+        "Orthogonality: mismatched harmonics integrate to 0 over T0",
+        "D0: 16 + 12cos(...) has D0 = 16",
+        "Jump: pulse from 3 to 0 gives series value 1.5"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Examples: inspection",
+      "items": [
+        "Euler: 12cos(3t − π/4) is two exponentials of magnitude 6",
+        "Cosine pair: −4sin 15t = 4cos(15t + π/2) gives D±5 = ±2j",
+        "Reconstruction: D1 = 2 − 2j, D3 = 3j give −1 + 4√2cos(5t − π/4) − 6sin 15t",
+        "Spectra: lines 2, 5, 2, 5, 2 at ω = −15, −6, 0, 6, 15",
+        "Conjugate symmetry: D−1 = (2 − 2j)* = 2 + 2j"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Examples: pulse and properties",
+      "items": [
+        "Pulse: height 3, width 1, T0 = 4 gives Dn = (3/4)sinc(nπ/4)",
+        "Duty ratio: ¼, so D0 = 3/4 at height 3",
+        "Missing: duty ¼ removes n = ±4, ±8, ...",
+        "Real and even: the centred pulse has real Dn",
+        "Reuse: 2 + 3p(t − T0/4) gives D1 = −3j/π",
+        "Shift: T0/4 multiplies by e^(−jnπ/2)",
+        "Scaling: p(2t − T0/4) = p(2(t − T0/8)), fundamental 2ω0",
+        "Half-period subtraction: even n vanish, odd double"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Exam essentials",
+      "items": [
+        "Dn = (1/T0)∫ over T0 of x·e^(−jnω0t) dt; D0 = average",
+        "Cosine A at kω0: magnitude A/2 at ±k, phase ±φ",
+        "Pulse: (P/T0)sinc(nπP/T0); zero when nP/T0 is a nonzero integer",
+        "Shift: × e^(−jnω0ts); half period gives (−1)^n",
+        "Zeros of Dn: check each factor separately (Midterm 1)"
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Rectangular pulse",
+      "wraps": [
+        "sinc",
+        "rect",
+        "duty",
+        "missing"
+      ]
+    },
+    {
+      "kind": "region",
+      "label": "Properties",
+      "wraps": [
+        "rev",
+        "lin",
+        "shift",
+        "scale"
+      ]
+    }
+  ]
+}

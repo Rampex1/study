@@ -1,0 +1,621 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "ECSE 316 N1: Internet overview concept map",
+    "output": ".archify/maps/ecse316/n01-concepts.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "legend": {
+      "entries": {
+        "frontend": {
+          "label": "Internet basics"
+        },
+        "backend": {
+          "label": "Edge and access"
+        },
+        "database": {
+          "label": "Packet switching"
+        },
+        "security": {
+          "label": "Circuit switching"
+        },
+        "cloud": {
+          "label": "ISP hierarchy"
+        }
+      }
+    },
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "grid",
+    "cols": 6,
+    "cellW": 158,
+    "gapX": 66,
+    "gapY": 72
+  },
+  "components": [
+    {
+      "id": "protocol",
+      "type": "frontend",
+      "label": "Protocol",
+      "sublabel": "format, order, actions",
+      "explanation": "Example: The human exchange \"Hi\" / \"Hi\" / \"Got the time?\" / \"2:00\" beside the computer one: TCP connection request, TCP connection response, HTTP GET, the file (L01 p.6). Both fix the message format, the order and the reaction to each message.\n\nA protocol defines the format and order of messages sent and received among network entities, and the actions taken on sending or receiving (L01 p.5). HTTP, TCP, IP, WiFi and Ethernet are protocols; Internet standards are RFCs from the IETF (L01 p.3).",
+      "row": 0,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "internet",
+      "type": "frontend",
+      "label": "The Internet",
+      "sublabel": "network of networks",
+      "explanation": "Example: Your laptop (a host) reaches a server through a home WiFi router, an access ISP and backbone routers, all joined by fibre, copper and radio links (illustrative, parts from L01 pp.2-3).\n\nNuts-and-bolts view: hosts, packet switches and communication links, organised as interconnected ISPs, a network of networks (L01 pp.2-3).",
+      "row": 0,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ],
+      "emphasis": true
+    },
+    {
+      "id": "edge",
+      "type": "frontend",
+      "label": "Network edge",
+      "sublabel": "hosts: clients, servers",
+      "explanation": "Example: Laptops and phones (clients) and servers, often in data centres, sit at the edge and run the network applications (L01 pp.7-8).\n\nThe edge holds the hosts, also called end systems: the machines that run applications (L01 pp.2, 7).",
+      "row": 0,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "accessisp",
+      "type": "cloud",
+      "label": "Access ISP",
+      "sublabel": "home, campus, mobile ISP",
+      "explanation": "Example: The ISP that sells you home cable or DSL service is your access ISP; its customers reach other networks only through the ISPs it connects to (illustrative, L01 pp.29, 31).\n\nHosts reach the Internet through access ISPs, which must be interconnected so any two hosts can exchange packets. A full mesh of N access ISPs needs O(N²) links and does not scale (L01 pp.29-30).",
+      "row": 0,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "regional",
+      "type": "cloud",
+      "label": "Regional ISP",
+      "sublabel": "links access to tier-1",
+      "explanation": "Example: Access ISPs in one region connect to a regional ISP, which in turn connects to the large global ISPs (L01 p.34).\n\nRegional networks arise between the access ISPs and the large ISPs (L01 p.34). Each lower ISP is a customer that pays its provider (L01 p.31).",
+      "row": 0,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "tier1",
+      "type": "cloud",
+      "label": "Tier-1 ISP",
+      "sublabel": "global transit provider",
+      "explanation": "Example: Level 3, Sprint, AT&T and NTT: commercial ISPs with national and international coverage (L01 p.36).\n\nGlobal transit ISPs carry traffic for customer ISPs, who pay them as providers (L01 p.31). Several compete, so they must interconnect too (L01 p.32).",
+      "row": 0,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "services",
+      "type": "frontend",
+      "label": "Services view",
+      "sublabel": "infrastructure + API",
+      "explanation": "Example: Web, streaming, email and games all run on the Internet, which offers them an interface for handing data to the network, much as a postal service offers several delivery options (L01 p.4).\n\nThe Internet as an infrastructure that provides services to distributed applications, plus a programming interface to send and receive data (L01 p.4).",
+      "row": 1,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "wireless",
+      "type": "backend",
+      "label": "Wireless access",
+      "sublabel": "WiFi AP or cell tower",
+      "explanation": "Example: An 802.11b/g/n access point within about 100 ft gives 11, 54 or 450 Mb/s; a cellular base station reaches tens of km at tens of Mb/s (4G/5G) (L01 p.14).\n\nWireless access is shared by definition: every host in range of the access point or base station competes for it (L01 p.14).",
+      "row": 1,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "access",
+      "type": "backend",
+      "label": "Access network",
+      "sublabel": "host to its edge router",
+      "explanation": "Example: Home cable or DSL, campus Ethernet (100 Mb/s, 1 or 10 Gb/s), WiFi, 4G/5G. A home network often puts the modem, router with firewall and NAT, and WiFi access point in one box (L01 pp.10-15).\n\nThe link(s), wired or wireless, from a host to its first (edge) router (L01 p.9).",
+      "row": 1,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "core",
+      "type": "database",
+      "label": "Network core",
+      "sublabel": "mesh of routers",
+      "explanation": "Example: ISP backbones: a mesh of interconnected routers that pass each packet from router to router toward its destination (L01 pp.9, 16).\n\nThe core is the network of networks inside the Internet. It can share its links by packet switching or by circuit switching (L01 pp.16, 23).",
+      "row": 1,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ],
+      "emphasis": true
+    },
+    {
+      "id": "content",
+      "type": "cloud",
+      "label": "Content provider net",
+      "sublabel": "private, near users",
+      "explanation": "Example: Google, Microsoft, Akamai and Facebook run private networks that connect their data centres to the Internet and bring content close to users (L01 pp.35-36).\n\nContent provider networks often bypass tier-1 and regional ISPs (L01 p.36).",
+      "row": 1,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "ixp",
+      "type": "cloud",
+      "label": "IXP and peering",
+      "sublabel": "where ISPs interconnect",
+      "explanation": "Example: Two competing global ISPs exchange traffic over a peering link, or meet many other ISPs at an Internet exchange point (L01 p.33).\n\nAn IXP is a meeting point where many ISPs interconnect; peering links join ISPs directly (L01 p.33).",
+      "row": 1,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "cable",
+      "type": "backend",
+      "label": "Cable access",
+      "sublabel": "shared cable, FDM",
+      "explanation": "Example: Homes on one neighbourhood cable share it to the cable headend; video, data and control travel in separate frequency channels (FDM) (L01 p.11).\n\nCable is shared by all the homes on the cable (L01 p.11).",
+      "row": 2,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "dsl",
+      "type": "backend",
+      "label": "DSL access",
+      "sublabel": "dedicated phone line",
+      "explanation": "Example: Each home's own telephone line runs to the DSLAM at the central office: 24-52 Mb/s down, 3.5-16 Mb/s up. Data goes to the Internet, voice to the telephone network (L01 p.12).\n\nDSL uses a dedicated line per home, with voice and data on different frequencies (L01 p.12).",
+      "row": 2,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "packet",
+      "type": "database",
+      "label": "Packet switching",
+      "sublabel": "share links on demand",
+      "explanation": "Example: Hosts cut an application message into packets, and each packet goes router to router along a path from source to destination (L01 p.16).\n\nNo reservation: links are shared packet by packet. Good for bursty traffic, no call setup, but congestion can cause delay and loss (L01 pp.16, 27).",
+      "row": 2,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ],
+      "emphasis": true
+    },
+    {
+      "id": "circuit",
+      "type": "security",
+      "label": "Circuit switching",
+      "sublabel": "reserved end-to-end",
+      "explanation": "Example: Each link carries four circuits; one call holds the 2nd circuit on the top link and the 1st on the right link, and those circuits sit idle when the call is silent. Traditional telephone networks work this way (L01 p.23).\n\nResources are dedicated to a call: guaranteed performance, but idle capacity and setup time (L01 pp.23, 27).",
+      "row": 2,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "pswitch",
+      "type": "database",
+      "label": "Router (packet switch)",
+      "sublabel": "forwards packets",
+      "explanation": "Example: A router reads a packet's destination address, looks it up in its table and sends it out on link 3 (N1 quiz; L01 p.17).\n\nPacket switches are routers and link-layer switches; they forward packets (L01 p.2). A router does two jobs: forwarding and routing (L01 p.17).",
+      "row": 2,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "link",
+      "type": "frontend",
+      "label": "Communication link",
+      "sublabel": "rate R in bits/s",
+      "explanation": "Example: Fibre, copper, radio or satellite. A link's transmission rate, say 100 Mb/s, is often called its bandwidth (L01 pp.2, 20).\n\nLinks join hosts and packet switches; their rate R sets how fast bits go onto the wire (L01 p.2).",
+      "row": 3,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "transdelay",
+      "type": "database",
+      "label": "Transmission delay",
+      "sublabel": "d_trans = L/R",
+      "explanation": "Example: L = 10 kbit on R = 100 Mb/s takes 10⁴ / 10⁸ = 10⁻⁴ s = 0.1 ms (L01 p.20).\n\nThe time to push all L bits of a packet onto a link of rate R: d_trans = L/R seconds (L01 p.20).",
+      "row": 3,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "storefwd",
+      "type": "database",
+      "label": "Store-and-forward",
+      "sublabel": "whole packet first",
+      "explanation": "Example: Three packets over two equal links (N = 2, P = 3) finish after (N + P − 1)·L/R = 4L/R; one packet over N links takes N·L/R (derived from L01 p.20).\n\nA router must receive the entire packet before sending it on the next link, so a packet pays L/R on every link (L01 p.20). Midterm 1 had a 12-mark question on this.",
+      "row": 3,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "compare",
+      "type": "security",
+      "label": "Packet vs circuit",
+      "sublabel": "users on one link",
+      "explanation": "Example: 1 Gb/s link, users send 100 Mb/s while active, active 10% of the time: circuit switching fits 1000/100 = 10 users; packet switching serves 35 users with overload probability about 0.0004 (L01 p.25).\n\nCircuits reserve every user's peak rate; packet switching reserves nothing, so idle users cost nothing (L01 pp.25, 27).",
+      "row": 3,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "fdm",
+      "type": "security",
+      "label": "FDM",
+      "sublabel": "narrow band, always on",
+      "explanation": "Example: A 2.4 Mb/s link split into 12 equal bands gives each user 0.2 Mb/s continuously; a 1.5 Mbit file with 400 ms setup takes 0.4 + 7.5 = 7.9 s (N1 Example 1c).\n\nFrequency division multiplexing: each call owns one narrow frequency band all the time (L01 p.24). Rate per user R/n.",
+      "row": 3,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "forwarding",
+      "type": "database",
+      "label": "Forwarding",
+      "sublabel": "local table lookup",
+      "explanation": "Example: The forwarding table maps header value 0111 → output link 2, so a packet whose header holds 0111 leaves on link 2. Road trip: choosing the right exit at each interchange (L01 pp.17-19).\n\nLocal, per router: move an arriving packet from the input link to the right output link. Also called switching (L01 p.17).",
+      "row": 3,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "queue",
+      "type": "database",
+      "label": "Queueing and loss",
+      "sublabel": "buffer fills, drop",
+      "explanation": "Example: Hosts A and B send on 100 Mb/s links into a router whose output link runs at 1.5 Mb/s: packets queue in the buffer, and once it is full arriving packets are dropped (L01 pp.21-22).\n\nWhen the arrival rate exceeds the output link rate for a while, packets wait (queueing delay); a full buffer drops packets (loss) (L01 pp.21-22).",
+      "row": 4,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "binomial",
+      "type": "security",
+      "label": "Binomial overload",
+      "sublabel": "P(X > n) tail",
+      "explanation": "Example: 400 Mb/s link, 50 Mb/s per active user, p = 0.15, N = 20: P(X > 8) ≈ 0.00133; packet switching admits up to N = 25 users below 0.01, versus 8 circuits (N1 Example 2).\n\nP(X = k) = C(N,k)·pᵏ(1 − p)^(N−k); overload is the tail P(X > n) (derived; the binomial formula is not on the slides, L01 pp.25-26). The slide's 35 users give about 0.00042.",
+      "row": 4,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "tdm",
+      "type": "security",
+      "label": "TDM",
+      "sublabel": "full rate, own slots",
+      "explanation": "Example: 2.4 Mb/s link, 12 slots of 0.5 ms (6 ms frame): 1200 bits per slot, average 0.2 Mb/s; with 3 of 12 slots the 1.5 Mbit file takes 0.4 + 2.5 = 2.9 s (N1 Example 1).\n\nTime division multiplexing: time cut into repeating frames of slots; a call sends at the full rate only in its own slots (L01 p.24). Average rate mR/n for m of n slots.",
+      "row": 4,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "routing",
+      "type": "database",
+      "label": "Routing",
+      "sublabel": "global path choice",
+      "explanation": "Example: Road trip: routing is planning the whole route across the country before you leave (L01 pp.18-19).\n\nGlobal: routing algorithms compute source-to-destination paths, and their result fills each router's forwarding table (L01 p.17).",
+      "row": 4,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "internet-protocol",
+      "from": "internet",
+      "to": "protocol",
+      "label": "runs"
+    },
+    {
+      "id": "internet-edge",
+      "from": "internet",
+      "to": "edge",
+      "label": "has"
+    },
+    {
+      "id": "internet-services",
+      "from": "internet",
+      "to": "services",
+      "label": "offers"
+    },
+    {
+      "id": "internet-core",
+      "from": "internet",
+      "to": "core",
+      "label": "has a"
+    },
+    {
+      "id": "edge-access",
+      "from": "edge",
+      "to": "access",
+      "label": "connects via"
+    },
+    {
+      "id": "access-wireless",
+      "from": "access",
+      "to": "wireless",
+      "label": "shared"
+    },
+    {
+      "id": "access-cable",
+      "from": "access",
+      "to": "cable",
+      "label": "shared"
+    },
+    {
+      "id": "access-dsl",
+      "from": "access",
+      "to": "dsl",
+      "label": "dedicated"
+    },
+    {
+      "id": "access-core",
+      "from": "access",
+      "to": "core",
+      "label": "feeds"
+    },
+    {
+      "id": "accessisp-access",
+      "from": "accessisp",
+      "to": "access",
+      "label": "provides"
+    },
+    {
+      "id": "accessisp-regional",
+      "from": "accessisp",
+      "to": "regional",
+      "label": "pays"
+    },
+    {
+      "id": "regional-tier1",
+      "from": "regional",
+      "to": "tier1",
+      "label": "pays"
+    },
+    {
+      "id": "tier1-ixp",
+      "from": "tier1",
+      "to": "ixp",
+      "label": "peers at"
+    },
+    {
+      "id": "content-ixp",
+      "from": "content",
+      "to": "ixp",
+      "label": "joins"
+    },
+    {
+      "id": "content-tier1",
+      "from": "content",
+      "to": "tier1",
+      "label": "bypasses",
+      "variant": "dashed"
+    },
+    {
+      "id": "core-packet",
+      "from": "core",
+      "to": "packet",
+      "label": "switches by",
+      "variant": "emphasis"
+    },
+    {
+      "id": "core-circuit",
+      "from": "core",
+      "to": "circuit",
+      "label": "or by"
+    },
+    {
+      "id": "core-pswitch",
+      "from": "core",
+      "to": "pswitch",
+      "label": "mesh of"
+    },
+    {
+      "id": "pswitch-forwarding",
+      "from": "pswitch",
+      "to": "forwarding",
+      "label": "does"
+    },
+    {
+      "id": "routing-forwarding",
+      "from": "routing",
+      "to": "forwarding",
+      "label": "fills table"
+    },
+    {
+      "id": "packet-storefwd",
+      "from": "packet",
+      "to": "storefwd",
+      "label": "rule"
+    },
+    {
+      "id": "storefwd-transdelay",
+      "from": "storefwd",
+      "to": "transdelay",
+      "label": "pays"
+    },
+    {
+      "id": "link-transdelay",
+      "from": "link",
+      "to": "transdelay",
+      "label": "R"
+    },
+    {
+      "id": "storefwd-queue",
+      "from": "storefwd",
+      "to": "queue",
+      "label": "buffers"
+    },
+    {
+      "id": "packet-compare",
+      "from": "packet",
+      "to": "compare",
+      "label": "admits more"
+    },
+    {
+      "id": "circuit-compare",
+      "from": "circuit",
+      "to": "compare",
+      "label": "reserves peak"
+    },
+    {
+      "id": "compare-binomial",
+      "from": "compare",
+      "to": "binomial",
+      "label": "overload P"
+    },
+    {
+      "id": "circuit-fdm",
+      "from": "circuit",
+      "to": "fdm",
+      "label": "splits by"
+    },
+    {
+      "id": "fdm-tdm",
+      "from": "fdm",
+      "to": "tdm",
+      "label": "or by time"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Examples: Internet basics",
+      "items": [
+        "Internet: laptop to server via WiFi, access ISP, backbone routers",
+        "Protocol: Hi / Hi / Got the time? / 2:00 vs TCP request, response, GET",
+        "Services: Web, streaming, email, games over an API, like postal options",
+        "Edge: laptops, phones, data-centre servers",
+        "Link: fibre, copper, radio; 100 Mb/s rate = bandwidth"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Examples: edge, access, ISPs",
+      "items": [
+        "Access network: home cable or DSL, campus Ethernet, WiFi, 4G/5G",
+        "Cable: neighbourhood cable shared to the headend, FDM channels",
+        "DSL: own phone line to the DSLAM, 24-52 Mb/s down",
+        "Wireless: AP within about 100 ft; cell tower tens of km",
+        "Access ISP to regional to tier-1 (Level 3, AT&T, NTT); customer pays provider",
+        "IXP: many ISPs meet and peer; content nets (Google) bypass tier-1"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Examples: switching",
+      "items": [
+        "Forwarding: 0111 → link 2 (local); routing: plan the whole road trip (global)",
+        "Transmission: 10 kbit on 100 Mb/s = 0.1 ms",
+        "Store-and-forward: 3 packets, 2 links = 4L/R",
+        "Queueing: 2 × 100 Mb/s into a 1.5 Mb/s link, drop when buffer full",
+        "Circuit: 4 circuits per link, idle when the call is silent",
+        "FDM/TDM: 2.4 Mb/s, 12 shares = 0.2 Mb/s each; file takes 7.9 s",
+        "Packet vs circuit: 10 users vs 35 users at P ≈ 0.0004"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Exam essentials",
+      "items": [
+        "d_trans = L/R; one packet over N links: N·L/R; P packets: (N + P − 1)·L/R",
+        "FDM: R/n all the time; TDM: full R in own slot, average mR/n",
+        "Circuit users = link rate / per-user rate",
+        "Overload P(X > n) = 1 − Σ(k=0..n) C(N,k)·pᵏ(1 − p)^(N−k)",
+        "Forwarding = local lookup; routing = global path computation",
+        "Cable shared, DSL dedicated, wireless shared"
+      ]
+    }
+  ]
+}

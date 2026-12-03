@@ -1,0 +1,578 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "ECSE 316 N4: Email and DNS concept map",
+    "output": ".archify/maps/ecse316/n04-concepts.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "legend": {
+      "entries": {
+        "frontend": {
+          "label": "Email"
+        },
+        "backend": {
+          "label": "DNS basics"
+        },
+        "database": {
+          "label": "DNS hierarchy"
+        },
+        "security": {
+          "label": "Resolution"
+        },
+        "cloud": {
+          "label": "Records"
+        }
+      }
+    },
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "grid",
+    "cols": 6,
+    "cellW": 158,
+    "gapX": 66,
+    "gapY": 72
+  },
+  "components": [
+    {
+      "id": "ua",
+      "type": "frontend",
+      "label": "User agent",
+      "sublabel": "compose, read mail",
+      "explanation": "Example: Priya composes in a desktop mail client; Tom reads his mail in a web browser through webmail (N4 Example 1). Others: Outlook, a phone's mail app (L02 p.51).\n\nThe mail reader people use to compose, edit and read messages (L02 pp.50-51).",
+      "row": 0,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "mailserver",
+      "type": "frontend",
+      "label": "Mail server",
+      "sublabel": "mailboxes + out queue",
+      "explanation": "Example: birch.org's server holds Tom's mailbox; maple.ca's server keeps Priya's message in its outgoing queue until the transfer to Birch succeeds (N4 Example 1b; L02 p.51).\n\nHolds a mailbox of incoming messages per user and a queue of outgoing messages. It is the SMTP client when sending and the SMTP server when receiving (L02 p.51).",
+      "row": 0,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "smtp",
+      "type": "frontend",
+      "label": "SMTP",
+      "sublabel": "TCP port 25, direct",
+      "explanation": "Example: Maple's mail server, acting as the SMTP client, opens a TCP connection straight to port 25 on Birch's mail server, with no intermediate mail servers (N4 Example 1; L02 p.52).\n\nRFC 5321: runs over TCP for reliable transfer, direct transfer, three phases (handshaking, transfer, closure), ASCII command/response (L02 p.52).",
+      "row": 0,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ],
+      "emphasis": true
+    },
+    {
+      "id": "dialogue",
+      "type": "frontend",
+      "label": "SMTP dialogue",
+      "sublabel": "HELO to QUIT, RTT each",
+      "explanation": "Example: S: 220 birch.org, C: HELO maple.ca, MAIL FROM: <priya@maple.ca>, RCPT TO: <tom@birch.org>, DATA, 354, the lines, a lone \".\", 250 Message accepted, QUIT, 221. With RTT 30 ms: 250 accepted at 7 × 30 = 210 ms, 221 at 240 ms (N4 Example 1c-d).\n\nThe pattern of L02 p.54: 220 arrives after 2 RTT (TCP setup, then greeting), and each later command costs one RTT (derived from L02 p.52).",
+      "row": 0,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "services",
+      "type": "backend",
+      "label": "DNS services",
+      "sublabel": "aliases, load spread",
+      "explanation": "Example: Host aliasing: www.ibm.com is an alias for the canonical servereast.backup2.ibm.com (L02 p.69). Load distribution: a replicated web server has many IP addresses for one name (L02 p.59).\n\nHostname-to-IP translation, host aliasing, mail server aliasing, load distribution (L02 p.59).",
+      "row": 1,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "access",
+      "type": "frontend",
+      "label": "Mail access protocol",
+      "sublabel": "IMAP or HTTP: pull",
+      "explanation": "Example: Tom's browser pulls his mail from birch.org with HTTP (webmail); behind the web interface the provider uses SMTP to send and IMAP or POP to retrieve (N4 Example 1a; L02 p.56).\n\nSMTP only stores mail on the receiver's server. IMAP (RFC 3501) keeps messages on the server and provides retrieval, deletion and folders (L02 p.56).",
+      "row": 1,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "hops",
+      "type": "frontend",
+      "label": "Alice to Bob",
+      "sublabel": "SMTP, SMTP, IMAP",
+      "explanation": "Example: Priya to Tom: user agent → Maple's server (SMTP, push), Maple → Birch (SMTP over TCP, push, opened by Maple), Birch → Tom's browser (HTTP, pull, opened by Tom) (N4 Example 1a).\n\nL02 p.53's six steps: Alice composes; her agent sends by SMTP into her server's queue; her server opens TCP to Bob's server and sends by SMTP; the message goes into Bob's mailbox; Bob's agent retrieves it.",
+      "row": 1,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "pushpull",
+      "type": "frontend",
+      "label": "SMTP vs HTTP",
+      "sublabel": "push vs pull",
+      "explanation": "Example: The first two hops of Priya's message are pushes (the sender's side opens and sends); Tom's browser fetching the page of his inbox is a pull, like any HTTP GET (N4 Example 1a).\n\nHTTP: client pull, one object per response. SMTP: client push, several objects in one multipart message, persistent connections, 7-bit ASCII, message ends with CRLF.CRLF (L02 p.55).",
+      "row": 1,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "whydist",
+      "type": "backend",
+      "label": "Why not centralised",
+      "sublabel": "doesn't scale",
+      "explanation": "Example: Comcast's DNS servers alone handle 600 billion queries per day (L02 p.59).\n\nOne central server would be a single point of failure, carry an enormous traffic volume, be far from most clients and be hard to maintain. DNS is run by millions of organisations, each responsible for its records (L02 pp.59-60).",
+      "row": 2,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "dns",
+      "type": "backend",
+      "label": "DNS",
+      "sublabel": "names → IP addresses",
+      "explanation": "Example: Resolving files.cs.birch.org to its IP address before the browser can connect (N4 Example 2); the slides resolve gaia.cs.umass.edu (L02 p.66).\n\nA distributed database in a hierarchy of name servers, and an application-layer protocol: a core Internet function implemented at the edge (L02 p.58).",
+      "row": 2,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ],
+      "emphasis": true
+    },
+    {
+      "id": "message",
+      "type": "backend",
+      "label": "DNS message",
+      "sublabel": "12-byte header",
+      "explanation": "Example: A query with identification 0x1A2B gets a reply carrying the same number; the reply's additional section can carry the A record of a server named in the answer (illustrative number; fields from L02 pp.70-71).\n\nQueries and replies share one format: identification, flags (query/reply, recursion desired, recursion available, authoritative), four counts of 2 bytes each, then questions, answers, authority and additional sections.",
+      "row": 2,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "mx",
+      "type": "cloud",
+      "label": "MX record",
+      "sublabel": "domain → mail server",
+      "explanation": "Example: (lumenlabs.com, mx.lumenlabs.com, MX). To mail ana@lumenlabs.com, Birch's server looks up the MX record, then the A record of mx.lumenlabs.com (198.51.100.25), then opens TCP port 25 (N4 Example 3c).\n\nGives the name of a domain's SMTP mail server (L02 p.69).",
+      "row": 2,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "local",
+      "type": "database",
+      "label": "Local DNS server",
+      "sublabel": "the ISP's resolver",
+      "explanation": "Example: Host pc7.eng.maple.ca sends every query to dns.maple.ca, which answers from its cache or forwards into the hierarchy (N4; L02 p.65).\n\nProvided by each ISP; its cache of recent translations may be out of date. It does not strictly belong to the hierarchy (L02 p.65).",
+      "row": 3,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "root",
+      "type": "database",
+      "label": "Root servers",
+      "sublabel": "refer to TLD servers",
+      "explanation": "Example: Asked about files.cs.birch.org, a root server replies with a referral to the .org TLD servers (N4 iterated trace, after L02 p.66).\n\n13 logical root servers, each replicated many times; the contact of last resort. ICANN manages the root domain; DNSSEC adds authentication and integrity (L02 pp.62-63).",
+      "row": 3,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "tld",
+      "type": "database",
+      "label": "TLD servers",
+      "sublabel": ".com, .org, .ca, etc.",
+      "explanation": "Example: The .org TLD server refers the local server to dns.birch.org. Network Solutions runs .com and .net; Educause runs .edu (N4; L02 p.64).\n\nTop-level domains: .com, .org, .net, .edu, .aero, .jobs, .museums and country domains .ca, .uk, .fr, .cn, .jp (L02 p.64).",
+      "row": 3,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "auth",
+      "type": "database",
+      "label": "Authoritative server",
+      "sublabel": "the org's own records",
+      "explanation": "Example: dns.birch.org returns the IP address of files.cs.birch.org: the final answer (N4 Example 2).\n\nHolds an organisation's own name-to-address mappings; run by the organisation or a service provider (L02 p.64).",
+      "row": 3,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "rr",
+      "type": "cloud",
+      "label": "Resource record",
+      "sublabel": "(name, value, type, ttl)",
+      "explanation": "Example: (www.birch.org, 203.0.113.7, A), with a ttl saying how long caches may keep it (N4 records table).\n\nDNS stores resource records of the form (name, value, type, ttl); types A, NS, CNAME, MX (L02 p.69).",
+      "row": 3,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "iter",
+      "type": "security",
+      "label": "Iterated query",
+      "sublabel": "\"ask this server next\"",
+      "explanation": "Example: Nothing cached, RTTs host-local 4, local-root 50, local-TLD 40, local-auth 70 ms: 8 messages and 4 + 50 + 40 + 70 = 164 ms (N4 Example 2a).\n\nEach contacted server replies with the name of the next server to ask; the local server does all the asking (L02 p.66).",
+      "row": 4,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "rec",
+      "type": "security",
+      "label": "Recursive query",
+      "sublabel": "each server resolves",
+      "explanation": "Example: Same lookup, chain host → local → root → TLD → authoritative and back: 8 messages and 4 + 50 + 30 + 60 = 144 ms (N4 Example 2b).\n\nEach contacted server takes on the burden and returns the final answer, so root and TLD servers hold the request until it returns: heavy load at the top (L02 p.67).",
+      "row": 4,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "registrar",
+      "type": "cloud",
+      "label": "Registrar",
+      "sublabel": "inserts NS + A in TLD",
+      "explanation": "Example: For lumenlabs.com the registrar puts (lumenlabs.com, ns1.lumenlabs.com, NS) and (ns1.lumenlabs.com, 198.51.100.2, A) into the .com TLD servers (N4 Example 3a).\n\nA new company registers its name and its authoritative name servers with a registrar, which inserts the NS and A records into the TLD server (L02 p.72).",
+      "row": 2,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "a",
+      "type": "cloud",
+      "label": "A record",
+      "sublabel": "hostname → IP",
+      "explanation": "Example: (web1.lumenlabs.com, 198.51.100.20, A) on the company's authoritative server (N4 Example 3b).\n\nname is a hostname, value its IP address (L02 p.69).",
+      "row": 4,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "ns",
+      "type": "cloud",
+      "label": "NS record",
+      "sublabel": "domain → name server",
+      "explanation": "Example: (birch.org, dns.birch.org, NS): ask dns.birch.org about names in birch.org (N4 records table).\n\nname is a domain, value the hostname of an authoritative name server for it (L02 p.69).",
+      "row": 4,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "cname",
+      "type": "cloud",
+      "label": "CNAME record",
+      "sublabel": "alias → canonical",
+      "explanation": "Example: (www.lumenlabs.com, web1.lumenlabs.com, CNAME) makes www another name for the web server (N4 Example 3b). On the slide, www.ibm.com is really servereast.backup2.ibm.com (L02 p.69).\n\nname is an alias, value the canonical name (L02 p.69).",
+      "row": 4,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "lookup",
+      "type": "security",
+      "label": "Lookup time",
+      "sublabel": "sum of RTTs per pair",
+      "explanation": "Example: After the 164 ms iterated lookup, a small object over non-persistent HTTP with RTT 80 ms arrives at 164 + 2 × 80 = 324 ms (N4 Example 2d).\n\nT_iter = RTT_HL + RTT_LR + RTT_LT + RTT_LA; T_rec = RTT_HL + RTT_LR + RTT_RT + RTT_TA (derived).",
+      "row": 5,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "cache",
+      "type": "security",
+      "label": "Caching and TTL",
+      "sublabel": "skip the root",
+      "explanation": "Example: TLD address cached: 6 messages, 4 + 40 + 70 = 114 ms iterated, 104 ms recursive. Answer cached: 2 messages, 4 ms (N4 Example 2c, 2e).\n\nAny name server caches mappings it learns, until the TTL times out. Entries may be out of date, so DNS is best-effort; TLD servers are typically cached, so the root is rarely contacted (L02 p.68).",
+      "row": 4,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "ua-mailserver",
+      "from": "ua",
+      "to": "mailserver",
+      "label": "SMTP"
+    },
+    {
+      "id": "mailserver-smtp",
+      "from": "mailserver",
+      "to": "smtp",
+      "label": "speaks"
+    },
+    {
+      "id": "smtp-dialogue",
+      "from": "smtp",
+      "to": "dialogue",
+      "label": "cmds"
+    },
+    {
+      "id": "smtp-pushpull",
+      "from": "smtp",
+      "to": "pushpull",
+      "label": "vs HTTP"
+    },
+    {
+      "id": "hops-smtp",
+      "from": "hops",
+      "to": "smtp",
+      "label": "hops 1-2"
+    },
+    {
+      "id": "hops-access",
+      "from": "hops",
+      "to": "access",
+      "label": "hop 3"
+    },
+    {
+      "id": "access-mailserver",
+      "from": "access",
+      "to": "mailserver",
+      "label": "pulls from"
+    },
+    {
+      "id": "dns-services",
+      "from": "dns",
+      "to": "services",
+      "label": "offers"
+    },
+    {
+      "id": "dns-whydist",
+      "from": "dns",
+      "to": "whydist",
+      "label": "why"
+    },
+    {
+      "id": "dns-message",
+      "from": "dns",
+      "to": "message",
+      "label": "msgs"
+    },
+    {
+      "id": "dns-root",
+      "from": "dns",
+      "to": "root",
+      "label": "hierarchy",
+      "variant": "emphasis"
+    },
+    {
+      "id": "root-tld",
+      "from": "root",
+      "to": "tld",
+      "label": "refers"
+    },
+    {
+      "id": "tld-auth",
+      "from": "tld",
+      "to": "auth",
+      "label": "refers"
+    },
+    {
+      "id": "dns-local",
+      "from": "dns",
+      "to": "local",
+      "label": "asked via"
+    },
+    {
+      "id": "local-iter",
+      "from": "local",
+      "to": "iter"
+    },
+    {
+      "id": "local-rec",
+      "from": "local",
+      "to": "rec"
+    },
+    {
+      "id": "iter-lookup",
+      "from": "iter",
+      "to": "lookup",
+      "label": "costs"
+    },
+    {
+      "id": "rec-lookup",
+      "from": "rec",
+      "to": "lookup"
+    },
+    {
+      "id": "local-cache",
+      "from": "local",
+      "to": "cache",
+      "label": "keeps"
+    },
+    {
+      "id": "cache-lookup",
+      "from": "cache",
+      "to": "lookup",
+      "label": "saves"
+    },
+    {
+      "id": "auth-rr",
+      "from": "auth",
+      "to": "rr",
+      "label": "holds"
+    },
+    {
+      "id": "rr-a",
+      "from": "rr",
+      "to": "a"
+    },
+    {
+      "id": "rr-ns",
+      "from": "rr",
+      "to": "ns"
+    },
+    {
+      "id": "rr-cname",
+      "from": "rr",
+      "to": "cname"
+    },
+    {
+      "id": "rr-mx",
+      "from": "rr",
+      "to": "mx",
+      "label": "type"
+    },
+    {
+      "id": "smtp-mx",
+      "from": "smtp",
+      "to": "mx",
+      "label": "finds server via",
+      "variant": "dashed"
+    },
+    {
+      "id": "registrar-tld",
+      "from": "registrar",
+      "to": "tld",
+      "label": "adds NS + A"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Examples: email",
+      "items": [
+        "User agent: Priya's desktop client; Tom's webmail",
+        "Mail server: Maple's queue, Birch's mailboxes",
+        "SMTP: Maple connects straight to Birch, port 25",
+        "Dialogue: 220, HELO, MAIL FROM, RCPT TO, DATA, 354, ., 250, QUIT, 221",
+        "Timing: 250 accepted at 7 RTT = 210 ms",
+        "Hops: SMTP push, SMTP push, HTTP pull",
+        "Access: IMAP keeps mail on the server; webmail is HTTP"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Examples: DNS resolution",
+      "items": [
+        "DNS: files.cs.birch.org to an IP address",
+        "Why distributed: Comcast alone 600 billion queries a day",
+        "Root → .org TLD → dns.birch.org",
+        "Local: dns.maple.ca answers or forwards",
+        "Iterated: 8 messages, 4 + 50 + 40 + 70 = 164 ms",
+        "Recursive: 8 messages, 4 + 50 + 30 + 60 = 144 ms",
+        "Cached TLD: 6 messages, 114 ms; cached answer: 2 messages, 4 ms"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Examples: records",
+      "items": [
+        "A: (web1.lumenlabs.com, 198.51.100.20, A)",
+        "NS: (birch.org, dns.birch.org, NS)",
+        "CNAME: www.ibm.com is servereast.backup2.ibm.com",
+        "MX: (lumenlabs.com, mx.lumenlabs.com, MX), then its A record",
+        "Registrar: NS + A for ns1.lumenlabs.com into .com TLD",
+        "Message: 12-byte header, same ID in query and reply"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Exam essentials",
+      "items": [
+        "SMTP push over TCP 25; IMAP/HTTP pull from the receiver's server",
+        "Iterated: referrals, local server asks; recursive: each server resolves",
+        "Both send 8 messages with nothing cached",
+        "T_iter = RTT_HL + RTT_LR + RTT_LT + RTT_LA",
+        "Caching TLD skips the root; TTL; best-effort",
+        "A, NS, CNAME, MX: hostname→IP, domain→NS, alias→canonical, domain→mail"
+      ]
+    }
+  ]
+}

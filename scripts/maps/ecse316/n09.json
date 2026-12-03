@@ -1,0 +1,483 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "ECSE 316 N9: Congestion control concept map",
+    "output": ".archify/maps/ecse316/n09-concepts.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "legend": {
+      "entries": {
+        "frontend": {
+          "label": "Congestion"
+        },
+        "backend": {
+          "label": "Costs of congestion"
+        },
+        "database": {
+          "label": "Control approaches"
+        },
+        "security": {
+          "label": "AIMD and loss"
+        },
+        "cloud": {
+          "label": "Window and rate"
+        },
+        "external": {
+          "label": "Growth phases"
+        }
+      }
+    },
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "grid",
+    "cols": 6,
+    "cellW": 158,
+    "gapX": 66,
+    "gapY": 72
+  },
+  "components": [
+    {
+      "id": "cvf",
+      "type": "frontend",
+      "label": "Congestion vs flow",
+      "sublabel": "network vs receiver",
+      "row": 0,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Example 1: with rwnd = 16,000 bytes, cwnd (13,140 bytes) is the tighter limit; when rwnd drops to 8,000 bytes, rwnd binds instead (page).\n\nFlow control: one sender too fast for one receiver, limited by rwnd. Congestion control: too many senders too fast for the network's router buffers, limited by cwnd (L08 p.81)."
+    },
+    {
+      "id": "cong",
+      "type": "frontend",
+      "label": "Congestion",
+      "sublabel": "too much, too fast",
+      "row": 0,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Four senders on multi-hop paths share full router queues: packets wait in buffers and overflow, and one flow's throughput falls towards 0 (L08 pp.89-90).\n\n\"Too many sources sending too much data too fast for the network to handle\". Symptoms: long delays (queueing in router buffers) and packet loss (buffer overflow) (L08 p.81).",
+      "emphasis": true
+    },
+    {
+      "id": "s1",
+      "type": "backend",
+      "label": "Queueing delay",
+      "sublabel": "scenario 1",
+      "row": 0,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Two flows through one router with infinite buffers and links of capacity R: λout rises with λin up to R/2, and delay grows without bound as λin → R/2 (L08 p.82).\n\nCost 1: large queueing delays as the arrival rate nears capacity (L08 pp.82, 91)."
+    },
+    {
+      "id": "s2p",
+      "type": "backend",
+      "label": "Perfect knowledge",
+      "sublabel": "the ideal, scenario 2",
+      "row": 0,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: With finite buffers, the sender sends only when a buffer is free: λout = λin all the way to R/2 (L08 pp.83-84).\n\nNo cost: the ideal case. λin is application data, λ'in includes retransmissions, λ'in ≥ λin (L08 pp.82-84)."
+    },
+    {
+      "id": "s2l",
+      "type": "backend",
+      "label": "Retransmission cost",
+      "sublabel": "known loss",
+      "row": 0,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Packets dropped at full buffers are resent only when known lost; at λ'in = R/2, some of what is sent is needed retransmissions, so λout < R/2 (L08 pp.85-86).\n\nCost 2: more work (retransmission) for a given throughput (L08 p.91)."
+    },
+    {
+      "id": "s2d",
+      "type": "backend",
+      "label": "Un-needed duplicates",
+      "sublabel": "premature timeouts",
+      "row": 0,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: The sender times out prematurely, sends two copies and both are delivered: λout falls further below R/2 (L08 pp.87-88).\n\nCost 3: the link carries several copies of a packet, lowering the maximum throughput (L08 p.91)."
+    },
+    {
+      "id": "e2e",
+      "type": "database",
+      "label": "End-to-end control",
+      "sublabel": "TCP's approach",
+      "row": 1,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: A TCP sender sees a timeout or three duplicate ACKs and infers congestion; no router tells it anything (L08 pp.92, 95).\n\nNo explicit feedback from the network; congestion is inferred from observed loss and delay (L08 p.92)."
+    },
+    {
+      "id": "na",
+      "type": "database",
+      "label": "Network-assisted",
+      "sublabel": "ECN, ATM, DECbit",
+      "row": 1,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: TCP ECN: routers on the congested path mark the C and E bits of the TCP header (L08 p.93; N8).\n\nRouters give direct feedback to sending or receiving hosts; it may indicate the congestion level or set the sending rate explicitly (L08 p.93)."
+    },
+    {
+      "id": "ss",
+      "type": "external",
+      "label": "Slow start",
+      "sublabel": "cwnd doubles per RTT",
+      "row": 1,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: cwnd = 1, 2, 4, 8 in the first four RTTs: one segment, then two, then four (L08 p.97).\n\nStarts at cwnd = 1 MSS and adds 1 MSS per ACK received, so a round of n segments makes cwnd 2n: exponential until the first loss (L08 p.97)."
+    },
+    {
+      "id": "th",
+      "type": "external",
+      "label": "ssthresh",
+      "sublabel": "half of cwnd at loss",
+      "row": 1,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Example 2: ssthresh = 16, so cwnd goes 1, 2, 4, 8, 16 and congestion avoidance starts in round 5 (page). The slide plot uses ssthresh = 8 (L08 p.98).\n\nSlow-start threshold: below it, slow start; at or above it, congestion avoidance. On a loss it is set to half of cwnd just before the loss (L08 p.98)."
+    },
+    {
+      "id": "s3",
+      "type": "backend",
+      "label": "Wasted upstream work",
+      "sublabel": "multi-hop, scenario 3",
+      "row": 1,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Four senders on multi-hop paths: as one flow's λ'in grows, every packet of a competing flow reaching the shared full queue is dropped, and its throughput → 0 (L08 pp.89-90).\n\nCost 4: upstream capacity and buffering spent on a packet dropped downstream are wasted; throughput falls as load rises (L08 pp.90-91)."
+    },
+    {
+      "id": "aimd",
+      "type": "security",
+      "label": "AIMD",
+      "sublabel": "probe, then halve",
+      "row": 2,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Example 2: cwnd 16, 17, 18, 19, 20, a loss, then 10, 11, 12 ...: the sawtooth of L08 p.94 (page).\n\nIncrease the rate until loss, then decrease on each loss. A distributed, asynchronous algorithm shown to optimise congested flow rates network-wide, with good stability (L08 pp.94-95).",
+      "emphasis": true
+    },
+    {
+      "id": "ca",
+      "type": "external",
+      "label": "Congestion avoidance",
+      "sublabel": "AI: +1 MSS per RTT",
+      "row": 2,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Example 2: rounds 5 to 9 start with cwnd = 16, 17, 18, 19, 20 (page).\n\nAdditive increase: raise the rate by 1 MSS every RTT until loss is detected; used once cwnd ≥ ssthresh (L08 pp.94, 98)."
+    },
+    {
+      "id": "cwnd",
+      "type": "cloud",
+      "label": "Congestion window",
+      "sublabel": "in flight ≤ cwnd",
+      "row": 2,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Example 1: cwnd = 9 MSS × 1,460 bytes = 13,140 bytes; four segments (5,840 bytes) are in flight (page).\n\nLastByteSent − LastByteAcked ≤ cwnd; TCP adjusts cwnd in response to observed congestion (L08 p.96).",
+      "emphasis": true
+    },
+    {
+      "id": "rate",
+      "type": "cloud",
+      "label": "Sending rate",
+      "sublabel": "≈ cwnd / RTT",
+      "row": 2,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Example 1(c): 13,140 bytes / 0.040 s = 328,500 bytes/s = 2.628 Mb/s (page).\n\nTCP sends cwnd bytes, waits an RTT for ACKs, then sends more: rate ≈ cwnd/RTT bytes/s (L08 p.96)."
+    },
+    {
+      "id": "md",
+      "type": "security",
+      "label": "Multiplicative decrease",
+      "sublabel": "cut on each loss",
+      "row": 3,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: After a triple duplicate ACK at cwnd = 20, Reno drops to 10; after a timeout, cwnd drops to 1 (page Example 2).\n\nCut the rate in half at each loss event: halve on triple duplicate ACK (Reno), cut to 1 MSS on timeout (Tahoe). Duplicate ACKs mean later segments still get through (L08 pp.94-95)."
+    },
+    {
+      "id": "reno",
+      "type": "security",
+      "label": "Reno fast recovery",
+      "sublabel": "3 dup ACKs: halve",
+      "row": 3,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Example 2(b): 20 segments in flight → ssthresh = 10; fast recovery ends with cwnd = 10; rounds 10-15: 10, 11, 12, 13, 14, 15, i.e. 75 segments (page).\n\nNot on the slides (MT2 solutions p.2): ssthresh = in-flight/2, fast retransmit, then cwnd = ssthresh and congestion avoidance."
+    },
+    {
+      "id": "use",
+      "type": "cloud",
+      "label": "Usable window",
+      "sublabel": "min(cwnd,rwnd) − flight",
+      "row": 3,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Example 1: min(13140, 16000) − 5840 = 7,300 bytes, cwnd binding; with rwnd = 8,000: min(13140, 8000) − 5840 = 2,160 bytes, rwnd binding (page). Midterm 2 Q4(d).\n\nNot on the slides (MT2 solutions p.2): in flight must respect both cwnd (L08 p.96) and rwnd (L08 p.76). Use one unit for both."
+    },
+    {
+      "id": "round",
+      "type": "external",
+      "label": "Round model",
+      "sublabel": "next = min(2·cwnd, th)",
+      "row": 3,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Example 2(c): after a timeout with ssthresh = 10, cwnd goes 1, 2, 4, 8 and then 10, not 16; congestion avoidance resumes in round 14 (page).\n\nThe textbook simplification for cwnd tables: cwnd in MSS at the start of each round, one RTT per round, one ACK per segment; slow start stops at ssthresh (generalising L08 pp.96-98)."
+    },
+    {
+      "id": "tahoe",
+      "type": "security",
+      "label": "Timeout (Tahoe)",
+      "sublabel": "cwnd → 1, slow start",
+      "row": 4,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Example 2(c): ssthresh = 20/2 = 10 and cwnd = 1; rounds 10-15: 1, 2, 4, 8, 10, 11, i.e. 36 segments, 39 fewer than Reno (page).\n\nOn a timeout, cut to 1 MSS (TCP Tahoe, L08 p.95); ssthresh = in-flight/2, then slow start up to ssthresh (MT2 solutions p.2)."
+    }
+  ],
+  "connections": [
+    {
+      "id": "cong-cvf",
+      "from": "cong",
+      "to": "cvf",
+      "label": "vs"
+    },
+    {
+      "id": "cong-s1",
+      "from": "cong",
+      "to": "s1",
+      "label": "costs"
+    },
+    {
+      "id": "s1-s2p",
+      "from": "s1",
+      "to": "s2p",
+      "label": "finite"
+    },
+    {
+      "id": "s2p-s2l",
+      "from": "s2p",
+      "to": "s2l",
+      "label": "+ loss"
+    },
+    {
+      "id": "s2l-s2d",
+      "from": "s2l",
+      "to": "s2d",
+      "label": "+ dups"
+    },
+    {
+      "id": "s2d-s3",
+      "from": "s2d",
+      "to": "s3",
+      "label": "multi-hop"
+    },
+    {
+      "id": "cong-e2e",
+      "from": "cong",
+      "to": "e2e",
+      "label": "approach"
+    },
+    {
+      "id": "cong-na",
+      "from": "cong",
+      "to": "na",
+      "label": "approach"
+    },
+    {
+      "id": "e2e-aimd",
+      "from": "e2e",
+      "to": "aimd",
+      "label": "TCP uses"
+    },
+    {
+      "id": "aimd-ca",
+      "from": "aimd",
+      "to": "ca",
+      "label": "AI"
+    },
+    {
+      "id": "aimd-md",
+      "from": "aimd",
+      "to": "md",
+      "label": "MD"
+    },
+    {
+      "id": "md-reno",
+      "from": "md",
+      "to": "reno",
+      "label": "3 dups"
+    },
+    {
+      "id": "md-tahoe",
+      "from": "md",
+      "to": "tahoe",
+      "label": "timeout"
+    },
+    {
+      "id": "reno-ca",
+      "from": "reno",
+      "to": "ca",
+      "label": "resume at ssthresh"
+    },
+    {
+      "id": "ss-th",
+      "from": "ss",
+      "to": "th",
+      "label": "until"
+    },
+    {
+      "id": "ss-cwnd",
+      "from": "ss",
+      "to": "cwnd",
+      "label": "grows"
+    },
+    {
+      "id": "th-ca",
+      "from": "th",
+      "to": "ca",
+      "label": "then"
+    },
+    {
+      "id": "ca-cwnd",
+      "from": "ca",
+      "to": "cwnd",
+      "label": "+1/RTT"
+    },
+    {
+      "id": "cwnd-rate",
+      "from": "cwnd",
+      "to": "rate",
+      "label": "÷ RTT"
+    },
+    {
+      "id": "cwnd-use",
+      "from": "cwnd",
+      "to": "use",
+      "label": "min with rwnd"
+    },
+    {
+      "id": "cwnd-round",
+      "from": "cwnd",
+      "to": "round",
+      "label": "tabulated by",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Examples: congestion and its costs",
+      "items": [
+        "Flow vs congestion: rwnd 8,000 binds before cwnd 13,140",
+        "Delay: infinite buffers, λout ≤ R/2, delay → ∞ as λin → R/2",
+        "Perfect knowledge: λout = λin up to R/2",
+        "Known loss: at λ'in = R/2, λout < R/2",
+        "Duplicates: both copies delivered, λout lower still",
+        "Multi-hop: a competing flow's throughput → 0",
+        "Approaches: TCP infers (end-to-end); ECN marks C and E bits"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Examples: AIMD and loss",
+      "items": [
+        "AIMD: 16, 17, 18, 19, 20, loss, 10, 11, ...",
+        "Reno: 20 in flight → ssthresh 10, cwnd 10, then +1 per round",
+        "Timeout: ssthresh 10, cwnd 1: 1, 2, 4, 8, 10, 11",
+        "Rounds 10-15: Reno 75 segments vs timeout 36"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Examples: windows and growth",
+      "items": [
+        "cwnd: 9 MSS × 1,460 = 13,140 bytes",
+        "Rate: 13,140 B / 40 ms = 2.628 Mb/s",
+        "Usable: min(13140, 16000) − 5840 = 7,300 bytes",
+        "Slow start: 1, 2, 4, 8 (+1 MSS per ACK)",
+        "ssthresh 16: 1, 2, 4, 8, 16, then 17; CA from round 5",
+        "Round model: from 8 with ssthresh 10, next is 10"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Exam essentials",
+      "items": [
+        "LastByteSent − LastByteAcked ≤ cwnd; rate ≈ cwnd/RTT",
+        "usable = min(cwnd, rwnd) − in flight, same units",
+        "Loss: ssthresh = in-flight / 2",
+        "Triple dup ACK (Reno): cwnd = ssthresh, then +1 per round",
+        "Timeout: cwnd = 1, slow start to ssthresh, then +1",
+        "Congestion control limits the sender for the network; flow control for the receiver"
+      ]
+    }
+  ]
+}

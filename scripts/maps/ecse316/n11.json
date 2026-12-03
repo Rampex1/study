@@ -1,0 +1,555 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "ECSE 316 N11: IP datagrams, addressing, DHCP and NAT concept map",
+    "output": ".archify/maps/ecse316/n11-concepts.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "legend": {
+      "entries": {
+        "frontend": {
+          "label": "IP datagram"
+        },
+        "backend": {
+          "label": "Addressing"
+        },
+        "database": {
+          "label": "DHCP"
+        },
+        "security": {
+          "label": "Blocks and routes"
+        },
+        "cloud": {
+          "label": "NAT"
+        }
+      }
+    },
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "grid",
+    "cols": 6,
+    "cellW": 158,
+    "gapX": 66,
+    "gapY": 72
+  },
+  "components": [
+    {
+      "id": "ovh",
+      "type": "frontend",
+      "label": "Header overhead",
+      "sublabel": "20 B IP + 20 B TCP",
+      "row": 0,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Example 1: 536 data bytes → a 576-byte datagram, 40/576 = 6.9% header; 1460 bytes → 1500, 2.7%; 160 bytes over UDP → 188, 28/188 = 14.9% (page).\n\nTCP 20 bytes + IP 20 bytes = 40 bytes plus any application overhead (L10 p.31); the header fraction is 40/(D + 40) (derived)."
+    },
+    {
+      "id": "dgram",
+      "type": "frontend",
+      "label": "IPv4 datagram",
+      "sublabel": "header + payload",
+      "row": 0,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Example 1(b): length = 1500 bytes = 20-byte IP header + 20-byte TCP header + 1460 data bytes; head len 5 means five 32-bit words, 20 bytes (page).\n\nFields: version, head len, type of service (diffserv bits 0-5, ECN bits 6-7), total length (max 64K, typically ≤ 1500), fragmentation fields, TTL, upper layer, header checksum, 32-bit source and destination, options (L10 p.31).",
+      "emphasis": true
+    },
+    {
+      "id": "nl",
+      "type": "frontend",
+      "label": "Internet network layer",
+      "sublabel": "routing, IP, ICMP",
+      "row": 0,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: OSPF or BGP (or an SDN controller) fill the forwarding table, IP fixes the datagram format and addressing, and ICMP reports errors (L10 p.30).\n\nBetween transport (TCP, UDP) and link layer, in hosts and routers: path-selection algorithms, the IP protocol and the ICMP protocol (L10 p.30)."
+    },
+    {
+      "id": "addr",
+      "type": "backend",
+      "label": "IP address",
+      "sublabel": "32 bits per interface",
+      "row": 0,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: 223.1.1.1 = 11011111 00000001 00000001 00000001 in dotted decimal (L10 p.32). A router has one address per link; a host one or two, e.g. Ethernet and 802.11.\n\nA 32-bit identifier for each host or router interface, the connection between a device and a physical link (L10 p.32).",
+      "emphasis": true
+    },
+    {
+      "id": "subnet",
+      "type": "backend",
+      "label": "Subnet",
+      "sublabel": "reach without a router",
+      "row": 0,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: One router joining three LANs gives 3 subnets: 223.1.1.0/24, 223.1.2.0/24 and 223.1.3.0/24 (L10 p.36).\n\nInterfaces that reach each other without an intervening router; they share the high-order (subnet) bits, and the low-order bits are the host part (L10 p.35)."
+    },
+    {
+      "id": "isl",
+      "type": "backend",
+      "label": "Finding subnets",
+      "sublabel": "detach: count islands",
+      "row": 0,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Example 2: four LANs plus two router-to-router links = 6 subnets and 20 interfaces; LAN B is one subnet though two routers attach to it (page). The slides' router triangle also gives 6 (L10 p.37).\n\nDetach each interface from its host or router; each isolated island is a subnet. Links between routers count (L10 pp.36-37)."
+    },
+    {
+      "id": "ttl",
+      "type": "frontend",
+      "label": "TTL",
+      "sublabel": "hops left, minus 1 each",
+      "row": 1,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: A datagram sent with TTL = 3 reaches 0 at the third router and is discarded (illustrative).\n\nTime to live: the remaining maximum number of hops, decremented at each router, so a datagram crosses only a limited number of routers (L10 p.31, derived)."
+    },
+    {
+      "id": "upper",
+      "type": "frontend",
+      "label": "Upper-layer field",
+      "sublabel": "TCP or UDP?",
+      "row": 1,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: The field says TCP, so the receiving host hands the payload to TCP rather than UDP: the network-layer counterpart of port numbers (page, L10 p.31).\n\nNames the upper-layer protocol that gets the payload (L10 p.31)."
+    },
+    {
+      "id": "nat",
+      "type": "cloud",
+      "label": "NAT",
+      "sublabel": "one address outside",
+      "row": 1,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Example 6: host 192.168.1.20:51000 → 198.51.100.80:443 leaves the router as 203.0.113.45:6002 → 198.51.100.80:443 (page).\n\nAll local devices share one IPv4 address to the outside; every outgoing datagram has the NAT router's source address but a different source port (L10 pp.51, 53).",
+      "emphasis": true
+    },
+    {
+      "id": "dhcp",
+      "type": "database",
+      "label": "DHCP",
+      "sublabel": "plug-and-play, leased",
+      "row": 1,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Example 4: a laptop joining 157.82.52.0/22 gets 157.82.53.40 for a lifetime of 7200 s = 2 hours, and can renew before then (page).\n\nInstead of a hard-coded address, a host gets one from a server when it joins; leases are renewable and addresses reused; supports mobile users. The server is usually in the router (L10 pp.39-41).",
+      "emphasis": true
+    },
+    {
+      "id": "cidr",
+      "type": "backend",
+      "label": "CIDR",
+      "sublabel": "a.b.c.d/x",
+      "row": 1,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: 200.23.16.0/23: the first 23 bits are the subnet part, the last 9 the host part (L10 p.38).\n\nClassless InterDomain Routing: the subnet portion can have any length x (L10 p.38).",
+      "emphasis": true
+    },
+    {
+      "id": "size",
+      "type": "backend",
+      "label": "Block size",
+      "sublabel": "2^(32 − x) addresses",
+      "row": 1,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: /24 = 256, /23 = 512, /20 = 4096. 157.82.48.0/20 runs from 157.82.48.0 (host bits 0) to 157.82.63.255 (host bits 1) (page Example 3).\n\nNot on the slides; derived from the CIDR definition (L10 p.38)."
+    },
+    {
+      "id": "priv",
+      "type": "cloud",
+      "label": "Private addresses",
+      "sublabel": "10/8, 172.16/12, …",
+      "row": 2,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: 10/8 has 16,777,216 addresses, 172.16/12 runs 172.16.0.0 to 172.31.255.255, 192.168/16 has 65,536. So 172.31.x.x is private but 172.32.x.x is not (page, L10 p.52).\n\nUsable only within a local network (L10 p.52)."
+    },
+    {
+      "id": "ntab",
+      "type": "cloud",
+      "label": "NAT translation table",
+      "sublabel": "WAN port ↔ LAN pair",
+      "row": 2,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Example 6: 203.0.113.45:6002 ↔ 192.168.1.20:51000 and :6003 ↔ 192.168.1.21:51000; a reply to 6003 is rewritten to 192.168.1.21:51000. Both hosts used 51000, so the outside ports must differ (page).\n\nOutgoing: replace (source IP, port) with (NAT IP, new port) and remember it; incoming: rewrite the destination back (L10 pp.53-54)."
+    },
+    {
+      "id": "dora",
+      "type": "database",
+      "label": "DHCP exchange",
+      "sublabel": "discover … ACK",
+      "row": 2,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: The offer and ACK give yiaddr 157.82.53.40 with lifetime 7200 s; the request and ACK carry transaction ID 3302, one more than the discover and offer's 3301 (page, after L10 p.42).\n\nDiscover (any server?), offer, request, ACK; the first two can be skipped when reusing a remembered address (L10 pp.40, 42)."
+    },
+    {
+      "id": "extra",
+      "type": "database",
+      "label": "More than an address",
+      "sublabel": "router, DNS, mask",
+      "row": 2,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Example 4(b): the ACK also names the first-hop router 157.82.52.1, the DNS server 157.82.52.1 and the mask /22 (page).\n\nDHCP can return the first-hop router's address, the DNS server's name and address, and the network mask (L10 p.43)."
+    },
+    {
+      "id": "split",
+      "type": "backend",
+      "label": "Splitting a block",
+      "sublabel": "/x into 2^(y−x) of /y",
+      "row": 2,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: 157.82.48.0/20 into 4 → /22 blocks of 1024 starting at .48.0, .52.0, .56.0 and .60.0; 157.82.57.200 is in Org 2's 157.82.56.0/22. Into /24s: 16 blocks (page Example 3).\n\nThe ISP's 200.23.16.0/20 is split into 8 blocks of /23, one per organisation (L10 p.46)."
+    },
+    {
+      "id": "adv",
+      "type": "cloud",
+      "label": "NAT advantages",
+      "sublabel": "one ISP address",
+      "row": 3,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: The home network of Example 6 needs only 203.0.113.45 from its ISP, however many hosts it has (page).\n\nOne address for all devices; change inside addresses without telling anyone; change ISP without renumbering; inside devices not directly addressable (security) (L10 p.52)."
+    },
+    {
+      "id": "con",
+      "type": "cloud",
+      "label": "NAT controversy",
+      "sublabel": "traversal, end-to-end",
+      "row": 3,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Example 6(e): an outside host sends to 203.0.113.45:7000, which has no table entry, so the router cannot deliver it: the NAT traversal problem (page, L10 p.55).\n\nRouters should process only up to layer 3; IPv6 should fix the shortage; it violates the end-to-end argument. Yet it is here to stay: homes, institutions, 4G/5G (L10 p.55)."
+    },
+    {
+      "id": "bcast",
+      "type": "database",
+      "label": "Ports and broadcast",
+      "sublabel": "UDP 67/68, 0.0.0.0",
+      "row": 3,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Discover: 0.0.0.0:68 → 255.255.255.255:67; offer: 157.82.52.1:67 → 255.255.255.255:68. The UDP datagram rides in IP inside an Ethernet frame to FFFFFFFFFFFF (page, L10 pp.42, 44).\n\nDHCP runs over UDP; the client has no address yet and doesn't know the server's, so it sends from 0.0.0.0 to the broadcast address (L10 pp.42, 44-45)."
+    },
+    {
+      "id": "icann",
+      "type": "security",
+      "label": "ICANN and registries",
+      "sublabel": "IPv4 ran out in 2011",
+      "row": 3,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: ICANN allocated the last chunk of IPv4 addresses to the regional registries in 2011; IPv6 has 128-bit addresses (L10 p.50).\n\nICANN allocates addresses through 5 regional registries (which may pass them to local registries) and manages the DNS root zone (L10 p.50)."
+    },
+    {
+      "id": "hier",
+      "type": "security",
+      "label": "Hierarchical addressing",
+      "sublabel": "part of the ISP block",
+      "row": 3,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: ISP Alpha's 157.82.48.0/20 gives Orgs 0-3 one /22 each (page Example 5). On the slides, 200.23.16.0/20 serves 8 organisations (L10 p.46).\n\nA network's subnet part is an allocated portion of its provider ISP's address space (L10 p.46)."
+    },
+    {
+      "id": "more",
+      "type": "security",
+      "label": "More-specific route",
+      "sublabel": "longest prefix wins",
+      "row": 4,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Org 2 moves to ISP Beta, which advertises 157.82.56.0/22: 157.82.57.200 matches /20 and /22, so it goes to Beta; 157.82.60.9 matches only the /20, so it goes to Alpha (page Example 5).\n\nA longer prefix for a moved block; longest prefix match lets it override the aggregate (L10 pp.48-49)."
+    },
+    {
+      "id": "agg",
+      "type": "security",
+      "label": "Route aggregation",
+      "sublabel": "one prefix for many",
+      "row": 4,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: ISP Alpha advertises only 157.82.48.0/20 for its four customers: \"send me anything beginning 157.82.48.0/20\" (page Example 5; L10 p.47).\n\nHierarchical addressing makes routing advertisements efficient (L10 p.47)."
+    }
+  ],
+  "connections": [
+    {
+      "id": "nl-dgram",
+      "from": "nl",
+      "to": "dgram",
+      "label": "format"
+    },
+    {
+      "id": "nl-addr",
+      "from": "nl",
+      "to": "addr",
+      "label": "addrs"
+    },
+    {
+      "id": "dgram-ovh",
+      "from": "dgram",
+      "to": "ovh",
+      "label": "costs"
+    },
+    {
+      "id": "dgram-ttl",
+      "from": "dgram",
+      "to": "ttl",
+      "label": "field"
+    },
+    {
+      "id": "dgram-upper",
+      "from": "dgram",
+      "to": "upper",
+      "label": "field"
+    },
+    {
+      "id": "addr-subnet",
+      "from": "addr",
+      "to": "subnet",
+      "label": "group"
+    },
+    {
+      "id": "subnet-isl",
+      "from": "subnet",
+      "to": "isl",
+      "label": "recipe"
+    },
+    {
+      "id": "subnet-cidr",
+      "from": "subnet",
+      "to": "cidr",
+      "label": "mask /x"
+    },
+    {
+      "id": "cidr-size",
+      "from": "cidr",
+      "to": "size",
+      "label": "count"
+    },
+    {
+      "id": "size-split",
+      "from": "size",
+      "to": "split",
+      "label": "divided"
+    },
+    {
+      "id": "split-hier",
+      "from": "split",
+      "to": "hier",
+      "label": "ISP to orgs"
+    },
+    {
+      "id": "hier-icann",
+      "from": "hier",
+      "to": "icann",
+      "label": "from"
+    },
+    {
+      "id": "hier-agg",
+      "from": "hier",
+      "to": "agg",
+      "label": "enables"
+    },
+    {
+      "id": "more-agg",
+      "from": "more",
+      "to": "agg",
+      "label": "beats"
+    },
+    {
+      "id": "addr-dhcp",
+      "from": "addr",
+      "to": "dhcp",
+      "label": "assigned by"
+    },
+    {
+      "id": "dhcp-dora",
+      "from": "dhcp",
+      "to": "dora",
+      "label": "exchange"
+    },
+    {
+      "id": "dora-extra",
+      "from": "dora",
+      "to": "extra",
+      "label": "ACK"
+    },
+    {
+      "id": "dora-bcast",
+      "from": "dora",
+      "to": "bcast",
+      "label": "sent via"
+    },
+    {
+      "id": "addr-nat",
+      "from": "addr",
+      "to": "nat",
+      "label": "shared via"
+    },
+    {
+      "id": "nat-priv",
+      "from": "nat",
+      "to": "priv",
+      "label": "inside uses"
+    },
+    {
+      "id": "nat-ntab",
+      "from": "nat",
+      "to": "ntab",
+      "label": "keeps"
+    },
+    {
+      "id": "priv-adv",
+      "from": "priv",
+      "to": "adv",
+      "label": "so"
+    },
+    {
+      "id": "ntab-con",
+      "from": "ntab",
+      "to": "con",
+      "label": "no entry"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Examples: IP datagram",
+      "items": [
+        "Network layer: OSPF/BGP fill tables; IP; ICMP for errors",
+        "Datagram: 1500 B = 20 IP + 20 TCP + 1460 data",
+        "TTL: TTL = 3 dies at the third router (illustrative)",
+        "Upper layer: says TCP, so the payload goes to TCP",
+        "Overhead: 536 B → 6.9%; 1460 B → 2.7%; 160 B UDP → 14.9%"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Examples: addressing",
+      "items": [
+        "Address: 223.1.1.1 = 11011111 00000001 00000001 00000001",
+        "Subnets: one router, three LANs: 223.1.1.0/24, .2.0/24, .3.0/24",
+        "Islands: 4 LANs + 2 router links = 6 subnets, 20 interfaces",
+        "CIDR: 200.23.16.0/23 = 23 subnet bits, 9 host bits",
+        "Size: 157.82.48.0/20 = 4096 addresses, .48.0 to .63.255",
+        "Split: /20 into 4 /22s at .48, .52, .56, .60"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Examples: DHCP",
+      "items": [
+        "DHCP: 157.82.53.40 leased for 7200 s",
+        "Exchange: discover, offer, request, ACK (IDs 3301, 3302)",
+        "Ports: 0.0.0.0:68 → 255.255.255.255:67",
+        "Extras: router 157.82.52.1, DNS 157.82.52.1, mask /22"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Examples: blocks, routes and NAT",
+      "items": [
+        "Hierarchy: Alpha's /20 gives Orgs 0-3 a /22 each",
+        "ICANN: last IPv4 chunk handed out in 2011; IPv6 = 128 bits",
+        "Aggregation: Alpha advertises only 157.82.48.0/20",
+        "More-specific: Beta's 157.82.56.0/22 wins for 157.82.57.200",
+        "NAT: 192.168.1.20:51000 → 203.0.113.45:6002",
+        "Private: 172.31.x.x private, 172.32.x.x not",
+        "Traversal: port 7000 not in the table → undeliverable"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Exam essentials",
+      "items": [
+        "A /x block holds 2^(32 − x) addresses; first = host bits 0, last = host bits 1",
+        "Count subnets by detaching interfaces; router-to-router links count",
+        "DHCP over UDP: client port 68, server port 67, broadcast 255.255.255.255",
+        "NAT rewrites source on the way out, destination on the way in",
+        "Longest prefix match is why more-specific routes override aggregates"
+      ]
+    }
+  ]
+}

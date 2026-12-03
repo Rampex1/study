@@ -4,6 +4,12 @@
 
 The Fourier transform extends the Fourier series of [S4](s04-fourier-series.md) to signals that do not repeat: discrete harmonics become a continuous frequency variable $\omega$, and the coefficients $D_n$ become a function $X(\omega)$. With a handful of pairs and properties you can transform most exam signals without a new integral. Midterm 1 spent a 15-mark question on it, and the modulation spectrum appeared in the short answers.
 
+## Concept map
+
+How this section's ideas connect, with an example for each. Click a concept, then **Explain**, for its example and lecture references; the example cards sit under the map. [Open full screen](maps/s05-concepts.html){target="_blank"}
+
+<iframe class="concept-map" src="../maps/s05-concepts.html" title="S5 concept map" loading="lazy"></iframe>
+
 ## From Fourier series to the transform
 
 Take an isolated pulse $x(t)$ that is zero outside $[-\tau, \tau]$, and repeat it every $T_0 > 2\tau$ to make the **periodic extension** $x_{T_0}(t) = \sum_k x(t - kT_0)$ (L6 p.1). On the centred period it equals $x$, so its coefficients are

@@ -4,6 +4,12 @@
 
 Two more application-layer protocols, both client-server like HTTP in [N3](n03-http.md) and both running on the transport services described there. Email moves a message through a chain of servers, and the interesting question is which protocol carries it on each hop and who starts each transfer. DNS turns names into IP addresses; it is a distributed database whose lookup time and message count depend on how the query travels through the hierarchy and on what is already cached.
 
+## Concept map
+
+How this section's ideas connect, with an example for each. Click a concept, then **Explain**, for its example and lecture references; the example cards sit under the map. [Open full screen](maps/n04-concepts.html){target="_blank"}
+
+<iframe class="concept-map" src="../maps/n04-concepts.html" title="N4 concept map" loading="lazy"></iframe>
+
 ## Email: the three components
 
 Email has three major components (L02 pp.50–51):

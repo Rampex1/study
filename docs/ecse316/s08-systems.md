@@ -4,6 +4,12 @@
 
 A system maps an input signal to an output signal. Six yes/no properties describe how it behaves, and the most useful class, linear and time-invariant (LTI) systems, is described completely by its impulse response $h$: the output is a convolution in time and a product in frequency. Midterm 2 asked you to test properties of a system and to read causality and stability off an impulse response.
 
+## Concept map
+
+How this section's ideas connect, with an example for each. Click a concept, then **Explain**, for its example and lecture references; the example cards sit under the map. [Open full screen](maps/s08-concepts.html){target="_blank"}
+
+<iframe class="concept-map" src="../maps/s08-concepts.html" title="S8 concept map" loading="lazy"></iframe>
+
 ## Systems and state
 
 A **system** $\mathcal{H}$ maps an input $x$ to an output $y = \mathcal{H}[x]$, in continuous or discrete time (L9 p.1). Three examples from the lecture:

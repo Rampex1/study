@@ -1,0 +1,542 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "ECSE 316 S2: Operations, steps and the impulse concept map",
+    "output": ".archify/maps/ecse316/s02-concepts.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "legend": {
+      "entries": {
+        "frontend": {
+          "label": "Landmark method"
+        },
+        "security": {
+          "label": "Basic operations"
+        },
+        "backend": {
+          "label": "Unit steps"
+        },
+        "database": {
+          "label": "Unit impulse"
+        },
+        "cloud": {
+          "label": "Sifting"
+        }
+      }
+    },
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "grid",
+    "cols": 6,
+    "cellW": 158,
+    "gapX": 66,
+    "gapY": 72
+  },
+  "components": [
+    {
+      "id": "subst",
+      "type": "frontend",
+      "label": "Substitution formula",
+      "sublabel": "replace s by at + b",
+      "explanation": "Example: 3g(2t + 1): the piece 3(s + 1) on −1 ≤ s ≤ 0 becomes 3·3(2t + 2) = 18t + 18 on −1 ≤ t ≤ −½ (Example 1c).\n\nTo get a formula rather than a sketch, replace every s in the piecewise x(s) by at + b and solve each interval condition for t (L3 p.6).",
+      "row": 0,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "combined",
+      "type": "frontend",
+      "label": "Combined A·x(at + b)",
+      "sublabel": "s → (s − b)/a, value A·x",
+      "explanation": "Example: y1(t) = 3g(2t + 1): landmarks s = −1, 0, 1, 3 move to t = −1, −½, 0, 1 with values 0, 9, 9, 0; nonzero on −1 < t < 1, duration 4/2 = 2 (Example 1a). Order of operations: x(2t − 2) = x(2(t − 1)) is x(2t) delayed by 1, not 2.\n\nA feature at input time s appears when at + b = s. Map landmarks, sort by output time (order reverses if a < 0), reconnect with the same pieces, check one point by substitution. Duration divides by |a| (L3 p.6).",
+      "row": 0,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ],
+      "emphasis": true
+    },
+    {
+      "id": "landmarks",
+      "type": "frontend",
+      "label": "Landmarks",
+      "sublabel": "corners, peaks and ends",
+      "explanation": "Example: The trapezoid g(t) has landmarks (−1, 0), (0, 3), (1, 3), (3, 0); the slide's triangle has (0, 0), (1, 2), (3, 0) (L3 p.4).\n\nDescribe a signal by its corners, peaks and ends. An operation moves each landmark; reconnect them with the same kind of pieces (lines stay lines) (L3 p.4).",
+      "row": 0,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "ampscale",
+      "type": "security",
+      "label": "Amplitude scaling",
+      "sublabel": "A·x(t): times fixed",
+      "explanation": "Example: 2x(t) for the slide's triangle: the peak doubles from 2 to 4, still at t = 1 (L3 p.4).\n\n(s, x(s)) → (s, A·x(s)). Times stay fixed; values scale (L3 p.4).",
+      "row": 1,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "amprev",
+      "type": "security",
+      "label": "Amplitude reversal",
+      "sublabel": "−x(t): negate values",
+      "explanation": "Example: −x(t) for the triangle has a trough of −2 at t = 1: times kept, values negated (L3 pp.4–5).\n\nThe A < 0 case of amplitude scaling. Contrast time reversal x(−t), which moves feature times and keeps values (L3 p.5).",
+      "row": 1,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "shift",
+      "type": "security",
+      "label": "Time shift",
+      "sublabel": "x(t − td): s → s + td",
+      "explanation": "Example: x(t − 2): the peak at s = 1 appears where t − 2 = 1, at t = 3, two units later. x(t + 2) puts it at t = −1 (L3 p.4).\n\nDelay if td > 0, advance if td < 0. Ask 'when does the argument equal s?' rather than guessing a direction (L3 p.4).",
+      "row": 1,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "tscale",
+      "type": "security",
+      "label": "Time scaling",
+      "sublabel": "x(at): s → s/a",
+      "explanation": "Example: x(2t): triangle landmarks (0, 0), (½, 2), (3/2, 0), duration 3/2; x(t/2): (0, 0), (2, 2), (6, 0), duration 6 (L3 p.5).\n\na > 1 compresses, 0 < a < 1 stretches; durations scale by 1/a and amplitudes are unchanged (L3 p.5).",
+      "row": 1,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "trev",
+      "type": "security",
+      "label": "Time reversal",
+      "sublabel": "x(−t): mirror about 0",
+      "explanation": "Example: x(−t) for the triangle: landmarks (0, 0), (−1, 2), (−3, 0), drawn in time order (−3, 0), (−1, 2), (0, 0) (L3 p.5).\n\n(s, x(s)) → (−s, x(s)): moves feature times, keeps values. x(at) with a < 0 combines reversal with a duration change by 1/|a| (L3 p.5).",
+      "row": 1,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "step",
+      "type": "backend",
+      "label": "Unit step u(t)",
+      "sublabel": "1 for t ≥ 0; u(0) = 1",
+      "explanation": "Example: q(t) = u(t + 2) + 3u(t) − 6u(t − 2) + 2u(t − 5) at t = 2: the first three are on since u(0) = 1, so q(2) = 1 + 3 − 6 = −2 (Example 2c).\n\nu(t) = 0 for t < 0, 1 for t ≥ 0; course convention u(0) = 1. A transformed step is 1 exactly where its argument is ≥ 0 (L3 p.7).",
+      "row": 2,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "rstep",
+      "type": "backend",
+      "label": "Reflected step",
+      "sublabel": "u(c − t) = 1 for t ≤ c",
+      "explanation": "Example: u(2 − 2t) = 1 for t ≤ 1. w(t) = 3u(1 − t) − 2u(t + 1) is 3, then 1 on the closed interval [−1, 1], then −2; w(1) = 3u(0) − 2u(2) = 1 (Example 2d).\n\nu(−t) = 1 for t ≤ 0. u(−t) and 1 − u(t) differ only at t = 0, which matters only when asked for the value at a switching time (L3 p.7).",
+      "row": 3,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "gate",
+      "type": "backend",
+      "label": "Gate",
+      "sublabel": "u(t−a) − u(t−b): [a, b)",
+      "explanation": "Example: A pulse of height 3 on [1, 4) is 3[u(t − 1) − u(t − 4)]: before 1 both steps are 0, from 4 on they cancel (L3 p.7).\n\nFor a < b, u(t − a) − u(t − b) is 1 on [a, b) and 0 elsewhere (L3 p.8).",
+      "row": 2,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "gated",
+      "type": "backend",
+      "label": "Gate each piece",
+      "sublabel": "Σ f_i(t)·gate_i",
+      "explanation": "Example: g(t) = 3(t + 1)[u(t + 1) − u(t)] + 3[u(t) − u(t − 1)] + (3/2)(3 − t)[u(t − 1) − u(t − 3)] (Example 2a).\n\nMultiplying f(t) by a gate keeps f only on [a, b); sum one gated piece per interval (L3 p.8).",
+      "row": 2,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "ramp",
+      "type": "backend",
+      "label": "Ramp (t − a)·u(t − a)",
+      "sublabel": "adds slope from t = a",
+      "explanation": "Example: In the trapezoid, slope +3 starts at t = −1, so the first term is 3(t + 1)u(t + 1) (Example 2b).\n\nScaled by the change in slope at breakpoint a, a ramp bends the signal there without a jump (L3 p.8).",
+      "row": 3,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "changes",
+      "type": "backend",
+      "label": "Add the changes",
+      "sublabel": "steps for jumps, ramps",
+      "explanation": "Example: g(t) = 3(t + 1)u(t + 1) − 3t·u(t) − (3/2)(t − 1)u(t − 1) + (3/2)(t − 3)u(t − 3); at t = 2: 9 − 6 − 1.5 = 1.5 ✓ (Example 2b). Slide: 2u(t) − 3u(t − 1) + u(t − 3) (L3 p.8).\n\nAt each breakpoint add a step per jump in level and a ramp per change in slope; equivalently add (new − old)·u(t − a). Shorter than gating. Check interval by interval (L3 p.8).",
+      "row": 3,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "pulse",
+      "type": "database",
+      "label": "Unit-area pulse pε",
+      "sublabel": "height 1/ε, width ε",
+      "explanation": "Example: ε = 2, 1, ½ give heights 0.5, 1, 2: each has area 1 (L3 p.9). Example 4: height 3/ε near t = 1 has area 3; ε = 0.2 gives height 15.\n\npε(t) = 1/ε on −ε/2 < t < ε/2. As ε → 0⁺ the width shrinks, the height grows without bound, the area stays 1 (L3 p.9).",
+      "row": 2,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "delta",
+      "type": "database",
+      "label": "Unit impulse δ(t)",
+      "sublabel": "zero off 0, area 1",
+      "explanation": "Example: Example 4: the area-3 pulse near t = 1 tends to 3δ(t − 1). To locate δ(−t − 5), set −t − 5 = 0: t = −5, not 5 (Midterm 1 slip).\n\nThe idealised limit of pε, defined by its action under an integral: δ(t) = 0 for t ≠ 0, ∫ δ(t) dt = 1 (L3 p.9).",
+      "row": 2,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ],
+      "emphasis": true
+    },
+    {
+      "id": "weight",
+      "type": "database",
+      "label": "Weight",
+      "sublabel": "area, not height",
+      "explanation": "Example: 3δ(t − 2): location 2, weight 3; the label 3 is integrated weight, not a peak value (L3 p.9). A negative weight is drawn pointing down.\n\n∫ A·δ(t − t0) dt = A. The 'height' of an impulse is not a finite number; arrow length is drawn proportional to the weight only for readability (L3 p.9).",
+      "row": 2,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "even",
+      "type": "database",
+      "label": "Impulse is even",
+      "sublabel": "δ(−t) = δ(t)",
+      "explanation": "Example: δ(1 − t) = δ(t − 1), located at t = 1; δ(−t − 2) = δ(t + 2), located at t = −2 (Example 3).\n\nδ(t0 − t) = δ(t − t0). Set the argument to zero and solve for t to find the location. Time-reversing an impulse leaves it unchanged (L3 p.9).",
+      "row": 1,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "aread",
+      "type": "database",
+      "label": "Area vs energy",
+      "sublabel": "Epε = 1/ε → ∞",
+      "explanation": "Example: Example 4: height 3/ε has energy 9/ε, so ε = 0.2 gives 45 and ε = 0.1 gives 90, while the area stays 3.\n\nEvery pε has area 1 but energy 1/ε → ∞. This is about the approximating pulses; the energy formula is not applied to δ itself (L3 p.9).",
+      "row": 3,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "sift",
+      "type": "cloud",
+      "label": "Sifting",
+      "sublabel": "∫ f·δ(t − t0) dt = f(t0)",
+      "explanation": "Example: ∫ e^(−t)·cos(πt)·δ(1 − t) dt = e^(−1)·cos π = −e^(−1) ≈ −0.368; ∫ (t² + 3t)·δ(−t − 2) dt = 4 − 6 = −2 (Example 3a, b).\n\nFor f continuous at t0, the window average of f around t0 tends to f(t0); the impulse inherits the limit. Rewrite reflected impulses with evenness first. Each impulse contributes weight × rest of integrand at its location (L3 p.10).",
+      "row": 3,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ],
+      "emphasis": true
+    },
+    {
+      "id": "finite",
+      "type": "cloud",
+      "label": "Finite interval",
+      "sublabel": "keep impulses inside",
+      "explanation": "Example: ∫ from −1 to 2 of (t² + 1)[3δ(t − 1) − 2δ(t + 3) + δ(−t)] dt = 3·2 + 1·1 = 7; the impulse at −3 is outside and drops (Example 3c).\n\nOver [a, b], keep only the impulses located inside it; one outside contributes 0. Leaving it in is the usual error (L3 p.10).",
+      "row": 3,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "product",
+      "type": "cloud",
+      "label": "Product f·δ",
+      "sublabel": "weight becomes f(t0)",
+      "explanation": "Example: (t² − 4t)·δ(t − 3) = (9 − 12)δ(t − 3) = −3δ(t − 3), a downward impulse; its integral over all t is the number −3 (Example 3d).\n\nWith no integral, multiplying keeps an impulse at t0 with new weight f(t0). The product is a signal; its integral is a number (L3 p.10).",
+      "row": 4,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "combined-subst",
+      "from": "combined",
+      "to": "subst",
+      "label": "s→at+b"
+    },
+    {
+      "id": "combined-landmarks",
+      "from": "combined",
+      "to": "landmarks",
+      "label": "moves"
+    },
+    {
+      "id": "combined-ampscale",
+      "from": "combined",
+      "to": "ampscale",
+      "label": "A"
+    },
+    {
+      "id": "combined-shift",
+      "from": "combined",
+      "to": "shift",
+      "label": "b"
+    },
+    {
+      "id": "combined-tscale",
+      "from": "combined",
+      "to": "tscale",
+      "label": "a"
+    },
+    {
+      "id": "ampscale-amprev",
+      "from": "ampscale",
+      "to": "amprev",
+      "label": "A < 0"
+    },
+    {
+      "id": "tscale-trev",
+      "from": "tscale",
+      "to": "trev",
+      "label": "a = −1"
+    },
+    {
+      "id": "trev-even",
+      "from": "trev",
+      "to": "even",
+      "label": "on δ"
+    },
+    {
+      "id": "shift-gate",
+      "from": "shift",
+      "to": "gate",
+      "label": "shifted steps"
+    },
+    {
+      "id": "step-gate",
+      "from": "step",
+      "to": "gate",
+      "label": "minus"
+    },
+    {
+      "id": "step-rstep",
+      "from": "step",
+      "to": "rstep",
+      "label": "argument c − t"
+    },
+    {
+      "id": "step-ramp",
+      "from": "step",
+      "to": "ramp",
+      "label": "× (t − a)"
+    },
+    {
+      "id": "gate-gated",
+      "from": "gate",
+      "to": "gated",
+      "label": "× f(t)"
+    },
+    {
+      "id": "ramp-changes",
+      "from": "ramp",
+      "to": "changes",
+      "label": "slope"
+    },
+    {
+      "id": "gated-changes",
+      "from": "gated",
+      "to": "changes",
+      "label": "or, shorter"
+    },
+    {
+      "id": "pulse-delta",
+      "from": "pulse",
+      "to": "delta",
+      "label": "ε → 0",
+      "variant": "emphasis"
+    },
+    {
+      "id": "pulse-aread",
+      "from": "pulse",
+      "to": "aread",
+      "label": "energy 1/ε"
+    },
+    {
+      "id": "delta-weight",
+      "from": "delta",
+      "to": "weight",
+      "label": "scaled"
+    },
+    {
+      "id": "delta-even",
+      "from": "delta",
+      "to": "even",
+      "label": "is even"
+    },
+    {
+      "id": "delta-sift",
+      "from": "delta",
+      "to": "sift",
+      "label": "∫ f·δ(t − t0) dt",
+      "variant": "emphasis"
+    },
+    {
+      "id": "sift-finite",
+      "from": "sift",
+      "to": "finite",
+      "label": "limits"
+    },
+    {
+      "id": "sift-product",
+      "from": "sift",
+      "to": "product",
+      "label": "without ∫"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Examples: operations",
+      "items": [
+        "Landmarks: trapezoid g has (−1, 0), (0, 3), (1, 3), (3, 0)",
+        "Combined: 3g(2t + 1) is nonzero on −1 < t < 1, peak 9",
+        "Substitution: piece 3(s + 1) becomes 18t + 18 on [−1, −½]",
+        "Amplitude scaling: 2x(t) doubles the peak 2 → 4 at t = 1",
+        "Amplitude reversal: −x(t) has trough −2 at t = 1",
+        "Time shift: x(t − 2) moves the peak from 1 to 3",
+        "Time scaling: x(2t) lasts 3/2, x(t/2) lasts 6",
+        "Time reversal: x(−t) landmarks (−3, 0), (−1, 2), (0, 0)"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Examples: unit steps",
+      "items": [
+        "Unit step: q(2) = 1 + 3 − 6 = −2 since u(0) = 1",
+        "Reflected step: u(2 − 2t) = 1 for t ≤ 1",
+        "Gate: 3[u(t − 1) − u(t − 4)] is height 3 on [1, 4)",
+        "Gate each piece: g = 3(t + 1)[u(t + 1) − u(t)] + ...",
+        "Ramp: slope +3 from −1 is 3(t + 1)u(t + 1)",
+        "Add the changes: 2u(t) − 3u(t − 1) + u(t − 3)"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Examples: impulse and sifting",
+      "items": [
+        "Unit-area pulse: ε = 2, 1, ½ give heights 0.5, 1, 2",
+        "Impulse: area-3 pulse at 1 tends to 3δ(t − 1)",
+        "Weight: label 3 on 3δ(t − 2) is area, not height",
+        "Even: δ(−t − 2) = δ(t + 2), located at −2",
+        "Area vs energy: area 3, energy 9/ε → ∞",
+        "Sifting: ∫ (t² + 3t)δ(−t − 2) dt = −2",
+        "Finite interval: impulse at −3 outside [−1, 2] drops; total 7",
+        "Product: (t² − 4t)δ(t − 3) = −3δ(t − 3)"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Exam essentials",
+      "items": [
+        "Feature at s appears at t = (s − b)/a; order reverses if a < 0",
+        "x(at + b) is x(at) shifted by −b/a, not −b",
+        "u(0) = 1; a transformed step is 1 where its argument ≥ 0",
+        "Locate an impulse by setting its argument to 0 (δ(−t − 5) is at −5)",
+        "∫ f(t)δ(t − t0) dt = f(t0); f(t)δ(t − t0) = f(t0)δ(t − t0)"
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Basic operations",
+      "wraps": [
+        "ampscale",
+        "amprev",
+        "shift",
+        "tscale",
+        "trev"
+      ]
+    },
+    {
+      "kind": "region",
+      "label": "Unit steps",
+      "wraps": [
+        "step",
+        "gate",
+        "gated",
+        "rstep",
+        "ramp",
+        "changes"
+      ]
+    }
+  ]
+}

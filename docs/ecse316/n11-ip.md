@@ -4,6 +4,12 @@
 
 IP is the Internet's network-layer protocol: it fixes the datagram format, the addresses and the rules for handling packets. This page covers the IPv4 header and its overhead, how addresses are tied to interfaces and grouped into subnets, CIDR blocks and how to count and split them, how a host gets an address with DHCP, how an ISP's addresses are aggregated (and why longest prefix match makes that work), and NAT. The router that forwards these datagrams is [N10](n10-router.md).
 
+## Concept map
+
+How this section's ideas connect, with an example for each. Click a concept, then **Explain**, for its example and lecture references; the example cards sit under the map. [Open full screen](maps/n11-concepts.html){target="_blank"}
+
+<iframe class="concept-map" src="../maps/n11-concepts.html" title="N11 concept map" loading="lazy"></iframe>
+
 ## The Internet network layer
 
 In hosts and routers, the network layer sits between the transport layer (TCP, UDP) and the link layer, and has three parts (L10 p.30):

@@ -4,6 +4,12 @@
 
 TCP is the Internet's reliable transport protocol. It takes the ideas of [N7](n07-rdt-gbn-sr.md), sequence numbers, cumulative ACKs, a timer and pipelining, and applies them to a stream of **bytes**. This page covers the segment format, how sequence and ACK numbers count bytes, how TCP sets its timeout, its retransmission rules (including fast retransmit), flow control, and opening and closing a connection. Midterm 1 asked about TCP's byte stream and Midterm 2 asked for an ACK number. Congestion control, the other half of TCP's sender, is [N9](n09-congestion.md).
 
+## Concept map
+
+How this section's ideas connect, with an example for each. Click a concept, then **Explain**, for its example and lecture references; the example cards sit under the map. [Open full screen](maps/n08-concepts.html){target="_blank"}
+
+<iframe class="concept-map" src="../maps/n08-concepts.html" title="N8 concept map" loading="lazy"></iframe>
+
 ## TCP at a glance
 
 The overview slide (L08 p.62) lists TCP's properties:

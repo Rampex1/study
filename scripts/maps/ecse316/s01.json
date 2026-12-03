@@ -1,0 +1,498 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "ECSE 316 S1: Signals, energy and power concept map",
+    "output": ".archify/maps/ecse316/s01-concepts.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "legend": {
+      "entries": {
+        "frontend": {
+          "label": "Signal basics"
+        },
+        "security": {
+          "label": "Classification"
+        },
+        "backend": {
+          "label": "Periodicity"
+        },
+        "database": {
+          "label": "Energy and power"
+        },
+        "cloud": {
+          "label": "Periodic power"
+        },
+        "external": {
+          "label": "Standard results"
+        }
+      }
+    },
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "grid",
+    "cols": 6,
+    "cellW": 158,
+    "gapX": 66,
+    "gapY": 72
+  },
+  "components": [
+    {
+      "id": "dim",
+      "type": "frontend",
+      "label": "Dimension",
+      "sublabel": "count of index variables",
+      "explanation": "Example: An image I(x, y) is two-dimensional (two independent variables); x(t) and x[n] are one-dimensional, however many values they take (L3 p.1).\n\nThe dimension counts independent variables, not the number of values the signal takes (L3 p.1).",
+      "row": 0,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "signal",
+      "type": "frontend",
+      "label": "Signal",
+      "sublabel": "value at each index",
+      "explanation": "Example: x(t) = sound pressure at time t; x[n] = the nth temperature reading; I[m, n] = pixel intensity at row m, column n (L3 p.1).\n\nA signal assigns a value to each index; the index is usually time but can be position or several variables (L3 p.1).",
+      "row": 0,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ],
+      "emphasis": true
+    },
+    {
+      "id": "ct",
+      "type": "security",
+      "label": "Continuous time",
+      "sublabel": "x(t) for every real t",
+      "explanation": "Example: A switch state defined at every instant t is continuous time, even though it only takes the values 0 and 1. A CT signal may also have jumps (L3 p.1).\n\nx(t) is defined for every real t in its domain. 'Continuous time' says nothing about the curve being continuous (L3 p.1).",
+      "row": 1,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "analog",
+      "type": "security",
+      "label": "Analog amplitude",
+      "sublabel": "any value in a range",
+      "explanation": "Example: Samples stored with full precision: discrete time, yet analog amplitude. Time and amplitude are separate questions (L3 p.1).\n\nValues may vary continuously over a range (L3 p.1).",
+      "row": 1,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "dt",
+      "type": "security",
+      "label": "Discrete time",
+      "sublabel": "x[n], samples t = nTs",
+      "explanation": "Example: A recorder taking 48,000 samples per second stores x[n] at t = nTs with Ts = 1/48000 s (quiz).\n\nx[n] is defined only at integer n; uniform samples sit at t = nTs (L3 p.1).",
+      "row": 2,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "digital",
+      "type": "security",
+      "label": "Digital amplitude",
+      "sublabel": "finite set of levels",
+      "explanation": "Example: A 16-bit sample can take only 2^16 levels; the slide's example uses the levels {0, 1, 2}. Rounding samples to integers makes them digital (L3 p.1).\n\nValues restricted to a finite set of amplitude levels. All four time/amplitude combinations exist (L3 p.1).",
+      "row": 2,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "periodic",
+      "type": "backend",
+      "label": "Periodic signal",
+      "sublabel": "x(t + T) = x(t), all t",
+      "explanation": "Example: −5·cos(3t + 1) repeats every 2π/3 s, so 4π/3, 2π, ... are periods too.\n\nx(t) is periodic if some T > 0 gives x(t + T) = x(t) for all t. If T is a period, so are 2T, 3T, ... (L3 p.1).",
+      "row": 0,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "aperiodic",
+      "type": "backend",
+      "label": "Aperiodic signal",
+      "sublabel": "no period exists",
+      "explanation": "Example: cos(t)·u(t) is aperiodic: the condition must hold for all t, including t < 0, where the signal is 0.\n\nA signal is aperiodic if no T > 0 satisfies x(t + T) = x(t) for all t (L3 p.1).",
+      "row": 0,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "t0",
+      "type": "backend",
+      "label": "Fundamental period T0",
+      "sublabel": "smallest positive period",
+      "explanation": "Example: 3·cos(8t − 1): T0 = 2π/8 = π/4 ≈ 0.785 s; amplitude and phase do not change it. A constant has every T > 0 as a period, so it has no T0 (quiz).\n\nT0 is the smallest positive period, when one exists. A·cos(ω0·t + θ) with A ≠ 0, ω0 > 0 has T0 = 2π/ω0 (L3 p.1).",
+      "row": 1,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "area",
+      "type": "database",
+      "label": "Signed area ∫x dt",
+      "sublabel": "a poor size measure",
+      "explanation": "Example: +1 on [0, 1) followed by −1 on [1, 2) has signed area 0, although the signal is not zero (L3 p.2).\n\nPositive and negative parts cancel, so ∫x(t) dt cannot measure size. Squaring the magnitude makes every contribution nonnegative (L3 p.2).",
+      "row": 0,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "energy",
+      "type": "database",
+      "label": "Energy Ex",
+      "sublabel": "∫ |x(t)|² dt, all t",
+      "explanation": "Example: x(t) = 5 for 0 ≤ t < 0.4: Ex = 25·0.4 = 10 (Example 1a). Generally A on [0, D) has Ex = |A|²·D.\n\nEx = ∫ from −∞ to ∞ of |x(t)|² dt; for real signals |x|² = x² (L3 p.2).",
+      "row": 1,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "power",
+      "type": "database",
+      "label": "Average power Px",
+      "sublabel": "(1/2T)∫|x|² over [−T,T]",
+      "explanation": "Example: x(t) = 3 for t ≥ 0, else 0: (1/2T)·∫ from 0 to T of 9 dt = 9T/2T = 4.5, so Px = 4.5 (Example 1d).\n\nPx = lim T→∞ (1/2T)·∫ from −T to T of |x(t)|² dt. The window [−T, T] has length 2T, the number you divide by (L3 p.2).",
+      "row": 1,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "esig",
+      "type": "database",
+      "label": "Energy signal",
+      "sublabel": "0 < Ex < ∞",
+      "explanation": "Example: Amplitude 3, duration 2 pulse: Ex = 9·2 = 18 and Px = 0, so it is an energy signal (L3 p.2).\n\nx is an energy signal if 0 < Ex < ∞ (L3 p.2).",
+      "row": 2,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "psig",
+      "type": "database",
+      "label": "Power signal",
+      "sublabel": "0 < Px < ∞",
+      "explanation": "Example: Constant x(t) = 2 for all t: ∫ over [−T, T] of 4 dt = 8T, so Px = 8T/2T = 4 and Ex = ∞ (L3 p.3).\n\nx is a power signal if 0 < Px < ∞. A nonzero constant C has Px = |C|² (L3 pp.2–3).",
+      "row": 2,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "excl",
+      "type": "database",
+      "label": "Classes exclude",
+      "sublabel": "finite E forces P = 0",
+      "explanation": "Example: Example 1: x_a has E = 10, so P = 0; x_c has P = 12.5, so E = ∞. The zero signal (E = P = 0) is in neither class.\n\n0 < Ex < ∞ ⇒ Px = 0, since the window average is at most Ex/(2T) → 0. 0 < Px < ∞ ⇒ Ex = ∞. Px = 0 alone does not decide whether Ex is finite (L3 p.2).",
+      "row": 3,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "neither",
+      "type": "database",
+      "label": "Neither class",
+      "sublabel": "grows, or decays slowly",
+      "explanation": "Example: x(t) = t: E = P = ∞. 1/√(1 + |t|): the window integral is 2·ln(1 + T) → ∞, but ln(1 + T)/T → 0, so E = ∞ and P = 0 (L3 p.3).\n\nTwo flavours: both measures infinite (a growing signal), or infinite energy with zero power (decays too slowly) (L3 pp.2–3).",
+      "row": 3,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "expo",
+      "type": "external",
+      "label": "Decaying exponential",
+      "sublabel": "forever, yet finite E",
+      "explanation": "Example: 3·e^(−2t)·u(t): E = 9·∫ e^(−4t) dt = 9/4 = 2.25, P = 0 (Example 1b).\n\ne^(−at)·u(t), a > 0, has Ex = 1/(2a): infinite duration does not imply infinite energy (L3 p.2).",
+      "row": 2,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "perpow",
+      "type": "cloud",
+      "label": "Periodic power",
+      "sublabel": "(1/T0) ∫ over one period",
+      "explanation": "Example: Example 2: the window [0.5, 2.5] holds the tail of one pulse and the head of the next, 4/3 in total; Px = (4/3)/2 = 2/3.\n\nPx = (1/T0)·∫ from ta to ta + T0 of |x(t)|² dt, over any full period. A nonzero periodic signal has Ex = ∞, so it is a power signal when one period has finite energy (L3 p.3).",
+      "row": 2,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "train",
+      "type": "cloud",
+      "label": "Pulse train",
+      "sublabel": "P = Ep / T, E = ∞",
+      "explanation": "Example: p(t) = 2(1 − t) on [0, 1), one copy every 2 s: Ep = 4/3, so Ps = (4/3)/2 = 2/3 and Es = ∞ (Example 2). Slide: height 2, on 1 s in every 2 s gives P = 2 (L3 p.3).\n\ns(t) = Σ p(t − kT) with nonoverlapping copies: one period holds one pulse, so Ps = Ep/T and Es = ∞. Midterm 1 asked exactly this (2 marks).",
+      "row": 3,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "sinus",
+      "type": "external",
+      "label": "Sinusoid power",
+      "sublabel": "Px = A²/2",
+      "explanation": "Example: −5·cos(3t + 1): Px = 25/2 = 12.5; the minus sign, the phase 1 rad and the frequency 3 rad/s do not change it (Example 1c).\n\nA·cos(ω0·t + θ), A ≠ 0, ω0 > 0: use cos²θ = ½(1 + cos 2θ); the cos 2θ part averages to zero, leaving A²/2. Ex = ∞ (L3 p.3).",
+      "row": 3,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "signal-dim",
+      "from": "signal",
+      "to": "dim",
+      "label": "has"
+    },
+    {
+      "id": "signal-ct",
+      "from": "signal",
+      "to": "ct",
+      "label": "time index"
+    },
+    {
+      "id": "signal-analog",
+      "from": "signal",
+      "to": "analog",
+      "label": "amplitude"
+    },
+    {
+      "id": "ct-dt",
+      "from": "ct",
+      "to": "dt",
+      "label": "sample at t = nTs"
+    },
+    {
+      "id": "analog-digital",
+      "from": "analog",
+      "to": "digital",
+      "label": "round to levels"
+    },
+    {
+      "id": "signal-periodic",
+      "from": "signal",
+      "to": "periodic",
+      "label": "may be"
+    },
+    {
+      "id": "periodic-aperiodic",
+      "from": "periodic",
+      "to": "aperiodic",
+      "label": "else"
+    },
+    {
+      "id": "periodic-t0",
+      "from": "periodic",
+      "to": "t0",
+      "label": "smallest T > 0"
+    },
+    {
+      "id": "t0-perpow",
+      "from": "t0",
+      "to": "perpow",
+      "label": "average over one T0"
+    },
+    {
+      "id": "area-energy",
+      "from": "area",
+      "to": "energy",
+      "label": "square |x|, integrate",
+      "variant": "emphasis"
+    },
+    {
+      "id": "energy-power",
+      "from": "energy",
+      "to": "power",
+      "label": "avg"
+    },
+    {
+      "id": "energy-esig",
+      "from": "energy",
+      "to": "esig",
+      "label": "0 < E < ∞"
+    },
+    {
+      "id": "power-psig",
+      "from": "power",
+      "to": "psig",
+      "label": "0 < P < ∞"
+    },
+    {
+      "id": "esig-expo",
+      "from": "esig",
+      "to": "expo",
+      "label": "e.g."
+    },
+    {
+      "id": "perpow-psig",
+      "from": "perpow",
+      "to": "psig",
+      "label": "gives"
+    },
+    {
+      "id": "perpow-train",
+      "from": "perpow",
+      "to": "train",
+      "label": "one pulse per period"
+    },
+    {
+      "id": "perpow-sinus",
+      "from": "perpow",
+      "to": "sinus",
+      "label": "cos² identity"
+    },
+    {
+      "id": "esig-excl",
+      "from": "esig",
+      "to": "excl",
+      "label": "forces P = 0"
+    },
+    {
+      "id": "psig-excl",
+      "from": "psig",
+      "to": "excl",
+      "label": "forces E = ∞"
+    },
+    {
+      "id": "excl-neither",
+      "from": "excl",
+      "to": "neither",
+      "label": "else"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Examples: signals and classes",
+      "items": [
+        "Signal: x(t) sound pressure, x[n] temperature reading, I[m, n] pixel",
+        "Dimension: image I(x, y) is 2-D; x(t) is 1-D",
+        "Continuous time: on/off switch state at every instant t",
+        "Discrete time: 48,000 samples per second, t = nTs",
+        "Analog amplitude: samples stored with full precision",
+        "Digital amplitude: 16-bit samples, or levels {0, 1, 2}"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Examples: periodicity",
+      "items": [
+        "Periodic: −5·cos(3t + 1) repeats every 2π/3 s",
+        "Fundamental period: 3·cos(8t − 1) has T0 = π/4 ≈ 0.785 s",
+        "Aperiodic: cos(t)·u(t) fails for t < 0",
+        "Constant: every T is a period, so no T0"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Examples: energy and power",
+      "items": [
+        "Signed area: +1 then −1 gives area 0",
+        "Energy: 5 on [0, 0.4) gives E = 10",
+        "Energy signal: amplitude 3, duration 2 gives E = 18, P = 0",
+        "Decaying exponential: 3·e^(−2t)·u(t) gives E = 2.25",
+        "Average power: 3·u(t) gives P = 4.5",
+        "Power signal: constant 2 gives P = 4, E = ∞",
+        "Sinusoid: −5·cos(3t + 1) gives P = 12.5",
+        "Periodic power and pulse train: Ep = 4/3 every 2 s gives P = 2/3",
+        "Neither: t (E = P = ∞); 1/√(1 + |t|) (E = ∞, P = 0)"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Exam essentials",
+      "items": [
+        "E = ∫|x|² dt; P = lim (1/2T)∫ over [−T, T] |x|² dt",
+        "Finite E ⇒ P = 0; finite nonzero P ⇒ E = ∞; P = 0 alone decides nothing",
+        "Standard: |A|²D, 1/(2a), |C|², A²/2",
+        "Pulse train: P = Ep/T, E = ∞ (Midterm 1, 2 marks)",
+        "Time class and amplitude class are independent"
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Classification",
+      "wraps": [
+        "ct",
+        "analog",
+        "dt",
+        "digital"
+      ]
+    },
+    {
+      "kind": "region",
+      "label": "Size measures",
+      "wraps": [
+        "power",
+        "energy",
+        "psig",
+        "esig"
+      ]
+    }
+  ]
+}

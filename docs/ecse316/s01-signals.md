@@ -4,6 +4,12 @@
 
 A signal is a quantity indexed by time (or position). This page sorts signals along two independent axes, defines periodicity, and measures a signal's size with energy and average power. Energy and power come back in every later section and are a reliable 2-mark short answer.
 
+## Concept map
+
+How this section's ideas connect, with an example for each. Click a concept, then **Explain**, for its example and lecture references; the example cards sit under the map. [Open full screen](maps/s01-concepts.html){target="_blank"}
+
+<iframe class="concept-map" src="../maps/s01-concepts.html" title="S1 concept map" loading="lazy"></iframe>
+
 ## Signals and their classification
 
 A **signal** assigns a value to each index. The index is usually time, but it can be position or several variables at once:

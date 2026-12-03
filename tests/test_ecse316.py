@@ -279,5 +279,15 @@ class TestFinalExam(unittest.TestCase):
                 self.assertRegex(q.get(key, ""), CITE)
 
 
+class TestConceptMaps(unittest.TestCase):
+    def test_each_section_embeds_its_map(self):
+        for page in existing():
+            sid = page[:3]
+            with self.subTest(page=page):
+                self.assertTrue((REPO / "scripts" / "maps" / "ecse316" / f"{sid}.json").is_file())
+                self.assertTrue((DOCS316 / "maps" / f"{sid}-concepts.html").is_file())
+                self.assertIn(f'src="../maps/{sid}-concepts.html"', text(page))
+
+
 if __name__ == "__main__":
     unittest.main()

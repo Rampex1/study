@@ -1,0 +1,489 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "ECSE 316 S7: Sampling, aliasing and reconstruction concept map",
+    "output": ".archify/maps/ecse316/s07-concepts.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "legend": {
+      "entries": {
+        "frontend": {
+          "label": "Sampling model"
+        },
+        "cloud": {
+          "label": "Spectrum"
+        },
+        "database": {
+          "label": "Bandlimit and rates"
+        },
+        "security": {
+          "label": "ωs versus 2B"
+        },
+        "backend": {
+          "label": "Reconstruction"
+        },
+        "external": {
+          "label": "Same samples"
+        }
+      }
+    },
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "grid",
+    "cols": 6,
+    "cellW": 158,
+    "gapX": 66,
+    "gapY": 72
+  },
+  "components": [
+    {
+      "id": "sampling",
+      "type": "frontend",
+      "label": "Uniform sampling",
+      "sublabel": "x[n] = x(nTs), fs = 1/Ts",
+      "explanation": "Example: x(t) = 3cos(20πt) + 2cos(70πt) sampled at fs = 50 samples/s: Ts = 1/50 s, ωs = 100π rad/s, and x[n] = 3cos(2πn/5) + 2cos(7πn/5) (Example 1).\n\nKeeps the values at times nTs: x[n] = x(nTs), fs = 1/Ts samples/s, ωs = 2π/Ts rad/s. Sampling does not round the values; quantization is a separate step (L7 p.14).",
+      "row": 0,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ],
+      "emphasis": true
+    },
+    {
+      "id": "ptrain",
+      "type": "frontend",
+      "label": "Impulse train p(t)",
+      "sublabel": "Σ δ(t − nTs)",
+      "explanation": "Example: at fs = 50 samples/s, p(t) is a unit impulse every Ts = 0.02 s (illustrative, Example 1's rate).\n\nModels the sampler as multiplication by a periodic train of unit impulses, period Ts (L7 p.14). Only the impulse at t = 0 lies in (−Ts/2, Ts/2), so every Fourier-series coefficient is d_k = 1/Ts (L7 p.15).",
+      "row": 0,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "xtilde",
+      "type": "frontend",
+      "label": "Impulse-sampled x̃(t)",
+      "sublabel": "x(t)·p(t), weights x[n]",
+      "explanation": "Example: for Example 1's x, x̃(t) = Σ x[n]δ(t − n/50): impulses every 0.02 s weighted by the samples, e.g. weight x[0] = 3 + 2 = 5 at t = 0 (illustrative). Midterm 2 called it x_s(t).\n\nx(t)δ(t − nTs) = x(nTs)δ(t − nTs), so the impulse weights (areas) are the sample values (L7 p.14). Keep apart x(t) (continuous signal), x̃(t) (a continuous-time train of impulses) and x[n] (a sequence).",
+      "row": 1,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "dtftlink",
+      "type": "frontend",
+      "label": "Link to the DTFT",
+      "sublabel": "X̃(ω) = X_d(ωTs)",
+      "explanation": "Example: at fs = 50 samples/s, 20π rad/s maps to Ω = 20π/50 = 2π/5 rad/sample (Example 1), and Example 2's band edge 40π maps to Ω = 0.8π.\n\nTransforming the weighted impulses gives X̃(ω) = Σ x[n]e^(−jωnTs) = X_d(ωTs), so Ω = ωTs = 2πf/fs. One period ωs on the ω axis is one period 2π on the Ω axis, and ωs/2 maps to Ω = π (L7 p.15).",
+      "row": 1,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "pspec",
+      "type": "cloud",
+      "label": "Impulse-train spectrum",
+      "sublabel": "impulses 2π/Ts every ωs",
+      "explanation": "Example: at fs = 50 samples/s, P(ω) has impulses of area 2π·50 = 100π at every multiple of ωs = 100π rad/s (illustrative, Example 1's rate).\n\nP(ω) = (2π/Ts)·Σ δ(ω − kωs): each term (1/Ts)e^(jkωs·t) transforms to (2π/Ts)δ(ω − kωs) (L7 p.15). An impulse train in time has an impulse-train spectrum; closer samples in time mean wider spacing ωs in frequency.",
+      "row": 0,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "copies",
+      "type": "cloud",
+      "label": "Spectral copies",
+      "sublabel": "X̃ = (1/Ts)·Σ X(ω − kωs)",
+      "explanation": "Example: Example 2's triangle X(ω) = 1 − |ω|/(40π) sampled at fs = 50: X̃(0) = 50·1 = 50 and X̃(30π) = 50·0.25 = 12.5, since only the central copy is nonzero there.\n\nSampling is a product in time, so a convolution in frequency with the 1/2π of the multiplication property: X̃(ω) = (1/2π)(X * P)(ω) = (1/Ts)·Σ X(ω − kωs). Copies of X sit at every multiple of ωs, each scaled by 1/Ts; where copies overlap, they add (L7 p.15).",
+      "row": 1,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ],
+      "emphasis": true
+    },
+    {
+      "id": "sinusoid",
+      "type": "cloud",
+      "label": "Sampled sinusoid",
+      "sublabel": "Aπ/Ts at ±ω₀ + kωs",
+      "explanation": "Example: at fs = 50, 3cos(20πt) gives impulses of weight 50·3π = 150π at ±20π and ±80π, and 2cos(70πt) gives 100π at ±30π and ±70π, for |ω| < 100π (Example 1c).\n\nA·cos(ω₀t) has impulses of weight Aπ at ±ω₀, so X̃(ω) has impulses of weight Aπ/Ts at ±ω₀ + kωs for every integer k (L7 p.15).",
+      "row": 2,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "bandlimit",
+      "type": "database",
+      "label": "Bandlimited signal",
+      "sublabel": "X(ω) = 0 for |ω| > B",
+      "explanation": "Example: Example 2's triangle X(ω) = 1 − |ω|/(40π) for |ω| < 40π has B = 40π rad/s (f_B = 20 Hz). Example 1's x has B = 70π rad/s (35 Hz).\n\nX(ω) = 0 for |ω| > B, B in rad/s (L7 p.16). The central copy ends at B and the next starts at ωs − B, so there is a gap exactly when B < ωs − B, i.e. ωs > 2B.",
+      "row": 0,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "nyqrate",
+      "type": "database",
+      "label": "Nyquist rate",
+      "sublabel": "2B rad/s, 2f_B samples/s",
+      "explanation": "Example: Example 1 has f_B = 35 Hz, so its Nyquist rate is 2B = 140π rad/s = 70 samples/s. Example 2's is 80π rad/s = 40 samples/s.\n\nA property of the signal: the threshold the sampling rate must exceed, strictly (L7 p.19). 2B rad/s, or B/π = 2f_B samples/s.",
+      "row": 0,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "nyqfreq",
+      "type": "database",
+      "label": "Nyquist frequency",
+      "sublabel": "ωs/2 rad/s = fs/2 Hz",
+      "explanation": "Example: a 50 samples/s sampler has Nyquist frequency 25 Hz = 50π rad/s, so Example 1's 35 Hz tone, above it, aliases (Example 1a).\n\nA property of the sampler: ωs/2 rad/s or fs/2 Hz, the highest frequency it can represent without folding. It maps to Ω = π and is the cutoff of the reconstruction filter (L7 pp.17, 19).",
+      "row": 0,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "separated",
+      "type": "security",
+      "label": "Copies separated",
+      "sublabel": "ωs > 2B: recoverable",
+      "explanation": "Example: Example 2 at fs = 50: the central copy ends at 40π and the next starts at 100π − 40π = 60π, leaving a gap 40π < |ω| < 60π. Example 1 at fs = 80 > 70 samples/s gives y(t) = x(t).\n\nWith a gap between copies, a low-pass filter isolates the central copy and x(t) is recoverable (L7 p.16).",
+      "row": 1,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "touching",
+      "type": "security",
+      "label": "Copies touching",
+      "sublabel": "ωs = 2B: edge case",
+      "explanation": "Example: Example 2's triangle at fs = 40 samples/s: the copies just touch, and since X is zero at its edge recovery still works (L7 p.16). But sin(Bt) at ωs = 2B gives sin(πn) = 0 for every n, the same samples as the zero signal (derived).\n\nThe copies meet at their edges. This is why the sampling guarantee asks for a rate strictly above the Nyquist rate (L7 pp.16, 19).",
+      "row": 1,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "aliasing",
+      "type": "security",
+      "label": "Aliasing",
+      "sublabel": "ωs < 2B: copies overlap",
+      "explanation": "Example: Example 2 at fs = 30 (ωs = 60π < 80π): X̃(30π) = 30(0.25 + 0.25) = 15, and the filter output at 25π is 0.375 + 0.125 = 0.5 ≠ X(25π) = 0.375. In Example 1 at fs = 50 the 35 Hz tone comes out at 15 Hz.\n\nOverlapping copies add, so content from different original frequencies lands at the same place and the samples no longer determine x(t) (L7 p.16).",
+      "row": 1,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ],
+      "emphasis": true
+    },
+    {
+      "id": "coincide",
+      "type": "security",
+      "label": "Coincident impulses add",
+      "sublabel": "weights sum",
+      "explanation": "Example: Example 1 at fs = 25: the 70π tone's copies land on the 20π tone's, so each impulse at ±20π, ±30π, ±70π, ±80π has weight 75π + 50π = 125π. The filter returns y(t) = 5cos(20πt), and x[n] = 5cos(4πn/5).\n\nEach copy of a cosine impulse has weight Aπ/Ts, and copies that land on the same frequency add (Example 1f, from the copies formula on L7 p.15).",
+      "row": 2,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "lpf",
+      "type": "backend",
+      "label": "Ideal reconstruction LPF",
+      "sublabel": "gain Ts, cutoff π/Ts",
+      "explanation": "Example: Example 2 at fs = 50: gain 1/50 and cutoff 50π rad/s, in the middle of the gap 40π < |ω| < 60π, so T_s·X̃(0) = 1 = X(0).\n\nH(ω) = Ts for |ω| < π/Ts, else 0 (L7 p.17). Gain Ts cancels the 1/Ts of sampling; cutoff π/Ts = ωs/2, the Nyquist frequency, keeps only the central copy so Y(ω) = X(ω). H exactly at the cutoff does not matter, since there is a gap there.",
+      "row": 2,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ],
+      "emphasis": true
+    },
+    {
+      "id": "sinc",
+      "type": "backend",
+      "label": "Sinc impulse response",
+      "sublabel": "h(t) = sinc(πt/Ts)",
+      "explanation": "Example: h(0) = 1 and h(mTs) = 0 for every m ≠ 0; halfway, h(Ts/2) = sinc(π/2) = 2/π ≈ 0.637.\n\nInverting H: h(t) = (1/2π)∫_{−π/Ts}^{π/Ts} Ts·e^(jωt) dω = sin(πt/Ts)/(πt/Ts). Its zeros are every sampling instant except t = 0 (L7 p.17).",
+      "row": 3,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "interp",
+      "type": "backend",
+      "label": "Sinc interpolation",
+      "sublabel": "x(t) = Σ x[n]·h(t − nTs)",
+      "explanation": "Example: x[0] = 1, x[1] = 1/2, all other samples 0: at t = Ts/2 the interpolant is (3/2)(2/π) = 3/π ≈ 0.955; at t = −Ts/2 it is 5/(3π) ≈ 0.531; at t = 2Ts it is 0 (L7 p.18).\n\nFiltering x̃ is convolving with h, and each δ(t − nTs) shifts h there (L7 p.18). Each sample weights a sinc at its own time; the sum passes through every sample and fills in between. It needs the bandlimit assumption and generally every sample, past and future.",
+      "row": 3,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "identical",
+      "type": "external",
+      "label": "Same samples",
+      "sublabel": "f, f + kfs, −f + kfs",
+      "explanation": "Example: at fs = 10 samples/s, 7 Hz and 3 Hz give the same samples: cos(2π·7n/10) = cos(2πn − 2π·3n/10) = cos(2π·3n/10). A filter keeping |f| < 5 Hz returns the 3 Hz wave.\n\nSampling e^(jωt) gives e^(jωTs·n); replacing ω by ω + kωs adds 2πkn to the phase, which changes no sample. For real cosines ±ω also agree (L7 p.19).",
+      "row": 2,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "folding",
+      "type": "external",
+      "label": "Folding rule",
+      "sublabel": "into ±fs/2, drop sign",
+      "explanation": "Example: at fs = 50, 35 Hz − 50 = −15 Hz, so it appears at 15 Hz; in discrete time 7π/5 − 2π = −3π/5, so 2cos(7πn/5) = 2cos(3πn/5). At fs = 25, 35 − 25 = 10 Hz lands on the 10 Hz tone (Example 1).\n\nMove the tone by multiples of fs into [−fs/2, fs/2] and drop the sign (for a sine the sign flips the amplitude). In discrete time this is S6's label rule: reduce Ω = 2πf/fs into [−π, π) (L7 pp.8, 19).",
+      "row": 3,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "ωs versus 2B",
+      "wraps": [
+        "separated",
+        "touching",
+        "aliasing"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "sampling-ptrain",
+      "from": "sampling",
+      "to": "ptrain",
+      "label": "model"
+    },
+    {
+      "id": "ptrain-xtilde",
+      "from": "ptrain",
+      "to": "xtilde",
+      "label": "multiplies x(t)"
+    },
+    {
+      "id": "ptrain-pspec",
+      "from": "ptrain",
+      "to": "pspec",
+      "label": "FT"
+    },
+    {
+      "id": "xtilde-copies",
+      "from": "xtilde",
+      "to": "copies",
+      "label": "FT",
+      "variant": "emphasis"
+    },
+    {
+      "id": "pspec-copies",
+      "from": "pspec",
+      "to": "copies",
+      "label": "convolves X"
+    },
+    {
+      "id": "xtilde-dtftlink",
+      "from": "xtilde",
+      "to": "dtftlink",
+      "label": "= X_d"
+    },
+    {
+      "id": "copies-sinusoid",
+      "from": "copies",
+      "to": "sinusoid",
+      "label": "for a cosine"
+    },
+    {
+      "id": "copies-separated",
+      "from": "copies",
+      "to": "separated",
+      "label": "gap?",
+      "variant": "emphasis"
+    },
+    {
+      "id": "bandlimit-separated",
+      "from": "bandlimit",
+      "to": "separated",
+      "label": "ωs > 2B"
+    },
+    {
+      "id": "bandlimit-nyqrate",
+      "from": "bandlimit",
+      "to": "nyqrate",
+      "label": "2B"
+    },
+    {
+      "id": "nyqrate-touching",
+      "from": "nyqrate",
+      "to": "touching",
+      "label": "ωs = 2B"
+    },
+    {
+      "id": "nyqfreq-aliasing",
+      "from": "nyqfreq",
+      "to": "aliasing",
+      "label": "tones above fold"
+    },
+    {
+      "id": "separated-touching",
+      "from": "separated",
+      "to": "touching",
+      "label": "ωs ↓"
+    },
+    {
+      "id": "touching-aliasing",
+      "from": "touching",
+      "to": "aliasing",
+      "label": "ωs ↓"
+    },
+    {
+      "id": "aliasing-coincide",
+      "from": "aliasing",
+      "to": "coincide",
+      "label": "extreme case"
+    },
+    {
+      "id": "aliasing-identical",
+      "from": "aliasing",
+      "to": "identical",
+      "label": "same samples"
+    },
+    {
+      "id": "separated-lpf",
+      "from": "separated",
+      "to": "lpf",
+      "label": "recovered by",
+      "variant": "emphasis"
+    },
+    {
+      "id": "lpf-sinc",
+      "from": "lpf",
+      "to": "sinc",
+      "label": "inverse FT"
+    },
+    {
+      "id": "sinc-interp",
+      "from": "sinc",
+      "to": "interp",
+      "label": "shifts"
+    },
+    {
+      "id": "identical-folding",
+      "from": "identical",
+      "to": "folding",
+      "label": "found by"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Examples: sampling and spectrum",
+      "items": [
+        "Sampling: 3cos(20πt) + 2cos(70πt) at 50/s → 3cos(2πn/5) + 2cos(7πn/5)",
+        "Impulse train: a unit impulse every 0.02 s at 50/s (illustrative)",
+        "x̃(t): impulses at n/50 s with weights x[n]; x[0] = 5 (illustrative)",
+        "DTFT link: 20π rad/s at 50/s → Ω = 2π/5",
+        "P(ω): area 100π at every multiple of 100π (illustrative)",
+        "Copies: triangle at 50/s gives X̃(0) = 50, X̃(30π) = 12.5",
+        "Sinusoid: 3cos(20πt) at 50/s → weight 150π at ±20π, ±80π"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Examples: rates and overlap",
+      "items": [
+        "Bandlimit: triangle of half-width 40π has B = 40π (20 Hz)",
+        "Nyquist rate: f_B = 35 Hz → 140π rad/s = 70 samples/s",
+        "Nyquist frequency: 50/s sampler → 25 Hz = 50π rad/s",
+        "Separated: triangle at 50/s, gap 40π < |ω| < 60π",
+        "Touching: triangle at 40/s still works; sin(Bt) at 2B gives all zeros",
+        "Aliasing: triangle at 30/s, X̃(30π) = 15 not 7.5",
+        "Coincident: 10 Hz + 35 Hz at 25/s → y(t) = 5cos(20πt)"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Examples: reconstruction and aliases",
+      "items": [
+        "LPF: at 50/s, gain 1/50, cutoff 50π rad/s",
+        "Sinc: h(0) = 1, h(mTs) = 0, h(Ts/2) = 2/π",
+        "Interpolation: x[0] = 1, x[1] = 1/2 → 3/π ≈ 0.955 at Ts/2",
+        "Same samples: 7 Hz and 3 Hz at 10 samples/s",
+        "Folding: 35 Hz at 50/s → 15 Hz; at 25/s → 10 Hz"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Formulas to know",
+      "items": [
+        "X̃(ω) = (1/Ts)·Σ X(ω − kωs); cosine copies weigh Aπ/Ts",
+        "Ω = ωTs = 2πf/fs; ωs/2 ↔ Ω = π",
+        "No overlap iff ωs > 2B; Nyquist rate 2B rad/s = 2f_B samples/s",
+        "H(ω) = Ts for |ω| < π/Ts; h(t) = sinc(πt/Ts)",
+        "x(t) = Σ x[n]·sinc(π(t − nTs)/Ts)"
+      ]
+    },
+    {
+      "dot": "slate",
+      "title": "Exam one-liners",
+      "items": [
+        "Nyquist rate belongs to the signal; Nyquist frequency to the sampler",
+        "Guarantee needs fs strictly above the Nyquist rate",
+        "Coincident impulses add their weights",
+        "f, f + kfs and −f + kfs give identical cosine samples"
+      ]
+    }
+  ]
+}

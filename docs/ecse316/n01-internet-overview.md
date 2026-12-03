@@ -4,6 +4,12 @@
 
 This page is the map for the networks half: what the Internet is made of, where the edge ends and the core begins, and the two ways a core can share its links (packet switching and circuit switching). The calculations are short: rate per user under FDM and TDM, and how many users each kind of switching can carry, which takes one binomial probability. Store-and-forward is introduced here and worked properly in [N2](n02-delay-throughput.md).
 
+## Concept map
+
+How this section's ideas connect, with an example for each. Click a concept, then **Explain**, for its example and lecture references; the example cards sit under the map. [Open full screen](maps/n01-concepts.html){target="_blank"}
+
+<iframe class="concept-map" src="../maps/n01-concepts.html" title="N1 concept map" loading="lazy"></iframe>
+
 ## What the Internet is
 
 **The "nuts and bolts" view** (L01 pp.2–3) lists the parts:

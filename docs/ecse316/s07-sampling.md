@@ -4,6 +4,12 @@
 
 Sampling turns a continuous-time signal $x(t)$ into a sequence $x[n] = x(nT_s)$. In frequency it makes periodic copies of $X(\omega)$; if the copies do not overlap, an ideal low-pass filter recovers $x(t)$ exactly, and if they do, different signals give the same samples. This page uses the Fourier transform of [S5](s05-fourier-transform.md) and the discrete-time frequencies of [S6](s06-dt-dtft.md). Midterm 2 spent three parts of a question on it.
 
+## Concept map
+
+How this section's ideas connect, with an example for each. Click a concept, then **Explain**, for its example and lecture references; the example cards sit under the map. [Open full screen](maps/s07-concepts.html){target="_blank"}
+
+<iframe class="concept-map" src="../maps/s07-concepts.html" title="S7 concept map" loading="lazy"></iframe>
+
 ## Sampling as multiplication by an impulse train
 
 Uniform sampling keeps the values at times $nT_s$, where $T_s > 0$ is the **sampling interval** (L7 p.14):

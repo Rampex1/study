@@ -4,6 +4,12 @@
 
 This page builds reliable transfer over a channel that corrupts and loses packets, one fault at a time from rdt1.0 to rdt3.0, then measures how slow stop-and-wait is and fixes it with the pipelined protocols Go-Back-N and Selective Repeat. Midterm 2 tested rdt3.0's handling of a duplicate, a full GBN-against-SR comparison, and the SR window-size rule. The transport services and UDP are in [N6](n06-transport-udp.md).
 
+## Concept map
+
+How this section's ideas connect, with an example for each. Click a concept, then **Explain**, for its example and lecture references; the example cards sit under the map. [Open full screen](maps/n07-concepts.html){target="_blank"}
+
+<iframe class="concept-map" src="../maps/n07-concepts.html" title="N7 concept map" loading="lazy"></iframe>
+
 ## The problem and the notation
 
 The application sees a **reliable channel** (the service abstraction). Underneath, the transport layer implements it over an **unreliable channel**, with a sender side and a receiver side of a reliable data transfer protocol (L08 pp.28–29). Its complexity depends on whether the channel can lose, corrupt or reorder data (L08 p.30).

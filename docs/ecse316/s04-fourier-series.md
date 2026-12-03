@@ -4,6 +4,12 @@
 
 A periodic signal can be written as a sum of complex exponentials at multiples of one fundamental frequency. The weights of that sum, the Fourier-series coefficients $D_n$, describe the signal in frequency. This page shows how to read them off a sum of sinusoids, compute them from the analysis integral, and reuse known coefficients through properties so that no new integral is needed. The Fourier transform in [S5](s05-fourier-transform.md) grows directly out of this.
 
+## Concept map
+
+How this section's ideas connect, with an example for each. Click a concept, then **Explain**, for its example and lecture references; the example cards sit under the map. [Open full screen](maps/s04-concepts.html){target="_blank"}
+
+<iframe class="concept-map" src="../maps/s04-concepts.html" title="S4 concept map" loading="lazy"></iframe>
+
 ## Periodic signals and harmonics
 
 A signal is **periodic** if some shift $T > 0$ leaves it unchanged: $x(t + T) = x(t)$ for every $t$. The smallest such shift is the **fundamental period** $T_0$ (L5 p.1). From it:

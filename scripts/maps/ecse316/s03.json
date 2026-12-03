@@ -1,0 +1,526 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "ECSE 316 S3: Convolution concept map",
+    "output": ".archify/maps/ecse316/s03-concepts.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "legend": {
+      "entries": {
+        "frontend": {
+          "label": "Derivation"
+        },
+        "backend": {
+          "label": "Graphical method"
+        },
+        "security": {
+          "label": "Properties"
+        },
+        "database": {
+          "label": "Steps and trains"
+        }
+      }
+    },
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "grid",
+    "cols": 6,
+    "cellW": 158,
+    "gapX": 66,
+    "gapY": 72
+  },
+  "components": [
+    {
+      "id": "decomp",
+      "type": "frontend",
+      "label": "Sum of impulses",
+      "sublabel": "x = ∫ x(τ)δ(t − τ) dτ",
+      "explanation": "Example: x(t) = 2δ(t − 1) + 3δ(t − 3) is a finite version: two impulses with weights 2 and 3 (L4 p.2). In general the impulse at τ has weight x(τ)dτ.\n\nSifting at an arbitrary time t, with δ(τ − t) = δ(t − τ), writes any signal as a continuous sum of impulses (L4 p.1).",
+      "row": 0,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "lin",
+      "type": "frontend",
+      "label": "Linearity",
+      "sublabel": "scale and add inputs",
+      "explanation": "Example: The input 2δ(t − 1) + 3δ(t − 3) gives 2h(t − 1) + 3h(t − 3): weights scale the copies and the copies add (L4 p.2).\n\nIf x1 → y1 and x2 → y2, then a·x1 + b·x2 → a·y1 + b·y2 (L4 p.1).",
+      "row": 0,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "h",
+      "type": "frontend",
+      "label": "Impulse response h(t)",
+      "sublabel": "output for input δ(t)",
+      "explanation": "Example: For an LTI system, δ(t − 1) → h(t − 1) and 3δ(t − 3) → 3h(t − 3): each impulse produces a scaled, shifted copy of h (L4 p.2).\n\nh(t) is the output when the input is δ(t), with zero initial conditions. For an LTI system it determines the output for every input (L4 pp.1–2).",
+      "row": 0,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "ti",
+      "type": "frontend",
+      "label": "Time invariance",
+      "sublabel": "delay in, same delay out",
+      "explanation": "Example: If δ(t) → h(t), then δ(t − τ) → h(t − τ): the same input τ seconds later gives the same response τ seconds later (L4 p.2).\n\nIf x1(t) → y1(t), then x1(t − T) → y1(t − T) (L4 p.1).",
+      "row": 0,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "conv",
+      "type": "frontend",
+      "label": "Convolution integral",
+      "sublabel": "y = ∫ x(τ)h(t − τ) dτ",
+      "explanation": "Example: x(t) = 2[u(t + 1) − u(t − 2)], h(t) = 3[u(t − 1) − u(t − 3)]: y(t) = 6t, then 12, then 6(5 − t) on [0, 5]; y(1) = 6, y(4.5) = 3 (Example 1).\n\nSuperposing x(τ)h(t − τ) over every τ gives y = x * h. The same integral defines f * g for any two signals, with no system needed (L4 p.2).",
+      "row": 1,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ],
+      "emphasis": true
+    },
+    {
+      "id": "tvtau",
+      "type": "frontend",
+      "label": "t versus τ",
+      "sublabel": "output time vs dummy",
+      "explanation": "Example: y(2) = ∫ x(τ)h(2 − τ) dτ is one number; to get the whole output, repeat for every t (L4 p.2).\n\nt is the output time, held fixed while you integrate; τ is the integration variable and disappears once the integral is done (L4 p.2).",
+      "row": 1,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "graph",
+      "type": "backend",
+      "label": "Flip, shift, multiply",
+      "sublabel": "then integrate the area",
+      "explanation": "Example: Example 2 at t = 2: reverse e^(−2τ)u(τ), move its edge to τ = 2, so it overlaps the pulse on [1, 3] over 1 ≤ τ ≤ 2.\n\nHold t fixed: draw x(τ), h(τ); reflect to h(−τ); shift by t to h(t − τ); multiply; the signed area of the product is y(t) (L4 p.3).",
+      "row": 2,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "bp",
+      "type": "backend",
+      "label": "Edges and breakpoints",
+      "sublabel": "where the cases change",
+      "explanation": "Example: Example 1: h(t − τ) lives on [t − 3, t − 1]; its edges cross the edges of x at −1 and 2 at t = 0, 2, 3, 5, giving five cases.\n\nIf h lives on [a, b], h(t − τ) lives on [t − b, t − a]. A breakpoint is a t where an edge of the moving pulse crosses an edge of x (L4 p.3).",
+      "row": 2,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "support",
+      "type": "backend",
+      "label": "Support rule",
+      "sublabel": "[a1 + a2, b1 + b2]",
+      "explanation": "Example: x on [−1, 2] and h on [1, 3] give y on [0, 5]. A pulse on [1, 3] with e^(−2t)u(t) on [0, ∞) gives [1, ∞) (Examples 1, 2).\n\nSupports add, so durations add. Works for one-sided signals too. Midterm 1 asked for it with no integral.",
+      "row": 3,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "trap",
+      "type": "backend",
+      "label": "Two rectangles",
+      "sublabel": "trapezoid output",
+      "explanation": "Example: u(t) − u(t − 1) with u(t) − u(t − 2): y = t, then 1 on [1, 2], then 3 − t, zero outside [0, 3] (L4 pp.3–5).\n\nProduct A1·A2 on the overlap, so y = A1·A2 × overlap length: rise for W1, plateau A1·A2·W1 for W2 − W1, fall for W1. Equal widths give a triangle (L4 pp.3–5).",
+      "row": 3,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "limits",
+      "type": "backend",
+      "label": "Limits before evaluating",
+      "sublabel": "overlap sets ∫ limits",
+      "explanation": "Example: Example 2, 1 ≤ t ≤ 3: ∫ from 1 to t of 3e^(−2(t − τ)) dτ = (3/2)(1 − e^(−2(t − 1))); y(3) ≈ 1.473 is the peak.\n\nPer case, write τ from (larger left edge) to (smaller right edge) on the integral before integrating; factor out terms like e^(−2t) that do not depend on τ. Midterm 1 marked this (7 marks).",
+      "row": 2,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "exppair",
+      "type": "backend",
+      "label": "Exponential pair",
+      "sublabel": "(e^−at − e^−bt)/(b − a)",
+      "explanation": "Example: a = 1, b = 2: e^(−t)u(t) * e^(−2t)u(t) = (e^(−t) − e^(−2t))u(t), peaking at t = ln 2 with value 1/4 (L4 p.8). If a = b the result is t·e^(−at)u(t).\n\nFor a ≠ b, e^(−at)u(t) * e^(−bt)u(t) = ∫ from 0 to t of e^(−aτ)e^(−b(t − τ)) dτ = (e^(−at) − e^(−bt))/(b − a)·u(t) (L4 p.8).",
+      "row": 3,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "step",
+      "type": "database",
+      "label": "Step: running integral",
+      "sublabel": "(x * u)(t) = ∫ to t of x",
+      "explanation": "Example: e^(−at)u(t) * u(t) = (1 − e^(−at))/a·u(t), rising from 0 to 1/a, the area of x. Ku(t − c) gives K·∫ to t − c of x.\n\nu(t − τ) is 1 for τ ≤ t, so it only sets the upper limit: the output at t is the area of x up to t (L4 p.9).",
+      "row": 4,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "anti",
+      "type": "database",
+      "label": "Anticausal input",
+      "sublabel": "lives on (−∞, 0]",
+      "explanation": "Example: 4e^(3t)u(−t) * 2u(t − 1): (8/3)e^(3(t − 1)) for t ≤ 1, then 8/3 = 2 × area 4/3; never zero, y(0) ≈ 0.133 (Example 4).\n\nThe overlap has no left edge, so the integral starts at −∞ and the output is usually nonzero for every finite t. Same method: supports in τ, breakpoint, integrate per case (L4 p.9).",
+      "row": 4,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "comm",
+      "type": "security",
+      "label": "Commutative",
+      "sublabel": "x * h = h * x",
+      "explanation": "Example: In Example 2, flip whichever is simpler: reversing the pulse or the exponential gives the same y.\n\nSubstitute v = t − τ in the integral (L4 p.6).",
+      "row": 2,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "dist",
+      "type": "security",
+      "label": "Distributive",
+      "sublabel": "split into pieces",
+      "explanation": "Example: Split a staircase input into rectangles, convolve each with h, and add (illustrative).\n\nExpand the integrand and split the integral; constants leave it (L4 p.6).",
+      "row": 2,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "assoc",
+      "type": "security",
+      "label": "Associative",
+      "sublabel": "(x*h)*g = x*(h*g)",
+      "explanation": "Example: Two systems in a chain with responses h and g act like one system with response h * g (illustrative).\n\nExpand the inner convolution, swap the integrals, substitute v = s − τ (L4 p.6).",
+      "row": 2,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "imp",
+      "type": "security",
+      "label": "Impulse identity",
+      "sublabel": "x * δ(t − a) = x(t − a)",
+      "explanation": "Example: x(t) * δ(t − 2) is x delayed by 2; x(t) * δ(t) = x(t) (L4 p.6).\n\nWrite x * δ(t − a) = ∫ δ(τ − a)x(t − τ) dτ and sift at τ = a. An impulse at a shifts by a (L4 p.6).",
+      "row": 3,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "tscale",
+      "type": "security",
+      "label": "Time scaling",
+      "sublabel": "gives y(at)/|a|",
+      "explanation": "Example: Example 3: x(3t) * h(3t) = (1/3)y(3t); the peak moves from t = 3 to t = 1 with value 1.473/3 ≈ 0.491.\n\nNot on the slides; Midterm 1 Q4(c) asked for it. Substitute s = aτ, as in the commutativity proof. The 1/a is not optional: compressing both shrinks every overlap.",
+      "row": 3,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "area",
+      "type": "security",
+      "label": "Area property",
+      "sublabel": "∫y = (∫x)(∫h)",
+      "explanation": "Example: Example 1: area of y is ½(5 + 1)(12) = 36 = (2·3)(3·2). Example 2: 6 × ½ = 3.\n\nIntegrate y over t and swap the order, as in the associativity proof. A fast check that catches most algebra slips; fails if h has infinite area.",
+      "row": 3,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "shifts",
+      "type": "security",
+      "label": "Shifts add",
+      "sublabel": "y(t − t1 − t2)",
+      "explanation": "Example: If y = x * h, then x(t − 1) * h(t − 2) = y(t − 3) (illustrative).\n\nx(t − t1) * h(t − t2) = y(t − t1 − t2): write each shift as convolution with δ(t − ti) and regroup with the first three rules.",
+      "row": 4,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "periodic",
+      "type": "database",
+      "label": "Periodic extension",
+      "sublabel": "x * Σ δ(t − nT0)",
+      "explanation": "Example: A triangle of height 2 on [−1, 1]: with T0 = 3 copies stay separate; with T0 = 1.5 they overlap and add to a flat 1 between peaks.\n\nx * r = Σ x(t − nT0), periodic with period T0 (L4 p.7). If x lasts longer than T0, neighbouring copies overlap and add. The bridge to Fourier series.",
+      "row": 4,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "lin-h",
+      "from": "lin",
+      "to": "h",
+      "label": "scale"
+    },
+    {
+      "id": "ti-h",
+      "from": "ti",
+      "to": "h",
+      "label": "delay"
+    },
+    {
+      "id": "decomp-conv",
+      "from": "decomp",
+      "to": "conv",
+      "label": "weights x(τ)dτ"
+    },
+    {
+      "id": "h-conv",
+      "from": "h",
+      "to": "conv",
+      "label": "superpose x(τ)h(t − τ)",
+      "variant": "emphasis"
+    },
+    {
+      "id": "conv-tvtau",
+      "from": "conv",
+      "to": "tvtau",
+      "label": "roles"
+    },
+    {
+      "id": "conv-graph",
+      "from": "conv",
+      "to": "graph",
+      "label": "evaluate per t"
+    },
+    {
+      "id": "graph-bp",
+      "from": "graph",
+      "to": "bp",
+      "label": "edges"
+    },
+    {
+      "id": "bp-support",
+      "from": "bp",
+      "to": "support",
+      "label": "first, last overlap"
+    },
+    {
+      "id": "graph-trap",
+      "from": "graph",
+      "to": "trap",
+      "label": "two pulses"
+    },
+    {
+      "id": "graph-limits",
+      "from": "graph",
+      "to": "limits",
+      "label": "cases"
+    },
+    {
+      "id": "limits-exppair",
+      "from": "limits",
+      "to": "exppair",
+      "label": "e^(−at) * e^(−bt)"
+    },
+    {
+      "id": "exppair-step",
+      "from": "exppair",
+      "to": "step",
+      "label": "h = u(t)"
+    },
+    {
+      "id": "step-anti",
+      "from": "step",
+      "to": "anti",
+      "label": "τ ≤ 0"
+    },
+    {
+      "id": "conv-comm",
+      "from": "conv",
+      "to": "comm",
+      "label": "obeys"
+    },
+    {
+      "id": "conv-dist",
+      "from": "conv",
+      "to": "dist",
+      "label": "obeys"
+    },
+    {
+      "id": "conv-assoc",
+      "from": "conv",
+      "to": "assoc",
+      "label": "obeys"
+    },
+    {
+      "id": "comm-imp",
+      "from": "comm",
+      "to": "imp",
+      "label": "sift at τ = a"
+    },
+    {
+      "id": "comm-tscale",
+      "from": "comm",
+      "to": "tscale",
+      "label": "change variable"
+    },
+    {
+      "id": "assoc-area",
+      "from": "assoc",
+      "to": "area",
+      "label": "same swap"
+    },
+    {
+      "id": "imp-periodic",
+      "from": "imp",
+      "to": "periodic",
+      "label": "train of δ"
+    },
+    {
+      "id": "imp-shifts",
+      "from": "imp",
+      "to": "shifts",
+      "label": "regroup"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Examples: derivation",
+      "items": [
+        "Sum of impulses: 2δ(t − 1) + 3δ(t − 3)",
+        "Linearity and time invariance: output 2h(t − 1) + 3h(t − 3)",
+        "Impulse response: δ(t − τ) → h(t − τ)",
+        "Convolution: two rectangles give 6t, 12, 6(5 − t) on [0, 5]",
+        "t vs τ: y(2) = ∫ x(τ)h(2 − τ) dτ is one number"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Examples: graphical method",
+      "items": [
+        "Flip, shift: Example 2 at t = 2 overlaps on 1 ≤ τ ≤ 2",
+        "Breakpoints: t = 0, 2, 3, 5 in Example 1",
+        "Support: [−1, 2] and [1, 3] give [0, 5]",
+        "Two rectangles: widths 1 and 2 give a trapezoid on [0, 3]",
+        "Limits first: ∫ from 1 to t of 3e^(−2(t − τ)) dτ",
+        "Exponential pair: (e^(−t) − e^(−2t))u(t), peak 1/4 at ln 2"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Examples: properties, steps and trains",
+      "items": [
+        "Impulse: x * δ(t − 2) = x(t − 2)",
+        "Time scaling: x(3t) * h(3t) = y(3t)/3",
+        "Area: 36 = 6 × 6 in Example 1",
+        "Step: e^(−at)u(t) * u(t) rises to 1/a",
+        "Anticausal: 4e^(3t)u(−t) * 2u(t − 1) settles at 8/3",
+        "Periodic extension: triangles every 1.5 s add to a flat 1"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Exam essentials",
+      "items": [
+        "y(t) = ∫ x(τ)h(t − τ) dτ; t fixed, τ integrated",
+        "Support [a1 + a2, b1 + b2]; durations add",
+        "Each case: overlap, then limits, then evaluate (Midterm 1, 7 marks)",
+        "x(at) * h(at) = (1/|a|)·y(at)",
+        "Check with ∫y = (∫x)(∫h) and continuity at breakpoints"
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Graphical method",
+      "wraps": [
+        "bp",
+        "graph",
+        "limits",
+        "support",
+        "trap",
+        "exppair"
+      ]
+    },
+    {
+      "kind": "region",
+      "label": "Properties",
+      "wraps": [
+        "comm",
+        "dist",
+        "assoc",
+        "imp",
+        "tscale",
+        "area"
+      ]
+    }
+  ]
+}

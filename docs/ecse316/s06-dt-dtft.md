@@ -4,6 +4,12 @@
 
 A discrete-time signal is a sequence $x[n]$ defined only at integers $n$. Most continuous-time tools carry over with sums in place of integrals: energy and power, shifts, convolution, and a Fourier transform. Two things are new: frequency labels repeat every $2\pi$, and a sampled exponential need not be periodic. Midterm 2 spent most of a question and three short answers on this material.
 
+## Concept map
+
+How this section's ideas connect, with an example for each. Click a concept, then **Explain**, for its example and lecture references; the example cards sit under the map. [Open full screen](maps/s06-concepts.html){target="_blank"}
+
+<iframe class="concept-map" src="../maps/s06-concepts.html" title="S6 concept map" loading="lazy"></iframe>
+
 ## Sequences, energy and power
 
 A **discrete-time signal** is a sequence $x[n]$, $n \in \mathbb{Z}$ (L7 p.1). The values may be real or complex and are not rounded: discrete time is about the index, not the amplitudes. There is nothing between $n$ and $n + 1$. Draw it as a **stem plot**, one stem per sample, with no curve joining the dots.

@@ -1,0 +1,509 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "ECSE 316 N6: Transport services, multiplexing and UDP concept map",
+    "output": ".archify/maps/ecse316/n06-concepts.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "legend": {
+      "entries": {
+        "frontend": {
+          "label": "Transport layer"
+        },
+        "backend": {
+          "label": "Mux and demux"
+        },
+        "database": {
+          "label": "UDP"
+        },
+        "security": {
+          "label": "Internet checksum"
+        }
+      }
+    },
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "grid",
+    "cols": 6,
+    "cellW": 158,
+    "gapX": 66,
+    "gapY": 72
+  },
+  "components": [
+    {
+      "id": "net",
+      "type": "frontend",
+      "label": "Network layer",
+      "sublabel": "host-to-host delivery",
+      "row": 0,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: IP carries a datagram from host X to host S using their IP addresses; it does not know which of S's processes the data is for.\n\nLogical communication between hosts. The transport layer relies on this service and enhances it (L08 pp.3-4). In the analogy, the postal service."
+    },
+    {
+      "id": "tl",
+      "type": "frontend",
+      "label": "Transport layer",
+      "sublabel": "process-to-process",
+      "row": 0,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Ann and Bill hand letters from the twelve kids in Ann's house to the twelve kids in Bill's house: houses are hosts, kids are processes, the postal service is the network layer (L08 pp.3-4).\n\nLogical communication between application processes on different hosts; runs only in the end systems (L08 p.2). Offers TCP and UDP; neither gives delay or bandwidth guarantees (L08 p.7).",
+      "emphasis": true
+    },
+    {
+      "id": "mux",
+      "type": "backend",
+      "label": "Multiplexing",
+      "sublabel": "sender adds ports",
+      "row": 0,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Process P1 (port 40001) and P2 (port 50500) both send; the sender's transport layer gathers their data and adds a header with source and destination ports to each segment (page figure, after L08 p.8).\n\nGather data from several sockets and add a transport header, later used for demultiplexing (L08 p.8)."
+    },
+    {
+      "id": "demux",
+      "type": "backend",
+      "label": "Demultiplexing",
+      "sublabel": "receiver picks socket",
+      "row": 0,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: A host running a browser, a video player and a call app has one IP address; an arriving segment's header says which process gets it (L08 p.10).\n\nUse the header information (IP addresses and port numbers) to deliver each received segment to the correct socket (L08 pp.8, 15).",
+      "emphasis": true
+    },
+    {
+      "id": "sock",
+      "type": "backend",
+      "label": "Socket",
+      "sublabel": "door to the process",
+      "row": 0,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: A UDP server calls bind(('', 5353)), so its socket owns host-local port 5353 (page, L08 p.16).\n\nThe door between a process and the transport layer; the transport layer delivers each segment to a socket, not directly to a process (L08 pp.8, 11-13)."
+    },
+    {
+      "id": "port",
+      "type": "backend",
+      "label": "Port numbers",
+      "sublabel": "16-bit src and dst",
+      "row": 0,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Segment X:40001 → S:5353 carries source port 40001 and destination port 5353 (page Example 1).\n\nEach segment carries a source and a destination port number; each IP datagram carries source and destination IP addresses. The host uses both to pick the socket (L08 p.15)."
+    },
+    {
+      "id": "tcpsvc",
+      "type": "frontend",
+      "label": "TCP service",
+      "sublabel": "reliable, in order",
+      "row": 1,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: A file transfer over TCP gets every byte, in order, after a connection setup, with flow and congestion control (L08 p.7).\n\nReliable in-order delivery, congestion control, flow control, connection setup. No delay or bandwidth guarantee (L08 p.7)."
+    },
+    {
+      "id": "udpsvc",
+      "type": "database",
+      "label": "UDP service",
+      "sublabel": "best effort, no frills",
+      "row": 1,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: A UDP segment may be lost or arrive out of order, and each one is handled independently, with no handshake first (L08 p.20).\n\nUnreliable, unordered, connectionless: a no-frills extension of best-effort IP (L08 pp.7, 20)."
+    },
+    {
+      "id": "seg",
+      "type": "frontend",
+      "label": "Segment",
+      "sublabel": "transport-layer PDU",
+      "row": 1,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: The sender's transport layer gets an application message, fills in the header fields, builds the segment and passes it to IP; the receiver checks the header and passes the message up through a socket (L08 pp.5-6).\n\nThe sender breaks messages into segments; the receiver reassembles them (L08 p.2). Each IP datagram carries one segment (L08 p.15)."
+    },
+    {
+      "id": "udpdemux",
+      "type": "backend",
+      "label": "UDP demux",
+      "sublabel": "dst IP + dst port",
+      "row": 1,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: X:40001 → S:5353, Y:40001 → S:5353 and Y:40002 → S:5353 all reach the same socket on port 5353 (page table, after L08 p.17).\n\nConnectionless: the receiver checks only the destination port; segments with different source IPs or source ports go to the same socket (L08 p.16). The pair (dst IP, dst port) is derived."
+    },
+    {
+      "id": "tcpdemux",
+      "type": "backend",
+      "label": "TCP demux",
+      "sublabel": "4-tuple",
+      "row": 1,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: X:50500, Y:50500 and X:50501, all to S:8443, reach three different sockets; change any one of the four values and you have a different socket (page, after L08 p.19).\n\nA TCP socket is identified by source IP, source port, destination IP, destination port; the receiver uses all four (L08 p.18)."
+    },
+    {
+      "id": "ret",
+      "type": "backend",
+      "label": "Source port",
+      "sublabel": "the return address",
+      "row": 1,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: A segment from port 9157 to port 6428 is answered by one from 6428 to 9157 (L08 p.17). In Example 1 the reply to segment 2 goes S:5353 → Y:40001.\n\nNot used for UDP demux, but it tells the receiver where to reply; recvfrom() returns it (L08 p.17)."
+    },
+    {
+      "id": "why",
+      "type": "database",
+      "label": "Why UDP",
+      "sublabel": "no setup, small header",
+      "row": 2,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: A DNS query over UDP needs no handshake, so it saves the RTT a connection setup would cost (L08 pp.20-21).\n\nNo connection establishment, simple (no connection state), small 8-byte header, no congestion control: it can send as fast as the application wants (L08 p.20)."
+    },
+    {
+      "id": "hdr",
+      "type": "database",
+      "label": "UDP header",
+      "sublabel": "4 fields × 16 bits",
+      "row": 2,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Source port, destination port, length and checksum, 16 bits each: 4 × 16 = 64 bits = 8 bytes (L08 pp.22-23, derived).\n\nUDP segment format from RFC 768 (L08 pp.22-23)."
+    },
+    {
+      "id": "csum",
+      "type": "security",
+      "label": "Internet checksum",
+      "sublabel": "detects flipped bits",
+      "row": 2,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Send 5 and 6 with their sum 11; if 4 and 6 arrive with 11, the receiver's own sum, 10, differs, so it knows an error occurred (L08 p.24).\n\nError detection over the segment, including the UDP header fields and the IP addresses (L08 pp.24-25).",
+      "emphasis": true
+    },
+    {
+      "id": "conn",
+      "type": "backend",
+      "label": "Connection sockets",
+      "sublabel": "one per client",
+      "row": 2,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: In Example 1, server S has 3 TCP connection sockets plus the welcoming socket, and 1 UDP socket: 5 sockets in total (page).\n\nA server supports many simultaneous TCP sockets, each with its own 4-tuple and tied to a different client (L08 p.18). These are what accept() returns."
+    },
+    {
+      "id": "uses",
+      "type": "database",
+      "label": "UDP uses",
+      "sublabel": "streaming, DNS, HTTP/3",
+      "row": 3,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Streaming multimedia (loss tolerant, rate sensitive), DNS, SNMP and HTTP/3 run over UDP (L08 p.21).\n\nApplications that prefer speed and simplicity, or that add their own reliability (L08 p.21)."
+    },
+    {
+      "id": "len",
+      "type": "database",
+      "label": "Length field",
+      "sublabel": "whole segment, bytes",
+      "row": 3,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: A 500-byte payload gives a length field of 508; 1372 bytes of data give 1380 (page).\n\nLength of the whole UDP segment in bytes, header included (L08 p.23)."
+    },
+    {
+      "id": "ones",
+      "type": "security",
+      "label": "One's complement sum",
+      "sublabel": "wrap carry, then flip",
+      "row": 3,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: C3A5 + 9E3C = 161E1, wrapped to 61E2; plus 4B17 gives ACF9; flip every bit for the checksum 5306 (page Example 2).\n\nAdd the 16-bit words; a carry out of the top bit wraps around and is added to the lowest bit; the checksum is the one's complement of the sum (L08 pp.25-26)."
+    },
+    {
+      "id": "rx",
+      "type": "security",
+      "label": "Receiver check",
+      "sublabel": "equal = none detected",
+      "row": 3,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: The receiver sums the words to ACF9 again; ACF9 + 5306 = FFFF, all 1s, so no error is detected (page Example 2).\n\nCompute the checksum and compare with the field: not equal means an error is detected; equal means none detected, though errors may remain (L08 p.25)."
+    },
+    {
+      "id": "rel",
+      "type": "database",
+      "label": "Reliability over UDP",
+      "sublabel": "built by the app",
+      "row": 4,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: HTTP/3 runs over UDP and gets reliable transfer and congestion control from QUIC at the application layer (L08 p.21). Midterm 2 Q1(a) claimed this was impossible: false.\n\nThe application adds sequence numbers, ACKs, timers and retransmission itself; the mechanisms are those of N7 (L08 p.21)."
+    },
+    {
+      "id": "weak",
+      "type": "security",
+      "label": "Weak protection",
+      "sublabel": "compensating flips",
+      "row": 4,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Bit 0 of w1 flips 1 → 0 and bit 0 of w2 flips 0 → 1: the sum stays ACF9, so the error goes undetected. Flip only w1's bit and the sum becomes ACF8, checksum 5307: detected (page Example 2).\n\nTwo flips in the same bit position in opposite directions leave the sum unchanged (L08 p.27)."
+    }
+  ],
+  "connections": [
+    {
+      "id": "net-tl",
+      "from": "net",
+      "to": "tl",
+      "label": "serves"
+    },
+    {
+      "id": "tl-mux",
+      "from": "tl",
+      "to": "mux",
+      "label": "does"
+    },
+    {
+      "id": "mux-demux",
+      "from": "mux",
+      "to": "demux",
+      "label": "feeds"
+    },
+    {
+      "id": "demux-sock",
+      "from": "demux",
+      "to": "sock",
+      "label": "picks"
+    },
+    {
+      "id": "port-sock",
+      "from": "port",
+      "to": "sock",
+      "label": "names"
+    },
+    {
+      "id": "tl-tcpsvc",
+      "from": "tl",
+      "to": "tcpsvc",
+      "label": "offers"
+    },
+    {
+      "id": "tl-udpsvc",
+      "from": "tl",
+      "to": "udpsvc",
+      "label": "offers"
+    },
+    {
+      "id": "mux-seg",
+      "from": "mux",
+      "to": "seg",
+      "label": "adds header to"
+    },
+    {
+      "id": "demux-udpdemux",
+      "from": "demux",
+      "to": "udpdemux",
+      "label": "UDP rule"
+    },
+    {
+      "id": "demux-tcpdemux",
+      "from": "demux",
+      "to": "tcpdemux",
+      "label": "TCP rule"
+    },
+    {
+      "id": "port-ret",
+      "from": "port",
+      "to": "ret",
+      "label": "source port is"
+    },
+    {
+      "id": "udpsvc-why",
+      "from": "udpsvc",
+      "to": "why",
+      "label": "chosen because"
+    },
+    {
+      "id": "seg-hdr",
+      "from": "seg",
+      "to": "hdr",
+      "label": "UDP format"
+    },
+    {
+      "id": "udpsvc-hdr",
+      "from": "udpsvc",
+      "to": "hdr",
+      "label": "uses"
+    },
+    {
+      "id": "tcpdemux-conn",
+      "from": "tcpdemux",
+      "to": "conn",
+      "label": "one socket per tuple"
+    },
+    {
+      "id": "why-uses",
+      "from": "why",
+      "to": "uses",
+      "label": "suits"
+    },
+    {
+      "id": "hdr-len",
+      "from": "hdr",
+      "to": "len",
+      "label": "field"
+    },
+    {
+      "id": "hdr-csum",
+      "from": "hdr",
+      "to": "csum",
+      "label": "field"
+    },
+    {
+      "id": "csum-ones",
+      "from": "csum",
+      "to": "ones",
+      "label": "computed by"
+    },
+    {
+      "id": "csum-rx",
+      "from": "csum",
+      "to": "rx",
+      "label": "checked by"
+    },
+    {
+      "id": "uses-rel",
+      "from": "uses",
+      "to": "rel",
+      "label": "HTTP/3 adds",
+      "variant": "dashed"
+    },
+    {
+      "id": "rx-weak",
+      "from": "rx",
+      "to": "weak",
+      "label": "can miss"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Examples: transport layer",
+      "items": [
+        "Transport layer: Ann and Bill deliver letters kid to kid (processes)",
+        "Network layer: postal service delivers house to house (hosts)",
+        "Segment: message + header built by the sender, passed to IP",
+        "TCP: reliable, in order, flow and congestion control, setup",
+        "UDP: may lose or reorder; no handshake"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Examples: mux and demux",
+      "items": [
+        "Mux: P1 (40001) and P2 (50500) share one transport layer",
+        "Socket: bind(('', 5353)) gives the UDP server port 5353",
+        "UDP demux: X:40001 and Y:40001 to S:5353 share one socket",
+        "TCP demux: X:50500, Y:50500, X:50501 to S:8443 are 3 sockets",
+        "Return address: 9157 → 6428 is answered 6428 → 9157",
+        "Example 1: 1 UDP + 3 connection + 1 welcoming = 5 sockets"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Examples: UDP and checksum",
+      "items": [
+        "Why UDP: DNS saves the setup RTT",
+        "Uses: streaming, DNS, SNMP, HTTP/3",
+        "Reliability over UDP: QUIC adds ACKs and retransmission",
+        "Header: 4 × 16 bits = 8 bytes; 500 B payload → length 508",
+        "Checksum: C3A5 + 9E3C + 4B17 → ACF9 → checksum 5306",
+        "Weak: opposite flips in bit 0 of two words go undetected"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Exam essentials",
+      "items": [
+        "UDP socket = (dst IP, dst port); TCP socket = 4-tuple",
+        "Length = payload + 8 bytes, header included",
+        "Checksum = one's complement of the wrapped one's complement sum",
+        "Receiver: sum + checksum = all 1s means no error detected, not none",
+        "\"No reliability over UDP\" is false: the app can add it (Midterm 2 Q1a)",
+        "Neither TCP nor UDP guarantees delay or bandwidth"
+      ]
+    }
+  ]
+}

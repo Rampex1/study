@@ -4,6 +4,12 @@
 
 Convolution gives the output of a linear, time-invariant (LTI) system for any input, once you know its response to a single impulse. This page derives the convolution integral, works it graphically (flip, shift, multiply, integrate), and lists the properties that let you skip integrals. Midterm 1 spent a whole 12-mark question on it.
 
+## Concept map
+
+How this section's ideas connect, with an example for each. Click a concept, then **Explain**, for its example and lecture references; the example cards sit under the map. [Open full screen](maps/s03-concepts.html){target="_blank"}
+
+<iframe class="concept-map" src="../maps/s03-concepts.html" title="S3 concept map" loading="lazy"></iframe>
+
 ## From impulses to the convolution integral
 
 **Any signal is a sum of impulses.** Sifting at an arbitrary time $t$, with $\tau$ as the integration variable, and using $\delta(\tau - t) = \delta(t - \tau)$ (L4 p.1):

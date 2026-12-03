@@ -4,6 +4,12 @@
 
 The network layer carries a segment from the sending host to the receiving host, and every router on the way takes part. This page looks inside one router: how it splits work between the data plane and the control plane, how an input port picks the output with a longest-prefix-match lookup, how the switching fabric moves packets, where queues build up, and how the output port decides what to drop and what to send next. IP itself, its datagram format and its addresses, is [N11](n11-ip.md).
 
+## Concept map
+
+How this section's ideas connect, with an example for each. Click a concept, then **Explain**, for its example and lecture references; the example cards sit under the map. [Open full screen](maps/n10-concepts.html){target="_blank"}
+
+<iframe class="concept-map" src="../maps/n10-concepts.html" title="N10 concept map" loading="lazy"></iframe>
+
 ## Forwarding, routing and the two planes
 
 The network layer runs in **every host and router**, unlike the transport layer (L10 p.2):

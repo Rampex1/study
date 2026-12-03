@@ -1,0 +1,524 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "ECSE 316 N2: Delay and layering concept map",
+    "output": ".archify/maps/ecse316/n02-concepts.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "legend": {
+      "entries": {
+        "database": {
+          "label": "Delay"
+        },
+        "backend": {
+          "label": "Packet timing"
+        },
+        "cloud": {
+          "label": "Throughput"
+        },
+        "frontend": {
+          "label": "Layering"
+        },
+        "security": {
+          "label": "Five layers"
+        }
+      }
+    },
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "grid",
+    "cols": 6,
+    "cellW": 158,
+    "gapX": 66,
+    "gapY": 72
+  },
+  "components": [
+    {
+      "id": "nodal",
+      "type": "database",
+      "label": "Nodal delay",
+      "sublabel": "proc+queue+trans+prop",
+      "explanation": "Example: Link 2 of N2 Example 1, with no processing or queueing: 0 + 0 + 3 ms (transmission) + 5 ms (propagation) = 8 ms for that hop.\n\nAt each node a packet meets four delays: d_nodal = d_proc + d_queue + d_trans + d_prop (L01 pp.38-39). For a path, add the delays of each hop.",
+      "row": 0,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ],
+      "emphasis": true
+    },
+    {
+      "id": "twolink",
+      "type": "backend",
+      "label": "One packet, two links",
+      "sublabel": "sum of four terms",
+      "explanation": "Example: 12,000 bits over 20 Mb/s, 600 km then 4 Mb/s, 1,000 km: t = 0.6 + 3 + 3 + 5 = 11.6 ms. The router starts link 2 at 3.6 ms, once the last bit is in (N2 Example 1).\n\nt = L/R₁ + d_prop,1 + L/R₂ + d_prop,2 with store-and-forward and no queueing. Midterm 1 question 2 opened with exactly this.",
+      "row": 0,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "timing",
+      "type": "backend",
+      "label": "Timing table",
+      "sublabel": "max(arrival, link free)",
+      "explanation": "Example: S to R at 9 Mb/s (1 ms), R to D at 3 Mb/s (2 ms), four 4,500-bit packets: P4's last bit reaches R at 3 ms, R starts it at 6 ms, it reaches D at 9.5 ms, queueing 3 ms (N2 Example 4).\n\nPacket k starts on link 2 when it has fully arrived and link 2 has finished packet k − 1; queueing delay s_k − a_k. Off the slides; generalises the MT1 solutions method.",
+      "row": 0,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "splitting",
+      "type": "backend",
+      "label": "Splitting a message",
+      "sublabel": "links work in parallel",
+      "explanation": "Example: The 18,000-bit message as one packet reaches D at 2 + 1 + 6 + 2 = 11 ms; as four packets at 9.5 ms. R must hold all 18,000 bits before sending, versus only the first 4,500 (N2 Example 4c).\n\nWith smaller packets the router starts forwarding sooner, so link 2 works while link 1 still carries later packets. Last of P packets: d_prop,1 + d_prop,2 + L/R₁ + L/R₂ + (P − 1)·L/min(R₁, R₂).",
+      "row": 0,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "proc",
+      "type": "database",
+      "label": "Processing delay",
+      "sublabel": "bit errors, output link",
+      "explanation": "Example: The router checks the packet for bit errors and picks the output link, typically in microseconds or less; the worked examples take it as 0 (L01 p.38).\n\nd_proc: time to examine the header and choose the output link (L01 p.38).",
+      "row": 1,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "queue",
+      "type": "database",
+      "label": "Queueing delay",
+      "sublabel": "wait for output link",
+      "explanation": "Example: In N2 Example 4, P2, P3 and P4 wait 1, 2 and 3 ms at router R because the 3 Mb/s link 2 is slower than the 9 Mb/s link 1.\n\nd_queue: time waiting at the output link until it is free; depends on congestion, from 0 to large (L01 p.38).",
+      "row": 1,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "trans",
+      "type": "database",
+      "label": "Transmission delay",
+      "sublabel": "d_trans = L/R",
+      "explanation": "Example: 12,000 bits on a 20 Mb/s link takes 0.6 ms; on a 4 Mb/s link, 3 ms (N2 Example 1a).\n\nd_trans = L/R: time to push all L bits onto the link. Depends on packet length and rate, not distance (L01 p.39).",
+      "row": 1,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "prop",
+      "type": "database",
+      "label": "Propagation delay",
+      "sublabel": "d_prop = d/s",
+      "explanation": "Example: 600 km at s = 2×10⁸ m/s takes 3 ms; 1,000 km takes 5 ms (N2 Example 1a).\n\nd_prop = d/s: time for one bit to travel the link's length. Depends on distance only, not on packet length or rate (L01 p.39).",
+      "row": 1,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "throughput",
+      "type": "cloud",
+      "label": "Throughput",
+      "sublabel": "min of link rates",
+      "explanation": "Example: Server link 30 Mb/s, client link 12 Mb/s: throughput min(30, 12) = 12 Mb/s (N2 Example 5a).\n\nThe rate at which bits travel from sender to receiver, instantaneous or average (L01 p.43). Links act like pipes: throughput = min(R_s, R_c) (L01 p.44).",
+      "row": 1,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "intensity",
+      "type": "database",
+      "label": "Traffic intensity",
+      "sublabel": "La/R",
+      "explanation": "Example: 1,500-byte packets at 1,500 packets/s on a 24 Mb/s link: La/R = 12,000 × 1,500 / 24×10⁶ = 0.75. Intensity 1 needs 2,000 packets/s (N2 Example 3).\n\nLa/R near 0: small queueing delay; near 1: large; above 1: the queue grows without bound (L01 p.42). Delay blows up before 1, so design well below it.",
+      "row": 2,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "caravan",
+      "type": "database",
+      "label": "Caravan analogy",
+      "sublabel": "car = bit, booth = link",
+      "explanation": "Example: 10 cars, 12 s per car, booths 100 km apart at 100 km/h: 120 s through the booth plus 1 h of driving = 62 min. At 1,000 km/h and 1 min per car, the first car reaches booth 2 after 7 min while 3 cars are still at booth 1 (L01 pp.40-41).\n\nCar = bit, caravan = packet, booth service = transmission, driving = propagation. When d_prop < d_trans, early bits reach the next router before the last bit is sent.",
+      "row": 2,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "bottleneck",
+      "type": "cloud",
+      "label": "Bottleneck link",
+      "sublabel": "limits end-to-end rate",
+      "explanation": "Example: Upgrading the server link from 30 to 60 Mb/s leaves throughput at 12 Mb/s; upgrading the client link to 50 Mb/s raises it to 30 Mb/s and moves the bottleneck to the server link (N2 Example 5b-c).\n\nThe link on the path that limits end-to-end throughput; upgrading any other link changes nothing (L01 p.44).",
+      "row": 2,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "shared",
+      "type": "cloud",
+      "label": "Shared link",
+      "sublabel": "each gets R/n",
+      "explanation": "Example: Eight connections share a 160 Mb/s backbone fairly: min(50, 30, 160/8) = 20 Mb/s each, so a 40 MB file takes 320 Mbit / 20 Mb/s = 16 s (N2 Example 5d-e).\n\nWith 10 connections sharing a backbone of rate R, each gets min(R_c, R_s, R/10) (L01 p.45). In practice access links are often the bottleneck.",
+      "row": 2,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "loss",
+      "type": "database",
+      "label": "Packet loss",
+      "sublabel": "full buffer drops",
+      "explanation": "Example: 1,500-byte packets at 2,200/s bring 26.4 Mb/s into a 24 Mb/s link: a 48 Mbit buffer fills in 48 / 2.4 = 20 s, then about 200 packets/s are dropped (N2 Example 3d).\n\nThe buffer is finite: when it is full, an arriving packet is dropped (L01 p.37).",
+      "row": 3,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "layering",
+      "type": "frontend",
+      "label": "Layering",
+      "sublabel": "each layer a service",
+      "explanation": "Example: Air travel: ticketing, baggage, gates, runway and airplane routing are layers; a new gate procedure does not affect the rest of the trip (L01 pp.47-49).\n\nEach layer implements a service through its own actions and relies on the layer below. Gives explicit structure (a reference model) and modularity for maintenance and updates (L01 p.49).",
+      "row": 3,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "stack",
+      "type": "frontend",
+      "label": "Internet protocol stack",
+      "sublabel": "five layers",
+      "explanation": "Example: Which layer does a task? Ask between whom it works: two processes (transport), two hosts across routers (network), two neighbours on one link (link), bits on a medium (physical). Midterm 1 Q1(a) asked this for a host task and a router task.\n\nApplication, transport, network, link, physical (L01 p.50).",
+      "row": 3,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ],
+      "emphasis": true
+    },
+    {
+      "id": "encap",
+      "type": "frontend",
+      "label": "Encapsulation",
+      "sublabel": "each layer adds a header",
+      "explanation": "Example: A 1,200-byte message becomes a 1,220-byte segment, 1,240-byte datagram and 1,258-byte frame with 20, 20 and 18 byte headers (sizes given in N2 Example 6, not from the slides): about 95% data.\n\nGoing down, each layer adds its header: message M, segment [Ht|M], datagram [Hn|Ht|M], frame [Hl|Hn|Ht|M]; going up, each strips it, like nested dolls (L01 pp.51-55).",
+      "row": 3,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "app",
+      "type": "security",
+      "label": "Application layer",
+      "sublabel": "HTTP, SMTP, DNS: message",
+      "explanation": "Example: A browser and a Web server exchanging HTTP messages; also IMAP, SMTP and DNS (L01 p.50).\n\nSupports network applications; its data unit is the message (L01 pp.50-51).",
+      "row": 4,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "transport",
+      "type": "security",
+      "label": "Transport layer",
+      "sublabel": "TCP, UDP: segment",
+      "explanation": "Example: TCP or UDP carrying data between two processes on two hosts; the 1,200-byte message plus a 20-byte header is a 1,220-byte segment (N2 Example 6).\n\nProcess-to-process data transfer; data unit the segment (L01 pp.50, 52).",
+      "row": 4,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "network",
+      "type": "security",
+      "label": "Network layer",
+      "sublabel": "IP: datagram",
+      "explanation": "Example: A router forwarding an IP datagram toward its destination host is doing a network-layer task (L01 p.56).\n\nRoutes datagrams from source host to destination host: IP and routing protocols (L01 p.50).",
+      "row": 4,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "linklayer",
+      "type": "security",
+      "label": "Link layer",
+      "sublabel": "Ethernet, WiFi: frame",
+      "explanation": "Example: Ethernet, 802.11 (WiFi) or PPP moving a frame between two neighbouring network elements on one link (L01 p.50).\n\nTransfers data between neighbours; data unit the frame (L01 pp.50, 53).",
+      "row": 4,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "physical",
+      "type": "security",
+      "label": "Physical layer",
+      "sublabel": "bits on the wire",
+      "explanation": "Example: The individual bits of a frame as signals on copper, fibre or radio (L01 p.50).\n\nMoves bits \"on the wire\" (L01 p.50).",
+      "row": 4,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "devices",
+      "type": "frontend",
+      "label": "Who runs which layers",
+      "sublabel": "hosts 5, routers 3",
+      "explanation": "Example: A router strips the link header, reads the network header to forward, and adds a new link header; the transport header and message pass untouched (N2 Example 6d; L01 p.56).\n\nHosts implement all five layers; routers network, link and physical; link-layer switches only link and physical (L01 p.56).",
+      "row": 4,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "nodal-proc",
+      "from": "nodal",
+      "to": "proc"
+    },
+    {
+      "id": "nodal-queue",
+      "from": "nodal",
+      "to": "queue"
+    },
+    {
+      "id": "nodal-trans",
+      "from": "nodal",
+      "to": "trans"
+    },
+    {
+      "id": "nodal-prop",
+      "from": "nodal",
+      "to": "prop"
+    },
+    {
+      "id": "nodal-twolink",
+      "from": "nodal",
+      "to": "twolink",
+      "label": "summed",
+      "variant": "emphasis"
+    },
+    {
+      "id": "twolink-timing",
+      "from": "twolink",
+      "to": "timing",
+      "label": "P pkts"
+    },
+    {
+      "id": "timing-splitting",
+      "from": "timing",
+      "to": "splitting",
+      "label": "vs one"
+    },
+    {
+      "id": "timing-throughput",
+      "from": "timing",
+      "to": "throughput",
+      "label": "long run"
+    },
+    {
+      "id": "queue-intensity",
+      "from": "queue",
+      "to": "intensity",
+      "label": "grows with"
+    },
+    {
+      "id": "intensity-loss",
+      "from": "intensity",
+      "to": "loss",
+      "label": "above 1"
+    },
+    {
+      "id": "caravan-trans",
+      "from": "caravan",
+      "to": "trans",
+      "label": "booth"
+    },
+    {
+      "id": "caravan-prop",
+      "from": "caravan",
+      "to": "prop",
+      "label": "drive"
+    },
+    {
+      "id": "throughput-bottleneck",
+      "from": "throughput",
+      "to": "bottleneck",
+      "label": "set by"
+    },
+    {
+      "id": "throughput-shared",
+      "from": "throughput",
+      "to": "shared",
+      "label": "shared: R/n"
+    },
+    {
+      "id": "shared-bottleneck",
+      "from": "shared",
+      "to": "bottleneck",
+      "label": "can be"
+    },
+    {
+      "id": "layering-stack",
+      "from": "layering",
+      "to": "stack",
+      "label": "gives"
+    },
+    {
+      "id": "stack-encap",
+      "from": "stack",
+      "to": "encap",
+      "label": "wraps"
+    },
+    {
+      "id": "stack-app",
+      "from": "stack",
+      "to": "app"
+    },
+    {
+      "id": "stack-transport",
+      "from": "stack",
+      "to": "transport"
+    },
+    {
+      "id": "stack-network",
+      "from": "stack",
+      "to": "network"
+    },
+    {
+      "id": "stack-linklayer",
+      "from": "stack",
+      "to": "linklayer"
+    },
+    {
+      "id": "stack-physical",
+      "from": "stack",
+      "to": "physical"
+    },
+    {
+      "id": "stack-devices",
+      "from": "stack",
+      "to": "devices",
+      "label": "split across"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Examples: delay",
+      "items": [
+        "Processing: check bit errors, choose output link; microseconds",
+        "Queueing: P2, P3, P4 wait 1, 2, 3 ms at the router",
+        "Transmission: 12,000 bits on 20 Mb/s = 0.6 ms",
+        "Propagation: 600 km at 2×10⁸ m/s = 3 ms",
+        "Two links: 0.6 + 3 + 3 + 5 = 11.6 ms",
+        "Caravan: 10 cars, 12 s each, 100 km at 100 km/h = 62 min",
+        "Intensity: 1,500 B at 1,500/s on 24 Mb/s = 0.75",
+        "Loss: 26.4 Mb/s into 24 Mb/s fills 48 Mbit in 20 s"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Examples: timing and throughput",
+      "items": [
+        "Timing table: P4 reaches R at 3, starts at 6, reaches D at 9.5 ms",
+        "Splitting: one 18,000-bit packet 11 ms vs four packets 9.5 ms",
+        "Throughput: min(30, 12) = 12 Mb/s",
+        "Bottleneck: client upgrade to 50 Mb/s moves it to the 30 Mb/s server link",
+        "Shared: 8 pairs on 160 Mb/s get 20 Mb/s each; 40 MB in 16 s"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Examples: layers",
+      "items": [
+        "Layering: air travel, ticketing to airplane routing",
+        "Application: HTTP, IMAP, SMTP, DNS; message",
+        "Transport: TCP, UDP; segment",
+        "Network: IP; router forwarding a datagram",
+        "Link: Ethernet, 802.11, PPP; frame",
+        "Encapsulation: 1,200 B message to 1,258 B frame, about 95% data",
+        "Devices: host 5 layers, router 3, switch 2"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Exam essentials",
+      "items": [
+        "d_nodal = d_proc + d_queue + d_trans + d_prop",
+        "d_trans = L/R (no distance); d_prop = d/s (no packet size)",
+        "Router start: s_k = max(a_k, s_k−1 + L/R₂); queue = s_k − a_k",
+        "Traffic intensity La/R: keep well below 1",
+        "Throughput = min of link rates; shared: min(R_c, R_s, R/n)",
+        "Message, segment, datagram, frame"
+      ]
+    }
+  ]
+}

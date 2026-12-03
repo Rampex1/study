@@ -1,0 +1,592 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "ECSE 316 N3: The Web and HTTP concept map",
+    "output": ".archify/maps/ecse316/n03-concepts.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "legend": {
+      "entries": {
+        "frontend": {
+          "label": "App architecture"
+        },
+        "backend": {
+          "label": "Transport services"
+        },
+        "database": {
+          "label": "HTTP"
+        },
+        "security": {
+          "label": "State and caching"
+        },
+        "cloud": {
+          "label": "HTTP/2 and HTTP/3"
+        }
+      }
+    },
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "grid",
+    "cols": 6,
+    "cellW": 158,
+    "gapX": 66,
+    "gapY": 72
+  },
+  "components": [
+    {
+      "id": "cs",
+      "type": "frontend",
+      "label": "Client-server",
+      "sublabel": "always-on server",
+      "explanation": "Example: HTTP, SSH and FTP: an always-on web server with a permanent IP address in a data centre; clients connect intermittently, have dynamic addresses and never talk to each other directly (L02 p.5).\n\nScales by adding servers; the server is a bottleneck (derived).",
+      "row": 0,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "netapp",
+      "type": "frontend",
+      "label": "Network application",
+      "sublabel": "programs on end systems",
+      "explanation": "Example: A browser and a web server talking over the network. Routers and switches run no user applications, so software is written only for the edge (L02 p.4).\n\nA set of programs on end systems that communicate over the network, organised as client-server or P2P (L02 pp.4-6).",
+      "row": 0,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ],
+      "emphasis": true
+    },
+    {
+      "id": "p2p",
+      "type": "frontend",
+      "label": "Peer-to-peer",
+      "sublabel": "peers serve each other",
+      "explanation": "Example: BitTorrent file sharing: peers request pieces from other peers and serve others in return (L02 p.6).\n\nNo always-on server. Self-scalability: new peers bring new demand and new capacity. Peers come and go and change addresses, so management is complex (L02 p.6).",
+      "row": 0,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "tracking",
+      "type": "security",
+      "label": "Third-party tracking",
+      "sublabel": "ad networks, GDPR",
+      "explanation": "Example: An ad network embedded in many pages gets a referrer naming your page plus its own cookie with every ad request, so it follows you across every site carrying its ads. Firefox and Safari block third-party cookies by default (L02 pp.30-35).\n\nFirst-party cookies track you on the site you chose; third-party ones across sites. Under the EU GDPR identifying cookies are personal data the user must control.",
+      "row": 0,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "needs",
+      "type": "backend",
+      "label": "Application needs",
+      "sublabel": "integrity, rate, timing",
+      "explanation": "Example: File transfer, e-mail and Web documents need no loss but are elastic and not time-sensitive; real-time audio tolerates loss, needs 5 kb/s-1 Mb/s and delays of tens of ms (L02 p.11).\n\nFour needs: data integrity, throughput (minimum or elastic), timing and security (L02 p.10).",
+      "row": 0,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "addr",
+      "type": "frontend",
+      "label": "Process address",
+      "sublabel": "IP address + port",
+      "explanation": "Example: HTTP servers listen on port 80 and mail servers on port 25; a request reaches the web server process at the host's IP address plus port 80 (L02 p.9).\n\nOne host runs many processes, so a process is identified by the IP address plus a port number (L02 p.9).",
+      "row": 1,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "socket",
+      "type": "frontend",
+      "label": "Process and socket",
+      "sublabel": "door to transport",
+      "explanation": "Example: A browser (client process, which starts the exchange) writes its HTTP request into its socket; the OS's transport layer carries it to the server process waiting on its own socket (illustrative, L02 pp.7-8).\n\nA socket is the door between the application, which the developer controls, and the transport layer, which the OS controls (L02 p.8).",
+      "row": 1,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "cookies",
+      "type": "security",
+      "label": "Cookies",
+      "sublabel": "state on stateless HTTP",
+      "explanation": "Example: First visit to shop.example: the site creates ID 5521 in its database and replies Set-cookie: 5521; the browser stores it and sends Cookie: 5521 in every later request, even three days later (after L02 p.29).\n\nFour parts: Set-cookie in the response, Cookie in later requests, the browser's cookie file, the site's back-end database (L02 p.28).",
+      "row": 1,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "tcp",
+      "type": "backend",
+      "label": "TCP service",
+      "sublabel": "reliable, connection",
+      "explanation": "Example: A banking application that must get every byte of a transaction intact and in order uses TCP (N3 Example 1d). The Web, e-mail and file transfer run over TCP (L02 p.13).\n\nReliable delivery, flow control, congestion control, connection setup first (L02 p.12).",
+      "row": 1,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "noguar",
+      "type": "backend",
+      "label": "No timing or rate",
+      "sublabel": "neither TCP nor UDP",
+      "explanation": "Example: A video call needs each audio frame within 40 ms: UDP does not guarantee it. A logger needs 2 Mb/s over TCP: not guaranteed even on a 100 Mb/s access link (N3 Example 1a-b).\n\nNeither protocol guarantees timing, minimum throughput or security (L02 p.12). Queueing, retransmissions and congestion control can all delay data.",
+      "row": 1,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "udp",
+      "type": "backend",
+      "label": "UDP service",
+      "sublabel": "unreliable, no setup",
+      "explanation": "Example: A video call sends each audio frame in its own UDP segment; frames may be lost, which real-time audio tolerates (N3 Example 1a). Internet telephony and games use TCP or UDP (L02 p.13).\n\nUnreliable data transfer: no reliability, flow or congestion control, no connection setup (L02 p.12).",
+      "row": 1,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "webpage",
+      "type": "database",
+      "label": "Web page and URL",
+      "sublabel": "base HTML + objects",
+      "explanation": "Example: In www.example.edu/ece/fig1.png the host name is www.example.edu and the path name is /ece/fig1.png (L02 p.15).\n\nA base HTML file that references objects (images, scripts, audio), each addressed by its own URL (L02 p.15).",
+      "row": 2,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "http",
+      "type": "database",
+      "label": "HTTP",
+      "sublabel": "stateless, over TCP",
+      "explanation": "Example: The browser opens a TCP connection to the server's port 80, they exchange HTTP request and response messages, and the connection is closed (L02 pp.16-17).\n\nThe Web's client-server protocol. Stateless: the server keeps nothing about past requests, since state is complex to store and reconcile after crashes (L02 p.17).",
+      "row": 2,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ],
+      "emphasis": true
+    },
+    {
+      "id": "request",
+      "type": "database",
+      "label": "Request message",
+      "sublabel": "request line + headers",
+      "explanation": "Example: GET /ece/notes/index.html HTTP/1.1, then Host: www.example.edu, User-Agent, Accept, Connection: keep-alive, then an empty \\r\\n line (L02 pp.23-24).\n\nRequest line (method, URL, version), header lines name: value, a blank line, an optional body. Every line ends with \\r\\n (L02 p.23).",
+      "row": 2,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "response",
+      "type": "database",
+      "label": "Response and status",
+      "sublabel": "status line + data",
+      "explanation": "Example: HTTP/1.1 200 OK with Content-Length: 5120 and the HTML; 301 Moved Permanently with a Location: header; 404 Not Found; 400 Bad Request; 505 HTTP Version Not Supported (L02 pp.26-27).\n\nStatus line (version, code, phrase), header lines, a blank line, then the requested object (L02 p.26).",
+      "row": 2,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "bytestream",
+      "type": "backend",
+      "label": "Byte stream",
+      "sublabel": "no message boundaries",
+      "explanation": "Example: A chat client writes HI and then THERE; the receiver's first read can return HITH. Only the byte order HITHERE is guaranteed (N3 Example 1c; L08 p.62).\n\nTCP delivers a reliable, in-order byte stream; an application that needs records must mark their boundaries itself. Midterm 1 Q1(b) tested this.",
+      "row": 2,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "nonpers",
+      "type": "database",
+      "label": "Non-persistent HTTP",
+      "sublabel": "one object per conn.",
+      "explanation": "Example: Base file plus 6 images, each 250,000 bits at 10 Mb/s, RTT 60 ms: 7 × (2·60 + 25) = 1015 ms, one connection at a time (N3 Example 2b).\n\nOpen a TCP connection, send at most one object, close it: N referenced objects need N + 1 connections (L02 p.18). Page time (N + 1)(2·RTT + L/R).",
+      "row": 3,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "rtt",
+      "type": "database",
+      "label": "RTT and response time",
+      "sublabel": "2·RTT + L/R",
+      "explanation": "Example: One 250,000-bit object at 10 Mb/s with RTT 60 ms: L/R = 25 ms and response time 2·60 + 25 = 145 ms (N3 Example 2a).\n\nRTT: time for a small packet to go client to server and back. One object, non-persistent: one RTT for TCP setup, one for request and first bits, plus L/R (L02 p.21).",
+      "row": 3,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "methods",
+      "type": "database",
+      "label": "Methods",
+      "sublabel": "GET, POST, HEAD, PUT",
+      "explanation": "Example: GET /search?router&buffer puts user input in the URL; POST sends a web form in the body; HEAD asks only for the headers; PUT uploads an object, replacing what is at that URL (L02 pp.23, 25).",
+      "row": 3,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "condget",
+      "type": "security",
+      "label": "Conditional GET",
+      "sublabel": "If-modified-since → 304",
+      "explanation": "Example: A cached 2,000,000-bit image, 10 Mb/s, RTT 50 ms, open persistent connection: unchanged, 304 Not Modified after 50 ms; changed, 200 OK with the image after 50 + 200 = 250 ms (N3 Example 4).\n\nThe client sends If-modified-since: <date>; the server replies 304 with no object if unchanged, else 200 with the new object (L02 p.42).",
+      "row": 3,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "cache",
+      "type": "security",
+      "label": "Web cache (proxy)",
+      "sublabel": "server and client",
+      "explanation": "Example: Browsers send every request to the institution's proxy; a hit is answered from the LAN in about 10 ms, a miss is fetched from the origin, stored and returned (L02 pp.36-37; N3 Example 3).\n\nA server to the client and a client to the origin server. Cuts response time and traffic on the access link (L02 p.37).",
+      "row": 3,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "cachecalc",
+      "type": "security",
+      "label": "Access-link load",
+      "sublabel": "ρ = (1 − h)·aL / Ra",
+      "explanation": "Example: 36 objects/s × 500,000 bits = 18 Mb/s on a 20 Mb/s link: ρ = 0.9. A 200 Mb/s link gives ρ = 0.09 and about 1.5 s delay; a cache with h = 0.35 gives ρ = 0.585 and 0.65 × 1.52 + 0.35 × 0.01 ≈ 0.99 s (N3 Example 3).\n\nUtilisation aL/Ra near 1 means huge queueing delay; a cheap cache beats a faster link because hits skip the Internet delay (L02 pp.38-41).",
+      "row": 3,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "pers",
+      "type": "database",
+      "label": "Persistent HTTP",
+      "sublabel": "many objects per conn.",
+      "explanation": "Example: The same page over one connection: 145 + 60 + 6 × 25 = 355 ms instead of 1015 ms; both spend 175 ms transmitting, the saving is 11 round trips (N3 Example 2c-d).\n\nHTTP/1.1 leaves the connection open; the client requests each referenced object as soon as it finds it, so all referenced objects can cost one RTT in total (L02 p.22).",
+      "row": 4,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "hol",
+      "type": "cloud",
+      "label": "Head-of-line blocking",
+      "sublabel": "FCFS, whole objects",
+      "explanation": "Example: Over HTTP/1.1 a 9 Mbit clip then three 0.5 Mbit images at 10 Mb/s: the images finish at 950, 1000 and 1050 ms, average 975 ms (N3 Example 5a).\n\nHTTP/1.1 pipelines GETs but answers in request order, so small objects wait behind a large one; a lost TCP segment stalls all objects (L02 p.43).",
+      "row": 4,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "http2",
+      "type": "cloud",
+      "label": "HTTP/2",
+      "sublabel": "frames, priority, push",
+      "explanation": "Example: The same four objects cut into 0.1 Mbit frames sent in turn: images finish at 180, 190 and 200 ms, the clip at 1050 ms; average 405 ms, last bit still at 1050 ms (N3 Example 5b-c; L02 pp.45-46).\n\nRFC 7540 (2015): same methods and codes; objects split into interleaved frames, client-priority order, server push (L02 p.44). One TCP connection, so loss still stalls all objects (L02 p.47).",
+      "row": 4,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "http3",
+      "type": "cloud",
+      "label": "HTTP/3 and QUIC",
+      "sublabel": "over UDP",
+      "explanation": "Example: The stack HTTP/3 over QUIC over UDP over IP replaces HTTP/2 over TLS over TCP over IP; QUIC runs on many Google servers (L02 pp.47-48).\n\nHTTP/3 adds security and per-object error and congestion control. QUIC (Quick UDP Internet Connections) is an application-layer protocol on UDP and takes TLS's place in the stack (L02 p.48).",
+      "row": 4,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "netapp-cs",
+      "from": "netapp",
+      "to": "cs",
+      "label": "or"
+    },
+    {
+      "id": "netapp-p2p",
+      "from": "netapp",
+      "to": "p2p",
+      "label": "or"
+    },
+    {
+      "id": "netapp-socket",
+      "from": "netapp",
+      "to": "socket",
+      "label": "talks via"
+    },
+    {
+      "id": "socket-addr",
+      "from": "socket",
+      "to": "addr",
+      "label": "named"
+    },
+    {
+      "id": "needs-tcp",
+      "from": "needs",
+      "to": "tcp",
+      "label": "reliable"
+    },
+    {
+      "id": "needs-udp",
+      "from": "needs",
+      "to": "udp",
+      "label": "loss ok"
+    },
+    {
+      "id": "tcp-noguar",
+      "from": "tcp",
+      "to": "noguar",
+      "label": "lacks"
+    },
+    {
+      "id": "udp-noguar",
+      "from": "udp",
+      "to": "noguar",
+      "label": "lacks"
+    },
+    {
+      "id": "tcp-bytestream",
+      "from": "tcp",
+      "to": "bytestream",
+      "label": "delivers"
+    },
+    {
+      "id": "http-tcp",
+      "from": "http",
+      "to": "tcp",
+      "label": "runs over",
+      "variant": "emphasis"
+    },
+    {
+      "id": "http-webpage",
+      "from": "http",
+      "to": "webpage",
+      "label": "gets"
+    },
+    {
+      "id": "cookies-http",
+      "from": "cookies",
+      "to": "http",
+      "label": "adds state"
+    },
+    {
+      "id": "cookies-tracking",
+      "from": "cookies",
+      "to": "tracking",
+      "label": "third-party"
+    },
+    {
+      "id": "http-request",
+      "from": "http",
+      "to": "request",
+      "label": "sends"
+    },
+    {
+      "id": "request-methods",
+      "from": "request",
+      "to": "methods",
+      "label": "method"
+    },
+    {
+      "id": "request-response",
+      "from": "request",
+      "to": "response",
+      "label": "reply"
+    },
+    {
+      "id": "response-condget",
+      "from": "response",
+      "to": "condget",
+      "label": "304"
+    },
+    {
+      "id": "cache-condget",
+      "from": "cache",
+      "to": "condget",
+      "label": "uses"
+    },
+    {
+      "id": "cache-cachecalc",
+      "from": "cache",
+      "to": "cachecalc",
+      "label": "cuts"
+    },
+    {
+      "id": "http-nonpers",
+      "from": "http",
+      "to": "nonpers",
+      "label": "non-persistent"
+    },
+    {
+      "id": "nonpers-rtt",
+      "from": "nonpers",
+      "to": "rtt",
+      "label": "2/obj"
+    },
+    {
+      "id": "nonpers-pers",
+      "from": "nonpers",
+      "to": "pers",
+      "label": "keep open"
+    },
+    {
+      "id": "pers-rtt",
+      "from": "pers",
+      "to": "rtt",
+      "label": "1 total"
+    },
+    {
+      "id": "pers-hol",
+      "from": "pers",
+      "to": "hol",
+      "label": "FCFS"
+    },
+    {
+      "id": "hol-http2",
+      "from": "hol",
+      "to": "http2",
+      "label": "eases"
+    },
+    {
+      "id": "http2-http3",
+      "from": "http2",
+      "to": "http3",
+      "label": "then"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Examples: apps and transport",
+      "items": [
+        "Client-server: HTTP, SSH, FTP with an always-on server",
+        "P2P: BitTorrent, self-scaling",
+        "Address: IP + port 80 (HTTP) or 25 (mail)",
+        "Needs: real-time audio loss-tolerant, tens of ms; file transfer no loss, elastic",
+        "TCP: banking needs every byte in order",
+        "UDP: audio frames in UDP segments",
+        "No guarantees: 40 ms deadline or 2 Mb/s: no, for both",
+        "Byte stream: HI + THERE can be read as HITH"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Examples: HTTP",
+      "items": [
+        "URL: host www.example.edu, path /ece/fig1.png",
+        "One object: 2·60 + 25 = 145 ms",
+        "Non-persistent page, 6 images: 7 × 145 = 1015 ms",
+        "Persistent: 145 + 60 + 150 = 355 ms",
+        "Request: GET /ece/notes/index.html HTTP/1.1",
+        "Methods: GET in URL, POST in body, HEAD headers, PUT replaces",
+        "Response: 200 OK, 301 + Location, 404, 304"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Examples: state, caching, HTTP/2",
+      "items": [
+        "Cookie: Set-cookie: 5521, then Cookie: 5521 on every request",
+        "Tracking: ad network follows you across sites",
+        "Cache: 18 Mb/s on 20 Mb/s (ρ 0.9); h = 0.35 gives ρ 0.585, 0.99 s",
+        "Conditional GET: 304 after 50 ms vs 200 after 250 ms",
+        "HOL: images done at 950-1050 ms, average 975",
+        "HTTP/2 frames: images done at 180-200 ms, average 405",
+        "HTTP/3: over QUIC over UDP"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Exam essentials",
+      "items": [
+        "TCP and UDP: no timing, throughput or security guarantee",
+        "TCP is a byte stream: writes ≠ reads",
+        "Non-persistent: (N + 1)(2·RTT + L/R)",
+        "Persistent: 2·RTT + L/R + RTT + N·L/R",
+        "ρ = (1 − h)·aL/Ra; d = (1 − h)·d_origin + h·d_cache",
+        "HTTP/2 changes order, not total time"
+      ]
+    }
+  ]
+}

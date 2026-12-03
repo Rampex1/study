@@ -1,0 +1,527 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "ECSE 316 N5: P2P, video, sockets concept map",
+    "output": ".archify/maps/ecse316/n05-concepts.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "legend": {
+      "entries": {
+        "frontend": {
+          "label": "File distribution"
+        },
+        "backend": {
+          "label": "Video playout"
+        },
+        "cloud": {
+          "label": "DASH and CDN"
+        },
+        "security": {
+          "label": "Sockets"
+        }
+      }
+    },
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "grid",
+    "cols": 6,
+    "cellW": 158,
+    "gapX": 66,
+    "gapY": 72
+  },
+  "components": [
+    {
+      "id": "p2parch",
+      "type": "frontend",
+      "label": "Pure P2P",
+      "sublabel": "self-scalability",
+      "explanation": "Example: BitTorrent (file distribution), KanKan (streaming) and Skype (VoIP): no always-on server; peers connect intermittently and change IP addresses (L02 p.74).\n\nEvery new peer brings demand but also upload capacity: self-scalability (L02 p.74).",
+      "row": 0,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "model",
+      "type": "frontend",
+      "label": "Distribution model",
+      "sublabel": "F, u_s, u_i, d_i",
+      "explanation": "Example: A 900 Mbit file, server upload u_s = 30 Mb/s, every peer downloading at 12 Mb/s and uploading at 2.5 Mb/s (N5 Example 1).\n\nOne server with upload rate u_s, N peers with upload u_i and download d_i; the network core has abundant bandwidth, so only access rates limit the transfer (L02 p.75).",
+      "row": 0,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ],
+      "emphasis": true
+    },
+    {
+      "id": "lowerbound",
+      "type": "frontend",
+      "label": "Lower bounds",
+      "sublabel": "bits to move / rate",
+      "explanation": "Example: For N = 6 peers the three P2P bounds are 30, 75 and 120 s; the largest, 120 s, is the minimum distribution time (N5 Example 1b).\n\nEach resource must move a number of bits at some rate, so the time is at least bits/rate. In the ideal model the largest bound is taken as the minimum time and is the one that binds (derived; Midterm 1 convention).",
+      "row": 0,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "csbound",
+      "type": "frontend",
+      "label": "Client-server bound",
+      "sublabel": "max(NF/u_s, F/d_min)",
+      "explanation": "Example: N = 6: server NF/u_s = 6 × 900/30 = 180 s, download F/d_min = 900/12 = 75 s, so D_c-s = 180 s, set by the server's upload rate (N5 Example 1a).\n\nThe server sends N copies alone; the slowest client downloads one (L02 p.76). NF/u_s grows linearly in N.",
+      "row": 1,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "p2pbound",
+      "type": "frontend",
+      "label": "P2P bound",
+      "sublabel": "adds NF/(u_s + Σu_i)",
+      "explanation": "Example: N = 6: F/u_s = 30 s, F/d_min = 75 s, NF/(u_s + Nu) = 5400/45 = 120 s, so D_P2P = 120 s, set by aggregate upload (N5 Example 1b).\n\nThe server uploads at least one copy, each client downloads one, and NF bits must flow through the total upload rate u_s + Σu_i (L02 p.77). The denominator grows with N too.",
+      "row": 1,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "binds",
+      "type": "frontend",
+      "label": "Which term binds",
+      "sublabel": "switch-over in N",
+      "explanation": "Example: Client-server: server binds when N ≥ u_s/d_min = 30/12 = 2.5, so N ≥ 3. P2P: aggregate binds when N ≥ 30/9.5 ≈ 3.16, so N ≥ 4; at N = 3 the bounds are 30, 75 and 72 s and download binds at 75 s (N5 Example 1d).\n\nDerived: NF/u_s ≥ F/d_min exactly when N ≥ u_s/d_min.",
+      "row": 2,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "scaling",
+      "type": "frontend",
+      "label": "Scaling with N",
+      "sublabel": "P2P levels off at F/u",
+      "explanation": "Example: N from 6 to 12: client-server 180 → 360 s (×2); P2P 120 → 180 s (×1.5), since total upload rose 45 → 60 Mb/s. As N → ∞ the P2P bound approaches F/u = 900/2.5 = 360 s (N5 Example 1c, 1e).\n\nClient-server grows linearly; P2P bends over and flattens (L02 p.78). Doubling N multiplies the P2P bound by 2(u_s + Nu)/(u_s + 2Nu) < 2 (derived). Midterm 1 Q3(c) asked for this ratio.",
+      "row": 2,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "video",
+      "type": "backend",
+      "label": "Video streaming",
+      "sublabel": "scale, heterogeneity",
+      "explanation": "Example: Netflix, YouTube and Amazon Prime made up 80% of residential ISP traffic in 2020 (L02 p.80).\n\nChallenges: scale (about a billion users) and heterogeneity (wired vs mobile, bandwidth-rich vs poor). Solution: distributed, application-level infrastructure (L02 p.80).",
+      "row": 0,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ],
+      "emphasis": true
+    },
+    {
+      "id": "encoding",
+      "type": "backend",
+      "label": "Video encoding",
+      "sublabel": "spatial + temporal",
+      "explanation": "Example: Spatial: instead of N identical purple pixels, send the colour once and the count N. Temporal: instead of all of frame i+1, send only its differences from frame i (L02 p.81).\n\nVideo is a sequence of images at a constant rate, e.g. 24 images/s; coding uses redundancy within and between images to cut the bits (L02 p.81).",
+      "row": 0,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "cbrvbr",
+      "type": "backend",
+      "label": "CBR vs VBR",
+      "sublabel": "fixed or varying rate",
+      "explanation": "Example: CBR: MPEG-1 (CD-ROM) at 1.5 Mb/s. VBR: MPEG-2 (DVD) 3-6 Mb/s; MPEG-4, common on the Internet, 64 kb/s-12 Mb/s (L02 p.82).\n\nConstant bit rate is fixed; variable bit rate changes as the amount of spatial and temporal coding changes (L02 p.82).",
+      "row": 0,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "stored",
+      "type": "backend",
+      "label": "Streaming stored video",
+      "sublabel": "play while receiving",
+      "explanation": "Example: Video recorded at 30 frames/s is sent by the server and played out at the client at the same 30 frames/s, the early part playing while the later part is still being sent (L02 pp.83-84).\n\nServer-to-client bandwidth varies with congestion (house, access network, core, server); loss and delay hold up playout or lower quality (L02 p.84).",
+      "row": 1,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "dash",
+      "type": "cloud",
+      "label": "DASH server",
+      "sublabel": "chunks, rates, manifest",
+      "explanation": "Example: Each chunk of a film stored as separate files at, say, 1, 3 and 6 Mb/s, replicated on CDN nodes, with all their URLs in a manifest file (illustrative rates; L02 p.87).\n\nDynamic, Adaptive Streaming over HTTP: the server divides the video into chunks, encodes each at several rates, replicates them on CDN nodes and publishes a manifest (L02 pp.87-88).",
+      "row": 1,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "dashclient",
+      "type": "cloud",
+      "label": "DASH client",
+      "sublabel": "when, what rate, where",
+      "explanation": "Example: A chunk holding τ = 4 s of video at r = 6 Mb/s takes rτ/b = 6 s to download at b = 4 Mb/s, so the buffer drains; at 3 Mb/s it takes 3 s and the buffer grows (illustrative numbers; rτ/b derived).\n\nThe client estimates bandwidth, consults the manifest and requests one chunk at a time at the highest sustainable rate; it decides when, what rate and where (L02 p.88).",
+      "row": 1,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "playout",
+      "type": "backend",
+      "label": "Continuous playout",
+      "sublabel": "jitter needs a buffer",
+      "explanation": "Example: Eight 1 s chunks sent at t = 0..7 s arrive with delays 0.8, 0.6, 1.5, 1.1, 0.4, 1.9, 1.2 and 0.6 s: a jitter of 1.9 − 0.4 = 1.5 s (N5 Example 2a).\n\nOnce playout starts its timing must match the original, but network delays vary (jitter), so the client buffers; interactivity and lost packets are further challenges (L02 p.85).",
+      "row": 2,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "cdn",
+      "type": "cloud",
+      "label": "CDN",
+      "sublabel": "copies at many sites",
+      "explanation": "Example: One mega-server streaming millions of videos to hundreds of thousands of simultaneous users is a single point of failure, a point of congestion and far from most clients: it doesn't scale (L02 pp.89-90).\n\nA content distribution network stores and serves copies of the videos at many geographically distributed sites (L02 p.90).",
+      "row": 2,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "netflix",
+      "type": "cloud",
+      "label": "Netflix",
+      "sublabel": "OpenConnect + manifest",
+      "explanation": "Example: A subscriber asks for a title; Netflix returns a manifest, and the client fetches from an OpenConnect CDN node at the highest rate it can support, switching rate or copy if the path is congested (L02 p.91).\n\nDASH and a CDN working together.",
+      "row": 2,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "socket",
+      "type": "security",
+      "label": "Socket",
+      "sublabel": "door to transport",
+      "explanation": "Example: The slides' running example: the client reads a line from the keyboard and sends it, the server converts it to upper case and sends it back, and the client displays it (L02 p.94).\n\nThe door between an application process and the end-to-end transport protocol; two types, UDP (datagrams) and TCP (byte stream) (L02 pp.93-94).",
+      "row": 3,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "udpsock",
+      "type": "security",
+      "label": "UDP socket",
+      "sublabel": "sendto / recvfrom",
+      "explanation": "Example: socket(AF_INET, SOCK_DGRAM); the client calls sendto(msg, (serverName, 12000)); the server's recvfrom(2048) returns the data and the client's address, and it replies with sendto(modified, clientAddress) (L02 pp.96-98).\n\nNo connection or handshake; the sender attaches the destination address to every datagram, and data may be lost or reordered (L02 p.95).",
+      "row": 3,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "tcpsock",
+      "type": "security",
+      "label": "TCP socket",
+      "sublabel": "connect, then send/recv",
+      "explanation": "Example: socket(AF_INET, SOCK_STREAM); connect((serverName, 12000)) starts TCP connection setup, after which send(sentence) and recv(1024) carry no address (L02 pp.100-102).\n\nThe client's TCP establishes a connection to the server's TCP; the application sees a reliable, in-order byte-stream pipe (L02 p.99).",
+      "row": 3,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "buffer",
+      "type": "backend",
+      "label": "Playout buffer",
+      "sublabel": "received − played",
+      "explanation": "Example: Slide: at t₀, 6 chunks have arrived and 2 have played, so 4 are buffered (L02 p.86). Example 2: at 5.5 s, 5 received and 4 played, so 1 is buffered (N5 Example 2c).\n\nThe vertical gap between the reception and playout staircases; the playout delay and buffer absorb network delay and jitter (L02 p.86).",
+      "row": 3,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "deep",
+      "type": "cloud",
+      "label": "Enter deep, bring home",
+      "sublabel": "access nets vs POPs",
+      "explanation": "Example: Enter deep: Akamai, 240,000 servers in more than 120 countries (2015). Bring home: Limelight, tens of larger clusters in POPs near access networks (L02 p.90).\n\nThe two CDN server-placement strategies: many servers deep inside access networks, or fewer big clusters near them (L02 p.90).",
+      "row": 3,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "welcoming",
+      "type": "security",
+      "label": "Welcoming socket",
+      "sublabel": "accept() → new socket",
+      "explanation": "Example: The server calls bind(('', 12000)) and listen(1); each accept() returns a new connection socket for one client, and close() on it leaves serverSocket open for the next client (L02 pp.100-102).\n\nThe server's TCP creates a new socket per client, so a server talks to many clients at once, told apart by source IP and port (L02 p.99).",
+      "row": 4,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "stall",
+      "type": "backend",
+      "label": "No-stall start time",
+      "sublabel": "t_p ≥ max(a_k − kΔ)",
+      "explanation": "Example: With Δ = 1 s, t_p ≥ max(a_k − k) = 1.9 s, set by chunk 5 (playout delay 1.1 s after the first arrival). Starting at 1.8 s instead, chunk 5 is due at 6.8 s, arrives at 6.9 s and is 0.1 s late (N5 Example 2b, 2d).\n\nChunk k is due at t_p + kΔ; the most-late chunk sets the start (derived). A longer playout delay tolerates more jitter but makes the user wait.",
+      "row": 4,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "p2parch-model",
+      "from": "p2parch",
+      "to": "model",
+      "label": "model"
+    },
+    {
+      "id": "model-lowerbound",
+      "from": "model",
+      "to": "lowerbound",
+      "label": "gives"
+    },
+    {
+      "id": "lowerbound-csbound",
+      "from": "lowerbound",
+      "to": "csbound",
+      "label": "c-s"
+    },
+    {
+      "id": "lowerbound-p2pbound",
+      "from": "lowerbound",
+      "to": "p2pbound",
+      "label": "P2P",
+      "variant": "emphasis"
+    },
+    {
+      "id": "csbound-binds",
+      "from": "csbound",
+      "to": "binds",
+      "label": "largest"
+    },
+    {
+      "id": "p2pbound-binds",
+      "from": "p2pbound",
+      "to": "binds"
+    },
+    {
+      "id": "p2pbound-scaling",
+      "from": "p2pbound",
+      "to": "scaling",
+      "label": "grows slowly"
+    },
+    {
+      "id": "video-encoding",
+      "from": "video",
+      "to": "encoding",
+      "label": "coded"
+    },
+    {
+      "id": "encoding-cbrvbr",
+      "from": "encoding",
+      "to": "cbrvbr",
+      "label": "rate"
+    },
+    {
+      "id": "video-stored",
+      "from": "video",
+      "to": "stored",
+      "label": "stored"
+    },
+    {
+      "id": "video-dash",
+      "from": "video",
+      "to": "dash",
+      "label": "adapts via"
+    },
+    {
+      "id": "encoding-dash",
+      "from": "encoding",
+      "to": "dash",
+      "label": "many rates"
+    },
+    {
+      "id": "dash-dashclient",
+      "from": "dash",
+      "to": "dashclient",
+      "label": "client"
+    },
+    {
+      "id": "stored-playout",
+      "from": "stored",
+      "to": "playout",
+      "label": "needs"
+    },
+    {
+      "id": "playout-buffer",
+      "from": "playout",
+      "to": "buffer",
+      "label": "absorbed by"
+    },
+    {
+      "id": "buffer-stall",
+      "from": "buffer",
+      "to": "stall",
+      "label": "sets"
+    },
+    {
+      "id": "dash-cdn",
+      "from": "dash",
+      "to": "cdn",
+      "label": "served by"
+    },
+    {
+      "id": "cdn-deep",
+      "from": "cdn",
+      "to": "deep",
+      "label": "strategies"
+    },
+    {
+      "id": "cdn-netflix",
+      "from": "cdn",
+      "to": "netflix",
+      "label": "e.g."
+    },
+    {
+      "id": "dashclient-netflix",
+      "from": "dashclient",
+      "to": "netflix",
+      "label": "manifest"
+    },
+    {
+      "id": "socket-udpsock",
+      "from": "socket",
+      "to": "udpsock",
+      "label": "UDP"
+    },
+    {
+      "id": "socket-tcpsock",
+      "from": "socket",
+      "to": "tcpsock",
+      "label": "TCP"
+    },
+    {
+      "id": "tcpsock-welcoming",
+      "from": "tcpsock",
+      "to": "welcoming",
+      "label": "server side"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Examples: file distribution",
+      "items": [
+        "Pure P2P: BitTorrent, KanKan, Skype",
+        "Model: F = 900 Mbit, u_s = 30, d = 12, u = 2.5 Mb/s",
+        "Client-server, N = 6: max(180, 75) = 180 s",
+        "P2P, N = 6: max(30, 75, 120) = 120 s",
+        "Binds: c-s server from N ≥ 3; P2P aggregate from N ≥ 4",
+        "Doubling N: c-s ×2, P2P ×1.5; P2P limit F/u = 360 s"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Examples: video",
+      "items": [
+        "Streaming: Netflix, YouTube, Prime = 80% of residential traffic",
+        "Encoding: colour + count; frame differences",
+        "CBR MPEG-1 1.5 Mb/s; VBR MPEG-4 64 kb/s-12 Mb/s",
+        "Jitter: delays 0.4 to 1.9 s, spread 1.5 s",
+        "Buffer: 6 arrived − 2 played = 4",
+        "No stall: t_p ≥ 1.9 s; start at 1.8 s, chunk 5 is 0.1 s late"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Examples: DASH, CDN, sockets",
+      "items": [
+        "DASH server: chunks at several rates + manifest",
+        "DASH client: highest sustainable rate; rτ/b vs τ",
+        "CDN: enter deep (Akamai 240,000 servers) vs bring home (Limelight)",
+        "Netflix: OpenConnect nodes + manifest",
+        "UDP: sendto(msg, (serverName, 12000)), recvfrom(2048)",
+        "TCP: connect, accept() returns a new socket, send/recv"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Exam essentials",
+      "items": [
+        "D_c-s ≥ max{NF/u_s, F/d_min}",
+        "D_P2P ≥ max{F/u_s, F/d_min, NF/(u_s + Σu_i)}",
+        "Write each bound as bits/rate; the largest binds",
+        "Doubling N: P2P ratio 2(u_s + Nu)/(u_s + 2Nu) < 2",
+        "Streaming video = encoding + DASH + playout buffering",
+        "UDP: address per datagram; TCP: connection fixes both ends"
+      ]
+    }
+  ]
+}

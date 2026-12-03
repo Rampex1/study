@@ -4,6 +4,12 @@
 
 Most signals on an exam are a simple shape that has been shifted, stretched, flipped or switched on and off. This page gives one method, landmark mapping, for sketching any $Ax(at+b)$, shows how to write piecewise signals with unit steps, and introduces the unit impulse and its sifting property, which convolution and the Fourier transform rely on.
 
+## Concept map
+
+How this section's ideas connect, with an example for each. Click a concept, then **Explain**, for its example and lecture references; the example cards sit under the map. [Open full screen](maps/s02-concepts.html){target="_blank"}
+
+<iframe class="concept-map" src="../maps/s02-concepts.html" title="S2 concept map" loading="lazy"></iframe>
+
 ## Amplitude scaling and time shifting
 
 Describe a signal by its **landmarks**: the points $(s, x(s))$ where its shape changes (corners, peaks, ends). An operation moves each landmark; you then reconnect them with the same kind of pieces (lines stay lines).

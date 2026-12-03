@@ -6,6 +6,12 @@ The Laplace transform weights a signal by $e^{-\sigma t}$ before taking a Fourie
 
 The midterm formula sheets had no Laplace table: the six pairs and the derivative rule below were not on them.
 
+## Concept map
+
+How this section's ideas connect, with an example for each. Click a concept, then **Explain**, for its example and lecture references; the example cards sit under the map. [Open full screen](maps/s09-concepts.html){target="_blank"}
+
+<iframe class="concept-map" src="../maps/s09-concepts.html" title="S9 concept map" loading="lazy"></iframe>
+
 ## Definition and region of convergence
 
 From here on, systems are causal continuous-time LTI systems and inputs are zero for $t < 0$. With the complex variable $s = \sigma + j\omega$, the **unilateral Laplace transform** is (L9 p.9)

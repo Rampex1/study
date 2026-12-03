@@ -1,0 +1,585 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "ECSE 316 N7: Reliable data transfer, GBN and SR concept map",
+    "output": ".archify/maps/ecse316/n07-concepts.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "legend": {
+      "entries": {
+        "frontend": {
+          "label": "Problem setup"
+        },
+        "backend": {
+          "label": "rdt versions"
+        },
+        "database": {
+          "label": "Performance"
+        },
+        "security": {
+          "label": "Go-Back-N"
+        },
+        "cloud": {
+          "label": "Selective Repeat"
+        },
+        "external": {
+          "label": "Sequence numbers"
+        }
+      }
+    },
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "grid",
+    "cols": 6,
+    "cellW": 158,
+    "gapX": 66,
+    "gapY": 72
+  },
+  "components": [
+    {
+      "id": "fsm",
+      "type": "frontend",
+      "label": "FSM notation",
+      "sublabel": "event / action",
+      "row": 0,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: The rdt2.0 sender arc \"data / make pkt with checksum, send\": the event rdt_send(data) is written above the line, the actions below; Λ means no action (L08 pp.32, 35).\n\nEach side of the protocol is a finite state machine; data flows one way, but ACKs and NAKs flow both ways (L08 p.32)."
+    },
+    {
+      "id": "rdt",
+      "type": "frontend",
+      "label": "Reliable data transfer",
+      "sublabel": "reliable over unreliable",
+      "row": 0,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: The application sees a reliable channel; underneath, the transport layer's rdt sender and receiver run over a channel that may corrupt, lose or reorder packets (L08 pp.28-29).\n\nThe protocol's complexity depends on which faults the channel has (L08 p.30). The page builds it one fault at a time, rdt1.0 to rdt3.0.",
+      "emphasis": true
+    },
+    {
+      "id": "iface",
+      "type": "frontend",
+      "label": "rdt interfaces",
+      "sublabel": "rdt_send, udt_send ...",
+      "row": 0,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: The application calls rdt_send(data); rdt calls udt_send(pkt) to use the channel; the channel calls rdt_rcv(pkt) on arrival; the receiver calls deliver_data(data) (L08 p.31).\n\nThe four calls between the application, the rdt protocol and the unreliable channel (L08 p.31)."
+    },
+    {
+      "id": "r10",
+      "type": "backend",
+      "label": "rdt1.0",
+      "sublabel": "reliable channel",
+      "row": 1,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: The sender packetises whatever it is given and sends it; the receiver extracts and delivers whatever arrives; each side has one state (L08 p.33).\n\nThe baseline: no bit errors and no loss, so nothing to recover from (L08 p.33)."
+    },
+    {
+      "id": "r20",
+      "type": "backend",
+      "label": "rdt2.0",
+      "sublabel": "checksum, ACK and NAK",
+      "row": 1,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: A corrupt packet arrives, so the receiver sends a NAK and the sender resends; a good packet is delivered and ACKed (L08 pp.35-36).\n\nThe channel may flip bits: a checksum detects them, and the receiver's ACK or NAK feedback triggers retransmission (L08 p.34)."
+    },
+    {
+      "id": "r21",
+      "type": "backend",
+      "label": "rdt2.1",
+      "sublabel": "sequence numbers 0, 1",
+      "row": 1,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: The receiver, waiting for 0, gets an uncorrupted duplicate pkt1: it sends an ACK but does not deliver it (L08 p.39).\n\nThe sender adds a sequence number and resends on a corrupted ACK/NAK; the receiver discards duplicates. Two numbers suffice for stop-and-wait; the sender has twice as many states (L08 pp.37-40)."
+    },
+    {
+      "id": "r22",
+      "type": "backend",
+      "label": "rdt2.2",
+      "sublabel": "NAK-free, numbered ACKs",
+      "row": 1,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: The receiver, waiting for 0, gets a corrupted packet: it sends ACK1, the last good packet. The sender, waiting for ACK0, gets ACK1 and resends pkt0 (L08 p.42).\n\nSame function as rdt2.1 with ACKs only; a duplicate ACK acts as a NAK. TCP uses this approach (L08 p.41)."
+    },
+    {
+      "id": "r30",
+      "type": "backend",
+      "label": "rdt3.0",
+      "sublabel": "timer for loss",
+      "row": 1,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Scenario (b): pkt1 is lost; the timer expires and the sender resends pkt1, which is then ACKed (L08 p.47).\n\nThe channel can also lose packets or ACKs: the sender waits a reasonable time on a countdown timer and retransmits if no ACK arrives. A wrong or corrupted ACK is ignored; only a timeout resends. Also called alternating-bit (L08 pp.43-46).",
+      "emphasis": true
+    },
+    {
+      "id": "snw",
+      "type": "database",
+      "label": "Stop-and-wait",
+      "sublabel": "one packet in flight",
+      "row": 2,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: The rdt2.0 sender, in \"Wait for ACK or NAK\", takes no new data until the response arrives (L08 p.35).\n\nThe sender sends one packet, then waits for the receiver's response (L08 p.34). rdt2.0 to rdt3.0 all work this way."
+    },
+    {
+      "id": "flaw",
+      "type": "backend",
+      "label": "Corrupted ACK/NAK",
+      "sublabel": "rdt2.0's fatal flaw",
+      "row": 2,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: The ACK for a packet arrives garbled; if the sender retransmits, the receiver gets the same packet twice and would deliver it twice (L08 p.37).\n\nThe sender cannot tell what the garbled response was, so it cannot just resend safely (L08 p.37)."
+    },
+    {
+      "id": "prem",
+      "type": "backend",
+      "label": "Premature timeout",
+      "sublabel": "scenario (d)",
+      "row": 2,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: ack1 is slow; the timer expires and pkt1 is resent; the receiver re-ACKs the duplicate; the sender, now waiting for ack0, ignores the second ack1 (L08 p.48).\n\nA delayed (not lost) packet or ACK makes the retransmission a duplicate; sequence numbers handle it (L08 p.44)."
+    },
+    {
+      "id": "dup",
+      "type": "backend",
+      "label": "Re-ACK a duplicate",
+      "sublabel": "never stay silent",
+      "row": 2,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Example 1: the ack1 for m2's first copy is lost; the second copy reaches a receiver in \"Wait for 0\", which does not deliver it but sends ack1 again. In total 5 data packets and 5 ACKs (page, L08 p.48 (c)).\n\nIf the receiver stayed silent, the sender would resend forever. Midterm 2 Q1(b)."
+    },
+    {
+      "id": "util",
+      "type": "database",
+      "label": "Sender utilisation",
+      "sublabel": "U = (L/R)/(RTT + L/R)",
+      "row": 3,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: 1 Gb/s, 15 ms propagation, 8000-bit packets: L/R = 8 μs, RTT = 30 ms, U = 0.008/30.008 = 0.00027 (L08 pp.49-51). The protocol, not the link, limits performance.\n\nThe fraction of time the sender is busy sending (L08 p.49)."
+    },
+    {
+      "id": "pipe",
+      "type": "database",
+      "label": "Pipelining",
+      "sublabel": "N packets in flight",
+      "row": 3,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: N = 3 gives U = 0.0024/30.008 = 0.00081 (L08 p.53). Example 2: 500 Mb/s, 9 ms, 1500 B: L/R = 24 μs, U ≥ 0.8 needs N = 601; N ≥ 751 keeps the sender busy (page).\n\nSeveral unACKed packets in flight: U = N·(L/R)/(RTT + L/R), capped at 1. Needs more sequence numbers and buffering (L08 pp.52-53)."
+    },
+    {
+      "id": "seq",
+      "type": "external",
+      "label": "k-bit sequence numbers",
+      "sublabel": "0 to 2^k − 1, wrap",
+      "row": 3,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: With numbers 0 to 5 (modulo 6), the packet after 5 is numbered 0 again (page, after L08 pp.60-61).\n\nThe header carries a k-bit sequence number, so numbers are reused (L08 pp.54, 60)."
+    },
+    {
+      "id": "cum",
+      "type": "security",
+      "label": "Cumulative ACK",
+      "sublabel": "ACK(n) covers ≤ n",
+      "row": 4,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Example 3: ack0 is lost, but ack1 also acknowledges packet 0, so the GBN base moves to 2 and packet 5 is sent (page).\n\nACK(n) acknowledges all packets up to and including n; the window moves to begin at n + 1 (L08 p.54)."
+    },
+    {
+      "id": "gbn",
+      "type": "security",
+      "label": "Go-Back-N",
+      "sublabel": "window N, one timer",
+      "row": 4,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: N = 3, six packets, the first copy of pkt1 lost: the timeout resends 1, 2 and 3, so 6 + 3 = 9 transmissions (page run, after L08 p.56).\n\nSender window of up to N transmitted but unACKed packets, k-bit sequence numbers and cumulative ACKs (L08 p.54).",
+      "emphasis": true
+    },
+    {
+      "id": "srt",
+      "type": "cloud",
+      "label": "Per-packet timers",
+      "sublabel": "resend only that one",
+      "row": 4,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Example 3: packet 0's timer and then packet 2's expire; SR resends only 0 and 2, so 6 + 2 = 8 transmissions against GBN's 10 (page).\n\nThe SR sender keeps (conceptually) a timer for each unACKed packet; a timeout retransmits only that packet (L08 p.57)."
+    },
+    {
+      "id": "sr",
+      "type": "cloud",
+      "label": "Selective Repeat",
+      "sublabel": "individual ACKs",
+      "row": 4,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: The same N = 3 run with pkt1 lost: only pkt1 is resent, so 6 + 1 = 7 transmissions (page run, after L08 p.59).\n\nPipelining with individual ACKs, receiver buffering, per-packet timers and a window over N consecutive sequence numbers (L08 p.57).",
+      "emphasis": true
+    },
+    {
+      "id": "dil",
+      "type": "external",
+      "label": "SR dilemma",
+      "sublabel": "old packet looks new",
+      "row": 4,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Numbers 0 to 5, window 4: the receiver delivers 0-3 and moves to {4, 5, 0, 1}; if all four ACKs are lost, the resent old pkt0 is accepted as new (page; slides use 0-3 and window 3, L08 pp.60-61).\n\nThe receiver sees the same arrivals whether pkt0 is new or old, so it cannot tell them apart (L08 pp.60-61)."
+    },
+    {
+      "id": "gbnrx",
+      "type": "security",
+      "label": "GBN receiver",
+      "sublabel": "in order only, discard",
+      "row": 5,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Expecting pkt1, the receiver gets pkt2: it discards it and sends ack0 again, a duplicate ACK (page run, after L08 p.56).\n\nACKs the highest in-order packet received; remembers only rcv_base; an out-of-order packet may be discarded or buffered, and the page discards it (L08 p.55)."
+    },
+    {
+      "id": "gbnt",
+      "type": "security",
+      "label": "GBN timeout",
+      "sublabel": "resend n and all after",
+      "row": 5,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Example 3: the one timer belongs to packet 2; on timeout the GBN sender resends 2, 3, 4 and 5, so 6 + 4 = 10 transmissions (page).\n\nOne timer, for the oldest in-flight packet; timeout(n) retransmits packet n and all higher-numbered packets in the window (L08 p.54)."
+    },
+    {
+      "id": "gbnr",
+      "type": "external",
+      "label": "GBN window rule",
+      "sublabel": "N ≤ 2^k − 1",
+      "row": 5,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: Example 2: a window of 601 needs k = 10, since 2^9 − 1 = 511 < 601 ≤ 1023 = 2^10 − 1 (page).\n\nDerived, not on the slides: the receiver accepts one number, the sender may resend any of the N before it, so N + 1 numbers must differ."
+    },
+    {
+      "id": "sra",
+      "type": "cloud",
+      "label": "SR receiver buffering",
+      "sublabel": "ACK each, buffer",
+      "row": 5,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: pkt2 and pkt3 arrive before the lost pkt1: each is buffered and ACKed; when pkt1 arrives the receiver delivers 1, 2 and 3 (page run, after L08 p.59).\n\nThe receiver individually ACKs every correctly received packet and buffers as needed for in-order delivery (L08 p.57)."
+    },
+    {
+      "id": "srr",
+      "type": "external",
+      "label": "SR window rule",
+      "sublabel": "2W ≤ 2^k",
+      "row": 5,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ],
+      "explanation": "Example: 6 numbers, window 4: 2 × 4 = 8 > 6 fails, while W = 3 works. Example 2: a window of 601 needs 2^k ≥ 1202, so k = 11 (page).\n\nNot on the slides (MT2 solutions p.2): with sender and receiver windows W, 2W ≤ number of sequence numbers, i.e. W ≤ 2^(k−1). Compare 2W with the count, not the largest number."
+    }
+  ],
+  "connections": [
+    {
+      "id": "fsm-rdt",
+      "from": "fsm",
+      "to": "rdt",
+      "label": "models"
+    },
+    {
+      "id": "rdt-iface",
+      "from": "rdt",
+      "to": "iface",
+      "label": "calls"
+    },
+    {
+      "id": "rdt-r10",
+      "from": "rdt",
+      "to": "r10",
+      "label": "first step"
+    },
+    {
+      "id": "r10-r20",
+      "from": "r10",
+      "to": "r20",
+      "label": "errors"
+    },
+    {
+      "id": "r20-r21",
+      "from": "r20",
+      "to": "r21",
+      "label": "seq #"
+    },
+    {
+      "id": "r21-r22",
+      "from": "r21",
+      "to": "r22",
+      "label": "no NAK"
+    },
+    {
+      "id": "r22-r30",
+      "from": "r22",
+      "to": "r30",
+      "label": "+ loss"
+    },
+    {
+      "id": "r20-snw",
+      "from": "r20",
+      "to": "snw",
+      "label": "works as"
+    },
+    {
+      "id": "r20-flaw",
+      "from": "r20",
+      "to": "flaw",
+      "label": "fatal flaw"
+    },
+    {
+      "id": "flaw-r21",
+      "from": "flaw",
+      "to": "r21",
+      "label": "fixed by"
+    },
+    {
+      "id": "r30-prem",
+      "from": "r30",
+      "to": "prem",
+      "label": "can see"
+    },
+    {
+      "id": "r30-dup",
+      "from": "r30",
+      "to": "dup",
+      "label": "receiver must"
+    },
+    {
+      "id": "prem-dup",
+      "from": "prem",
+      "to": "dup",
+      "label": "makes"
+    },
+    {
+      "id": "snw-util",
+      "from": "snw",
+      "to": "util",
+      "label": "measured by"
+    },
+    {
+      "id": "util-pipe",
+      "from": "util",
+      "to": "pipe",
+      "label": "fix"
+    },
+    {
+      "id": "pipe-seq",
+      "from": "pipe",
+      "to": "seq",
+      "label": "needs"
+    },
+    {
+      "id": "pipe-gbn",
+      "from": "pipe",
+      "to": "gbn",
+      "label": "protocol"
+    },
+    {
+      "id": "pipe-sr",
+      "from": "pipe",
+      "to": "sr",
+      "label": "protocol"
+    },
+    {
+      "id": "gbn-cum",
+      "from": "gbn",
+      "to": "cum",
+      "label": "uses"
+    },
+    {
+      "id": "gbn-gbnrx",
+      "from": "gbn",
+      "to": "gbnrx",
+      "label": "receiver"
+    },
+    {
+      "id": "gbn-gbnt",
+      "from": "gbn",
+      "to": "gbnt",
+      "label": "one timer"
+    },
+    {
+      "id": "gbn-gbnr",
+      "from": "gbn",
+      "to": "gbnr",
+      "label": "window limit",
+      "variant": "dashed"
+    },
+    {
+      "id": "sr-srt",
+      "from": "sr",
+      "to": "srt",
+      "label": "timers"
+    },
+    {
+      "id": "sr-sra",
+      "from": "sr",
+      "to": "sra",
+      "label": "ACKs each"
+    },
+    {
+      "id": "sr-dil",
+      "from": "sr",
+      "to": "dil",
+      "label": "risks"
+    },
+    {
+      "id": "seq-dil",
+      "from": "seq",
+      "to": "dil",
+      "label": "wraps into"
+    },
+    {
+      "id": "dil-srr",
+      "from": "dil",
+      "to": "srr",
+      "label": "fixed by"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Examples: rdt1.0 to rdt3.0",
+      "items": [
+        "rdt1.0: send what you get, deliver what arrives",
+        "rdt2.0: corrupt packet → NAK → resend",
+        "Flaw: a garbled ACK makes a resend a possible duplicate",
+        "rdt2.1: duplicate pkt1 while waiting for 0 → ACK, don't deliver",
+        "rdt2.2: corrupt packet while waiting for 0 → ACK1; sender resends pkt0",
+        "rdt3.0: pkt1 lost → timeout → resend pkt1",
+        "Duplicate: lost ack1 → resent pkt1 → re-send ack1, no delivery",
+        "Premature timeout: slow ack1, duplicate pkt1, second ack1 ignored"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Examples: performance",
+      "items": [
+        "Stop-and-wait: 1 Gb/s, 15 ms, 8000 bits → U = 0.00027",
+        "Pipelining N = 3 → U = 0.00081",
+        "500 Mb/s, 9 ms, 1500 B: U ≥ 0.8 needs N = 601"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Examples: GBN and SR",
+      "items": [
+        "GBN, N = 3, pkt1 lost: resend 1, 2, 3; 9 transmissions",
+        "GBN receiver: pkt2 when expecting 1 → discard, ack0 again",
+        "Cumulative ACK: ack1 covers packet 0 whose ack0 was lost",
+        "SR, same run: resend pkt1 only; 7 transmissions",
+        "SR receiver: buffer 2 and 3, deliver 1, 2, 3 when 1 arrives",
+        "Dilemma: numbers 0-5, window 4, all ACKs lost → old pkt0 taken as new",
+        "Window 601: GBN k = 10, SR k = 11"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Exam essentials",
+      "items": [
+        "U = (L/R)/(RTT + L/R); pipelined U = N·(L/R)/(RTT + L/R), capped at 1",
+        "GBN: cumulative ACK, one timer, resend n and all after; N ≤ 2^k − 1",
+        "SR: individual ACKs, buffering, a timer per packet; 2W ≤ 2^k",
+        "rdt3.0 receiver re-ACKs a duplicate but never re-delivers it",
+        "rdt3.0 sender ignores wrong or corrupted ACKs; only a timeout resends"
+      ]
+    }
+  ]
+}

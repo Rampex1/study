@@ -4,6 +4,12 @@
 
 This page finishes the application layer. It starts with the one calculation from this lecture that Midterm 1 tested: the minimum time to distribute a file to $N$ peers, client-server against peer-to-peer, and how each bound grows with $N$. Then it covers video streaming (encoding, playout buffering, DASH and CDNs) and the socket calls that a UDP or TCP client and server make. The architectures and the TCP/UDP services are those of [N3](n03-http.md); the rates and times are the transmission-time ideas of [N2](n02-delay-throughput.md).
 
+## Concept map
+
+How this section's ideas connect, with an example for each. Click a concept, then **Explain**, for its example and lecture references; the example cards sit under the map. [Open full screen](maps/n05-concepts.html){target="_blank"}
+
+<iframe class="concept-map" src="../maps/n05-concepts.html" title="N5 concept map" loading="lazy"></iframe>
+
 ## P2P architecture
 
 A **pure P2P** architecture has **no always-on server** (L02 p.74). Arbitrary end systems communicate directly, and peers are connected only intermittently and change IP addresses. The slide's examples are file distribution (BitTorrent), streaming (KanKan) and VoIP (Skype). The comparison with client-server is in [N3](n03-http.md#application-architectures); the key property is **self-scalability**: every new peer brings demand, but it also brings upload capacity.

@@ -4,6 +4,12 @@
 
 This page covers how network applications are organised, what TCP and UDP promise them, and HTTP: response times, messages, cookies, web caches, conditional GET and HTTP/2. The calculations reuse the delays of [N2](n02-delay-throughput.md): transmission time $L/R$, propagation, and queueing that grows with utilisation.
 
+## Concept map
+
+How this section's ideas connect, with an example for each. Click a concept, then **Explain**, for its example and lecture references; the example cards sit under the map. [Open full screen](maps/n03-concepts.html){target="_blank"}
+
+<iframe class="concept-map" src="../maps/n03-concepts.html" title="N3 concept map" loading="lazy"></iframe>
+
 ## Application architectures
 
 A network application is a set of programs on **end systems** that talk over the network, such as a browser and a web server. Routers and switches run no user applications, so software is written only for the edge (L02 p.4).

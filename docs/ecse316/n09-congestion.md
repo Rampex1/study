@@ -4,6 +4,12 @@
 
 Congestion happens when too many sources send too much data too fast for the network to handle. This page explains what congestion costs, the two ways to control it, and how a TCP sender does it: a congestion window, cwnd, that grows by slow start and additive increase and shrinks on every loss. Midterm 2 asked for cwnd round by round, then for ssthresh and cwnd after a triple-duplicate-ACK loss and, on another connection, after a timeout, and for the number of bytes a sender may still send. The loss signals TCP reacts to, timeouts and triple duplicate ACKs, are in [N8](n08-tcp.md#fast-retransmit).
 
+## Concept map
+
+How this section's ideas connect, with an example for each. Click a concept, then **Explain**, for its example and lecture references; the example cards sit under the map. [Open full screen](maps/n09-concepts.html){target="_blank"}
+
+<iframe class="concept-map" src="../maps/n09-concepts.html" title="N9 concept map" loading="lazy"></iframe>
+
 ## Congestion and flow control
 
 Congestion, informally, is "too many sources sending too much data too fast for the network to handle" (L08 p.81). It shows up as:

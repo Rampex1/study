@@ -1,0 +1,557 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "ECSE 316 S8: Systems: properties, LTI, filters and interconnection concept map",
+    "output": ".archify/maps/ecse316/s08-concepts.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "legend": {
+      "entries": {
+        "frontend": {
+          "label": "System and state"
+        },
+        "security": {
+          "label": "Six properties"
+        },
+        "external": {
+          "label": "Read off h (LTI)"
+        },
+        "cloud": {
+          "label": "LTI and frequency"
+        },
+        "backend": {
+          "label": "Ideal filters"
+        },
+        "database": {
+          "label": "Interconnection"
+        }
+      }
+    },
+    "feedback_links": false
+  },
+  "layout": {
+    "mode": "grid",
+    "cols": 6,
+    "cellW": 158,
+    "gapX": 66,
+    "gapY": 72
+  },
+  "components": [
+    {
+      "id": "system",
+      "type": "frontend",
+      "label": "System",
+      "sublabel": "y = H[x]",
+      "explanation": "Example: the ideal amplifier y(t) = Gx(t) with G = 100 turns 0.02cos5t into 2cos5t (L9 p.1).\n\nA system H maps an input signal x to an output y = H[x], in continuous or discrete time (L9 p.1). Other lecture examples: a mass on a spring and a thermostat.",
+      "row": 0,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ],
+      "emphasis": true
+    },
+    {
+      "id": "state",
+      "type": "frontend",
+      "label": "State",
+      "sublabel": "initial conditions",
+      "explanation": "Example: a mass on a spring, mÿ + ky = f(t): the force alone does not fix the displacement; you also need the initial position and velocity, since earlier forces may have left the mass moving (L9 p.1).\n\nFor a system with state, H[x] is only defined once the initial state is given (L9 p.1).",
+      "row": 0,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "zi",
+      "type": "frontend",
+      "label": "Zero-input response",
+      "sublabel": "state kept, input 0",
+      "explanation": "Example: the spring with y(0) = y₀ and v₀ = 0 and no force oscillates as y_zi = y₀cos(ωₙt), ωₙ = √(k/m): zero input does not mean zero output.\n\nKeep the initial state and set the input to 0. For a system governed by linear equations, superposition applies to the input and the state together, so y = y_zi + y_zs (L9 p.4).",
+      "row": 0,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "zs",
+      "type": "frontend",
+      "label": "Zero-state response",
+      "sublabel": "state 0, input kept",
+      "explanation": "Example: doubling the input doubles y_zs only; y_zi stays the same, so the total does not double unless the initial state is zero.\n\nSet the initial state to 0 and keep the input: the response due entirely to the input, the linear input-output map. Unless a state is given, \"the output of an LTI system\" means y_zs (L9 pp.4–5).",
+      "row": 0,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "memoryless",
+      "type": "security",
+      "label": "Memoryless",
+      "sublabel": "y now uses x now only",
+      "explanation": "Example: y(t) = x(t) + 2 is memoryless; y[n] = x[n] − x[n − 1] has memory because it uses x[n − 1] (Example 1).\n\nThe output at each time depends only on the input at that same time (L9 p.2). One output sample that uses x at another time is a counterexample.",
+      "row": 1,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "causal",
+      "type": "security",
+      "label": "Causal",
+      "sublabel": "never uses future inputs",
+      "explanation": "Example: y[n] = (n − 1)x[n + 1] is not causal: x₁ = 0 and x₂ = δ[n − 1] agree for n ≤ 0, but y₂[0] = (0 − 1)x₂[1] = −1 ≠ 0 = y₁[0] (Example 1a).\n\nInputs that agree up to t₀ give outputs that agree up to t₀ (L9 p.2). A system can have memory and still be causal: x[n − 1] looks back, not ahead.",
+      "row": 1,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "linear",
+      "type": "security",
+      "label": "Linear",
+      "sublabel": "superposition holds",
+      "explanation": "Example: y = x + 2 fails because the zero input gives 2. The echo y[n] = x[n] + ½x[n − 2] passes; squaring fails, since H[2x] = 4x² ≠ 2x² (L9 pp.2–3, Example 1b).\n\nH[ax₁ + bx₂] = aH[x₁] + bH[x₂] for all inputs and scalars (L9 p.2). Quick screen: a linear system maps the zero input to the zero output.",
+      "row": 1,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "ti",
+      "type": "security",
+      "label": "Time invariant",
+      "sublabel": "shifted in ⇒ shifted out",
+      "explanation": "Example: y(t) = x(2t) with x = u(t), t₀ = 1: shift then apply gives u(2t − 1), on at t = 0.5; apply then shift gives u(2t − 2), on at t = 1. Not TI (Example 1d).\n\nIf x(t) ↦ y(t) then x(t − t₀) ↦ y(t − t₀) for every t₀ (L9 p.3). Reversal x(−t) fails. Red flags: a gain depending on t or n, reversal, time scaling.",
+      "row": 1,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "bibo",
+      "type": "security",
+      "label": "BIBO stable",
+      "sublabel": "bounded in ⇒ bounded out",
+      "explanation": "Example: the accumulator y[n] = Σ_{k≤n} x[k] turns the bounded u[n] into (n + 1)u[n], which grows without bound: not BIBO stable (L9 p.3). The echo has |y[n]| ≤ M_x + ½M_x = (3/2)M_x.\n\nEvery bounded input, |x| ≤ M_x, gives a bounded output, |y| ≤ M_y (L9 p.3). Prove with the triangle inequality; disprove with x = 1 or a step.",
+      "row": 1,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "invertible",
+      "type": "security",
+      "label": "Invertible",
+      "sublabel": "x recoverable from y",
+      "explanation": "Example: y = 2x is undone by x = y/2; y = x² sends both 1 and −1 to 1, so it is not invertible (L9 p.4). y[n] = x[n] − x[n − 1] maps 0 and the constant 1 both to 0 (Example 1c).\n\nDistinct inputs give distinct outputs, so H⁻¹[H[x]] = x (L9 p.4). Two inputs with the same output disprove it.",
+      "row": 1,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "hmemless",
+      "type": "external",
+      "label": "Memoryless from h",
+      "sublabel": "h = Gδ",
+      "explanation": "Example: in Example 3 the parallel connection has h_p[n] = 3δ[n], so y[n] = 3x[n]: memoryless with G = 3.\n\nAn LTI system is memoryless exactly when h(t) = Gδ(t), or h[n] = Gδ[n]; then y = Gx (L9 p.8).",
+      "row": 2,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "hcausal",
+      "type": "external",
+      "label": "Causal from h",
+      "sublabel": "h = 0 for t < 0, n < 0",
+      "explanation": "Example: h[n] = (0.5)ⁿu[n + 2] has h[−2] = 4 and h[−1] = 2, so it is not causal (Example 4a). e^(−2t)u(t) is causal (L9 p.8).\n\nAn LTI system is causal iff h(t) = 0 for t < 0 (h[n] = 0 for n < 0): in y[n] = Σ h[k]x[n − k], a term with k < 0 uses a future sample (L9 p.8).",
+      "row": 2,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "hbibo",
+      "type": "external",
+      "label": "BIBO from h",
+      "sublabel": "Σ|h| or ∫|h| finite",
+      "explanation": "Example: (0.5)ⁿu[n + 2] has Σ|h| = 4 + 2 + 2 = 8, stable; e^(−3t)u(t) + δ(t − 1) has ∫|h| = 1/3 + 1 = 4/3. cos(2t)u(t) has ∫|h| = ∞, and the input cos(2t)u(t) gives y = (t/2)cos2t + ¼sin2t, unbounded (Example 4).\n\nAn LTI system is BIBO stable if and only if ∫|h| < ∞ (Σ|h[n]| < ∞); then |y| ≤ M_x·∫|h|. Each impulse cδ(t − t₁) in h adds |c| (L9 p.8).",
+      "row": 2,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "hinv",
+      "type": "external",
+      "label": "Inverse system",
+      "sublabel": "h * h_inv = δ",
+      "explanation": "Example: h[n] = δ[n] − 0.5δ[n − 1] has h_inv[n] = (0.5)ⁿu[n], since H_inv = 1/(1 − 0.5e^(−jΩ)); both are causal and stable (Example 4d).\n\nInvertible when some h_inv gives h * h_inv = δ, i.e. H_inv = 1/H. The inverse need not be causal: the delay δ[n − 1] is undone by the advance δ[n + 1] (L9 p.8).",
+      "row": 2,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "lti",
+      "type": "cloud",
+      "label": "Impulse response h",
+      "sublabel": "y = x * h for LTI",
+      "explanation": "Example: of Example 1's systems only y[n] = x[n] − x[n − 1] is LTI; its impulse response is h[n] = δ[n] − δ[n − 1], causal with Σ|h| = 2, matching the bound |y| ≤ 2M_x.\n\nh = H[δ] with zero initial state. For an LTI system every zero-state output is a convolution, y = x * h, in continuous and discrete time (L9 p.5).",
+      "row": 2,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ],
+      "emphasis": true
+    },
+    {
+      "id": "freqresp",
+      "type": "cloud",
+      "label": "Frequency response",
+      "sublabel": "Y = X·H, |H| and ∠H",
+      "explanation": "Example: H(ω) = 4/(4 + jω) passes cos(3t) with gain |0.64 − 0.48j| = 0.8 and phase −0.64 rad, giving 0.8cos(3t − 0.64) (illustrative, using Example 3d's H).\n\nConvolution in time is multiplication in frequency: Y(ω) = X(ω)H(ω), Y_d(Ω) = X_d(Ω)H_d(Ω), with H_d 2π-periodic (L9 p.5). |H| scales each component, ∠H shifts its phase, and H = 0 removes it. For real h, cos(ω₀t) ↦ |H(ω₀)|cos(ω₀t + ∠H(ω₀)) (derived).",
+      "row": 2,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "nonew",
+      "type": "cloud",
+      "label": "No new frequencies",
+      "sublabel": "X(ω) = 0 ⇒ Y(ω) = 0",
+      "explanation": "Example: squaring cos(ω₀t) gives ½ + ½cos(2ω₀t), with components at 0 and 2ω₀ (derived). An LTI system cannot do that; a nonlinear or time-varying one, like the S5 modulator, can.\n\nBecause the product acts frequency by frequency, an LTI system creates no new frequencies (L9 p.5).",
+      "row": 3,
+      "col": 3,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "ideal",
+      "type": "backend",
+      "label": "Ideal filters",
+      "sublabel": "LP, HP, BP: gain 1 or 0",
+      "explanation": "Example: Example 2's band-pass has H_d(Ω) = 1 for π/3 < |Ω| < 2π/3 and 0 elsewhere in [−π, π]. A continuous-time low-pass is 1 for |ω| ≤ ω_c and 0 beyond.\n\nGain 1 in the passband, 0 in the stopband: low-pass, high-pass and band-pass, in continuous and discrete time (L9 p.6).",
+      "row": 3,
+      "col": 4,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "dtfilter",
+      "type": "backend",
+      "label": "DT filter periodicity",
+      "sublabel": "one period on [−π, π]",
+      "explanation": "Example: Example 2's band-pass also passes (4π/3, 5π/3) and (−5π/3, −4π/3) in [−2π, 2π]: four passbands in all.\n\nA discrete-time filter is specified on −π ≤ Ω ≤ π and repeats every 2π (L9 p.6). A DT low-pass also passes near ±2π; a DT high-pass passes a band around Ω = π, the fastest oscillation (−1)ⁿ, and ends at π.",
+      "row": 3,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "tones",
+      "type": "backend",
+      "label": "Filtering a sum of tones",
+      "sublabel": "reduce, compare, add",
+      "explanation": "Example: in Example 2, 2sin(8πn/5) reduces to −2sin(2πn/5), inside the passband; −3cos(5πn/4) reduces to −3cos(3πn/4), outside. The output is y[n] = 4cos(πn/2) − 2sin(2πn/5).\n\nReduce each frequency into [−π, π] (drop the sign for a cosine, flip the amplitude for a sine), keep or remove each tone with gain 1, and add the survivors (procedure for L9 p.6; practice on L9 p.14).",
+      "row": 4,
+      "col": 5,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "parallel",
+      "type": "database",
+      "label": "Parallel",
+      "sublabel": "h = h₁ + h₂, H = H₁ + H₂",
+      "explanation": "Example: h₁ = 2δ[n] − δ[n − 1] and h₂ = δ[n] + δ[n − 1] in parallel give h_p[n] = 3δ[n], a memoryless system with |y| ≤ 3 when |x| ≤ 1 (Example 3).\n\nThe same input drives both systems and their outputs add: y = x * (h₁ + h₂) (L9 p.7).",
+      "row": 3,
+      "col": 0,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "cascade",
+      "type": "database",
+      "label": "Cascade",
+      "sublabel": "h = h₁ * h₂, H = H₁H₂",
+      "explanation": "Example: the same h₁, h₂ in cascade: (2 − z)(1 + z) = 2 + z − z², so h_c[n] = 2δ[n] + δ[n − 1] − δ[n − 2], with Σ|h_c| = 4 reached by x = −1, 1, 1 at n = 0, 1, 2 (Example 3).\n\nThe output of the first is the input of the second: y = x * (h₁ * h₂). Convolution is commutative, so the order of two LTI blocks does not matter (L9 p.7).",
+      "row": 3,
+      "col": 1,
+      "size": [
+        158,
+        64
+      ]
+    },
+    {
+      "id": "feedback",
+      "type": "database",
+      "label": "Negative feedback",
+      "sublabel": "H = G/(1 + GB)",
+      "explanation": "Example: G(ω) = 4/(2 + jω) with B = 0.5 gives H(ω) = 4/(4 + jω), h(t) = 4e^(−4t)u(t); the DC gain drops from G(0) = 2 to H(0) = 1 (Example 3d). The thermostat acts on the error e = r − T (L9 p.1).\n\nE = X − BY and Y = GE give H = G/(1 + GB) (L9 p.7). With positive feedback the denominator is 1 − GB.",
+      "row": 3,
+      "col": 2,
+      "size": [
+        158,
+        64
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Six properties",
+      "wraps": [
+        "memoryless",
+        "causal",
+        "linear",
+        "ti",
+        "bibo",
+        "invertible"
+      ]
+    },
+    {
+      "kind": "region",
+      "label": "Interconnection",
+      "wraps": [
+        "parallel",
+        "cascade",
+        "feedback"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "system-state",
+      "from": "system",
+      "to": "state",
+      "label": "needs"
+    },
+    {
+      "id": "state-zi",
+      "from": "state",
+      "to": "zi",
+      "label": "x = 0"
+    },
+    {
+      "id": "zi-zs",
+      "from": "zi",
+      "to": "zs",
+      "label": "sum: y"
+    },
+    {
+      "id": "system-memoryless",
+      "from": "system",
+      "to": "memoryless"
+    },
+    {
+      "id": "system-causal",
+      "from": "system",
+      "to": "causal"
+    },
+    {
+      "id": "system-linear",
+      "from": "system",
+      "to": "linear",
+      "label": "property"
+    },
+    {
+      "id": "system-ti",
+      "from": "system",
+      "to": "ti"
+    },
+    {
+      "id": "system-bibo",
+      "from": "system",
+      "to": "bibo"
+    },
+    {
+      "id": "system-invertible",
+      "from": "system",
+      "to": "invertible"
+    },
+    {
+      "id": "memoryless-hmemless",
+      "from": "memoryless",
+      "to": "hmemless",
+      "label": "if LTI"
+    },
+    {
+      "id": "causal-hcausal",
+      "from": "causal",
+      "to": "hcausal",
+      "label": "if LTI"
+    },
+    {
+      "id": "bibo-hbibo",
+      "from": "bibo",
+      "to": "hbibo",
+      "label": "if LTI"
+    },
+    {
+      "id": "invertible-hinv",
+      "from": "invertible",
+      "to": "hinv",
+      "label": "if LTI"
+    },
+    {
+      "id": "linear-lti",
+      "from": "linear",
+      "to": "lti",
+      "label": "+ TI",
+      "variant": "emphasis"
+    },
+    {
+      "id": "ti-lti",
+      "from": "ti",
+      "to": "lti",
+      "label": "+ linear",
+      "variant": "emphasis"
+    },
+    {
+      "id": "lti-freqresp",
+      "from": "lti",
+      "to": "freqresp",
+      "label": "FT"
+    },
+    {
+      "id": "freqresp-nonew",
+      "from": "freqresp",
+      "to": "nonew",
+      "label": "so"
+    },
+    {
+      "id": "freqresp-ideal",
+      "from": "freqresp",
+      "to": "ideal",
+      "label": "1 or 0"
+    },
+    {
+      "id": "ideal-dtfilter",
+      "from": "ideal",
+      "to": "dtfilter",
+      "label": "in DT"
+    },
+    {
+      "id": "dtfilter-tones",
+      "from": "dtfilter",
+      "to": "tones",
+      "label": "applied to"
+    },
+    {
+      "id": "lti-parallel",
+      "from": "lti",
+      "to": "parallel",
+      "label": "sum"
+    },
+    {
+      "id": "lti-cascade",
+      "from": "lti",
+      "to": "cascade",
+      "label": "chain"
+    },
+    {
+      "id": "lti-feedback",
+      "from": "lti",
+      "to": "feedback",
+      "label": "loop"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Examples: system, state, properties",
+      "items": [
+        "System: amplifier G = 100 turns 0.02cos5t into 2cos5t",
+        "State: spring needs initial position and velocity",
+        "Zero-input: y_zi = y₀cos(ωₙt) with no force",
+        "Zero-state: doubling x doubles y_zs only",
+        "Memoryless: x(t) + 2 yes; x[n] − x[n−1] no",
+        "Causal: (n − 1)x[n + 1] fails at n = 0 with x₂ = δ[n − 1]",
+        "Linear: x + 2 fails (zero in, 2 out); squaring fails",
+        "Time invariant: x(2t) fails, u(2t − 1) vs u(2t − 2)",
+        "BIBO: accumulator turns u[n] into (n + 1)u[n]",
+        "Invertible: y = 2x yes; y = x² no (±1 → 1)"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Examples: impulse response and filters",
+      "items": [
+        "h: x[n] − x[n−1] has h = δ[n] − δ[n−1]",
+        "Memoryless from h: h_p = 3δ[n] gives y = 3x",
+        "Causal from h: 0.5ⁿu[n + 2] has h[−2] = 4, not causal",
+        "BIBO from h: Σ|0.5ⁿu[n + 2]| = 8; cos(2t)u(t) unstable",
+        "Inverse: δ[n] − 0.5δ[n−1] has inverse 0.5ⁿu[n]",
+        "Frequency response: 4/(4 + jω) gives cos3t gain 0.8 (illustrative)",
+        "No new frequencies: squaring cos(ω₀t) adds 0 and 2ω₀",
+        "Ideal: band-pass π/3 < |Ω| < 2π/3",
+        "DT periodicity: also passes 4π/3 to 5π/3",
+        "Tones: 2sin(8πn/5) → −2sin(2πn/5), kept"
+      ]
+    },
+    {
+      "dot": "violet",
+      "title": "Examples: interconnection",
+      "items": [
+        "Parallel: (2δ − δ[n−1]) + (δ + δ[n−1]) = 3δ[n]",
+        "Cascade: (2 − z)(1 + z) = 2 + z − z²",
+        "Feedback: G = 4/(2 + jω), B = 0.5 → H = 4/(4 + jω)"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Exam essentials",
+      "items": [
+        "Holds: prove for every input. Fails: one concrete counterexample",
+        "Linear needs zero in → zero out; a time-dependent gain keeps linearity but breaks TI",
+        "LTI: causal iff h = 0 for t < 0; BIBO iff ∫|h| (Σ|h|) finite",
+        "Parallel adds h; cascade convolves h; feedback H = G/(1 + GB)",
+        "DT filters repeat every 2π: reduce each tone into [−π, π] first"
+      ]
+    }
+  ]
+}
