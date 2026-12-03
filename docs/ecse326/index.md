@@ -21,4 +21,6 @@ This guide covers ECSE 326 Software Requirements Engineering for someone who mis
 11. [Non-functional requirements and quality measures](s11-nfr-measures.md)
 12. [Requirements management and traceability](s12-traceability.md)
 13. [Verification and validation](s13-vv.md)
-14. [Final exam](final-exam.md)
+14. [Lecture exercises](exercises.md): every exercise from the lecture decks, with answers
+15. [Assignments](assignments.md): A1-A4 restated, with model answers
+16. [Final exam](final-exam.md)

@@ -147,7 +147,7 @@ Exercise #2 gave bad questions and asked which mistake each makes (04 Lecture Ex
 | Loaded | Where do you like to drink beer? | Assumes the respondent drinks beer. Add a screening question and skip logic (p.3) |
 | Double-barreled | How happy are you with tuition fees and with your curriculum? | Asks about two things at once. Split into two questions (p.4) |
 | Absolute | Do you always shower before bed? | Corners the respondent, who can always answer no. Ask how many nights a week (p.5) |
-| Overlapping answers | How many nights a week do you shower before bed: Every day, 5-6 days, 3-4 days, 1-3 days, 0-1 days? | The ranges 1-3 and 0-1 share 1, and "Every day" overlaps "5-6 days", so a respondent can fit two options. Choices must be mutually exclusive, for example 0-1, 2-3, 4-5, 6-7 days, plus "prefer not to answer" for sensitive topics. People tend to pick the left option, more so when it is positive, so put the most negative one on the left (p.6) |
+| Overlapping answers | How many nights a week do you shower before bed: Every day, 5-6 days, 3-4 days, 1-3 days, 0-1 days? | The ranges overlap: 1 is in both 0-1 and 1-3, and 3 is in both 1-3 and 3-4, so a respondent can fit two options. Choices must be mutually exclusive, for example 0-1, 2-3, 4-5, 6-7 days, plus "prefer not to answer" for sensitive topics. People tend to pick the left option, more so when it is positive, so put the most negative one on the left (p.6) |
 | Unbalanced scale | Fair, Good, Very Good, Excellent | No negative option. Use Poor, Mediocre, Good, Excellent (p.7) |
 | Incomplete scale | Van, Sedan or SUV | Omits other options and non-owners. Add "Other" and a screening question (p.8) |
 
