@@ -87,5 +87,12 @@ class TestNavOrder(unittest.TestCase):
             self.assertGreater(MKDOCS.index("ecse326/final-exam.md"), last)
 
 
+class TestCribSheet(unittest.TestCase):
+    def test_four_pages_and_linked(self):
+        pdf = (DOCS / "crib-sheet.pdf").read_bytes()
+        self.assertEqual(len(re.findall(rb"/Type\s*/Page\b", pdf)), 4)
+        self.assertIn("(crib-sheet.pdf)", (DOCS / "index.md").read_text(encoding="utf-8"))
+
+
 if __name__ == "__main__":
     unittest.main()

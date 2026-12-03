@@ -9,8 +9,7 @@ sys.path.insert(0, str(REPO / "scripts"))
 from check_quizzes import BLOCK  # noqa: E402
 
 DOCS = REPO / "docs" / "ecse326"
-PAGES = ["s01-fundamentals.md", "s02-inception.md", "s03-elicitation.md", "s04-elicitation-techniques.md", "s05-use-cases.md", "s06-existing-systems-prototyping.md", "s07-specification.md", "s08-urn-feature-models.md", "s09-grl-ucm.md", "s10-uml.md", "s11-nfr-measures.md", "s12-traceability.md", "s13-vv.md", "s14-negotiation.md", "s15-guest-talks.md"]
-LIGHT_PAGES = {"s15-guest-talks.md"}
+PAGES = ["s01-fundamentals.md", "s02-inception.md", "s03-elicitation.md", "s04-elicitation-techniques.md", "s05-use-cases.md", "s06-existing-systems-prototyping.md", "s07-specification.md", "s08-urn-feature-models.md", "s09-grl-ucm.md", "s10-uml.md", "s11-nfr-measures.md", "s12-traceability.md", "s13-vv.md"]
 CITE = re.compile(r"p\.\s?\d+")
 
 
@@ -59,7 +58,7 @@ class TestPages(unittest.TestCase):
             lines = text(p).splitlines()
             self.assertTrue(any(l.startswith("```mermaid") for l in lines), "no mermaid")
             self.assertTrue(any(l.startswith("!!! exam") for l in lines), "no !!! exam")
-        self.each(check, skip=LIGHT_PAGES)
+        self.each(check)
 
     def test_first_line_is_h1(self):
         self.each(lambda p: self.assertTrue(text(p).split("\n", 1)[0].startswith("# ")))

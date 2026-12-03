@@ -8,7 +8,7 @@ from test_content import REPO
 
 # Text, not yaml.safe_load: mkdocs.yml contains a !!python/name: tag.
 MKDOCS = (REPO / "mkdocs.yml").read_text(encoding="utf-8")
-OLD = ["s01-fundamentals.md", "s02-inception.md", "s03-elicitation.md", "s04-elicitation-techniques.md", "s05-use-cases.md", "s06-existing-systems-prototyping.md", "s07-specification.md", "s08-urn-feature-models.md", "s09-grl-ucm.md", "s10-uml.md", "s11-nfr-measures.md", "s12-traceability.md", "s13-vv.md", "s14-negotiation.md", "s15-guest-talks.md", "final-exam.md"]
+OLD = ["s01-fundamentals.md", "s02-inception.md", "s03-elicitation.md", "s04-elicitation-techniques.md", "s05-use-cases.md", "s06-existing-systems-prototyping.md", "s07-specification.md", "s08-urn-feature-models.md", "s09-grl-ucm.md", "s10-uml.md", "s11-nfr-measures.md", "s12-traceability.md", "s13-vv.md", "final-exam.md"]
 
 
 def plugins():

@@ -38,8 +38,6 @@ nav:
       - 11. NFRs and quality measures: ecse326/s11-nfr-measures.md
       - 12. Management and traceability: ecse326/s12-traceability.md
       - 13. Verification and validation: ecse326/s13-vv.md
-      - 14. Negotiation and prioritization: ecse326/s14-negotiation.md
-      - 15. Guest talks: ecse326/s15-guest-talks.md
     - Final exam: ecse326/final-exam.md
   - ECSE 316:
     - Overview: ecse316/index.md
@@ -86,8 +84,6 @@ plugins:
         s11-nfr-measures.md: ecse326/s11-nfr-measures.md
         s12-traceability.md: ecse326/s12-traceability.md
         s13-vv.md: ecse326/s13-vv.md
-        s14-negotiation.md: ecse326/s14-negotiation.md
-        s15-guest-talks.md: ecse326/s15-guest-talks.md
         final-exam.md: ecse326/final-exam.md
 
 extra_css:

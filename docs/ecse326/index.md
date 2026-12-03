@@ -4,6 +4,8 @@ This guide covers ECSE 326 Software Requirements Engineering for someone who mis
 
 **Final exam format:** 20% multiple choice, 5% true/false, 75% open-ended.
 
+**Crib sheet:** [download the 4-page crib sheet (PDF)](crib-sheet.pdf), a condensed summary of every section. The exam allows two hand-written, double-sided letter sheets only, so use it as a template to copy out by hand; a printed copy is not allowed.
+
 ## Sections
 
 1. [Fundamentals](s01-fundamentals.md)
@@ -19,6 +21,4 @@ This guide covers ECSE 326 Software Requirements Engineering for someone who mis
 11. [Non-functional requirements and quality measures](s11-nfr-measures.md)
 12. [Requirements management and traceability](s12-traceability.md)
 13. [Verification and validation](s13-vv.md)
-14. [Negotiation and prioritization](s14-negotiation.md) (not on the review list)
-15. [Guest talks](s15-guest-talks.md)
-16. [Final exam](final-exam.md)
+14. [Final exam](final-exam.md)

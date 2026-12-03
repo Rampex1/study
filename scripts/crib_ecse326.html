@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ECSE 326 crib sheet</title>
+<!-- Source of docs/ecse326/crib-sheet.pdf (must stay exactly 4 Letter pages; tests check). Rebuild from the repo root:
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --no-pdf-header-footer \
+    --print-to-pdf=docs/ecse326/crib-sheet.pdf "file://$PWD/scripts/crib_ecse326.html" -->
+<style>
+@page { size: letter; margin: 0.28in 0.3in; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 8.4pt/1.22 "Helvetica Neue", Arial, sans-serif; color: #000; }
+main { columns: 3; column-gap: 0.14in; column-rule: 0.5pt solid #bbb; }
+h1 { column-span: all; font-size: 10pt; margin: 0 0 3pt; padding: 2pt 4pt; background: #1a237e; color: #fff; }
+h1 small { font-weight: normal; font-size: 7.5pt; }
+h2 { font-size: 9.2pt; margin: 4pt 0 1.5pt; padding: 1pt 3pt; background: #3949ab; color: #fff; break-after: avoid; }
+h3 { font-size: 8.5pt; margin: 2.5pt 0 0.5pt; color: #1a237e; border-bottom: 0.5pt solid #9fa8da; break-after: avoid; }
+p { margin: 0 0 1.5pt; }
+ul, ol { margin: 0 0 1.5pt; padding-left: 9pt; }
+li { margin: 0; }
+b { color: #000; }
+.x { color: #b71c1c; font-weight: bold; } /* exam answer cue */
+table { border-collapse: collapse; width: 100%; margin: 1pt 0 2pt; break-inside: avoid; }
+td, th { border: 0.4pt solid #999; padding: 0.4pt 2pt; vertical-align: top; text-align: left; }
+th { background: #e8eaf6; }
+.k { font-family: Menlo, monospace; font-size: 7.6pt; }
+.box { border: 0.6pt solid #b71c1c; padding: 1pt 2pt; margin: 1pt 0 2pt; break-inside: avoid; }
+svg { display: block; width: 100%; height: auto; margin: 1pt auto 2pt; break-inside: avoid; }
+svg text { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 6.5px; }
+</style>
+</head>
+<body>
+<h1>ECSE 326 Software Requirements Engineering — crib sheet <small>Final: 20% MCQ · 5% T/F · 75% open. Red = answers to the Review deck study questions. Section numbers match the study site.</small></h1>
+<main>
+
+<h2>1 · Fundamentals</h2>
+<p><b>Requirement</b> (IEEE 29148): a need plus its constraints and conditions. Short, about the system, agreed valid by all stakeholders, helps solve the customer's problem. Not <i>how</i> the solution works, not its cost.</p>
+<p><b>RE</b>: activities to elicit, analyze and communicate a system's purpose and contexts. <span class="x">Not a phase.</span> Bridges stakeholder needs ↔ technology. <b>Stakeholder</b>: <span class="x">anyone affected by the system-to-be or with a stake in its development</span> (not only customers/users).</p>
+<p><b>Why RE matters</b>: <span class="x">56% of defects originate in requirements; 82% of defect-fix effort goes to them.</span> Early defects left unrepaired are very costly. Failures: Mars Climate Orbiter (units), GIRES (cancelled 2003), Gun Registry (&gt;2000 change requests), Phoenix payroll. Agile "needs no requirements" = <b>myth</b> (stories, acceptance tests, wireframes).</p>
+<p><b>Coping with change</b>: requirements <b>baseline</b> (reviewed, agreed, change control; &lt;0.5%/month ≈ 6%/yr), business requirements, project scope (vet requests in / out / backlog).</p>
+<table><tr><th>Level</th><th>Airline kiosk example</th></tr>
+<tr><td>Business</td><td>Cut counter staff costs 25%</td></tr>
+<tr><td>User</td><td>Passengers check in at a kiosk</td></tr>
+<tr><td>System</td><td>Kiosk shall print boarding pass after check-in</td></tr>
+<tr><td>Software</td><td>derived from system reqs (HW/OS = environment)</td></tr></table>
+<p><b>Levels ⟂ types</b>: every level has functional + non-functional. <b>Goal</b> = stakeholder intention, <span class="x">not verifiable</span>; requirements derived from goals <span class="x">must be verifiable</span> (test, inspection, audit). <b>Functional</b>: inputs, outputs, stored data, computations, order/sync. <b>NFR</b> = quality (aka quality / QoS / extra-functional req). <b>Domain req / business rule</b>: from industry practice, regulation, standards; problem: domain language + tacit ("it's obvious").</p>
+<p>Goal→NFR: "easy to use, few errors" → &gt;90% of functions usable after 3 h training; ≤2 user errors/day; assumption: experienced = ≥2 yrs.</p>
+<p><b>NFR categories</b> (Kotonya &amp; Sommerville): <span class="x">Product</span> (usability; efficiency → performance, space; reliability; portability) · <span class="x">Organizational</span> (delivery, implementation, standards) · <span class="x">External</span> (interoperability, ethical, legislative → privacy, safety). Earlier grouping: performance reqs / design constraints / commercial constraints.</p>
+<p><b>Measures</b>: speed (tx/s, response time) · size (KB) · ease of use (training time, help frames) · reliability (MTTF, failure rate, availability) · robustness (restart time, % events causing failure) · portability (# target systems).</p>
+<p><b>Emergent properties</b>: belong to the whole system, appear only after integration, depend on architecture (reliability, performance, security, safety, usability…).</p>
+<p><b>RE activities</b>: <span class="x">Inception · Development (Elicitation, Analysis, Specification, V&amp;V) · Management</span>. Analysis resolves conflicts, finds boundaries, derives SW reqs. Specification: precise, each req verifiable by inspection, demonstration, analysis or test. <b>Validation</b> = right product (stakeholders); <b>Verification</b> = product right (consistency, conflicts). Management = change + traceability.</p>
+<p><b>Good req</b>: brief, verifiable, measure + threshold, names <i>who</i> acts ("Every order shall be allocated a unique ID" — by whom?), assumptions recorded, domain knowledge explicit.</p>
+
+<h2>2 · Inception</h2>
+<p>Early investigation: is the system worth building? Find <b>root cause</b>, stakeholders, solution boundary. Output: <b>product vision + project scope</b>.</p>
+<p><b>Business requirements</b>: opportunity · objectives &amp; success criteria (measurable) · risks (of building and not building). Reqs not helping a business objective → leave out.</p>
+<p><b>Root-cause analysis</b>: recursively ask what contributes; Pareto chart (≈20% of causes → 80% of problems); not all worth fixing.</p>
+<p><b>Problem statement</b>: The problem of … / affects … / the impact of which is … / a successful solution would be …</p>
+<p><b>Vision statement</b> (Moore): For [customer] who [need], the [product] is a [category] that [key benefit]. Unlike [alternative], our product [differentiation].</p>
+<table><tr><th></th><th>Vision</th><th>Scope</th><th>Reqs</th></tr>
+<tr><td>Applies</td><td>many projects</td><td>one project</td><td>meet bus. objectives</td></tr>
+<tr><td>Change</td><td>slow, years</td><td>more dynamic</td><td>many, rapid</td></tr></table>
+<p><b>Scope</b>: list everything, exclude as much as possible (e.g. registration keeps browser, registration, payment; rooms &amp; exams → other systems). Agile: prioritized backlog.</p>
+<p><b>Viability</b>: Lean Business Model Canvas; business model = value <b>creation</b> / <b>delivery</b> / <b>capture</b> (streaming: content / CDN, devices / ads, subscriptions, data). e3value: participants, value objects, exchanges.</p>
+<p><b>Vision &amp; scope doc</b>: business reqs, vision (features, dependencies), scope &amp; limitations, business context, risks.</p>
+<div class="box"><b>Context diagram</b> = <span class="x">boundary between the work and external entities + information flows crossing it</span>. Draw: one central node (no internals) · every user role and interacting system outside · one arrow per flow, labelled with <i>data</i> (not actions/tech) · separate arrows each way · no entity-to-entity flows · anything you won't build (e.g. simulator) becomes an external entity · name entities by role ("General Public", not "SMS"). Different assumed boundaries ⇒ different systems.</div>
+<svg viewBox="0 0 230 62" width="2.15in"><rect width="230" height="62" fill="#fff"/>
+<circle cx="115" cy="31" r="15" fill="#e8eaf6" stroke="#000" stroke-width=".7"/><text x="115" y="33" text-anchor="middle">System</text>
+<rect x="2" y="4" width="50" height="14" fill="none" stroke="#000" stroke-width=".6"/><text x="27" y="13" text-anchor="middle">Researcher</text>
+<rect x="2" y="44" width="50" height="14" fill="none" stroke="#000" stroke-width=".6"/><text x="27" y="53" text-anchor="middle">Public</text>
+<rect x="178" y="4" width="50" height="14" fill="none" stroke="#000" stroke-width=".6"/><text x="203" y="13" text-anchor="middle">Sensors</text>
+<rect x="178" y="44" width="50" height="14" fill="none" stroke="#000" stroke-width=".6"/><text x="203" y="53" text-anchor="middle">Simulator</text>
+<g stroke="#000" stroke-width=".6" marker-end="url(#a)"><line x1="52" y1="10" x2="100" y2="24"/><line x1="100" y1="38" x2="52" y2="51"/><line x1="178" y1="10" x2="130" y2="24"/><line x1="130" y1="36" x2="178" y2="48"/></g>
+<defs><marker id="a" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0,0L5,2.5L0,5z"/></marker></defs>
+<text x="58" y="22">Query</text><text x="58" y="60">Warning msg</text><text x="140" y="12">Raw data</text><text x="146" y="60">Agg. data</text></svg>
+
+<h2>3 · Elicitation basics</h2>
+<p><b>Elicitation</b>: <span class="x">discovering what a system must do by communicating with customers, users and other stakeholders</span> (may require provoking). Goals: choose sources &amp; techniques; collect domain/problem/constraint info; produce a first (messy) document of user reqs + notes.</p>
+<p><b>Challenges</b>: <span class="x">scope</span> (bad/early boundaries), <span class="x">understanding</span> (users unsure, can't express, contradict), <span class="x">volatility</span> (won't commit); also experts unavailable, resistance, detail level, reqs mixed with design, no shared vocabulary. Hidden / too-obvious reqs.</p>
+<p><b>Sources</b>: <span class="x">stakeholders, existing documentation, pre-existing &amp; competing systems, interfacing-system docs, standards/policies/legislation</span>, environment, current problems, reuse library, PIECES checklist. <b>TELIS</b>: People, Environment, Vision, Infrastructure, Activities.</p>
+<p><b>10 stakeholders</b>: <span class="x">client/owner (pays, last word), customer/buyer, user, domain expert, software engineer, inspector, market research specialist, lawyer, expert of interacting system, negative stakeholder</span>. Robertson rings: product → operational work area → containing business → outside world (regulators, negative stakeholders, interfacing tech). Get managers' commitment; don't threaten jobs.</p>
+<p><b>Schwartz values</b>: self-direction, stimulation, hedonism, achievement, power, security, conformity, tradition, benevolence, universalism → user groups too broad ⇒ user classes &amp; personas.</p>
+<p><b>User classes</b> by privilege, tasks, features, frequency, expertise, platform, language, direct/indirect, disfavored users, bots.</p>
+<p><b>Persona</b>: fictitious but probable user of an important class; <span class="x">stands in for absent users / groups too large to interview; gives focus &amp; empathy</span>; not an outlier; ideally from real data; cannot interact. Name, photo, bio, activities, goals, pain points — all related to the system. <b>VARIED</b>: Vivid, Actionable, Real, Identifiable, Exact, Detailed.</p>
+<p><b>Process</b>: Plan (why, who, when, how, risks) → During (viability, empathy, essence, models, invent, brainstorm) → After (analyse, negotiate &amp; prioritize, record). Iterative. Elicitation plan: objectives, strategies, products.</p>
+
+<h2>4 · Elicitation techniques</h2>
+<table><tr><th>Group</th><th>Idea / examples</th></tr>
+<tr><td>Artifact-based</td><td>learn from docs/systems before using people's time; document study, domain analysis</td></tr>
+<tr><td>Stakeholder-based</td><td>problem/person-specific detail; interviews, questionnaires, observation, personas</td></tr>
+<tr><td>Model-based</td><td>restate in another language → new questions; scenarios, stories, prototypes</td></tr>
+<tr><td>Creativity-based</td><td>invent new reqs; brainstorming, design thinking</td></tr>
+<tr><td>Data-based</td><td>data decides features; usage data analysis</td></tr></table>
+<p><b>Brainstorming</b> (early, uncertain, innovation). Roles: scribe (writes all, may clarify), moderator (≠ scribe; <i>traffic cop</i> vs <i>agent provocateur</i>), participants (any stakeholder). Provocative name, distraction-free room.</p>
+<p><span class="x">Storm (diverge)</span>: quantity, wild is good, no criticism/debate, combine/vary ideas, all written visibly. <span class="x">Calm (converge)</span>: clarify, label maybe/no by a consensus method fixed beforehand (informal, 50%+1, veto, Dutch auction), combine, rank, vote; watch time (90–120 min) and feelings. Voting: <b>threshold</b> (n votes, keep &gt;m, repeat smaller), <b>campaign speeches</b> (j&lt;n votes, keep ≥1, defend). Risks: groupthink, dominance, superficial technical answers.</p>
+<p><b>Interviews</b>: open, problem-oriented (not "which product?"). Plan → session → consolidate → follow-up (permission to record, agenda, glossary, thank). <b>Mistakes</b>: missing people; direct questions too early (horsepower vs passengers/distance/speed); one-at-a-time instead of small groups; taking stated needs literally; trying to look smart. Question kinds: context-free, constraints/schedule, problem/solution, calibration ("anything I should have asked?"), indirect (sensitive), specific.</p>
+<table><tr><th></th><th>+</th><th>−</th></tr>
+<tr><td>Questionnaire</td><td class="x">cheap, scalable, anonymous, async</td><td class="x">concrete Qs only → data not insight; bias, ambiguity</td></tr>
+<tr><td>Interview</td><td class="x">rich, in depth, follow-up, nonverbal</td><td class="x">hard to scale/analyze; needs skilled interviewer</td></tr>
+<tr><td>Observation</td><td class="x">tacit work users can't articulate</td><td class="x">Hawthorne effect; ethnography takes months</td></tr>
+<tr><td>Docs</td><td class="x">good starting point</td><td class="x">outdated, poorly written, wrong</td></tr></table>
+<p>Scales: 4–6 points no centre, or 5–7 with neutral; pilot study; decide analysis in advance; demography risks re-identification.</p>
+<p><b>Survey errors</b>: <span class="x">leading</span> ("why is ours best?") · <span class="x">loaded</span> (assumes; add screening Q) · <span class="x">double-barreled</span> (split) · <span class="x">absolute</span> ("always") · <span class="x">overlapping answers</span> (0-1, 2-3…; negative option on left) · <span class="x">unbalanced scale</span> (no negative) · <span class="x">incomplete scale</span> (add "Other").</p>
+
+<h2>5 · Use cases, stories, misuse cases</h2>
+<p>Scenario = one path (specific actor, time, data). <b>Use case</b> = set of related scenarios: sequence of actor–system interactions giving an actor an <b>observable result of value</b>; black box; domain vocabulary. Kinds: as-is, visionary (to-be), evaluation, training. Essential (tech-free) vs concrete (UI-bound). Good for interactive functional problems; poor for embedded &amp; NFRs.</p>
+<p><b>Represent scenarios</b>: <span class="x">text (informal/formal), diagrams (workflow, state, interaction), video/animation/comics/storyboards, workshops (acting); UML use case/sequence/activity, ITU UCM &amp; MSC, Live Sequence Charts</span>.</p>
+<p><b>Relationships</b>: UC diagram = table of contents; each UC → specification; spec covers many scenarios; user stories → (conversations, acceptance tests) → specs → (analysis) → functional reqs + tests.</p>
+<p><b>Step</b> = input (actor subject) · output (System subject) · reference to another UC / processing step. Every step names System and/or actor. 3.1 = substep, <b>3a</b> = alternative to step 3 (state condition; "continues at step n" or "ends in failure").</p>
+<p><b>Actor</b>: <span class="x">person, other software system, timer, hardware</span> — a role (name by role: "Pension Clerk"); subset of stakeholders. Primary actor initiates; secondary actors participate.</p>
+<p><b>Key parts</b>: <span class="x">ID, name ("verb object"), authors, intention, pre-, postconditions (minimal guarantee), primary actor, participants, related reqs/UCs, description of events</span>. <b>Templates</b>: <span class="x">narrative</span> (paragraph) · <span class="x">simple column</span> (numbered steps + lettered alternatives) · <span class="x">multiple column</span> (one column per actor).</p>
+<p><b>UC diagram relations</b>: <span class="x">association, include, extend, actor generalization, UC generalization</span>.</p>
+<svg viewBox="0 0 240 92" width="2.2in"><rect width="240" height="92" fill="#fff"/>
+<defs><marker id="o" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0L5,3L0,6" fill="none" stroke="#000" stroke-width=".7"/></marker>
+<marker id="t" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0L7,4L0,8z" fill="#fff" stroke="#000" stroke-width=".7"/></marker></defs>
+<rect x="62" y="3" width="175" height="86" fill="none" stroke="#000" stroke-width=".7"/><text x="66" y="11">Pizza System</text>
+<g fill="none" stroke="#000" stroke-width=".7"><circle cx="18" cy="14" r="4"/><path d="M18,18v9M12,21h12M18,27l-5,7M18,27l5,7"/><circle cx="18" cy="60" r="4"/><path d="M18,64v9M12,67h12M18,73l-5,7M18,73l5,7"/></g>
+<text x="4" y="42">Customer</text><text x="2" y="89">Member</text>
+<line x1="18" y1="56" x2="18" y2="45" stroke="#000" stroke-width=".7" marker-end="url(#t)"/>
+<g fill="#fff" stroke="#000" stroke-width=".7"><ellipse cx="105" cy="28" rx="30" ry="9"/><ellipse cx="200" cy="28" rx="30" ry="9"/><ellipse cx="105" cy="72" rx="30" ry="9"/><ellipse cx="200" cy="72" rx="32" ry="9"/></g>
+<text x="105" y="30" text-anchor="middle">Order Pizza</text><text x="200" y="30" text-anchor="middle">Pay</text><text x="105" y="74" text-anchor="middle">Redeem Points</text><text x="200" y="74" text-anchor="middle">Apply Discount</text>
+<g stroke="#000" stroke-width=".6"><line x1="26" y1="22" x2="75" y2="27"/><line x1="26" y1="68" x2="75" y2="72"/></g>
+<g stroke="#000" stroke-width=".6" stroke-dasharray="2,1.5" fill="none"><line x1="135" y1="28" x2="168" y2="28" marker-end="url(#o)"/><line x1="190" y1="63" x2="125" y2="36" marker-end="url(#o)"/></g>
+<text x="133" y="23">«include»</text><text x="160" y="52">«extend»</text></svg>
+<table><tr><th></th><th>Include</th><th>Extend</th></tr>
+<tr><td>Arrow → </td><td class="x">included UC</td><td class="x">base UC</td></tr>
+<tr><td>Base runs w/o it?</td><td>No (always)</td><td>Yes (optional, ext. point + condition)</td></tr></table>
+<div class="box"><b>Worked UC spec</b> (Order Pizza). Primary actor: Customer. Pre: Customer logged in. Post: order placed and paid.<br>
+1. Customer selects a pizza and size. 2. System shows the total. 3. Customer confirms the order. 4. System performs <i>Pay for Order</i> (included UC). 5. System confirms and shows delivery time.<br>
+4a. Payment declined: System shows an error; continues at step 4, or the use case ends in failure.<br>
+<span class="x">Marks: actor/System as subject of each step, alternating input/output, reference to included UC, alternative numbered after the step that checks it + where it continues.</span> Elevator alternatives: 1a out of service → ends in failure · 2a duplicate request → ignored, success · 2-7a wrong button (range) · 5a sensor fails → emergency brake, failure.</div>
+<p>Generalization: hollow triangle at the general element; needs real is-a; child actor inherits parent's UCs. Write UCs before diagram; no UI; main flow ≤1 page; no concrete data; avoid deep includes; skip full template for trivial (login).</p>
+<p><b>User story</b>: who / what / why in business language; <span class="x">key idea: shift from documentation to conversation</span>; detail postponed. <b>3 Cs</b>: Card, Conversation, Confirmation. Templates: <span class="k">As a &lt;role&gt;, I want &lt;goal&gt; so that &lt;benefit&gt;</span> · <span class="k">In order to &lt;benefit&gt; as a &lt;role&gt;, I want &lt;goal&gt;</span> · <span class="k">As &lt;who&gt; &lt;when&gt; &lt;where&gt;, I &lt;what&gt; because &lt;why&gt;</span> · <span class="k">As a &lt;role&gt;, I can &lt;action&gt; so that &lt;benefit&gt;</span>.</p>
+<p><b>INVEST</b>: Independent (reorderable), Negotiable, Valuable, Estimable, Small (few person-days), Testable. "View iteration status" = too broad. <b>Acceptance criteria</b>: <span class="x">story too vague to test; criteria give input handling, outputs, NFR limits → know when done, better estimates</span>.</p>
+<p><b>Misuse case</b> (Sindre &amp; Opdahl): inverted (black) ellipse, <b>misactor</b>; <i>threatens</i> (misuse → UC), <i>mitigates</i> (UC → misuse); also aggravates, conflicts. Steps: misactors → misuse cases + threatens → mitigate. <span class="x">Analyzes security and safety reqs.</span> Risk: premature design.</p>
+
+<h2>6 · Existing systems, prototyping, data</h2>
+<p>Study existing system: what's used/unused/missing; guards against <b>nostalgia</b>; real usage. Observation (silent or narrated), apprenticeship (learn from a master), <b>ethnography</b> (embedded long-term; makes implicit explicit; months).</p>
+<p><b>Prototype</b>: mock-up / partial implementation; "I'll know it when I see it"; best for resolving uncertainty early.</p>
+<table><tr><th></th><th>Evolutive</th><th>Throw-away</th></tr>
+<tr><td>Fate</td><td class="x">grown into product</td><td class="x">discarded</td></tr>
+<tr><td>Focus</td><td>well-understood reqs</td><td>poorly understood aspects; elicit/validate</td></tr></table>
+<p><b>Fidelity</b>. High: shows how it works, lowers design risk — but <span class="x">costly, hard to change, false security, focus on details; users won't criticize polished work</span>. Low (paper, mock-up): cheap, quick, creative, pre-code; not interactive, may look unprofessional. → high fidelity <b>not always</b> good.</p>
+<p><b>Data-based</b>: <span class="x">decisions from usage data, not opinions</span>; many cheap experiments, 2–4 wk iterations. <b>HYPEX</b>: goal → backlog → feature w/ expected behaviour → minimum viable feature → gap analysis (actual vs expected) → no gap: next; gap: hypotheses → alternative / extend / abandon. Implications: minimal up-front elicitation (MVP), instrument, model expected value, small spend between proofpoints. Not for few customers, non-software systems, limited deployment control.</p>
+
+<h2>7 · Specification</h2>
+<p><b>Spec</b>: document stating each essential req (functions, performance, design constraints, quality attributes) + external interfaces, scope; each <b>feasible &amp; verifiable</b>; basis for contracts. <b>Readers</b>: <span class="x">customers/users, analysts, developers, QA, project managers</span>.</p>
+<p><b>IEEE 830-1998</b>: recommended practice for <b>SRS</b> (content, qualities, sample outlines; external behaviour only). Structure: intro (purpose, scope, definitions, refs, overview) · overall description · specific requirements (heart) · appendices. <b>Benefits</b>: <span class="x">agreement basis, less rework, realistic estimates, basis for V&amp;V, easier transfer, basis for enhancements</span>.</p>
+<p><b>ISO/IEC 12207</b>: framework of software life-cycle processes; 12207.1 and 830 both constrain req documents; 830 annex maps them (dual compliance; add date, status, org, change history).</p>
+<p><b>29148:2018</b>: harmonizes 830, SWEBOK + others; <span class="x">covers RE processes + four documents: BRS (business), StRS (stakeholder), SyRS (system), SRS (software)</span>. vs 830: one document type (SRS). Content need not be memorized.</p>
+
+<h2>8 · URN overview &amp; feature models</h2>
+<p><b>URN</b> (ITU Z.15x): graphical, semi-formal, lightweight. <b>GRL</b> (goals, why) + <b>UCM</b> (scenarios). Types: <span class="x">structural/behavioral (UCM) · intentional (goal model) · configuration (feature model)</span>. <span class="x">Feature model = special case of goal model.</span> URN links tie feature, goal, workflow models; context diagram sets the boundary. W5H: GRL why/what/who/how much; UCM what/who/where/when; FM what configuration.</p>
+<table><tr><th>Model</th><th>Question</th></tr>
+<tr><td>Context diagram</td><td>what's outside, what crosses boundary</td></tr>
+<tr><td>Feature model</td><td>which variants</td></tr>
+<tr><td>Goal model</td><td>why; best alternative</td></tr>
+<tr><td>Workflow (UCM)</td><td>when, in what order, who</td></tr></table>
+<p><b>Product line</b>: <span class="x">family of related products sharing common features with managed variability, built by reuse</span> (Parnas families). Benefits: reliability, consistency, lower cost, faster market (printer: −75% cost, −33% time, −96% defects). <span class="x">Worth it when several related systems expected: break-even ≈ 3 systems</span>; up-front investment; variability = complexity.</p>
+<svg viewBox="0 0 200 78"><rect width="200" height="78" fill="#fff"/>
+<defs><marker id="f" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto-start-reverse"><path d="M0,0L5,3L0,6" fill="none" stroke="#000" stroke-width=".7"/></marker></defs>
+<g fill="#fff" stroke="#000" stroke-width=".6"><rect x="15" y="2" width="20" height="10"/><rect x="15" y="34" width="20" height="10"/><rect x="65" y="2" width="20" height="10"/><rect x="65" y="34" width="20" height="10"/>
+<rect x="115" y="2" width="20" height="10"/><rect x="103" y="34" width="20" height="10"/><rect x="127" y="34" width="20" height="10"/>
+<rect x="165" y="2" width="20" height="10"/><rect x="153" y="34" width="20" height="10"/><rect x="177" y="34" width="20" height="10"/>
+<rect x="2" y="64" width="16" height="10"/><rect x="78" y="64" width="16" height="10"/><rect x="104" y="64" width="16" height="10"/><rect x="180" y="64" width="16" height="10"/></g>
+<g stroke="#000" stroke-width=".6"><line x1="25" y1="12" x2="25" y2="30"/><line x1="75" y1="12" x2="75" y2="30"/><line x1="125" y1="12" x2="113" y2="34"/><line x1="125" y1="12" x2="137" y2="34"/><line x1="175" y1="12" x2="163" y2="34"/><line x1="175" y1="12" x2="187" y2="34"/></g>
+<circle cx="25" cy="31.8" r="2.2" fill="#000"/><circle cx="75" cy="31.8" r="2.2" fill="#fff" stroke="#000" stroke-width=".6"/>
+<path d="M120.6,20 Q125,24 129.4,20" fill="none" stroke="#000" stroke-width=".7"/><path d="M175,12 L170.6,20 Q175,24 179.4,20 Z" fill="#000"/>
+<g stroke="#000" stroke-width=".6" stroke-dasharray="2,1.5" fill="none"><line x1="18" y1="69" x2="77" y2="69" marker-end="url(#f)"/><line x1="121" y1="69" x2="179" y2="69" marker-start="url(#f)" marker-end="url(#f)"/></g>
+<g text-anchor="middle"><text x="25" y="10">P</text><text x="25" y="42">C</text><text x="75" y="10">P</text><text x="75" y="42">C</text><text x="125" y="10">P</text><text x="113" y="42">A</text><text x="137" y="42">B</text><text x="175" y="10">P</text><text x="163" y="42">A</text><text x="187" y="42">B</text>
+<text x="25" y="53">mandatory</text><text x="75" y="53">optional</text><text x="125" y="53">XOR: exactly 1</text><text x="175" y="53">OR: 1 or more</text>
+<text x="10" y="72">A</text><text x="86" y="72">B</text><text x="112" y="72">A</text><text x="188" y="72">B</text><text x="48" y="66">requires</text><text x="150" y="66">excludes</text></g></svg>
+<p><b>Elements</b>: feature tree under root; <b>mandatory</b> (filled circle) · <b>optional</b> (hollow circle) · <b>XOR</b> (hollow arc, exactly 1) · <b>OR</b> (filled arc, ≥1) · cross-tree <b>requires/implies</b> &amp; <b>excludes</b> (dashed). Extensions: cardinality [n,m], attributes (cost, memory).</p>
+<p><b>OrderProcessing</b>: mand. Transaction, Fulfillment; opt. Approval, Basket. Transaction: mand. Payment (OR: PayByBill, PayOnDelivery, CreditCard, FrequentFlyer), Tax, Invoice (XOR: Online, Printed); opt. ShipmentCost. Fulfillment XOR: Shipping (opt. PackageTrackingNo, mand. PackageSlip), ElectronicDelivery. ElectronicDelivery <i>excludes</i> ShipmentCost, <i>implies</i> Online.</p>
+<p><b>Configuration</b> = feature selection for one product. <span class="x">Valid</span>: no rule broken (mandatory with parent, XOR ≤1 and OR ≥1 when parent chosen, constraints hold). <span class="x">Complete</span>: every feature decided. <span class="x">Independent — all 4 combinations occur</span> (both XOR children chosen = invalid but complete). Choosing a child forces its parent and the parent's mandatory children. Convertible to propositional logic / SAT (ShipmentCost ⇒ ¬ElectronicDelivery). Check: mandatory → groups → cross-tree → undecided?</p>
+
+<h2>9 · GRL (goal models)</h2>
+<p>From i* (syntax) + NFR Framework (evaluation). For NFRs, rationale, alternatives, trade-offs, stakeholder dependencies.</p>
+<svg viewBox="0 0 200 54"><rect width="200" height="54" fill="#fff"/>
+<defs><marker id="g" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0L5,3L0,6z"/></marker></defs>
+<g fill="#fff" stroke="#000" stroke-width=".6"><path d="M4,8 Q4,2 13,3 Q20,0 27,3 Q36,2 36,8 Q36,14 27,13 Q20,16 13,13 Q4,14 4,8z"/><rect x="41" y="2" width="38" height="12" rx="6"/><path d="M81,8 L86,2 H114 L119,8 L114,14 H86z"/><rect x="122" y="2" width="36" height="12"/><ellipse cx="180" cy="8" rx="18" ry="6"/>
+<circle cx="175" cy="34" r="12" stroke-dasharray="2,1.5"/></g>
+<g stroke="#000" stroke-width=".7"><line x1="4" y1="34" x2="42" y2="34" marker-end="url(#g)"/><line x1="54" y1="34" x2="92" y2="34" stroke-dasharray="2,1.5" marker-end="url(#g)"/><line x1="104" y1="34" x2="144" y2="34"/></g>
+<path d="M121,30 v8 h2 a4,4 0 0 0 0,-8 z" fill="#fff" stroke="#000" stroke-width=".7"/>
+<g text-anchor="middle"><text x="20" y="10">Softgoal</text><text x="60" y="10">Goal</text><text x="100" y="10">Task</text><text x="140" y="10">Resource</text><text x="180" y="10">Belief</text>
+<text x="23" y="31">Help / 40</text><text x="73" y="31">side effect</text><text x="175" y="36">Actor</text>
+<text x="23" y="45">contribution</text><text x="73" y="45">correlation</text><text x="124" y="45">dependency (D)</text><text x="124" y="52">depender → dependee</text></g></svg>
+<p><b>Decomposition</b>: line with a bar, labelled AND / OR / XOR. <b>Softgoal</b>: quality, satisficed, not measurable · <b>Goal</b>: quantifiable · <b>Task</b>: solution (the alternatives) · <b>Resource</b> · <b>Belief</b>: rationale. <b>Actor</b> holds intentions.</p>
+<table><tr><th>Approach</th><th>Contrib.</th><th>Import.</th><th>Satisf.</th></tr>
+<tr><td>Quantitative</td><td>[−100,100]</td><td>[0,100]</td><td>[−100,100]</td></tr>
+<tr><td>Qualitative</td><td colspan="2">Make, Help, Some+, Unknown, Some−, Hurt, Break / High, Med, Low, None</td><td>labels</td></tr>
+<tr><td>Mixed</td><td>qualitative</td><td>quant.</td><td>quant.</td></tr>
+<tr><td>Relative</td><td>any number</td><td>—</td><td>[0,100]</td></tr></table>
+<p>Labels: Satisfied, Weakly Satisfied, Unknown, Weakly Denied, Denied, Conflict, None.</p>
+<div class="box"><b>Strategy</b> = initial satisfaction values on chosen (task) elements, kept apart from model. <b>Evaluate bottom-up</b>:<br>
+• <span class="x">AND = min</span> of children · <span class="x">OR/XOR = max</span> · unset child = 0<br>
+• Contributions: <span class="x">Σ (source × contribution) / 100</span>, clamp to [−100, 100]<br>
+• Dependency: dependee's value is a <span class="x">ceiling</span> on the depender<br>
+• Then weight stakeholder goals by importance and <b>rank</b> strategies (ranking matters, not exact numbers). Top-down = search for best (planning).</div>
+<p><b>Example</b>: Main ← One (40), Two (60); Three −40→One, +40→Two; Three = OR(A,B). A=100 ⇒ Three=100, One=−40, Two=40, Main=(40·−40+60·40)/100 = <b>8</b>. AND with an unset child = 0. XOR top goal ⇒ take the max of its children. <b>Exam method</b>: write strategy values on leaves → decompositions → contributions level by level → top goal; one table row per strategy; pick highest.</p>
+<p>Commute: time/cost weights 100/50 ⇒ Regular Bus 40 &gt; Express 28 &gt; Hitch 22 &gt; Car 2 (score = Σ importance·value / Σ importance: (100·20 + 50·80)/150 = 40). <b>Anomaly</b>: contributions at several levels double-count (40 → 80) ⇒ remove the higher-level one or use <b>aggregate contributions</b> (children's vs own contribution).</p>
+
+<h2>9 · UCM (scenario models)</h2>
+<p>Paths of causal responsibilities superimposed on components: <span class="x">when (path), what (responsibilities), who (components)</span>. For functional/operational reqs, business processes, architecture.</p>
+<svg viewBox="0 0 200 58"><rect width="200" height="58" fill="#fff"/>
+<g stroke="#000" stroke-width=".7" fill="none"><line x1="8" y1="10" x2="50" y2="10"/><path d="M23,7l6,6M23,13l6,-6" stroke-width="1"/><line x1="50" y1="3" x2="50" y2="17" stroke-width="2.2"/>
+<line x1="66" y1="10" x2="80" y2="10"/><path d="M80,10L96,3M80,10L96,17"/>
+<line x1="136" y1="10" x2="150" y2="10"/><line x1="150" y1="2" x2="150" y2="18" stroke-width="2.2"/><path d="M150,4H166M150,16H166"/>
+<path d="M0,42H6M18,42H26M34,42H40M52,42H60"/><path d="M12,36L18,42L12,48L6,42Z" fill="#fff"/><path d="M46,36L52,42L46,48L40,42Z" fill="#fff" stroke-dasharray="2,1.2"/>
+<path d="M74,42H85M95,42H106M90,47V54"/><circle cx="90" cy="42" r="5" fill="#fff"/><path d="M90,42V38.5M90,42L92.5,43"/>
+<path d="M114,42H140"/><path d="M127,54V45" marker-end="url(#g)"/>
+<rect x="148" y="34" width="50" height="16"/></g>
+<circle cx="5" cy="10" r="3"/><circle cx="127" cy="42" r="3"/>
+<g text-anchor="middle"><text x="5" y="27">start</text><text x="26" y="27">resp.</text><text x="50" y="27">end</text><text x="88" y="27">OR-fork</text><text x="153" y="27">AND-fork</text>
+<text x="104" y="6">[C1]</text><text x="104" y="20">[C2]</text><text x="13" y="57">static</text><text x="47" y="57">dynamic</text><text x="78" y="57">timer</text><text x="127" y="34">waiting</text><text x="173" y="44">Component</text></g></svg>
+<table><tr><th>Element</th><th>Meaning</th></tr>
+<tr><td>● start / ┃ end</td><td>start (precondition) / end point (postcondition)</td></tr>
+<tr><td>× responsibility</td><td>action on the path</td></tr>
+<tr><td>OR-fork / join</td><td>exactly one branch by condition / continue on any</td></tr>
+<tr><td>AND-fork / join</td><td>all branches concurrent / wait for all</td></tr>
+<tr><td>waiting place, timer</td><td>wait for trigger (transient or persistent); timer has timeout path</td></tr>
+<tr><td>◇ static stub</td><td>solid; one plug-in map</td></tr>
+<tr><td>◇ dynamic stub</td><td>dashed; several plug-ins with selection conditions</td></tr>
+<tr><td>□ component</td><td>team/process/object/agent/actor owning responsibilities</td></tr>
+<tr><td>failure point / abort</td><td>raises failure; abort stops other paths</td></tr></table>
+<p><b>Binding</b>: stub in/out-paths ↔ plug-in start/end points (e.g. "armed"→out1, "not armed"→out2).</p>
+<div class="box"><b>Scenario definition</b>: <span class="x">start points · initial variable values · expected end points</span>. Traverse: OR-fork follows true condition; AND-fork all, AND-join waits; stub → plug-in (dynamic: whose condition holds); waiting place needs trigger (else timeout path). <span class="x">Passes only if every expected end point is reached</span>; fails if it ends elsewhere or gets <b>stuck</b> (no OR condition true).</div>
+<p>URN links GRL ↔ UCM: plug-in ↔ GRL task; strategy sets UCM variables. GRL says <i>why</i>, UCM <i>what happens</i>.</p>
+
+<h2>10 · UML for requirements</h2>
+<p><b>Model</b>: reduced representation of one aspect for a purpose; good = abstract, understandable, accurate, predictive, inexpensive. Limit detail, not scope. Questions: class = who/what; UCM/activity/sequence/state = when/how; GRL = why; feature = variability.</p>
+<p><b>RE-relevant UML</b>: <span class="x">use case (structure UCs), activity (workflow; ≈ UCM), class (domain model), sequence (message scenarios), state machine (lifecycles)</span>. Class diagram fixes vocabulary; others describe behaviour of its concepts.</p>
+<p><b>Domain model</b>: no operations; typed attributes; class-typed attribute ⇒ association; precise multiplicities. Ex: Course 1 — * Offering (offerId, year, semester); Offering 0..* — 0..* Student (assistants).</p>
+<p><b>Crosscutting</b>: <span class="x">scattering</span> = one req spread over many classes; <span class="x">tangling</span> = one class holds many reqs. In text: find behaviour mentioned in several reqs (complete transaction, audit history) → separate statements + composition rule. Concerns: security, logging, performance, transactions…</p>
+<p><b>Sequence (req level)</b>: only actors + known major components; don't design; <span class="k">alt</span> fragments for outcomes. <b>State machine</b>: lifecycles of documents/artifacts (bug: New → Assigned → Resolved → Verified → Closed; Reopened); events + guards, few actions.</p>
+<p><b>Activity diagram</b>: control + data flow. Fork (start all) / join (sync all) — thick bar. Decision (one branch by guard; several true ⇒ nondeterministic) / merge (any, no sync) — diamond. Implicit join (several in-edges wait for all) &amp; fork. <span class="x">Activity final ◉ ends whole activity; flow final ⊗ ends only its flow</span>. Object nodes / pins, states <span class="k">Order[Filled]</span>. Partitions = swimlanes. Exceptions = zigzag to handler. Amazon: Receive → decision (reject → merge → Close); Fill → fork {Ship ‖ Send Invoice → Make Payment → Accept Payment} → join → merge → Close → final.</p>
+<svg viewBox="0 0 200 34"><rect width="200" height="34" fill="#fff"/>
+<g stroke="#000" stroke-width=".7" fill="#fff"><rect x="30" y="3" width="24" height="12" rx="5"/><path d="M71,3L77,9L71,15L65,9Z"/><circle cx="128" cy="9" r="5"/><circle cx="156" cy="9" r="5"/><rect x="171" y="3" width="28" height="12"/></g>
+<circle cx="14" cy="9" r="4"/><rect x="87" y="7.5" width="24" height="3"/><circle cx="128" cy="9" r="3"/><path d="M152.5,5.5l7,7M152.5,12.5l7,-7" stroke="#000" stroke-width=".7"/>
+<g text-anchor="middle"><text x="42" y="11">Act</text><text x="185" y="11">Order</text>
+<text x="14" y="24">initial</text><text x="42" y="24">action</text><text x="71" y="24">decision</text><text x="71" y="31">/ merge</text><text x="99" y="24">fork</text><text x="99" y="31">/ join</text><text x="128" y="24">activity</text><text x="128" y="31">final</text><text x="156" y="24">flow</text><text x="156" y="31">final</text><text x="185" y="24">object</text><text x="185" y="31">[state]</text></g></svg>
+<table><tr><th></th><th>Activity diagram</th><th>UCM</th></tr>
+<tr><td>Unique +</td><td class="x">rich data flow; integration with other UML models</td><td class="x">dynamic stubs (many plug-ins); plug-ins in parallel with parent; 2D component layout; scenario definitions (testing); link to GRL &amp; FM</td></tr>
+<tr><td>Shared</td><td colspan="2">action ↔ responsibility, start/end, alternatives, concurrency, sub-activity ↔ stub, partition ↔ component</td></tr></table>
+
+<h2>11 · NFRs &amp; quality measures</h2>
+<p><span class="x">Quantify</span> because NFRs must be measurable &amp; verifiable; "good/fast/better" can't be tested. <b>Fit criterion</b>: how far a quality must be met; levels <b>outstanding / target / minimum</b> (response 0.1 / 0.5 / 1 s). Values need rationale; negotiate exact numbers later. <b>Metric</b> = MTBF; <b>measure</b> = an observation (23 days).</p>
+<p><b>ISO 9126</b> (→ 25010 adds compatibility, security): Functionality (suitability, accuracy, interoperability, security) · Reliability (maturity, fault tolerance, recoverability) · Usability (understandability, learnability, operability, attractiveness) · Efficiency (time, resources) · Maintainability (analyzability, changeability, stability, testability) · Portability (adaptability, installability, co-existence, replaceability).</p>
+<div class="box"><table><tr><th></th><th>Cond. +</th><th>Cond. −</th></tr><tr><td>Test +</td><td>TP</td><td>FP (type I)</td></tr><tr><td>Test −</td><td>FN (type II)</td><td>TN</td></tr></table>
+<span class="x">Precision = TP/(TP+FP)</span> (flagged that were right) · <span class="x">Recall = TP/(TP+FN)</span> (real ones found) · <span class="x">Accuracy = (TP+TN)/total</span>. Ex: 200 modules, flag 50, TP 40, FP 10, FN 20, TN 130 ⇒ P 0.80, R 0.667, A 0.85.</div>
+<div class="box"><b>Availability</b> = <span class="x">MTBF / (MTBF + MTTR)</span>. 99/(99+1) = 99%. Downtime/yr: 90% 36.5 d · 99% 3.65 d · 99.9% 8.76 h · 99.99% 52 min · 99.999% 5 min · 99.9999% 31 s. Redundancy ↑MTBF; modifiable parts ↓MTTR. <b>Reliability</b>: perform function under stated conditions for a time; <span class="x">defect/failure rate (&lt;1 failure / 1000 h), precision (≥10⁻⁶), MTTF (≥1 yr)</span>. Ex: 360 h, 4 h ⇒ 360/364 = 98.9% &lt; 99.5%.</div>
+<table><tr><th>Attribute</th><th>Measures</th></tr>
+<tr><td>Performance</td><td>response time, throughput, capacity, latency, events/interval; state load, location, period, platform</td></tr>
+<tr><td>Security</td><td>auth success rate, % attacks detected/resisted, time to detect, effort to find key, session lifespan</td></tr>
+<tr><td>Usability</td><td>learnability, task time, tasks/h, errors/period, support calls, satisfaction</td></tr>
+<tr><td>Maintainability</td><td>coupling/cohesion, cyclomatic complexity, mean time to fix/add</td></tr>
+<tr><td>Testability</td><td>test run/setup time, coverage, P(defect → failure)</td></tr>
+<tr><td>Portability</td><td>#platforms, % platform-specific code, time to port</td></tr>
+<tr><td>Robustness</td><td>% failures on invalid input, perf. under extreme load</td></tr>
+<tr><td>Integrab./Reuse</td><td>time to integrate; % reused artefacts</td></tr></table>
+<p><b>Write NFR</b> = <span class="x">attribute + measure + threshold + condition</span>: "With 500 concurrent users, search returns in ≤2 s for ≥90% of queries." · "≥90% of first-time users buy a ticket within 3 min after 30-min intro." · "Detect ≥97% of simulated credential-stuffing attacks within 30 s." · "Up ≥99.5% of each month; resume within 5 min in ≥90% of failures." · "Tests cover ≥85% of statements; env setup &lt;30 min." · "No function with cyclomatic complexity &gt;15; new dev fixes typical defect &lt;4 h."</p>
+<p><b>Untestable before delivery</b>: measure a prototype, secondary indicators, estimate, or penalty clause. <b>Seeded errors</b>: found seeded / seeded ≈ found total / total ⇒ 20 seeded, 15 found, 60 total found ⇒ 60·20/15 = <b>80</b> bugs. <b>Conflicts</b>: maintainability vs robustness; performance vs security, reuse, portability; performance vs unlimited undo.</p>
+
+<h2>12 · Management &amp; traceability</h2>
+<p><b>Challenging</b>: <span class="x">scalability, volatility (ripple effects), traceability (implicit, fragile links), no one tool</span>. <b>Change inevitable</b>: <span class="x">technical, business, regulatory, stakeholder, dependencies, errors</span>. Volatility = # changes per interval; <b>stable</b> (domain essence: hospital has doctors) vs <b>volatile</b> (customer-specific).</p>
+<p><b>Activities</b>: change mgmt &amp; baselines, sync plans, version control, relationships, status. Provide: unique IDs, traceability, impact assessment, controlled access, change/version control, tools. Attributes: ID (section numbers fragile; hash/incremental IDs), <b>confidence</b> (full…very low), <b>status</b> Proposed → Approved → Implemented → Verified (→ Deleted/Rejected). Version: unique IDs, revision history.</p>
+<p><b>Traceability</b>: <span class="x">ability to follow a requirement's life forward and backward — origin → specification → deployment/use → refinements</span> — across reqs, design, code, tests, regulations, change requests. <b>TIM</b> = UML class diagram of artifact types + link types (satisfies, tests, refines, implements, derived from, complies to…), defined before tracing. <b>Why</b>: <span class="x">impact analysis, verification (all reqs implemented &amp; tested), mission-critical, mandated (FDA, DO-178C)</span>. Cost: link explosion.</p>
+<div class="box"><b>Traceability matrix</b>: rows/columns = artifacts, × = link; one matrix per link type. <span class="x">Row = forward trace; column = backward trace. Empty row = req not implemented/tested; empty column = code/test justified by no req.</span> Large &amp; sparse ⇒ <b>traceability list</b> (R1: R3, R4). Change to module M affects every req with × in M's column.
+<table><tr><th></th><th>M1</th><th>M2</th><th>T1</th><th>T2</th></tr><tr><td>R1 upload</td><td>×</td><td></td><td>×</td><td></td></tr><tr><td>R2 tag</td><td>×</td><td></td><td></td><td></td></tr><tr><td>R3 share</td><td></td><td>×</td><td></td><td>×</td></tr><tr><td>R4 delete</td><td></td><td></td><td></td><td></td></tr></table>
+Gaps: R2 untested; R4 empty row = not implemented or verified. Change to M1 ⇒ affects R1, R2 (retest T1).</div>
+<p><b>Mistakes</b>: no TIM, bad granularity, redundant paths, no unique IDs, missing links, unstructured dumps, afterthought. <b>Creating links</b>: manual (DOORS), just-in-time / IR (text similarity), project exhaust (commit tags, logs), process-generated (commit ↔ ticket).</p>
+<p><b>Baseline</b>: <span class="x">non-modifiable snapshot (save point) of reqs committed for a release; changes only via change control</span>; create, compare, copy, sign.</p>
+<p><b>Change management</b>: <span class="x">change request form (date, requester, product/version, description + rationale) → impact &amp; cost analysis via trace links → change body decides → update artifacts, versions, history → new baseline</span>. CR status: proposed, rejected, accepted, included.</p>
+
+<h2>13 · Verification &amp; validation</h2>
+<table><tr><th></th><th>Verification</th><th>Validation</th></tr>
+<tr><td>Asks</td><td class="x">built the product right?</td><td class="x">built the right product?</td></tr>
+<tr><td>Checks</td><td>consistent, complete, unambiguous, well documented</td><td>reflects true stakeholder needs</td></tr></table>
+<p><b>Techniques</b>: <span class="x">simple checks (traceability, coverage of notes, matrix) · prototyping (validation; choose scenarios for coverage) · functional test design (hard-to-write test ⇒ spec error; TDD) · reviews &amp; inspections</span>.</p>
+<p><b>Review types</b>: reading &amp; sign-off · walkthrough (author educates) · <b>active review</b> (author asks Qs answerable only from the doc: testers design tests, writer drafts manual) · formal inspection.</p>
+<div class="box"><b>Fagan</b>: <span class="x">3–5 reviewers, ≤2 h sessions, author presents, moderator (not author) runs it &amp; ensures fixes, checklists, dedicated forms, no boss</span>. Overview → prep with checklist → inspection (~70% errors found) → error report → rework within 24 h → <span class="x">&gt;5% reworked ⇒ re-inspect</span> (fixes introduce new errors); else moderator checks.</div>
+<p><b>Problem categories</b>: clarification (reword) · missing info (add) · conflict (negotiate) · unrealistic (consult). <b>Checklists</b>: comprehensibility, redundancy, completeness, ambiguity, consistency, organization, standards, traceability; <span class="x">evolve</span> as team learns, languages/domains change. Reviews +: cost-effective, find causes, authors careful, buy-in. −: tedious, expensive, politics. NASA: inspect early.</p>
+
+</main>
+</body>
+</html>
