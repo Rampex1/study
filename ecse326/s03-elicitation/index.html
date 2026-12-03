@@ -2253,7 +2253,34 @@
 </div>
 <h2 id="human-values">Human values</h2>
 <p>The slides present Schwartz's theory of basic human values as a circular map (03 Elicitation p.22). The ten top-level categories are self-direction, stimulation, hedonism, achievement, power, security, conformity, tradition, benevolence and universalism, each with specific values such as freedom, wealth, family security or social justice.</p>
-<p>Exercise #1 used personal flotation devices. Students listed stakeholders (industrial designer, traveler, cabin crew, maintenance crew, rescuer, transportation agency, physicist, airline, manufacturer, distributor, saboteur) and picked three top-level value categories for each (03 Lecture Exercises p.2). For the traveler the answer was that almost anything is possible, from stimulation and hedonism to benevolence and tradition, so the group is too broad and users must be split into finer categories (p.7). That motivates user classes and personas.</p>
+<p>Exercise #1 used personal flotation devices. Students listed stakeholders (industrial designer, traveler, cabin crew, maintenance crew, rescuer, transportation agency, physicist, airline, manufacturer, distributor, saboteur) and picked three top-level value categories for each (03 Lecture Exercises p.2). The results circle these values on the Schwartz map (pp.3-6):</p>
+<table>
+<thead>
+<tr>
+<th>Stakeholder</th>
+<th>Values picked (category)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Manufacturer</td>
+<td>Successful (achievement), healthy (security), wealth (power)</td>
+</tr>
+<tr>
+<td>Transportation agency</td>
+<td>Equality (universalism), responsible (benevolence), healthy (security)</td>
+</tr>
+<tr>
+<td>Airline</td>
+<td>Successful (achievement), healthy (security), wealth and preserving my public image (both power)</td>
+</tr>
+<tr>
+<td>Industrial designer</td>
+<td>Creativity (self-direction), a world of beauty (universalism), successful (achievement)</td>
+</tr>
+</tbody>
+</table>
+<p>Healthy (security) appears for all but the designer. The commercial stakeholders add achievement and power, and the designer adds creativity and beauty. Different values point to different requirements for the same device. For the traveler the answer was that almost anything is possible, from stimulation and hedonism to benevolence and tradition, so the group is too broad and users must be split into finer categories (p.7). That motivates user classes and personas.</p>
 <h2 id="user-classes-and-personas">User classes and personas</h2>
 <p>Users can be classified by (03 Elicitation p.24): access privilege, tasks performed, features used, frequency of use, domain and computer expertise, platform, language or culture, direct versus indirect interaction, disfavored users who must be denied access for legal, security or safety reasons, and software agents or bots.</p>
 <p>A <strong>persona</strong> is a fictitious but probable user of an important user class. It is useful when real users are unavailable or too many to interview. It should be detailed enough to feel real, and it should not be an outlier (p.25). Ideally it is built from real data, encounters or observation, and a name and photo create focus and empathy. It cannot interact, however. It describes behaviour patterns, objectives, problems, abilities, attitudes, environment, culture and demographics (p.26).</p>
@@ -2297,7 +2324,8 @@
 </tbody>
 </table>
 <h3 id="worked-example">Worked example</h3>
-<p>The exercise results build personas for flotation devices (03 Lecture Exercises pp.10-14). Each has a name, tagline, short biography, ratings out of 10 (for example safety knowledge or mobility), typical activities, drivers, goals and pain points. The feedback was that typical activities, drivers and goals should relate to the system, here the flotation device.</p>
+<p>Exercise #2 first asked for as many flotation-device personas as possible. The results list ten (03 Lecture Exercises p.8): frequent traveler, novice traveler, traveler with small children, traveler with disabilities, elderly traveler, pregnant traveler, traveler who cannot swim, cabin crew, maintenance crew and rescuer. The last three are not passengers. Personas cover everyone who uses the device, not only the people who wear it.</p>
+<p>The exercise results then build personas for flotation devices (pp.10-14). Each has a name, tagline, short biography, ratings out of 10 (for example safety knowledge or mobility), typical activities, drivers, goals and pain points. The feedback was that typical activities, drivers and goals should relate to the system, here the flotation device.</p>
 <table>
 <thead>
 <tr>
@@ -2332,7 +2360,34 @@
 </tr>
 </tbody>
 </table>
-<p>The frequent traveler persona (p.11) was marked for improvement because activities such as overdrinking tequila are not related to the device, while goals such as maximizing profit are too distant from it. Other personas were the traveler with small children, the traveler with disabilities and the traveler who cannot swim (pp.12-14).</p>
+<p>The cabin crew and traveler-with-disabilities personas (pp.10, 13) were ticked in every field. The other three were marked for improvement:</p>
+<table>
+<thead>
+<tr>
+<th>Persona</th>
+<th>What was flagged</th>
+<th>Why it is weak</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Frequent traveler, Diego (p.11)</td>
+<td>Activity "overdrinking his own tequila" ("a bit too much"); driver "maximizing profit" and goal "being the first out of the plane" crossed out</td>
+<td>The slide's note: drivers, goals and pain points should relate to the flotation device; profit does not</td>
+</tr>
+<tr>
+<td>Traveler with small children, Heather (p.12)</td>
+<td>Rating "technical knowledge 8/10" crossed out: "What does this mean in this context?"</td>
+<td>A rating label too vague to say which skill matters for using a life vest</td>
+</tr>
+<tr>
+<td>Traveler who cannot swim, Martin (p.14)</td>
+<td>Activities traveling, excavating, researching, documentary writing; drivers making discoveries and educating people; goals finding Pharaoh Tut's tomb and leading a children's archaeology camp</td>
+<td>Everything describes his career as an archaeologist; nothing involves the vest</td>
+</tr>
+</tbody>
+</table>
+<p>The general lesson: a persona is weak when its fields do not inform decisions about the system. Activities, drivers, goals and pain points must concern the system (pp.11, 14), and every rating must name a skill that matters in this context (p.12). That is the Actionable test from VARIED. The parts that were ticked show what good looks like: Diego's pain points (reaching the jacket under the seat, buckling the strap, inflating it manually, staying afloat) and Martin's (aviophobia, aquaphobia).</p>
 <h2 id="elicitation-tasks-and-plan">Elicitation tasks and plan</h2>
 <pre class="mermaid"><code>flowchart TD
     PL["Plan: why, who, when, how, risks"] --&gt; DU["During: viability, empathy, essence, models, invent, brainstorm"]

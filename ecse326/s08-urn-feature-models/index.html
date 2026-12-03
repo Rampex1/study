@@ -780,10 +780,43 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#relationships-describe-products-not-run-time-behaviour" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Relationships describe products, not run-time behaviour
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#the-course-example" class="md-nav__link">
     <span class="md-ellipsis">
       
         The course example
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#worked-model-personal-flotation-devices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Worked model: personal flotation devices
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#features-use-case-maps-and-use-cases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features, Use Case Maps and use cases
       
     </span>
   </a>
@@ -812,6 +845,56 @@
     <span class="md-ellipsis">
       
         Worked checks against the order processing model
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#feature-models-in-urn" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Feature models in URN
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Feature models in URN">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#representation-as-a-goal-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Representation as a goal model
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configurations-as-grl-strategies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configurations as GRL strategies
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#choosing-between-valid-configurations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choosing between valid configurations
       
     </span>
   </a>
@@ -1949,10 +2032,43 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#relationships-describe-products-not-run-time-behaviour" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Relationships describe products, not run-time behaviour
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#the-course-example" class="md-nav__link">
     <span class="md-ellipsis">
       
         The course example
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#worked-model-personal-flotation-devices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Worked model: personal flotation devices
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#features-use-case-maps-and-use-cases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Features, Use Case Maps and use cases
       
     </span>
   </a>
@@ -1981,6 +2097,56 @@
     <span class="md-ellipsis">
       
         Worked checks against the order processing model
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#feature-models-in-urn" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Feature models in URN
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Feature models in URN">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#representation-as-a-goal-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Representation as a goal model
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#configurations-as-grl-strategies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configurations as GRL strategies
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#choosing-between-valid-configurations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choosing between valid configurations
       
     </span>
   </a>
@@ -2088,6 +2254,7 @@
 </div>
 <h2 id="feature-models">Feature models</h2>
 <p>A feature model records the problem-space view of a product line. During domain requirements engineering you elicit requirements, scope the product line and decide the commonalities and variabilities, usually as features. Feature models are the de facto standard for this kind of variability modeling (07 p.18). The root is the product line, the tree below it breaks the product into features, and extra constraints cut across the tree.</p>
+<p>Feature models are <strong>created in domain engineering and used in application engineering</strong> (08 Lecture Exercises results p.14). Domain engineering builds the infrastructure for the whole product family. Application engineering builds one particular product (08 URN p.61), and it uses the feature model to pick that product's configuration. The URN/SPL framework on p.79 shows the split: domain engineering creates the feature model, a stakeholder goal model, a feature impact model and a feature scenario model; application engineering creates a product configuration from strategies and identifies whether it is valid.</p>
 <p><img alt="Feature model notation" src="../img/feature-legend.svg" /></p>
 <p><em>The course's feature model notation: mandatory and optional children, XOR and OR groups, and the two cross-tree constraints (Feature Modeling pp.19-20).</em></p>
 <p>The key elements (07 pp.19-20):</p>
@@ -2104,12 +2271,72 @@
 <p class="admonition-title">On the exam</p>
 <p>"What are the key concepts of feature models?" and "What are the key elements in feature models?" are Review study questions (Review p.17). Name features arranged in a tree under a root, mandatory and optional relationships, XOR and OR groups, and cross-tree constraints (requires/implies and excludes). Cardinalities and attributes are extensions (07 Feature Modeling pp.19-20, 27).</p>
 </div>
+<h3 id="relationships-describe-products-not-run-time-behaviour">Relationships describe products, not run-time behaviour</h3>
+<p>The first feature modeling exercise gives four tiny models. Each has root System with children Action A and Action B, and only the relationship changes. Which of six situations does each model specify (07 Lecture Exercises results p.2)?</p>
+<table>
+<thead>
+<tr>
+<th>Relationship of A and B</th>
+<th>Products in the family</th>
+<th>Situation it specifies</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>XOR group</td>
+<td B>{A},</td>
+<td>3: one group of systems does A, another does B. Also 6 if A and B are read as run-time "modes"</td>
+</tr>
+<tr>
+<td>OR group</td>
+<td>{A}, {B}, {A, B}</td>
+<td>4: one group does A, one B, one both</td>
+</tr>
+<tr>
+<td>Both mandatory</td>
+<td>{A, B}</td>
+<td>1 (A on Tuesdays, B on Wednesdays) and 2 (the user picks A or B). Also 6 if read as "shipped"</td>
+</tr>
+<tr>
+<td>Both optional</td>
+<td>{}, {A}, {B}, {A, B}</td>
+<td>5: one group does A, one B, one neither</td>
+</tr>
+</tbody>
+</table>
+<p>The lesson: XOR, OR, mandatory and optional say which products exist in the family. They say nothing about when a product uses a feature. A system that runs A on Tuesdays and B on Wednesdays, or lets the user choose, must ship with both, so both are mandatory. Situation 6, a system that switches between A and B by itself, gets two answers on the slide: mandatory if you ask what is shipped, XOR if A and B are modes. The slide also shows 1 and 2 in grey beside the OR and optional models, presumably because only the products that contain both actions could behave that way.</p>
 <h3 id="the-course-example">The course example</h3>
 <p>The lecture's running example is an order processing product line (p.20).</p>
 <p><img alt="Order processing feature model" src="../img/feature-example.svg" /></p>
 <p><em>The OrderProcessing feature model with its two cross-tree constraints, redrawn from Feature Modeling p.20.</em></p>
 <p>OrderProcessing has two mandatory children, Transaction and Fulfillment, and two optional ones, Approval and Basket. Transaction has mandatory Payment, Tax and Invoice, and optional ShipmentCost. Payment is an OR group of PayByBill, PayOnDelivery, CreditCard and FrequentFlyer. Invoice is an XOR group of Online and Printed. Fulfillment is an XOR group of Shipping and ElectronicDelivery. Shipping has optional PackageTrackingNo and mandatory PackageSlip. Two constraints apply: ElectronicDelivery excludes ShipmentCost, and ElectronicDelivery implies Online.</p>
-<p>A second example, from Exercise 07, is a personal flotation device (PFD). The PFD root has Foldable, Buoyancy Device, Strap, Inflation System, Alert Mechanism and Instructions. Buoyancy Device has Material (Air Filled or Foam, XOR), Wearable and Capacity (Adult or Child, XOR). Inflation System (Inflator Tube, Inflator Cord) and Alert Mechanism (Light, Whistle) are OR groups. The constraints are: Air Filled requires Inflation System, Foam excludes Inflation System, and Wearable requires Strap (07 Lecture Exercises results p.3). A second version describes functionality instead of hardware: Demo PFD, Float with PFD, Deflate PFD, Tighten Strap, Inflation System (Inflate with Tube, Pull Inflator Cord), Alert Mechanism (Flash Light, Blow Whistle) and Lift with PFD, with the added constraint that Deflate PFD requires Inflation System (p.4). A combined version groups features under Setup &amp; Demonstration, Emergency and Rescue, and keeps all four constraints (p.5).</p>
+<h3 id="worked-model-personal-flotation-devices">Worked model: personal flotation devices</h3>
+<p>Exercise 07 asks for a feature model of personal flotation devices (PFDs), from inflatable airline life vests to foam pool noodles. The instructor's answer describes hardware (07 Lecture Exercises results p.3). In the diagram below an edge label says whether the child is mandatory or optional, "(XOR group)" or "(OR group)" on a parent marks its unlabelled children as a group, and dashed arrows are cross-tree constraints.</p>
+<pre class="mermaid"><code>flowchart TD
+    PFD["PFD"] --&gt;|optional| FO["Foldable"]
+    PFD --&gt;|mandatory| BD["Buoyancy Device"]
+    PFD --&gt;|optional| ST["Strap"]
+    PFD --&gt;|optional| IS["Inflation System&lt;br/&gt;(OR group)"]
+    PFD --&gt;|optional| AM["Alert Mechanism&lt;br/&gt;(OR group)"]
+    PFD --&gt;|mandatory| IN["Instructions"]
+    BD --&gt;|mandatory| MA["Material&lt;br/&gt;(XOR group)"]
+    BD --&gt;|optional| WE["Wearable"]
+    BD --&gt;|mandatory| CA["Capacity&lt;br/&gt;(XOR group)"]
+    MA --&gt; AF["Air Filled"]
+    MA --&gt; FM["Foam"]
+    CA --&gt; AD["Adult"]
+    CA --&gt; CH["Child"]
+    IS --&gt; IT["Inflator Tube"]
+    IS --&gt; IC["Inflator Cord"]
+    AM --&gt; LI["Light"]
+    AM --&gt; WH["Whistle"]
+    AF -.-&gt;|requires| IS
+    FM -.-&gt;|excludes| IS
+    WE -.-&gt;|requires| ST</code></pre>
+<p>Every PFD has a buoyancy device with a material and a capacity, and comes with instructions; everything else varies. The constraints do the real modeling work: an air-filled device needs an inflation system and a foam one cannot have one, so the one model admits both a pool noodle (Foam, no inflation system) and an airline vest (Air Filled with an inflator cord).</p>
+<p>A second version describes functionality instead of hardware (p.4). Float with PFD is the only mandatory child. Demo PFD, Deflate PFD, Tighten Strap, Inflation System, Alert Mechanism and Lift with PFD are optional. Inflation System is an OR group of Inflate with Tube and Pull Inflator Cord, and Alert Mechanism an OR group of Flash Light and Blow Whistle. It adds one constraint: Deflate PFD requires Inflation System. A combined version (p.5) puts three mandatory groupings under the root: Setup &amp; Demonstration (optional Demo PFD, mandatory Instructions), Emergency (mandatory Float with PFD, which has the mandatory Buoyancy Device subtree; optional Tighten Strap and Inflation System) and Rescue (optional Deflate PFD, Alert Mechanism and Lift with PFD). Foldable becomes a mandatory child of Air Filled, and all four constraints are kept. The slide greys out the hardware leaves under the functions (Strap, Inflator Tube, Inflator Cord, Light, Whistle) as possibly not needed.</p>
+<h3 id="features-use-case-maps-and-use-cases">Features, Use Case Maps and use cases</h3>
+<p>A feature is refined into scenarios at two levels of formality (07 Lecture Exercises results p.6). A Use Case Map is a semi-formal notation, the more formal option. A use case is structured text, the less formal option. In the PFD example, the Setup &amp; Demonstration feature is refined into the crew's setup UCM (inspect PFD, keep, replace or add it, then demo with a PFD or play the safety video) and into a textual use case for the same behaviour. <a href="../s09-grl-ucm/">Section 9</a> draws that UCM. The slide's warning: <strong>not all features are functional</strong>. Hardware features such as Material or Buoyancy Device have no scenario to refine, so only part of a feature model maps to UCMs and use cases.</p>
 <h2 id="configurations">Configurations</h2>
 <p>A configuration is a feature selection. It specifies one member of the product line by selecting or deselecting features, usually top down, while obeying the model's constraints (07 p.21). Two separate properties are checked:</p>
 <table>
@@ -2143,6 +2370,121 @@
 <p class="admonition-title">On the exam</p>
 <p>"What is a configuration?", "What is a valid configuration?" and "What is a complete configuration?" are Review study questions (Review p.17). A configuration is a selection of features for one product. It is valid if it respects every constraint of the feature model, and complete if every feature has been decided (07 Feature Modeling pp.21-24). A configuration can be valid but incomplete, valid and complete, invalid and incomplete, or invalid but complete.</p>
 </div>
+<h2 id="feature-models-in-urn">Feature models in URN</h2>
+<h3 id="representation-as-a-goal-model">Representation as a goal model</h3>
+<p>A feature model is essentially an AND/OR tree with extra links and constraints, and a GRL model is an AND/OR graph. URN therefore represents a feature model as a special case of a goal model (08 URN p.61; 08 Lecture Exercises results p.18). Features become GRL tasks, drawn as hexagons (pp.63-64). Each feature-model link maps to a GRL construct:</p>
+<table>
+<thead>
+<tr>
+<th>Feature model</th>
+<th>URN (GRL) representation</th>
+<th>How it evaluates</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mandatory and optional links</td>
+<td>Contributions, with values set automatically</td>
+<td>Mandatory links only: equal shares that sum to 100, such as 33, 33 and 34, so the parent reaches 100 only if all children are selected (p.67). Optional links only: each is 100, so any one child fully satisfies the parent. Mixed: only the mandatory links count (p.68)</td>
+</tr>
+<tr>
+<td>XOR and IOR (OR) groups</td>
+<td>Decompositions</td>
+<td>As for GRL decompositions; a selected parent is valid only if at most one (XOR) or at least one (OR) child is selected (p.66)</td>
+</tr>
+<tr>
+<td>Includes (requires) and excludes</td>
+<td>OCL constraints</td>
+<td>jUCMNav checks them and reports a violation as an error, such as "Alternative Alarm System conflicts with Take own car" (p.74)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="configurations-as-grl-strategies">Configurations as GRL strategies</h3>
+<p>A configuration is expressed as a GRL strategy: a selected feature gets satisfaction value <strong>100</strong> and a feature that is not selected gets <strong>0</strong> (08 Lecture Exercises results p.19; 08 URN p.66). The evaluation then propagates the values up the tree. The configuration is <strong>valid if the root reaches 100 and the tool raises no warnings</strong> (p.66). Both conditions matter, as the commuting feature model shows.</p>
+<pre class="mermaid"><code>flowchart TD
+    C{{"Commuting"}} --&gt;|mandatory| T{{"Transportation&lt;br/&gt;(XOR group)"}}
+    C --&gt;|optional| A{{"Alarm System"}}
+    C --&gt;|mandatory| O{{"Office Access&lt;br/&gt;(OR group)"}}
+    T --&gt; RB{{"Regular Bus"}}
+    T --&gt; EB{{"Express Bus"}}
+    T --&gt; OC{{"Take own car"}}
+    T --&gt; HR{{"Hitch a ride"}}
+    A --&gt;|optional| AA{{"Alternative Alarm System"}}
+    O --&gt; EL{{"Elevator"}}
+    O --&gt; STA{{"Stairs"}}</code></pre>
+<p><em>The commuting feature model as URN draws it, features as tasks (08 URN p.64).</em></p>
+<table>
+<thead>
+<tr>
+<th>Strategy (selected = 100)</th>
+<th>Root</th>
+<th>Warnings</th>
+<th>Valid?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Regular Bus only, automatic selection of mandatory features off (p.69)</td>
+<td>50: Transportation gives 100 x 50 / 100, Office Access gives 0</td>
+<td>Mandatory child not selected</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Regular Bus, Elevator, Stairs (p.70)</td>
+<td>100; Transportation and Office Access are selected automatically</td>
+<td>None</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Take own car, Alarm System, Stairs (p.71)</td>
+<td>100</td>
+<td>None</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Regular Bus, Express Bus, Elevator, Stairs (p.72)</td>
+<td>100</td>
+<td>XOR group needs exactly one selected child</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Regular Bus only, automatic selection on (p.73)</td>
+<td>100</td>
+<td>OR group Office Access needs at least one selected child</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<p>The last two rows are the trap: the root shows 100, but the configuration is still invalid because of the warning.</p>
+<h3 id="choosing-between-valid-configurations">Choosing between valid configurations</h3>
+<p>Validity says a product can exist; it does not say which product is better. To compare two valid configurations, model the <strong>impact of the features on stakeholder goals</strong>. Evaluating each configuration then shows the trade-offs among the stakeholders (08 Lecture Exercises results p.20). In the Via Verde example, a feature impact model links features to the stakeholders' softgoals with contribution values (08 URN p.83). The two detection features compare like this:</p>
+<table>
+<thead>
+<tr>
+<th>Softgoal</th>
+<th>Vehicle Arrival Detection with Sensors</th>
+<th>Press Button</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reduce procurement cost</td>
+<td>-10</td>
+<td>-5</td>
+</tr>
+<tr>
+<td>Increase throughput</td>
+<td>25</td>
+<td>-50</td>
+</tr>
+<tr>
+<td>Increase convenience</td>
+<td>75</td>
+<td>-10</td>
+</tr>
+</tbody>
+</table>
+<p>Sensors cost slightly more to procure but help throughput and convenience, while Press Button hurts both. The impact on high-level goals is evaluated at the same time and with the same infrastructure as the validity check (p.84). So one strategy answers both questions: is the configuration valid, and how well does it serve each stakeholder? <a href="../s09-grl-ucm/">Section 9</a> gives the GRL propagation rules used for the second question.</p>
 <h2 id="quiz">Quiz</h2>
 <script type="application/json" class="quiz">
 [
