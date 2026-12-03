@@ -1,6 +1,6 @@
 # 10. UML for requirements
 
-*Lecture 09 — Requirements Modeling with UML (09 UML pp.3-34; Lecture Exercises handout PDF pp.2-6)*
+*Lecture 09 — Requirements Modeling with UML (09 UML pp.3-34; Lecture Exercises handout PDF pp.2-6; Practice Polling handout PDF p.5 and results PDF p.6)*
 
 [Section 9](s09-grl-ucm.md) covered URN, which is built for requirements. UML was not, so this lecture is about using a restricted, simplified subset of it to model requirements: a domain model, message exchanges, lifecycles and workflows. The last third compares UML activity diagrams with Use Case Maps.
 
@@ -53,6 +53,44 @@ classDiagram
 
 *Domain model from the slides' example: courses, their offerings and the students who assist them (p.11).*
 
+### Example: the Book and Author model
+
+The practice polling exercise (deck 00) gives this diagram and asks which elements are problematic, assuming a Book is always written by one Author (Practice Polling handout PDF p.5). Book has attributes author, name, numberOfPages and libraryBarcodeNumber. A Book (*) to Author (1) association links them. Author is abstract, with attribute name, and has two subclasses, FreelanceAuthor and FullTimeAuthor.
+
+The official answer flags three elements (Practice Polling results PDF p.6):
+
+- **author** should not be an attribute of Book, because the association already covers it. This is the p.11 rule: when a property's type is another class, use an association.
+- **libraryBarcodeNumber** belongs to a BookCopy, not to the Book (abstraction-occurrence pattern).
+- **The generalization** is wrong. An author may be freelance at one point and full-time at another, so do not use inheritance (player-role pattern).
+
+The slides only name the two patterns. What they mean is general OO modeling knowledge, not course content. Abstraction-occurrence splits the abstract thing (Book: name, pages) from its many concrete occurrences (BookCopy: barcode), linked one to many. Player-role keeps the player (Author) as one class and moves the kinds that can change into a separate role hierarchy. An author then changes kind by getting a new role object, not by changing class, which an object cannot do. One corrected model:
+
+```mermaid
+classDiagram
+    class Book {
+        name: String
+        numberOfPages: Integer
+    }
+    class BookCopy {
+        libraryBarcodeNumber: String
+    }
+    class Author {
+        name: String
+    }
+    class AuthorRole {
+        <<abstract>>
+    }
+    class FreelanceRole
+    class FullTimeRole
+    Book "1" -- "*" BookCopy : copies
+    Book "*" -- "1" Author : author
+    Author "1" -- "1" AuthorRole : role
+    AuthorRole <|-- FreelanceRole
+    AuthorRole <|-- FullTimeRole
+```
+
+*Book, Author and roles after the three fixes (results PDF p.6; the role and copy classes are one standard way to apply the named patterns, not the slides' drawing).*
+
 ### Modularity and crosscutting concerns
 
 Requirements units, such as a requirement or use case, cannot readily be encapsulated in object-oriented software units. Two symptoms (p.12): scattering, where one requirement's elements are spread over many classes, and tangling, where one class holds elements for many requirements.
@@ -82,13 +120,50 @@ sequenceDiagram
 
 *The slides' example of a requirements-level sequence diagram, with an alt fragment for the two outcomes (p.18).*
 
-The handout's exercise applies this to a hurricane tracking system: a user selects a hurricane from a list, the system holds names, wind speeds, locations and trajectories in its database, a simulation module computes wind speed probabilities and arrival times per request, and a visualization module turns that output into an image for the user (Handout PDF p.3). Handout PDF p.2 also asks whether the class-diagram modularity problems exist for sequence diagrams.
+No answers were posted for the lecture 09 exercises. The answers below are built from the deck and are not official.
+
+### Example: hurricane tracking
+
+The handout's exercise applies this to a Hurricane Tracking System (HTS) (Handout PDF p.3). A user selects a hurricane from a presented list. The HTS database stores each active hurricane's unique name, current wind speed, location and trajectory. For each request, given the hurricane's name, a simulation module computes the latest wind speed probabilities and arrival times along the most likely trajectory. A visualization module turns that output into an image for the user.
+
+```mermaid
+sequenceDiagram
+    actor U as User
+    participant H as HTS
+    participant DB as HTS Database
+    participant S as Simulation Module
+    participant V as Visualization Module
+    U->>H: requestActiveHurricanes()
+    H->>DB: getActiveHurricanes()
+    DB-->>H: hurricane names
+    H-->>U: list of hurricanes
+    U->>H: selectHurricane(name)
+    H->>S: simulate(name)
+    S->>DB: getHurricaneInfo(name)
+    DB-->>S: wind speed, location, trajectory
+    S->>V: produceImage(probabilities, arrival times)
+    V-->>H: image
+    H-->>U: image
+```
+
+*Suggested answer, not official (Handout PDF p.3; rules from 09 UML p.18).*
+
+The lesson is the p.18 rule. The lifelines are the actor and the components the text names; HTS stands for the system's user-facing side. There are no internal objects such as controllers or a Hurricane data class. The simulation is triggered by each selection, because the text says it runs per request.
+
+### Modularity problems in sequence diagrams
+
+Handout PDF p.2 asks whether the class-diagram modularity problems (p.12) also exist for sequence diagrams. Suggested answer, not official: yes. Requirements units still cannot be encapsulated in design units, and crosscutting concerns such as security, logging or transactions show up everywhere (pp.12, 17).
+
+- **Scattering.** The authorize/authorization exchange with the Authorization component in the p.18 example must be repeated in the sequence diagram of every use case that needs access control.
+- **Tangling.** The ViewInfo diagram on p.18 mixes its main concern (getting patient info) with authorization and error handling (the alt fragment). Add audit logging and it tangles further.
+
+The fix is the same separation of concerns as for text (pp.14-16): model the crosscutting interaction once and add a composition rule that says where it applies, such as "whenever patient data is accessed".
 
 ## State machines for lifecycles
 
 In RE, state machines are popular for the lifecycle of documents and other artefacts, using a simpler subset (p.20): states and transitions with events and optional conditions, few actions (like having no operations in class diagrams), and hierarchical states or orthogonal regions only if they simplify the model.
 
-The handout asks for the lifecycle of a software bug in a tracker such as Bugzilla or Jira, and of a personal flotation device (Handout PDF p.4). An example bug lifecycle:
+The handout asks for the lifecycle of a software bug in a tracker such as Bugzilla or Jira, and of a personal flotation device (PFD) used for aircraft and watercraft (Handout PDF p.4). Both answers below are suggested, not official. An example bug lifecycle:
 
 ```mermaid
 stateDiagram-v2
@@ -102,6 +177,23 @@ stateDiagram-v2
     Verified --> Closed : release ships
     Closed --> [*]
 ```
+
+A PFD lifecycle. The states and events come from the PFD scenarios in the URN exercises: crew inspection (keep, replace or add), take from under the seat and put on, pull the inflation cord or inflate automatically, top up with the tube, and the rescuer deflating it (08 Lecture Exercises results PDF pp.2-4):
+
+```mermaid
+stateDiagram-v2
+    [*] --> Stowed : added under seat by crew
+    Stowed --> Stowed : inspection [ok]
+    Stowed --> Discarded : inspection [defective], replaced
+    Stowed --> Worn : emergency, put on and strap tightened
+    Worn --> Inflated : pull inflation cord or auto inflation
+    Inflated --> Inflated : inflate with tube [not fully inflated]
+    Inflated --> Deflated : rescuer deflates
+    Deflated --> Discarded : retired after use
+    Discarded --> [*]
+```
+
+The lesson is the p.20 subset: states, events and a few [conditions], with no actions needed. A self-transition with a guard (inspection [ok], inflate with tube) is enough for checks that do not change the state. That the device is retired after use is an assumption; the scenarios end at the rescue.
 
 ## Activity diagrams
 
@@ -134,7 +226,39 @@ Handout Exercise 6 describes an order received at an Amazon warehouse (Handout P
 
 Reading it: the decision after Receive Order splits rejected from accepted. A fork after Fill Order starts shipping and invoicing in parallel. The order's object flow runs through Order [Requested] after Receive Order, Order [Filled] after Fill Order, Order [Shipped] after Ship Order and Order [Closed] after Close Order. Send Invoice produces an Invoice object, which Make Payment (customer lane) consumes, and Accept Payment follows. A join waits for both shipping and payment. A merge then lets the rejected branch and the join output share one Close Order and one activity final.
 
-Handout Exercise 8 adds a region interruption (Handout PDF p.6): on a cancel request, an order may be cancelled until its shipment has been received, and a cancelled order need not be closed. Using the exception notation from p.33, the cancel can be modelled as an exception leaving the order-handling actions to a cancel handler, which ends without Close Order.
+Handout Exercise 8 adds a region interruption (Handout PDF p.6): on a cancel request, an order may be cancelled until its shipment has been received, and a cancelled order need not be closed. Suggested answer, not official:
+
+```mermaid
+flowchart TD
+    I(("start")) --> R
+    subgraph Z ["interruptible region"]
+        R["Receive Order"] --> D{"decision"}
+        D -->|"accepted"| F["Fill Order"]
+        F --> FK["fork"]
+        FK --> SH["Ship Order"]
+        E>"cancel request received"]
+    end
+    D -->|"rejected"| M{"merge"}
+    FK --> SI["Send Invoice"]
+    SI --> MP["Make Payment"]
+    MP --> AP["Accept Payment"]
+    SH --> J["join"]
+    AP --> J
+    J --> M
+    M --> C["Close Order"]
+    C --> F1((("activity final")))
+    E ==>|"interrupt (zigzag)"| X["Cancel Order"]
+    X --> F2((("activity final")))
+```
+
+*Exercise 6 with a cancel region; object nodes left out to keep it readable (Handout PDF p.6; notation 09 UML pp.28, 33).*
+
+- **Zone bounds.** The region holds Receive Order through Ship Order, the actions during which a cancel is allowed. Ship Order counts as done once the shipment is received. After that no token is left in the region, so a cancel request is ignored.
+- **Invoicing stays outside.** Send Invoice, Make Payment and Accept Payment are not in the region. Otherwise a pending payment would keep the region open, and a cancel would still be accepted after the shipment arrived.
+- **Event node.** The cancel request is an external event (p.22), drawn as an event node inside the region. Its interrupting edge, the zigzag of p.33, leaves the region to a handler action, Cancel Order.
+- **No Close Order.** Cancel Order goes straight to an activity final. That ends the whole activity (p.28), so any unfinished invoice or payment flow stops too.
+
+The slides show only the zone and zigzag exception notation (p.33). The names "interruptible region" and the flag-shaped event node are general UML knowledge, not on the slides.
 
 ## Activity diagrams versus UCMs
 

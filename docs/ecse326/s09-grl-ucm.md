@@ -51,6 +51,81 @@ The qualitative satisfaction labels are Satisfied, Weakly Satisfied, Unknown, We
 !!! exam "On the exam"
     "What are the key concepts of URN goal models?" (Review p.18). Name the intentional elements (softgoal, goal, task, resource, belief), actors, the links (decomposition, contribution and correlation, dependency), contribution values and strategies with their evaluation (08 URN pp.35, 58).
 
+### Worked models: drawing a goal model
+
+Two exercises ask you to draw a GRL model from a short story. In the diagrams below a subgraph is an actor, a rounded box is a softgoal, a hexagon is a task, a circle is a belief, and an edge label gives the contribution (+ or -).
+
+**Formula 1 bridge.** Should the railings of a bridge across the Montreal race track be boarded up with 2.5 m wooden panels for the race weekend (08 Lecture Exercises results p.6)?
+
+```mermaid
+flowchart BT
+    subgraph DRV["Driver"]
+        SA(["Safety"])
+    end
+    subgraph ORG["Organizer"]
+        TF(["Improve traffic flow<br/>for pedestrians"])
+        WB{{"Bridge with boards"}}
+        NB{{"Bridge without boards"}}
+    end
+    subgraph SPC["Spectator"]
+        SE(["See as much as<br/>possible of the race"])
+    end
+    BE(("It is possible to throw<br/>things from the bridge<br/>onto the race track"))
+    WB -->|"+"| SA
+    WB -->|"+"| TF
+    WB -->|"-"| SE
+    NB -->|"-"| SA
+    NB -->|"-"| TF
+    NB -->|"+"| SE
+    BE -.- NB
+```
+
+Each stakeholder is an actor holding one softgoal. The two options are tasks owned by the organizer, who makes the decision. Each task helps some softgoals and hurts others, which is the trade-off the model exists to show: boards favour the driver and the organizer, no boards favour the spectator. The belief records the rationale for why an open bridge hurts safety.
+
+**PFD with three stakeholders.** Model a personal flotation device for a traveler, an airline and a regulator, using PFD features as tasks (results p.7).
+
+```mermaid
+flowchart BT
+    PIC{{"Pull Inflator Cord"}}
+    IWT{{"Inflate with Tube"}}
+    FOL{{"Foldable"}}
+    FL{{"Flash Light"}}
+    BW{{"Blow Whistle"}}
+    DEM{{"Demo PFD"}}
+    PFD{{"PFD"}}
+    IMP(["Improve safety"])
+    subgraph AIR["Airline"]
+        RW(["Reduce weight to be carried"])
+        FIT(["Fit PFD into available space"])
+        EST(["Ensure safety of travelers"])
+    end
+    subgraph REG["Regulator"]
+        ESE(["Ensure airlines provide<br/>safe travel environment"])
+    end
+    subgraph TRV["Traveler"]
+        HSF(["Have a safe flight"])
+    end
+    PIC -->|"-"| RW
+    IWT -->|"-"| RW
+    FL -->|"-"| RW
+    BW -->|"-"| RW
+    FOL -->|"+"| FIT
+    DEM -->|"+"| ESE
+    PFD -->|"+"| ESE
+    PIC -->|"+"| IMP
+    IWT -->|"+"| IMP
+    FL -->|"+"| IMP
+    BW -->|"+"| IMP
+    DEM -->|"+"| IMP
+    PFD -->|"+"| IMP
+    IMP -->|"+"| HSF
+    IMP -->|"+"| EST
+```
+
+*The slide draws the airline twice, once around each group of its softgoals; it is merged here.*
+
+Features can be used directly as tasks in a goal model (08 URN p.63). The shared softgoal Improve safety sits outside every actor and feeds the traveler and the airline, so one intermediate softgoal replaces many parallel links. The conflict is inside the airline: the cord, tube, light and whistle hurt Reduce weight to be carried, yet through Improve safety they help Ensure safety of travelers.
+
 ### Strategies and evaluation
 
 A **strategy** is one possible solution: a user-defined set of initial satisfaction values for chosen elements, kept separate from the goal model (p.56). An evaluation mechanism executes the strategy by propagating values, usually bottom-up, from the selected tasks to the stakeholder goals. It uses the initial values, the links and contribution types, and any importance set on elements. Strategies can then be compared for trade-off analysis (pp.56-57).
@@ -117,7 +192,28 @@ Here the second strategy wins, with 13.
 !!! exam "On the exam"
     The Review lists "GRL (Goal model)" and "Strategy execution" as key topics (Review p.4). Expect to be given a small goal model and asked to evaluate a strategy. Always evaluate bottom-up, apply min for AND and max for OR/XOR, then do the weighted sums, and finally compare strategies.
 
-Features, indicators and KPIs are the later parts of the URN deck (pp.60-97). A KPI is drawn as a stretched hexagon and a dimension as a dashed rectangle in the legend (p.109), but these are outside the GRL core above.
+Features and indicators are the later parts of the URN deck (pp.60-97). Features in URN are covered in [Section 8](s08-urn-feature-models.md#feature-models-in-urn); indicators follow below. Neither changes the GRL core above.
+
+### Indicators (KPIs)
+
+**Scope note:** indicators were a lecture exercise (08 Lecture Exercises results pp.21-22), but they are not on the Review's key-topic list (Review p.4). Learn the idea and the interpolation below; do not expect them to carry much weight.
+
+Goals alone cannot be measured. An **indicator**, or key performance indicator (KPI), measures a functional or non-functional property in domain units, such as minutes or dollars (08 URN p.87). It is a GRL element, drawn as a stretched hexagon (p.109), that contributes to goals like any other element. A real-world value is fed in, by hand or by a business intelligence tool, and a **conversion function** turns it into a satisfaction value (p.88). There are two kinds:
+
+- **Linear interpolation** (p.90). Three real-world values anchor the scale: the target value maps to 100, the threshold value to 0 and the worst value to -100. Values in between are interpolated linearly.
+- **Mapping** (pp.94-95). Qualitative real-world values are mapped to satisfaction values, for example Yes to 100 and No to 0.
+
+**Worked number (p.90).** Average Travel Time has target 20 min, threshold 40 min and worst 80 min. The Regular Bus takes 56 min, which lies between the threshold and the worst value. Its satisfaction is -100 x (56 - 40) / (80 - 40) = -100 x 16 / 40 = **-40**. That -40 then feeds Minimize travel time through its contribution of 100, and the strategy is evaluated as usual (p.92).
+
+The two exercise answers name indicators for models drawn earlier on this page:
+
+| Goal model | Indicators | Conversion |
+|---|---|---|
+| Formula 1 bridge (results p.21) | Throughput (traffic flow), AvgMinutesOnBridge, ItemsThrownOnRaceTrack | Interpolation from worst, threshold and target values |
+| | SpectatorSatisfaction | Mapping |
+| PFD (results p.22) | #MinutesToPutOn, Buoyancy, Strength (how much weight the PFD can hold) | Interpolation for all three |
+
+The pattern: a quantity with a natural number line uses interpolation, while a judgement such as satisfaction uses a mapping.
 
 ## UCM: scenario models
 
@@ -154,6 +250,55 @@ A stub is a placeholder for a **plug-in map**. A static stub has a single plug-i
 
 **Binding** connects the stub's in-paths and out-paths to the plug-in map's start and end points. In the example, the in-path of the arm system stub is bound to the start of the Arm System map, its end point "armed" is bound to out1 and its end point "not armed" to out2 (p.14). A stub can have several out-paths, which is why "secure home" can lead either on to the commute or to "stay home" (p.6).
 
+### Worked model: PFD scenarios
+
+Exercise #1 asks for a scenario model of the uses of a personal flotation device on a journey: setup and demonstration by the crew, an emergency, and the rescue (08 Lecture Exercises results pp.2-5). The answer uses a root map with one stub per phase. In the diagrams below a circle is a start point, a diamond a stub, a box marked X a responsibility, a stadium an end point, and a blank circle a fork or join. Bracketed labels are conditions.
+
+```mermaid
+flowchart LR
+    S(("begin journey")) --> SD{"Setup and<br/>Demonstration"}
+    SD --> F((" "))
+    F -->|"[emergency]"| EM{"Emergency"}
+    EM --> RS{"Rescue"}
+    RS --> E1(["rescued"])
+    F -->|"[else]"| E2(["reached destination"])
+```
+
+*Root map (results p.5): an OR-fork after setup decides whether the journey ends normally or goes through the Emergency and Rescue plug-ins.*
+
+```mermaid
+flowchart LR
+    subgraph CREW["Crew"]
+        S(("setup")) --> IN["X inspect PFD"]
+        IN -->|"[PFD ok]"| K["X keep"]
+        IN -->|"[PFD defect]"| R["X replace"]
+        IN -->|"[PFD missing]"| A["X add"]
+        K --> J1((" "))
+        R --> J1
+        A --> J1
+        J1 -->|"[more to inspect]"| IN
+        J1 -->|"[else]"| J2((" "))
+        J2 -->|"[else]"| RD["X retrieve demo PFD"]
+        RD --> DM["X demo with PFD"]
+        DM --> PB["X put PFD back"]
+        PB --> E(["ready for journey"])
+        J2 -->|"[screens available]"| PV["X play safety video"]
+        PV --> E
+        J2 -->|"[demo not required]"| E
+    end
+```
+
+*Setup and Demonstration plug-in (results p.2): a loop over the PFDs, then one of three ways to demonstrate.*
+
+The other two plug-ins, in words:
+
+| Plug-in | Components | Path | Notation it shows |
+|---|---|---|---|
+| Emergency (p.3) | Passenger, Crew, PFD | emergency; passenger takes the PFD from under the seat (only if the PFD is foldable) or the crew hands it out; put PFD on; tighten strap; if others need help, passenger and crew both help others; board life raft or exit the means of transport; pull inflation cord; the PFD inflates automatically; [not fully inflated] inflate with tube; exited | OR-forks, an AND-fork and AND-join across two components, responsibilities in three components |
+| Rescue (p.4) | Passenger, PFD, Rescuer | outside; in parallel the passenger blows the whistle and the PFD flashes its light on contact with water (skipped if [battery dead]); [no help in sight] loop back and repeat; [else] the rescuer pulls the person out of the water and deflates the PFD; rescued | AND-fork and AND-join, an OR-fork inside a parallel branch, a loop |
+
+The slides mark whistle, flash light, pull inflation cord, inflate automatically and inflate with tube as **variable features**, and "take PFD from under seat" as present only if the device is Foldable. That is the link back to the feature model in [Section 8](s08-urn-feature-models.md): optional features show up as responsibilities that some products do not have.
+
 ### Scenario definitions and traversal
 
 A UCM does not execute by itself. To analyze it you write a **scenario definition** with three parts (pp.39-41):
@@ -187,7 +332,29 @@ The model is the commuting map with its plug-ins (Lecture Exercises results p.10
 
 **Answer: No.** Traversal reached "armed" but never "not armed" (p.10). The Arm System fork sent it to "armed" because the initial values were not quit and matched; to end at "not armed" the scenario needs quit set. Reaching "in cubicle" is not enough, because every listed end point must be reached.
 
-The two neighbouring exercises use the same model. With initializations not matched, quit, alternative alarm and Car, traversal passes: quit sends Arm System to "not armed", out2 uses the alternative alarm system, and the car plug-in leads on; no elevator arrives, so the timer times out and "take stairs" reaches "in cubicle" (p.11). With not matched, quit, leave anyway and Regular Bus, the answer is no: traversal is stuck at the OR-fork in Regular Bus and does not reach "in cubicle", because no condition selects between take #95 and take #97 (p.12).
+The two neighbouring exercises use the same model and the same expected end points, "not armed" and "in cubicle". Only the start points and initializations change.
+
+**Second scenario (results p.11).** Start point "ready to leave home" only; initializations not matched, quit, alternative alarm, Car.
+
+1. Start at "ready to leave home" and enter Secure Home, then the Arm System plug-in.
+2. At the first OR-fork, [quit] holds, so the path goes straight to the end point **not armed**.
+3. "not armed" is bound to out2. In Secure Home the out2 path reaches an OR-fork; alternative alarm holds, so traversal runs "use alternative alarm system", then "lock door", and leaves Secure Home.
+4. The dynamic stub "commute" selects the Car plug-in: "drive car".
+5. In Take Elevator, "call elevator" leads to the timer. "elevator arrived" is not a start point this time, so no trigger comes. The timer times out and the timeout path runs "take stairs" to **in cubicle**.
+
+**Answer: Yes.** Both expected end points are reached (p.11).
+
+**Third scenario (results p.12).** Start point "ready to leave home" only; initializations not matched, quit, leave anyway, Regular Bus.
+
+1. As before, [quit] sends Arm System to **not armed**, bound to out2.
+2. At the out2 OR-fork, leave anyway holds, so the path goes straight to "lock door" without the alternative alarm.
+3. "commute" selects Regular Bus. Its AND-fork starts two branches. One runs "deal with work email". The other reaches an OR-fork between "take #95" and "take #97".
+4. No initialization selects either bus, so no branch condition holds and traversal is **stuck** at that OR-fork.
+5. The AND-join waits for both branches, so it never fires. "take #96", the Take Elevator plug-in and "in cubicle" are never reached.
+
+**Answer: No.** Traversal is stuck at the OR-fork in Regular Bus and never reaches "in cubicle" (p.12). The lecture's own Regular Bus scenario also initializes #97, which picks a branch, and its highlighted path reaches "in cubicle" (08 URN p.40).
+
+The three answers show the three outcomes: reach a different end point (p.10), pass (p.11), get stuck (p.12).
 
 !!! exam "On the exam"
     "What are the key concepts of Use Case Maps?" (Review p.18). Paths with start and end points; responsibilities; OR-fork/join and AND-fork/join; waiting places and timers; static and dynamic stubs with plug-in maps and bindings; components; conditions and failure handling (08 URN pp.5-24, 110-111). The Review also lists UCM notation and scenario execution as key topics (Review p.4).

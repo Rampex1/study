@@ -68,6 +68,18 @@ Domain requirements (pp.29-32):
 - Examples: the Z39.50 database standard for a library system, and Ontario's health information privacy act.
 - Two problems: they are written in domain language that engineers may not understand, and domain experts leave them implicit as tacit knowledge ("it's obvious").
 
+**Example: seal surveillance (p.30, Exercise #4).** A multi-year project tracks seals in the North with transmitting tags. Tags are hard and dangerous to attach, and the slide's stated problem is that batteries last several weeks while the project spans many years (p.30). The exercise asked which tag to choose:
+
+| Option | Transmits every | Lifetime | Cost |
+|---|---|---|---|
+| 1 | 60 min | 1 year | $4500 |
+| 2 | 40 min | 9 months | $4500 |
+| 3 | 40 min | 2 years | $5500 |
+
+On the specs alone, the longest-lived tag looks best. The domain constraint changes that: tags are attached to the seals' fur, and seals lose their fur every 9 months (01 Lecture Exercises p.8). No tag stays on a seal longer than 9 months, so any lifetime beyond that is wasted. Option 2 then wins: it transmits as often as Option 3, costs the same as Option 1, and its 9 months match the time a tag actually stays on. The results slide gives only the constraint; the choice of Option 2 follows from it.
+
+The lesson is that knowledge about the environment, not about the software, decided which solution satisfies the requirement. A biologist would find the moulting cycle obvious and might never mention it, which is the tacit-knowledge problem above (p.32).
+
 ## Types of requirements
 
 ```mermaid

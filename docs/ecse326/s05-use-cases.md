@@ -126,7 +126,32 @@ Postcondition: the cabin is at the User's floor.
 | 5a | Floor Sensor fails | System keeps moving to the last floor, stops with the emergency brakes, keeps the door closed; ends in failure |
 | 7a | Door fails to open | System marks the elevator out of service; ends in failure |
 
-Ride Elevator is nearly the same, but starts with the User inside the cabin pressing an interior button, and adds closing the door before the move (04 Lecture Exercises Part 2 p.4). Because both share the arrival sequence, the results suggest refactoring it into a separate Elevator Arrival use case that both include. The Take Elevator case in the lecture refers to such cases in its steps (04 Elicitation Techniques Part 2 p.23).
+Only the 2a row is given on the exercise slide; the others are the answer (04 Lecture Exercises Part 2 pp.2-3). A range such as 2-7 means the condition can arise at any of those steps.
+
+The lecture's Take Elevator case sits one level up: 1. User calls elevator (a reference to Call Elevator), 2. upon arrival, User walks into the cabin, 3. User rides elevator (a reference to Ride Elevator). It already has 1a (cabin at the floor, continue at step 2), 1b (User already inside, continue at step 3) and 2a (no elevator within 5 minutes, User gives up, failure) (04 Elicitation Techniques Part 2 p.23). The exercise adds one more (04 Lecture Exercises Part 2 p.3):
+
+- **2b:** The elevator arrives but is full. **2b.1:** Use case continues at step 1.
+
+The slide labels the substep "2a.1", a typo: a substep takes its parent's label, so it is 2b.1. The lesson is that an alternative can loop back to an earlier step, here calling the elevator again.
+
+**Ride Elevator.** Actors: User, Interior Floor Button, Motor, Floor Sensor, Door. Intention: the User wants to ride to the destination floor. Precondition: the User is in the cabin and the cabin is not at the destination floor (04 Lecture Exercises Part 2 p.4).
+
+| Step | Action | Type |
+|---|---|---|
+| 1 | User presses the Interior Floor Button, telling the System which floor she wants | Input |
+| 2 | System acknowledges the request | Output |
+| 3 | System tells the Door to close | Output |
+| 4 | System schedules arrival at the chosen floor | System processing |
+| 5 | System tells the Motor to move toward that floor | Output |
+| 6 | Floor Sensor tells the System the cabin is approaching the floor | Input |
+| 7 | System tells the Motor to stop | Output |
+| 8 | System tells the Door to open | Output |
+
+Alternative: **2a:** the same request already exists. **2a.1:** System ignores the request; use case continues at step 6. Postcondition: the cabin is at the destination floor.
+
+So steps 1 and 6 are inputs, steps 2, 3, 5, 7 and 8 are outputs, and step 4 is system processing (p.4). The test is the subject of the sentence: an actor acting on the System is input, the System acting on an actor is output. Hardware counts as an actor here, so "System tells the Motor" is output. Compare Call Elevator's 2a, which ends in success: the caller can simply wait. In Ride Elevator the User still has to get to her floor, so 2a rejoins the main scenario at step 6 instead of ending.
+
+Steps 4-8 match Call Elevator's steps 3-7. The results suggest refactoring that sequence into a separate Elevator Arrival use case that both include (p.4).
 
 ### Use case diagrams
 
@@ -155,6 +180,74 @@ The extension is often guarded by a condition and a named extension point (p.31)
 
 Enroll in University always includes Enroll in Course. Perform Security Check extends it at the extension point XPCheck, after the Registrar enters the applicant's details, and involves the RCMP Security System. Enroll Family Member of Staff specializes it, adding preconditions and overriding steps such as the form and billing rate (pp.40-42).
 
+The include shows up in the text too. Step 10 of Enroll in University (UC19) reads "Registrar enrolls the Applicant in courses (UC25)" (04 Lecture Exercises Part 2 p.13). The exercise asks for UC25 itself (p.14):
+
+**Enroll in Course (UC25).** Actors: Registrar, Applicant. Intention: the Registrar wants to enroll the Applicant in the courses on her application form. Precondition: the Registrar is logged in and the Applicant has been added to the System as a student.
+
+Main scenario, repeated for each course listed on the application form:
+
+1. Registrar tells the System to enroll the Applicant in a new course.
+2. System displays the Enroll Student Screen.
+3. Registrar inputs the course number and term.
+4. System determines that the Applicant is allowed to take the course.
+5. System adds the Applicant to the course registration list and informs the Registrar.
+
+Alternative: **4a:** the course is already full. **4a.1:** System informs the Registrar that the Applicant cannot be enrolled; use case continues with the next course on the form. Postcondition (success): the Applicant is registered for each listed course where she is eligible and space is available.
+
+Two lessons. A loop is written once, as a "for each" line above the steps. A failure inside the loop skips one course, not the whole use case, so 4a continues with the next course rather than ending.
+
+**Moving the elevator boundary.** The exercise diagram names its subject Elevator Control System. User is outside, and so is the hardware, as actors: Exterior Floor Button, Interior Floor Button, Motor, Floor Sensor and Door. Inside, Take Elevator includes Call Elevator and Ride Elevator, and both include Elevator Arrival (04 Lecture Exercises Part 2 p.5). Rename the subject Elevator System, keeping the same content, and the hardware is now part of the system. The hardware actors disappear and the diagram shrinks to one actor, User, associated with one use case, Take Elevator (p.6). Same behaviour, different boundary, different diagram.
+
+The wider boundary also brings in new actors with their own goals (p.6):
+
+```mermaid
+flowchart LR
+    U["User"]
+    T["Technician"]
+    subgraph ES["Elevator System"]
+        TE(["Take Elevator"])
+        SE(["Service Elevator"])
+        PM(["Program Move-In and Restricted Floor"])
+        HE(["Handle Emergency"])
+    end
+    BM["Building Manager"]
+    FD["Fire Department"]
+    U --- TE
+    T --- SE
+    PM --- BM
+    HE --- FD
+    HE -.->|"extend"| TE
+```
+
+Handle Emergency extends Take Elevator: an emergency interrupts a normal ride only when it happens, and Take Elevator runs fine without it.
+
+**Restructuring a bad diagram: the coffee maker.** The lecture shows a coffee maker diagram with about thirty use cases. Nearly every small step is its own ellipse joined by include or extend: insert card, insert coins, return change, choose water temperature, have extra sugar, water supply off, power on, warm up. The slide's note is to use include and extend sparingly (04 Lecture Exercises Part 2 p.7). The restructured answer keeps only real goals (p.8):
+
+```mermaid
+flowchart LR
+    E["Employee"]
+    M["Maintainer"]
+    subgraph CM["Coffee Maker"]
+        PC(["Prepare Coffee"])
+        PAY(["Pay"])
+        RN(["Resume Normal Operation"])
+        SM(["Switch to Maintenance Mode"])
+        RF(["Refill"])
+        CL(["Clean"])
+    end
+    B["Bank"]
+    M -->|"is-a"| E
+    E --- PC
+    PC -.->|"include"| PAY
+    PAY --- B
+    M --- RN
+    M --- SM
+    M --- RF
+    CL -.->|"extend"| RF
+```
+
+The "is-a" arrow stands for UML generalization, a solid line with a hollow triangle at Employee. Maintainer is an Employee, so it inherits Prepare Coffee. Prepare Coffee always includes Pay, and the Bank is a secondary actor on Pay. Clean extends Refill as an optional add-on. Choices such as sugar, milk, cup type and payment method become steps and alternatives inside the specifications, not ellipses. A diagram is a table of contents for user goals, not a functional decomposition.
+
 !!! exam "On the exam"
     "Which relationships exist in a UML Use Case Diagram?" and "Being able to draw use case diagrams" are Review study questions (Review p.15). Relationships: association (actor to use case), include, extend, actor generalization and use case generalization. To draw one: set the boundary and name the system, put actors outside it, put one ellipse per use case inside, join actors with plain lines, point include arrows from base to included, extend arrows from extension to base, and generalization triangles at the general element (04 Elicitation Techniques Part 2 pp.24, 27-31, 39).
 
@@ -167,7 +260,21 @@ Findings and rules from the slides:
 - Cover variations, exceptions and invalid input, do main scenarios first and avoid deep include hierarchies (p.45).
 - Write use cases before the diagram, do not describe the user interface, and when in doubt leave it out (p.47).
 
-A price-alert review exercise found typical mistakes: missing title, an input without a paired system output, numbering gaps, over-specified concrete data, order-insensitive steps not merged, no "continues at step" on an alternative, and missing alternatives such as an already-subscribed product or a bad email address (04 Lecture Exercises Part 2 pp.9-11). Widening the boundary from Elevator Control System to Elevator System adds actors such as Technician, Building Manager and Fire Department (p.6).
+A review exercise applies these rules to a faulty price-alert use case, UC14. Its main scenario reads: 1. Customer indicates she wants to sign up for price updates; 2. Customer inputs her name; 3. Customer inputs her email address; 5. Customer inputs "Samsung QN55Q8F Flat 55" QLED 4K Ultra HD Smart TV" as the product; 6. System confirms the sign-up. Its only alternative is "2.1: Customer does not enter her name / 2.1a: System informs Customer about the error" (04 Lecture Exercises Part 2 p.9). The results find nine mistakes (pp.9-11):
+
+| Mistake | Fix |
+|---|---|
+| No title | Add one: Sign up for Price Alerts |
+| Step 1 input has no paired output | Add "2. System displays the registration form" |
+| Steps 2-5 are separate, though their order does not matter | Merge them into one input step |
+| Target price never entered | Customer must also input the target price |
+| Step 4 missing from the numbering | Number consecutively |
+| Concrete product named | Say "product specification", not a real TV model |
+| Alternative numbered 2.1 / 2.1a | Use 2a for the condition and 2a.1 for its step |
+| Alternative never says where it goes | Add "use case continues at step 2" |
+| Missing exceptions and alternatives | Invalid email address or product; Customer already signed up for this product |
+
+The numbering fix follows the lecture's convention: a letter marks an alternative, a dot number marks a step inside it (04 Elicitation Techniques Part 2 p.22). The missing target price is a completeness error: an alert cannot fire without a price to compare against.
 
 ## User stories
 
@@ -208,14 +315,58 @@ The INVEST mnemonic, from Bill Wake, lists six characteristics (p.56):
 | S | Small | A few person-days at most |
 | T | Testable | You can tell when it is done |
 
-Level of detail matters. "As a team member, I can view iteration status" is too broad, while a story that names a table with ranks, sizes and a red expand button is too detailed. A well-sized story is "view the iteration's stories and their status with main fields" (p.57). The exercise stories on personal flotation devices follow the format from several viewpoints: flight attendant, passenger, rescuer and airline safety manager (04 Lecture Exercises Part 2 p.16). Effort is estimated in story points (p.71).
+Level of detail matters. "As a team member, I can view iteration status" is too broad, while a story that names a table with ranks, sizes and a red expand button is too detailed. A well-sized story is "view the iteration's stories and their status with main fields" (p.57). Effort is estimated in story points (04 Elicitation Techniques Part 2 p.71).
+
+The exercise asks for user stories about personal flotation devices (life vests on a plane). The answer takes one viewpoint per stakeholder (04 Lecture Exercises Part 2 p.16):
+
+1. As a flight attendant, I want the personal flotation device to be easily storable so that the demonstration of the device is more streamlined.
+2. As a flight attendant, I want it to be fast and simple to put on the personal flotation device so that an emergency situation can be handled more smoothly.
+3. As a passenger, I want the personal flotation device to be durable and sufficiently buoyant so that my chances of survival increase.
+4. As a rescuer, I want the personal flotation device to be strong enough so that I can lift a passenger out of the water with it.
+5. As a safety manager of an airline company, I want to provide a personal flotation device for each passenger and crew member on a plane.
+
+The domain is a physical product, not software, and the template still works. Story 5 has no "so that" clause, which the template allows because the benefit is optional. Words such as "easily", "fast" and "strong enough" are not testable yet; the acceptance criteria below fix that.
+
+**INVEST against good requirements.** Another exercise asks how INVEST lines up with the characteristics of a good requirement (p.18):
+
+| INVEST | Good requirement |
+|---|---|
+| Independent | No match |
+| Negotiable | Prioritized |
+| Valuable | Needed |
+| Estimable | Clear, unambiguous, precise, consistent |
+| Small | One thought |
+| Testable | Testable |
+| Specific template | Specific sentence structure |
+| No match | Feasible |
+
+Four of the six letters map onto a requirement quality, and Testable maps onto itself. The slide leaves Independent and Feasible unmatched. Both sides also prescribe a fixed form: a story template for stories, a sentence structure for requirements.
 
 !!! exam "On the exam"
     "Being able to write good user stories" and "What are important characteristics of user stories?" are Review study questions (Review p.16). Write each story with role, goal and benefit, at a testable and moderate size. Characteristics: independent, negotiable, valuable, estimable, small, testable (INVEST) (04 Elicitation Techniques Part 2 pp.51, 56-57).
 
 ### Acceptance criteria
 
-A story is brief, so many details remain open: how many photos, one at a time or as a slideshow, what a cancellation refund looks like and how far ahead cancelling is allowed (p.61). Acceptance criteria answer these by stating what to verify. They show how inputs are handled (for a train-search story, no past dates, an error for a missing train number) and what outputs appear (the result fields and which trains are listed) (pp.64-65). They can go beyond function to performance and other non-functional criteria, and defining them before assigning story points gives a better effort estimate (p.71). In the flotation exercise, for example, "put on in under one minute by an able-bodied passenger" makes "fast and simple" checkable (04 Lecture Exercises Part 2 p.21).
+A story is brief, so many details remain open: how many photos, one at a time or as a slideshow, what a cancellation refund looks like and how far ahead cancelling is allowed (p.61). Acceptance criteria answer these by stating what to verify. They show how inputs are handled (for a train-search story, no past dates, an error for a missing train number) and what outputs appear (the result fields and which trains are listed) (pp.64-65). They can go beyond function to performance and other non-functional criteria, and defining them before assigning story points gives a better effort estimate (04 Elicitation Techniques Part 2 p.71).
+
+The flotation stories above get these criteria, each starting "Verify that" (04 Lecture Exercises Part 2 pp.21-23):
+
+| Story | Acceptance criteria |
+|---|---|
+| 1. Easily storable (flight attendant) | Removal from storage to ready for demonstration takes no longer than 45 seconds |
+| 2. Fast and simple to put on (flight attendant) | An able-bodied passenger puts on their device in under one minute; an able-bodied passenger puts on their own and then helps a child put on theirs in under three minutes |
+| 3. Durable and buoyant (passenger) | Inflated buoyancy is at least 35 lbs (150 N); inflated volume is at least 970 cu. in. (16 L); the survivor locator light is water-activated and TSO-C85 approved; the device still works with one punctured inflatable buoyancy cell |
+| 4. Strong enough to lift (rescuer) | The device holds a 120 kg person, lifted by the shoulder pieces, for at least three minutes |
+| 5. One per person (safety manager) | An adult-size device fits into an 8" x 6" x 3" space; the device "needs to be inspected not less than every 60 months" |
+
+Each vague word becomes a number with a unit and a condition: "fast" becomes one minute for an able-bodied passenger. A single story can need several criteria, and most of these are non-functional (time, force, size).
+
+The same exercise set gives a second train story, a route search: "As a passenger, I want to find arrivals and departure information by departure station and arrival station for a specific date so that I can find all trains for a specific route." Its criteria (04 Lecture Exercises Part 2 pp.24-25):
+
+- *Inputs:* departure and arrival stations can only be entered from a predefined list. A past date cannot be entered, and a date is accepted only if a train schedule exists for it. An error message appears if either station is not picked from the list or no date is entered.
+- *Outputs:* the result lists trains leaving the departure station after the current time; trains that have already left are excluded. For each train in the list it shows the train number, status (scheduled, approaching, en route), departure station name and code, departure time with time zone, trip duration, arrival station name and code, and arrival time with time zone. An option gives a more detailed view of each train.
+
+Reuse the train-number criteria as a pattern: one group for input handling, one for outputs. What changes is that a route search returns a list, so each output criterion says "for each train in the list", and the list needs a filter (only trains not yet departed).
 
 Stories can be too vague or incomplete and miss system-wide non-functional requirements (p.71). More detail is warranted when development is outsourced or the team distributed, less when customers are closely involved (pp.66-67).
 

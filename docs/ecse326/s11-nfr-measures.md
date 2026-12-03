@@ -158,7 +158,25 @@ For example, 20 errors are seeded. Testers find 15 of the seeded ones and detect
 
 Quality requirements often conflict, so they must be prioritized (p.37). Maintainability conflicts with robustness (a simple design against one that monitors run time and recovers). Performance conflicts with security, reuse and portability. Quality can also conflict with functional requirements, such as performance against unlimited undo.
 
-The existing attribute lists are not complete. Qualities like fun, cool, beautiful or exciting matter in some domains. Often it is better to let customers brainstorm first, then refine such goals into measurable requirements (handout p.2).
+### Fun, cool, beautiful, exciting
+
+The existing attribute lists are not complete. The lecture exercise asks about NFRs for being fun, cool, beautiful or exciting: in which application domains they matter, and how to measure them. Its advice is to let customers brainstorm such qualities before proposing the conventional NFR categories, and in any case to refine them into measurable requirements (10 NFRs handout p.2).
+
+**No official answer was posted.** The answer below is built from the lecture deck.
+
+**Domains.** These NFRs matter where the experience is the product or decides whether people use it: video games and entertainment, consumer apps and websites, toys and consumer devices. The deck itself uses video games as its example of a domain with its own measures (p.33). ISO 9126 already lists attractiveness as a usability subcharacteristic, which is the nearest standard home for "beautiful" (p.9).
+
+**Measurement.** Replace the subjective word with a measure and a fit criterion (p.11). The deck's tools carry over:
+
+| Approach | Deck basis | Applied to "fun" |
+|---|---|---|
+| User ratings and surveys on a scale | Satisfaction ratio per user class; "very good" or better for at least 80% of customers polled after 3 months (p.26) | At least 80% of polled players rate the game 4 or more on a 1 to 5 fun scale after one month |
+| Comparison with a reference | "As usable as the existing system" for at least 75% of users (p.26) | At least 70% of a test panel judge the new design at least as attractive as the current one |
+| Proxy (secondary) indicators | Secondary indicators such as user errors; usage ratio (pp.26, 34) | Average session length, share of players who return within a week |
+| Prototype measurement | Measure the attributes of a prototype before delivery (p.34) | Rate a playable prototype with target users |
+| Three-level fit criterion | Outstanding, target, minimum (p.11) | Share of players rating it fun: 90% / 80% / 70% |
+
+The deck gives the patterns; the domains and the "applied" column are synthesized from them.
 
 ## Quiz
 
@@ -172,6 +190,7 @@ The existing attribute lists are not complete. Qualities like fun, cool, beautif
   {"type": "mcq", "q": "40 errors are seeded into a program. Testers find 16 of the seeded errors and detect 50 errors in total, including the seeded ones. What is the Monte Carlo estimate of the total number of bugs?", "options": ["20", "125", "13", "200"], "answer": 1, "why": "detected seeded / seeded = detected total / total bugs, so total = 50 x 40 / 16 = 125 (10 NFRs p.36)."},
   {"type": "mcq", "q": "Which is a security measure named in the lecture?", "options": ["Percentage of successful attacks", "Cyclomatic complexity", "Mean time to port", "Number of mouse clicks to a function"], "answer": 0, "why": "Percentage of successful attacks is listed with other security measures; the others belong to maintainability, portability and usability (10 NFRs pp.23, 25, 27, 30)."},
   {"type": "tf", "q": "Redundant components improve availability by lowering the MTTR.", "answer": false, "why": "Redundant components improve MTBF; modifiability of components is what improves MTTR (10 NFRs p.21)."},
-  {"type": "open", "q": "Rewrite the vague requirement \"the system shall be fast and user friendly\" as measurable requirements.", "model": "Performance: with 500 concurrent users, the search page shall return results within 2 seconds for at least 90% of queries (p.16), stating load, platform and scope (p.19). Usability: at least 90% of first-time users shall complete a ticket purchase within 3 minutes after a 30-minute introduction (p.26). Each has a measure, a threshold and a condition, so it can be tested, and the values should be negotiated with a rationale (pp.11-12)."}
+  {"type": "open", "q": "Rewrite the vague requirement \"the system shall be fast and user friendly\" as measurable requirements.", "model": "Performance: with 500 concurrent users, the search page shall return results within 2 seconds for at least 90% of queries (p.16), stating load, platform and scope (p.19). Usability: at least 90% of first-time users shall complete a ticket purchase within 3 minutes after a 30-minute introduction (p.26). Each has a measure, a threshold and a condition, so it can be tested, and the values should be negotiated with a rationale (pp.11-12)."},
+  {"type": "open", "q": "In which application domains do NFRs about being fun, cool, beautiful or exciting matter, and how can they be measured?", "model": "No official answer was posted (10 NFRs handout p.2). Domains: video games and entertainment, consumer apps and websites, toys and consumer devices, where the experience drives use; the deck uses video games as its domain-specific example (p.33). Measure them by refining the word into a fit criterion (p.11): user ratings on a scale, e.g. at least 80% of polled players rate the game 4 or more out of 5 for fun after one month (pattern from p.26), comparison with an existing product, proxy indicators such as session length or return rate, or measuring a prototype (p.34)."}
 ]
 </script>
