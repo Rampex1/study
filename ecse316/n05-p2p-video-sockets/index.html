@@ -1589,6 +1589,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#concept-map" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Concept map
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#p2p-architecture" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1979,6 +1990,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#concept-map" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Concept map
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#p2p-architecture" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2142,6 +2164,10 @@
 <h1 id="n5-p2p-distribution-video-streaming-and-sockets">N5. P2P distribution, video streaming and sockets</h1>
 <p><em>Lecture 2 (L02), Network applications, pp. 73–102</em></p>
 <p>This page finishes the application layer. It starts with the one calculation from this lecture that Midterm 1 tested: the minimum time to distribute a file to <span class="arithmatex">\(N\)</span> peers, client-server against peer-to-peer, and how each bound grows with <span class="arithmatex">\(N\)</span>. Then it covers video streaming (encoding, playout buffering, DASH and CDNs) and the socket calls that a UDP or TCP client and server make. The architectures and the TCP/UDP services are those of <a href="../n03-http/">N3</a>; the rates and times are the transmission-time ideas of <a href="../n02-delay-throughput/">N2</a>.</p>
+<h2 id="concept-map">Concept map</h2>
+<p>How this section's ideas connect, with an example for each. Click a concept, then <strong>Explain</strong>, for its example and lecture references; the example cards sit under the map. <a href="../maps/n05-concepts.html" target="_blank">Open full screen</a></p>
+<iframe class="concept-map" src="../maps/n05-concepts.html" title="N5 concept map" loading="lazy"></iframe>
+
 <h2 id="p2p-architecture">P2P architecture</h2>
 <p>A <strong>pure P2P</strong> architecture has <strong>no always-on server</strong> (L02 p.74). Arbitrary end systems communicate directly, and peers are connected only intermittently and change IP addresses. The slide's examples are file distribution (BitTorrent), streaming (KanKan) and VoIP (Skype). The comparison with client-server is in <a href="../n03-http/#application-architectures">N3</a>; the key property is <strong>self-scalability</strong>: every new peer brings demand, but it also brings upload capacity.</p>
 <h2 id="the-file-distribution-model">The file distribution model</h2>

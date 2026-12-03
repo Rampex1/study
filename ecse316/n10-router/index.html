@@ -1729,6 +1729,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#concept-map" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Concept map
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#forwarding-routing-and-the-two-planes" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1951,6 +1962,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#concept-map" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Concept map
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#forwarding-routing-and-the-two-planes" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2086,6 +2108,10 @@
 <h1 id="n10-the-network-layer-data-plane-and-router-architecture">N10. The network layer: data plane and router architecture</h1>
 <p><em>Lecture 10 (L10), Network layer: data plane, pp. 1–29</em></p>
 <p>The network layer carries a segment from the sending host to the receiving host, and every router on the way takes part. This page looks inside one router: how it splits work between the data plane and the control plane, how an input port picks the output with a longest-prefix-match lookup, how the switching fabric moves packets, where queues build up, and how the output port decides what to drop and what to send next. IP itself, its datagram format and its addresses, is <a href="../n11-ip/">N11</a>.</p>
+<h2 id="concept-map">Concept map</h2>
+<p>How this section's ideas connect, with an example for each. Click a concept, then <strong>Explain</strong>, for its example and lecture references; the example cards sit under the map. <a href="../maps/n10-concepts.html" target="_blank">Open full screen</a></p>
+<iframe class="concept-map" src="../maps/n10-concepts.html" title="N10 concept map" loading="lazy"></iframe>
+
 <h2 id="forwarding-routing-and-the-two-planes">Forwarding, routing and the two planes</h2>
 <p>The network layer runs in <strong>every host and router</strong>, unlike the transport layer (L10 p.2):</p>
 <ul>

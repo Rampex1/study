@@ -1701,6 +1701,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#concept-map" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Concept map
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#congestion-and-flow-control" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1951,6 +1962,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#concept-map" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Concept map
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#congestion-and-flow-control" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2086,6 +2108,10 @@
 <h1 id="n9-congestion-control">N9. Congestion control</h1>
 <p><em>Lecture 8 (L08), Transport layer, pp. 81–98</em></p>
 <p>Congestion happens when too many sources send too much data too fast for the network to handle. This page explains what congestion costs, the two ways to control it, and how a TCP sender does it: a congestion window, cwnd, that grows by slow start and additive increase and shrinks on every loss. Midterm 2 asked for cwnd round by round, then for ssthresh and cwnd after a triple-duplicate-ACK loss and, on another connection, after a timeout, and for the number of bytes a sender may still send. The loss signals TCP reacts to, timeouts and triple duplicate ACKs, are in <a href="../n08-tcp/#fast-retransmit">N8</a>.</p>
+<h2 id="concept-map">Concept map</h2>
+<p>How this section's ideas connect, with an example for each. Click a concept, then <strong>Explain</strong>, for its example and lecture references; the example cards sit under the map. <a href="../maps/n09-concepts.html" target="_blank">Open full screen</a></p>
+<iframe class="concept-map" src="../maps/n09-concepts.html" title="N9 concept map" loading="lazy"></iframe>
+
 <h2 id="congestion-and-flow-control">Congestion and flow control</h2>
 <p>Congestion, informally, is "too many sources sending too much data too fast for the network to handle" (L08 p.81). It shows up as:</p>
 <ul>
