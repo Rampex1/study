@@ -10,14 +10,14 @@ How this section's ideas connect, with an example for each. Click a concept, the
 
 ## What a requirement is
 
-A requirement states a need together with the constraints and conditions attached to it (the IEEE 29148 wording, 01-Fundamentals p.10). The lecture breaks that down into properties:
+A requirement states a need together with the constraints and conditions attached to it (the IEEE 29148 wording, 01-Fundamentals p.10). Its properties:
 
 - It is short and concise.
 - It says something about the system.
 - All stakeholders agree it is valid.
 - It helps solve the customer's problem.
 
-Requirements capture stakeholder needs and serve as an agreement among stakeholders. They do not describe how the solution works, and they do not capture the cost of the system (Exercise #2, results deck).
+Requirements capture stakeholder needs and serve as an agreement among stakeholders. They do not describe how the solution works, and they do not capture the cost of the system (01 Lecture Exercises p.4).
 
 **Requirements engineering (RE)** is a set of activities for eliciting, analyzing and communicating the purpose of a system and the contexts it will be used in. It is explicitly not a phase or stage. It bridges stakeholder needs in the real world and what technology makes possible (01-Fundamentals p.11). A **stakeholder** is anyone who is affected by the system-to-be or has a stake in its development (p.11; 03 Elicitation p.4). That includes customers and users, but also owners, domain experts, developers, regulators and others, and all of them need to be identified. Section 3 lists the typical roles.
 
@@ -26,11 +26,11 @@ Requirements capture stakeholder needs and serve as an agreement among stakehold
 
 ## Why requirements matter
 
-- Failure cases on the slides: Mars Climate Orbiter (metric vs English units between two teams, p.4), Quebec's GIRES (could not cope with changing requirements, cancelled 2003, p.5), the Canadian Gun Registry (over 2000 change requests, p.6), the Phoenix payroll system (p.7).
+- Failure cases: Mars Climate Orbiter (metric vs English units between two teams, p.4), Quebec's GIRES (could not cope with changing requirements, cancelled 2003, p.5), the Canadian Gun Registry (over 2000 change requests, p.6), the Phoenix payroll system (p.7).
 - Defect data: 56% of defects originate in requirements, and 82% of the effort to fix defects is spent on those introduced there (p.16).
-- Defects introduced early and left unrepaired are very costly, and many defects are introduced early (Exercise #2).
+- Defects introduced early and left unrepaired are very costly, and many defects are introduced early (01 Lecture Exercises p.5).
 - Typical process problems: missing expertise, incomplete or over-optimistic initial ideas, tools whose complexity outweighs their benefit, and change management (p.13).
-- The Standish Group Chaos Report (2015) is the source for project-size and agile-vs-waterfall success data (pp.17-19). Slides add that project size matters, and that agility also lets projects fail and restart faster (p.19).
+- The Standish Group Chaos Report (2015) is the source for project-size and agile-vs-waterfall success data (pp.17-19). Project size matters, and that agility also lets projects fail and restart faster (p.19).
 - Success factors named afterward: emotional maturity (soft skills, consensus building) and modest execution (few, automated process parts) (pp.20-21).
 
 !!! exam "On the exam"
@@ -38,7 +38,7 @@ Requirements capture stakeholder needs and serve as an agreement among stakehold
 
 ### Agile myth
 
-"Agile development does not need requirements" is a myth. Agile teams capture requirements by other means such as user stories, acceptance tests and wireframes (Exercise #2, results deck).
+"Agile development does not need requirements" is a myth. Agile teams capture requirements by other means such as user stories, acceptance tests and wireframes (01 Lecture Exercises p.6).
 
 ### Coping with change
 
@@ -62,7 +62,7 @@ Further points (pp.25-26):
 - Software requirements are derived from system requirements. Hardware, and often the OS, sit in the environment of the software.
 - Software RE is a special case of RE, and software is only part of systems engineering.
 
-Exercise #3 gave a worked set for an aircraft flotation device:
+**Worked example: an aircraft flotation device** (01 Lecture Exercises p.7):
 
 - Business: the transport agency wants better survival odds after a water landing.
 - User: passengers wear an inflated device when leaving the aircraft.
@@ -74,7 +74,7 @@ Domain requirements (pp.29-32):
 - Examples: the Z39.50 database standard for a library system, and Ontario's health information privacy act.
 - Two problems: they are written in domain language that engineers may not understand, and domain experts leave them implicit as tacit knowledge ("it's obvious").
 
-**Example: seal surveillance (p.30, Exercise #4).** A multi-year project tracks seals in the North with transmitting tags. Tags are hard and dangerous to attach, and the slide's stated problem is that batteries last several weeks while the project spans many years (p.30). The exercise asked which tag to choose:
+**Worked example: seal surveillance (p.30; 01 Lecture Exercises p.8).** A multi-year project tracks seals in the North with transmitting tags. Tags are hard and dangerous to attach, and the problem is that batteries last several weeks while the project spans many years. Which tag should the project choose?
 
 | Option | Transmits every | Lifetime | Cost |
 |---|---|---|---|
@@ -82,7 +82,7 @@ Domain requirements (pp.29-32):
 | 2 | 40 min | 9 months | $4500 |
 | 3 | 40 min | 2 years | $5500 |
 
-On the specs alone, the longest-lived tag looks best. The domain constraint changes that: tags are attached to the seals' fur, and seals lose their fur every 9 months (01 Lecture Exercises p.8). No tag stays on a seal longer than 9 months, so any lifetime beyond that is wasted. Option 2 then wins: it transmits as often as Option 3, costs the same as Option 1, and its 9 months match the time a tag actually stays on. The results slide gives only the constraint; the choice of Option 2 follows from it.
+On the specs alone, the longest-lived tag looks best. The domain constraint changes that: tags are attached to the seals' fur, and seals lose their fur every 9 months (01 Lecture Exercises p.8). No tag stays on a seal longer than 9 months, so any lifetime beyond that is wasted. Option 2 then wins: it transmits as often as Option 3, costs the same as Option 1, and its 9 months match the time a tag actually stays on.
 
 The lesson is that knowledge about the environment, not about the software, decided which solution satisfies the requirement. A biologist would find the moulting cycle obvious and might never mention it, which is the tacit-knowledge problem above (p.32).
 
@@ -98,7 +98,7 @@ flowchart TD
     S -->|refined into| HW["Hardware"]
 ```
 
-Levels and types are independent. A requirement has a type (functional or non-functional) and sits at a level (business, user, system, software). At every level there are both functional and non-functional requirements, and goals can appear at any level (Exercise #5, results deck).
+Levels and types are independent. A requirement has a type (functional or non-functional) and sits at a level (business, user, system, software). At every level there are both functional and non-functional requirements, and goals can appear at any level. System requirements may be refined into hardware or software requirements (01 Lecture Exercises p.10).
 
 | Item | Gist | Verifiable? |
 |---|---|---|
@@ -121,8 +121,8 @@ Goals are used to discover and evaluate verifiable requirements. Every requireme
 
 - NFRs matter because if they are not met the system is useless. They are hard to state precisely early, and imprecise ones are hard to verify (p.37).
 - Other names: quality requirements, quality of service, extra-functional requirements.
-- The lecture's first grouping has three categories (pp.37-38): performance requirements (usability, efficiency, reliability, maintainability, reusability, with security noted too), design constraints (platform, technology), and commercial constraints (process, cost, delivery date).
-- The second taxonomy (Kotonya and Sommerville, p.39) is shown below. The slide notes that other ontologies exist.
+- One grouping has three categories (pp.37-38): performance requirements (usability, efficiency, reliability, maintainability, reusability, with security noted too), design constraints (platform, technology), and commercial constraints (process, cost, delivery date).
+- The second taxonomy (Kotonya and Sommerville, p.39) is shown below. Other taxonomies also exist.
 
 ```mermaid
 flowchart TD
@@ -145,8 +145,6 @@ flowchart TD
     E3 --> EP["Privacy"]
     E3 --> ES["Safety"]
 ```
-
-This taxonomy is from Kotonya and Sommerville (p.39). Other taxonomies also exist.
 
 !!! exam "On the exam"
     "Name the three main categories of NFRs": product, organizational, external (p.39). Be ready to write an NFR with a meaningful measure, such as response time, mean time to failure or training time (p.41).
@@ -177,7 +175,7 @@ flowchart TD
     D --> VV["Verification and validation"]
 ```
 
-This follows the slide's grouping (p.50). In the exercise answer the list is: inception, elicitation, specification, analysis, verification/validation, management.
+Development groups elicitation, analysis, specification, and verification and validation (p.50). As a flat list, the main activities are inception, elicitation, specification, analysis, verification/validation, and management (01 Lecture Exercises p.12).
 
 | Activity | What it does (pp.52-60) |
 |---|---|
@@ -199,16 +197,16 @@ Other points:
 - IEEE 29148 definitions (p.52): validation confirms by examination that the requirements define the right system as the stakeholders intend. Verification confirms that they are well formed.
 - Requirements documents range from a few informal paragraphs to thousands of pages (p.62). Types listed (p.61): vision and scope, elicitation notes (raw, often unstructured and inconsistent), business, stakeholder, system and software requirements documents.
 - The requirements analyst talks to users in the application domain and to developers in the technical domain. The role needs interviewing, listening, facilitation, writing and modeling skills. RE is a social activity (p.63).
-- Modeling helps analyze requirements and move from one level of abstraction to the next (the requirements sandwich, Exercise #6).
+- Modeling helps analyze requirements and move from one level of abstraction to the next (business to user to system to software). This is the **requirements sandwich**: you must understand the "floor" of one requirements layer to reach the "ceiling" of the next (01 Lecture Exercises p.11).
 
 ## Writing a good requirement
 
-Use these checks, all drawn from the slides:
+Use these checks:
 
 - Say something about the system, briefly (p.10).
 - Make it verifiable: a test, inspection or audit can confirm it (pp.33, 58).
 - State a measure and a threshold for quality attributes, as in the controller example (p.34).
-- Name who acts. The slide example "Every order shall be allocated a unique identifier" is flagged as weak because it does not say who does the allocating (p.36).
+- Name who acts. The example "Every order shall be allocated a unique identifier" is weak because it does not say who does the allocating (p.36).
 - Record assumptions explicitly (p.34).
 - Make domain knowledge explicit instead of leaving it implicit (p.32).
 

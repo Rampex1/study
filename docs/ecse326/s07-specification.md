@@ -22,10 +22,12 @@ The audience is broad, and each group needs a different level of detail and form
 | Quality assurance staff | Checking that requirements are met |
 | Project managers | Measuring and controlling the project |
 
-Because needs differ, organizations rely on templates. The standards in this lecture supply them.
+Because needs differ, organizations rely on templates. IEEE 830 and ISO/IEC/IEEE 29148 supply them.
 
 !!! exam "On the exam"
-    "What is requirements specification?" is a key topic (Review p.6). It is the document that precisely and verifiably describes the requirements, scope and external interfaces of a system, written from elicitation results, usable as a contractual basis, and aimed at several audiences (05 Specification pp.3-4). "For whom are specification documents meant?" is a Review question: customers and users, analysts, developers, QA personnel and project managers (p.22).
+    **Likely question:** What is requirements specification? **Answer:** The document that precisely and verifiably describes the requirements, scope and external interfaces of a system, written from elicitation results, usable as a contractual basis, and aimed at several audiences (05 Specification pp.3-4).
+
+    **Likely question:** For whom are specification documents meant? **Answer:** Customers and users, systems analysts, developers, QA personnel and project managers (p.22).
 
 ## IEEE 830-1998
 
@@ -64,13 +66,17 @@ flowchart LR
 ```
 
 !!! exam "On the exam"
-    "What is the IEEE 830-1998 Standard?" is a key topic: a recommended practice for writing SRS documents, covering their content, qualities and sample outlines (Review p.6; 05 Specification p.5). "What is IEEE ISO/IEC 12207?" is a key topic: a common framework of software life cycle processes. It overlaps with 830 because both constrain documents describing software requirements, and 830 includes a mapping for dual compliance (Review p.6; 05 Specification p.15). The Review says the content of these standards need not be memorized.
+    **Likely question:** What is the IEEE 830-1998 standard? **Answer:** A recommended practice for writing SRS documents, covering their content, qualities and sample outlines (p.5).
+
+    **Likely question:** What is ISO/IEC 12207? **Answer:** A common framework of software life cycle processes. It overlaps with 830 because both constrain documents describing software requirements, and 830 includes a mapping for dual compliance (p.15).
+
+    You need to know what these standards are, not memorize their content (Review p.6).
 
 ## ISO/IEC/IEEE 29148:2018
 
 The full title is "Systems and software engineering — Life cycle processes — Requirements engineering". It treats both the processes and the products of requirements engineering across the life cycle of systems and software. It harmonizes IEEE 830, SWEBOK and seven other standards, appeared first in 2011 and was revised in 2018, and is consistent with ISO/IEC 15288 (systems engineering) and ISO/IEC 12207. Compared with its predecessors it stresses the characteristics of good requirements, RE activities and processes, operations and their context, and the structure of several kinds of information items (p.17).
 
-Those items are four specifications, each with an example outline in the lecture:
+Those items are four specifications, each with an example outline:
 
 | Document | Concerns | Example outline highlights |
 |---|---|---|
@@ -89,7 +95,9 @@ flowchart TD
 ```
 
 !!! exam "On the exam"
-    "What is the main difference between IEEE 830-1998 and IEEE 29148:2018?" is a Review study question (Review p.17). 830 is a practice for one document type, the software requirements specification. 29148 is a later, harmonizing standard that covers requirements engineering processes and gives templates for four kinds of specifications: business (BRS), stakeholder (StRS), system (SyRS) and software (SRS) (05 Specification pp.17, 22). The lecture's review items add the answer to "three benefits of a standard": agreement basis between customer and supplier, less rework, realistic estimates, a basis for validation and verification, easier transfer, and a basis for enhancements (p.22).
+    **Likely question:** What is the main difference between IEEE 830-1998 and IEEE 29148:2018? **Answer:** 830 is a practice for one document type, the software requirements specification. 29148 is a later, harmonizing standard that covers requirements engineering processes and gives templates for four kinds of specifications: business (BRS), stakeholder (StRS), system (SyRS) and software (SRS) (05 Specification pp.17, 22).
+
+    **Likely question:** Name three benefits of using a specification standard. **Answer:** Any three of: an agreement basis between customer and supplier, less rework, realistic estimates, a basis for validation and verification, easier transfer, and a basis for enhancements (p.22).
 
 ## Quiz
 

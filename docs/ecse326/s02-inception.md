@@ -32,7 +32,7 @@ flowchart TD
 
 The business requirements describe why the project exists (02 Inception p.5). They have three parts:
 
-| Part | Content | Example from the slides |
+| Part | Content | Example |
 |---|---|---|
 | Business opportunity | The market opportunity, competing products, the business problem and the advantage of the proposed solution | Exploit the poor security record of a competing product |
 | Business objectives and success criteria | Measurable benefits and how success will be judged | Positive cash flow within 6 months; 50% or more of the market |
@@ -42,7 +42,7 @@ They keep all participants working for the same reasons and help stakeholders ag
 
 ## Root-cause analysis
 
-There is often a problem behind the problem. Root-cause analysis recursively asks which factors contribute to the problem (02 Inception p.7). The slide example is an unprofitable e-commerce site, where the cause might be poor site design, bad pricing, poor after-sale customer management, or several of these.
+There is often a problem behind the problem. Root-cause analysis recursively asks which factors contribute to the problem (02 Inception p.7). Example: for an unprofitable e-commerce site, the cause might be poor site design, bad pricing, poor after-sale customer management, or several of these.
 
 - Root causes do not all have the same impact, and some are not worth fixing yet (p.8).
 - Relative impact can be estimated with a Pareto bar chart, whose rule of thumb is that about 20% of the causes produce 80% of the problems (p.8).
@@ -57,9 +57,9 @@ The template has four slots (02 Inception p.9):
 3. the impact of which is ... (consequences)
 4. A successful solution would be ... (key benefits)
 
-The slide example is a restaurant management application: inefficient running of the restaurant affects customers, the impact is lower service levels and food quality, and a successful solution gives waiting and kitchen staff current information on orders and inventory (p.9).
+**Example: restaurant management application.** Inefficient running of the restaurant affects customers, the impact is lower service levels and food quality, and a successful solution gives waiting and kitchen staff current information on orders and inventory (p.9).
 
-The in-class exercise applied the template to a road-closure forecasting app for the general public. The model answer names drivers and commuters without advance notice of closures, the impact as unexpected delays, wasted travel time and missed appointments, and a successful solution as a system that forecasts and communicates closures early so users can plan alternate routes (02 Lecture Exercises p.2).
+**Worked example: a road-closure forecasting app that lets the general public subscribe to warning messages** (02 Lecture Exercises p.2). The problem of drivers and commuters lacking advance notice of upcoming road closures affects the general public relying on road access, the impact of which is unexpected delays, wasted travel time, missed appointments and inefficient rerouting. A successful solution would be a system that forecasts and communicates road closures ahead of time, allowing users to plan alternate routes and avoid disruptions.
 
 ## Vision and scope
 
@@ -87,11 +87,14 @@ The template follows Geoffrey Moore (02 Inception p.13):
 - Unlike [primary alternative, current system or process],
 - our product [primary differentiation].
 
-The slides illustrate it with a Chemical Tracking System for scientists (a single point of access to the stockroom and vendors, with a 25% saving on chemical costs) and a CRM-Innovator web service for mid-sized companies' marketing and sales teams (pp.14-15).
+Two filled-in examples (pp.14-15):
+
+- **Chemical Tracking System:** For scientists who need to request containers of chemicals, the Chemical Tracking System is an information system that will provide a single point of access to the chemical stockroom and vendors. It will store the location of every container, the quantity remaining and the full history of each container's location and usage. It will save the company 25% on chemical costs in the first year by using chemicals already in the company, disposing of fewer partly used or expired containers, and using one standard purchasing process. Unlike the current manual ordering processes, our product will generate all reports required by government regulations on chemical usage, storage and disposal.
+- **CRM-Innovator:** For a mid-sized company's marketing and sales departments who need basic CRM functionality, the CRM-Innovator is a Web-based service that provides sales tracking, lead generation and sales representative support features that improve customer relationships at critical touch points. Unlike other services or package software products, our product provides very capable services at a moderate cost.
 
 ### Scope as boundary
 
-Scope is the product's purpose and the system's boundaries. It tells you how much work the system does and how much is left to interacting systems, and it feeds cost and time estimates (02 Inception p.25). The approach is to list everything the system might do, then exclude as much as possible to cut complexity, or widen the goals if the problem is too simple. The slide example is a university registration system: from a wide list of course browser, room allocation, registration, exam schedule and payment, the reduced scope keeps course browser, registration and payment, while room allocation and exam schedule are left to other systems or a later stage (p.25).
+Scope is the product's purpose and the system's boundaries. It tells you how much work the system does and how much is left to interacting systems, and it feeds cost and time estimates (02 Inception p.25). The approach is to list everything the system might do, then exclude as much as possible to cut complexity, or widen the goals if the problem is too simple. Example, a university registration system: from a wide list of course browser, room allocation, registration, exam schedule and payment, the reduced scope keeps course browser, registration and payment, while room allocation and exam schedule are left to other systems or a later stage (p.25).
 
 ```mermaid
 flowchart LR
@@ -103,11 +106,25 @@ flowchart LR
 
 ## Project viability
 
-Viability asks whether the project is worth doing. The slides give two views.
+Viability asks whether the project is worth doing. Two tools help answer it.
 
 ### Lean Business Model Canvas
 
-The slide for this topic is a single canvas figure with a source link and no explanatory text (02 Inception p.17). It is a one-page template for summarizing a business model, and the course uses it as the first tool for viability.
+A one-page template for summarizing a business model (02 Inception p.17). Its boxes split into a product side and a market side:
+
+| Box | What goes in it |
+|---|---|
+| Problem | Top 3 problems |
+| Solution | Top 3 features |
+| Key metrics | Key activities you measure |
+| Unique value proposition | A single, clear, compelling message that states why you are different and worth paying attention to |
+| Unfair advantage | Something that can't easily be copied or bought |
+| Channels | Path to customers |
+| Customer segments | Target customers |
+| Cost structure | Customer acquisition costs, distribution costs, hosting, people |
+| Revenue streams | Revenue model, lifetime value, revenue, gross margin |
+
+Problem, solution, key metrics and cost structure sit on the product side; unfair advantage, channels, customer segments and revenue streams on the market side, with the value proposition in the middle.
 
 ### Product business model and value exchange
 
@@ -127,7 +144,7 @@ Terminology (p.20): value means desirability; requirements are product propertie
 
 The e3value notation models requirements from value exchanges: a value network of participants, value objects, exchanges, and goals. A business value interface can be described as use cases and is the basis for a data model, APIs and coordination protocols (pp.21-22). Different audiences want different views: who participates and which services for architects, investment, expenses, revenues, market size and payback period for decision makers (p.23).
 
-The exercise on GitHub lists participants (developer, enterprise, GitHub, IDE providers, cloud infrastructure providers), a developer goal of building a quality product quickly and cheaply, and value exchanges such as developer to GitHub: project management functions and proof of subscription in return for a subscription and money (02 Lecture Exercises p.3).
+**Worked example: business model of GitHub for distributed development** (02 Lecture Exercises p.3). Participants: developer, enterprise, GitHub, IDE providers, cloud infrastructure providers. Developer goal: develop a high-quality product quickly and cheaply. Value exchanges, for example developer and GitHub: GitHub gives project management functions and proof of subscription; the developer gives a subscription and money.
 
 ## Context diagram
 
@@ -138,11 +155,11 @@ A context diagram is a graphic of the boundary between the **work** and its **ex
 - The boundary separates the system from its environment, and defining it clearly is extremely important. Moving it changes what must be built, and stakeholders who assume different boundaries end up talking about different systems (p.26).
 
 !!! exam "On the exam"
-    The Review deck lists "What are context diagrams?" and "Being able to draw context diagrams" (Review p.13), and names the context diagram among the key models (Review p.4). Define it as the boundary between the work and external entities plus the information flows crossing it (02 Inception p.26), and be ready to draw one.
+    **Likely question:** What are context diagrams? **Answer:** A context diagram shows the boundary between the work (the system, some mix of software, hardware and people) and its external entities (users or interacting systems), plus the labelled information flows crossing that boundary (02 Inception p.26). It is one of the course's key models, and you should be able to draw one (Review pp.4, 13).
 
 ### Worked example: hurricane forecasting
 
-Exercise #4 asked for the context diagram of a hurricane forecasting application that lets researchers run simulations and lets the general public subscribe to warning messages. The model answer is below, reconstructed from the exercise results (02 Lecture Exercises p.4).
+The system is a hurricane forecasting application that lets researchers run simulations and lets the general public subscribe to warning messages (02 Lecture Exercises p.4).
 
 ```mermaid
 flowchart LR
@@ -169,13 +186,41 @@ flowchart LR
     APP -->|"Warning message (SMS)"| PUB
 ```
 
-Points the exercise makes (p.4):
+Points to take from it (p.4):
 
 - Showing the Advanced Simulator as an external entity clarifies the scope: building a simulator is not part of the application.
-- The slide labels the public-facing entity "SMS". That is only right if the team has made a well-informed decision to deliver warnings by SMS. Otherwise, name the entity by role: General Public, as this diagram does.
+- Naming the public-facing entity "SMS" is only right if the team has made a well-informed decision to deliver warnings by SMS. Otherwise, name the entity by role: General Public.
 - All users must be reflected in the diagram, directly or indirectly, with the description clarifying how.
 
-The restaurant management example (02 Inception p.27) shows the same pattern with a central RM Application and entities such as a payment system, an inventory management system, a franchise owner, a customer, a cook, a waiter and the Canadian tax authority.
+### Worked example: restaurant management
+
+The same pattern for a restaurant management (RM) application (02 Inception p.27):
+
+```mermaid
+flowchart LR
+    PAY["Payment System"]
+    INV["Inventory Management System"]
+    OWN["Franchise Owner"]
+    CUS["Customer"]
+    COOK["Cook"]
+    WAIT["Waiter"]
+    TAX["Revenue Canada"]
+    APP(("RM Application"))
+    APP -->|"Payment information"| PAY
+    PAY -->|"Authorization"| APP
+    APP -->|"Order / recipe information"| INV
+    INV -->|"Inventory status"| APP
+    APP -->|"Daily sales reports"| OWN
+    OWN -->|"Pricing information"| APP
+    CUS -->|"Order data"| APP
+    APP -->|"Order confirmation, receipt"| CUS
+    APP -->|"Pending orders"| COOK
+    COOK -->|"Updated order"| APP
+    APP -->|"Task"| WAIT
+    WAIT -->|"Updated order"| APP
+    APP -->|"Tax report"| TAX
+    TAX -->|"Acknowledgement"| APP
+```
 
 ### How to draw one
 

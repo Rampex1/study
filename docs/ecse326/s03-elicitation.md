@@ -10,7 +10,7 @@ How this section's ideas connect, with an example for each. Click a concept, the
 
 ## What elicitation is
 
-Requirements elicitation is the process of discovering what a system must do by communicating with customers, users and anyone else with a stake in its development. The word itself means to bring out or call forth, and the slides add that it can even require provoking people. It is a human activity between very different kinds of people (03 Elicitation p.4).
+Requirements elicitation is the process of discovering what a system must do by communicating with customers, users and anyone else with a stake in its development. The word itself means to bring out or call forth, and it can even require provoking people. It is a human activity between very different kinds of people (03 Elicitation p.4).
 
 The goals are to (p.5):
 
@@ -19,7 +19,7 @@ The goals are to (p.5):
 - Produce a first document, mostly user requirements plus elicitation notes. It may be incomplete, disorganized and inconsistent, but a start has to be made.
 
 !!! exam "On the exam"
-    The Review deck lists "What is requirements elicitation?" among the key topics (Review p.5). Give the definition above and the goals.
+    **Likely question:** What is requirements elicitation? **Answer:** The process of discovering what a system must do by communicating with customers, users and anyone else with a stake in its development. Its goals are to choose information sources and techniques, collect information about the domain, the problem and the constraints, and produce a first, possibly incomplete and inconsistent, document of user requirements and elicitation notes (03 Elicitation pp.4-5; Review p.5).
 
 ## Risks and challenges
 
@@ -30,11 +30,11 @@ The goals are to (p.5):
 | Volatility | Stakeholders will not commit to written requirements |
 | Other | Experts rarely available; people lack motivation or resist change; hard to find the right level of detail; requirements mixed with design; no shared vocabulary |
 
-Requirements do not simply appear. Some are hidden, others so obvious that nobody mentions them, and innovative requirements need creative thinking (p.7). Exercise #3 asked for three important challenges, and the model answer was scope, stakeholder understanding and changing requirements (03 Lecture Exercises p.15).
+Requirements do not simply appear. Some are hidden, others so obvious that nobody mentions them, and innovative requirements need creative thinking (p.7). The three most important challenges are scope, stakeholder understanding and changing requirements (03 Lecture Exercises p.15).
 
 ## Sources of requirements
 
-Stakeholders are only one source. The slides show requirements fed by (p.10):
+Stakeholders are only one source. Requirements come from (p.10):
 
 - Stakeholders.
 - The environment the software will run in.
@@ -49,7 +49,7 @@ A second list (p.11) names pre-existing systems (not necessarily software), pre-
 **TELIS** is a taxonomy of elicitation information sources from a 2016 paper by Burnay (p.12). Its top level has five branches: People, Environment, Vision, Infrastructure and Activities. People covers stakeholders, behaviour and experience. Environment covers interactions, market and community. Vision covers corporate life style and the value proposition. Infrastructure covers business artifacts and IT artifacts. Activities covers processes and finance.
 
 !!! exam "On the exam"
-    "Name typical sources of requirements" is a Review study question (Review p.13). A safe answer lists stakeholders, existing documentation, existing and competing systems, interfacing systems, and standards, policies and legislation (03 Elicitation p.11).
+    **Likely question:** Name typical sources of requirements. **Answer:** Stakeholders; pre-existing systems (not necessarily software); pre-existing documentation; competing and similar systems; documentation of interfacing systems; standards, policies, collective agreements and legislation; the current situation and its problems; requirements checklists such as PIECES (03 Elicitation pp.10-11; Review p.13).
 
 ## Stakeholders
 
@@ -89,7 +89,7 @@ Stakeholders are busy and see elicitation as an extra task, so you need their ma
 
 ### Ten typical stakeholders
 
-Exercise #3 asked for ten stakeholder types for Pokemon Go. The results slide (03 Lecture Exercises p.16) shows nine:
+**Worked example: stakeholders of Pokemon Go** (03 Lecture Exercises p.16):
 
 1. Player.
 2. Developer (Niantic).
@@ -101,16 +101,31 @@ Exercise #3 asked for ten stakeholder types for Pokemon Go. The results slide (0
 8. App store (Google Play, Apple App Store).
 9. Restaurant owner who adds a PokeStop.
 
-A generic ten from the lecture roles: client, customer, user, domain expert, software engineer, inspector, market research specialist, lawyer, expert of an interacting system, negative stakeholder.
+A generic ten from the roles above: client, customer, user, domain expert, software engineer, inspector, market research specialist, lawyer, expert of an interacting system, negative stakeholder.
 
 !!! exam "On the exam"
-    "Name ten typical stakeholders" is a Review study question (Review p.13), and the Review deck also asks for the definition of a stakeholder under Fundamentals.
+    **Likely question:** Name ten typical stakeholders. **Answer:** Client (owner, champion), customer or buyer, user, domain expert, software engineer, inspector, market research specialist, lawyer, expert of an interacting system, negative stakeholder (03 Elicitation pp.14-19; Review p.13).
+
+    **Likely question:** What is a stakeholder? **Answer:** Anyone who is affected by the system-to-be or has a stake in its development, not only customers and users (03 Elicitation p.4).
 
 ## Human values
 
-The slides present Schwartz's theory of basic human values as a circular map (03 Elicitation p.22). The ten top-level categories are self-direction, stimulation, hedonism, achievement, power, security, conformity, tradition, benevolence and universalism, each with specific values such as freedom, wealth, family security or social justice.
+Schwartz's theory of basic human values arranges values on a circular map (03 Elicitation p.22). It has ten top-level categories, each with specific values:
 
-Exercise #1 used personal flotation devices. Students listed stakeholders (industrial designer, traveler, cabin crew, maintenance crew, rescuer, transportation agency, physicist, airline, manufacturer, distributor, saboteur) and picked three top-level value categories for each (03 Lecture Exercises p.2). The results circle these values on the Schwartz map (pp.3-6):
+| Category | Specific values |
+|---|---|
+| Self-direction | Freedom, independent, curious, creativity, choosing own goals, privacy, self-respect |
+| Stimulation | Daring, a varied life, an exciting life |
+| Hedonism | Enjoying life, self-indulgent, pleasure |
+| Achievement | Intelligent, capable, successful, influential, ambitious |
+| Power | Social recognition, wealth, authority, social power, preserving my public image |
+| Security | Healthy, family security, social order, clean, reciprocation of favours, sense of belonging, national security |
+| Conformity | Self-discipline, politeness, honouring of elders, obedient |
+| Tradition | Humble, detachment, devout, respect for tradition, moderate, accepting my portion in life |
+| Benevolence | Helpful, forgiving, honest, responsible, loyal, true friendship, meaning in life, mature love, a spiritual life |
+| Universalism | Broadminded, equality, unity with nature, protecting the environment, inner harmony, a world of beauty, social justice, a world at peace, wisdom |
+
+**Worked example: values of flotation-device stakeholders** (03 Lecture Exercises pp.2-6). The stakeholders of a personal flotation device include the industrial designer, traveler, cabin crew, maintenance crew, rescuer, transportation agency, physicist, airline, manufacturer, distributor and saboteur. Three values for four of them:
 
 | Stakeholder | Values picked (category) |
 |---|---|
@@ -119,7 +134,7 @@ Exercise #1 used personal flotation devices. Students listed stakeholders (indus
 | Airline | Successful (achievement), healthy (security), wealth and preserving my public image (both power) |
 | Industrial designer | Creativity (self-direction), a world of beauty (universalism), successful (achievement) |
 
-Healthy (security) appears for all but the designer. The commercial stakeholders add achievement and power, and the designer adds creativity and beauty. Different values point to different requirements for the same device. For the traveler the answer was that almost anything is possible, from stimulation and hedonism to benevolence and tradition, so the group is too broad and users must be split into finer categories (p.7). That motivates user classes and personas.
+Healthy (security) appears for all but the designer. The commercial stakeholders add achievement and power, and the designer adds creativity and beauty. Different values point to different requirements for the same device. For the traveler, almost anything is possible, from stimulation and hedonism to benevolence and tradition, so the group is too broad and users must be split into finer categories (p.7). That motivates user classes and personas.
 
 ## User classes and personas
 
@@ -128,7 +143,7 @@ Users can be classified by (03 Elicitation p.24): access privilege, tasks perfor
 A **persona** is a fictitious but probable user of an important user class. It is useful when real users are unavailable or too many to interview. It should be detailed enough to feel real, and it should not be an outlier (p.25). Ideally it is built from real data, encounters or observation, and a name and photo create focus and empathy. It cannot interact, however. It describes behaviour patterns, objectives, problems, abilities, attitudes, environment, culture and demographics (p.26).
 
 !!! exam "On the exam"
-    "Why are personas used to describe users of a system?" is a Review study question (Review p.13). Answer: they partly make up for absent users, stand in for user groups too large to interview, and give the team a concrete person to focus on and empathize with (03 Elicitation pp.25-26).
+    **Likely question:** Why are personas used to describe users of a system? **Answer:** They partly make up for absent users, stand in for user groups too large to interview, and give the team a concrete person to focus on and empathize with (03 Elicitation pp.25-26).
 
 ### VARIED characteristics
 
@@ -143,9 +158,9 @@ A **persona** is a fictitious but probable user of an important user class. It i
 
 ### Worked example
 
-Exercise #2 first asked for as many flotation-device personas as possible. The results list ten (03 Lecture Exercises p.8): frequent traveler, novice traveler, traveler with small children, traveler with disabilities, elderly traveler, pregnant traveler, traveler who cannot swim, cabin crew, maintenance crew and rescuer. The last three are not passengers. Personas cover everyone who uses the device, not only the people who wear it.
+**Worked example: flotation-device personas.** Ten candidate personas (03 Lecture Exercises p.8): frequent traveler, novice traveler, traveler with small children, traveler with disabilities, elderly traveler, pregnant traveler, traveler who cannot swim, cabin crew, maintenance crew and rescuer. The last three are not passengers. Personas cover everyone who uses the device, not only the people who wear it.
 
-The exercise results then build personas for flotation devices (pp.10-14). Each has a name, tagline, short biography, ratings out of 10 (for example safety knowledge or mobility), typical activities, drivers, goals and pain points. The feedback was that typical activities, drivers and goals should relate to the system, here the flotation device.
+Five of them are built out in full (pp.10-14). Each has a name, tagline, short biography, ratings out of 10 (for example safety knowledge or mobility), typical activities, drivers, goals and pain points. Typical activities, drivers and goals should relate to the system, here the flotation device.
 
 | Field | Cabin crew example (p.10) |
 |---|---|
@@ -156,15 +171,15 @@ The exercise results then build personas for flotation devices (pp.10-14). Each 
 | Goals | Make all passengers familiar with safety procedures; help those in need in an emergency |
 | Pain points | Unclear life vest instructions; life vest not reliable |
 
-The cabin crew and traveler-with-disabilities personas (pp.10, 13) were ticked in every field. The other three were marked for improvement:
+The cabin crew and traveler-with-disabilities personas (pp.10, 13) are good in every field. The other three have weak fields:
 
-| Persona | What was flagged | Why it is weak |
+| Persona | Weak field | Why it is weak |
 |---|---|---|
-| Frequent traveler, Diego (p.11) | Activity "overdrinking his own tequila" ("a bit too much"); driver "maximizing profit" and goal "being the first out of the plane" crossed out | The slide's note: drivers, goals and pain points should relate to the flotation device; profit does not |
-| Traveler with small children, Heather (p.12) | Rating "technical knowledge 8/10" crossed out: "What does this mean in this context?" | A rating label too vague to say which skill matters for using a life vest |
+| Frequent traveler, Diego (p.11) | Activity "overdrinking his own tequila" (a bit too much); driver "maximizing profit"; goal "being the first out of the plane" | Drivers, goals and pain points should relate to the flotation device; profit does not |
+| Traveler with small children, Heather (p.12) | Rating "technical knowledge 8/10": what does it mean in this context? | A rating label too vague to say which skill matters for using a life vest |
 | Traveler who cannot swim, Martin (p.14) | Activities traveling, excavating, researching, documentary writing; drivers making discoveries and educating people; goals finding Pharaoh Tut's tomb and leading a children's archaeology camp | Everything describes his career as an archaeologist; nothing involves the vest |
 
-The general lesson: a persona is weak when its fields do not inform decisions about the system. Activities, drivers, goals and pain points must concern the system (pp.11, 14), and every rating must name a skill that matters in this context (p.12). That is the Actionable test from VARIED. The parts that were ticked show what good looks like: Diego's pain points (reaching the jacket under the seat, buckling the strap, inflating it manually, staying afloat) and Martin's (aviophobia, aquaphobia).
+The general lesson: a persona is weak when its fields do not inform decisions about the system. Activities, drivers, goals and pain points must concern the system (pp.11, 14), and every rating must name a skill that matters in this context (p.12). That is the Actionable test from VARIED. The good parts show what to aim for: Diego's pain points (reaching the jacket under the seat, buckling the strap, inflating it manually, staying afloat) and Martin's (aviophobia, aquaphobia).
 
 ## Elicitation tasks and plan
 

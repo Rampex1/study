@@ -20,7 +20,7 @@ GRL is built on two older ideas: i* supplies the concepts and syntax, and the NF
 
 ### Intentional elements and actors
 
-The slides list five intentional elements (p.35):
+There are five intentional elements (p.35):
 
 - **Softgoal:** a quality or concern whose achievement is qualifiable but not measurable. It is satisficed (satisfied well enough) rather than fully achieved.
 - **Goal:** an objective whose achievement is quantifiable.
@@ -40,7 +40,7 @@ An **actor** (stakeholder) is the holder of intentions and is drawn as a boundar
 
 Contributions can be written as icons, text, numbers, or icon plus label (p.109). The values come in two families (pp.27, 29, 35). Qualitative values are Make, Help, Some+, Unknown, Some-, Hurt and Break. Quantitative values are numbers in [-100, 100].
 
-The course's "four options" are the four evaluation approaches on p.58, each defined by what contribution values it accepts:
+The four options for contribution values are four evaluation approaches, each defined by what values it accepts (p.58):
 
 | Approach | Contribution values | Importance | Satisfaction levels |
 |---|---|---|---|
@@ -52,16 +52,16 @@ The course's "four options" are the four evaluation approaches on p.58, each def
 The qualitative satisfaction labels are Satisfied, Weakly Satisfied, Unknown, Weakly Denied, Denied, Conflict and None (pp.58, 109).
 
 !!! exam "On the exam"
-    "What are the four options for contribution values in URN goal models?" (Review p.18). Answer: the four approaches of 08 URN p.58. Quantitative uses [-100, 100]. Qualitative uses Make through Break (Make, Help, Some+, Unknown, Some-, Hurt, Break). Mixed (hybrid) uses qualitative contribution types with quantitative importance and satisfaction. Relative uses any number as the contribution with satisfaction in [0, 100].
+    **Likely question:** What are the four options for contribution values in URN goal models? **Answer:** Four evaluation approaches (08 URN p.58). Quantitative uses [-100, 100]. Qualitative uses Make through Break (Make, Help, Some+, Unknown, Some-, Hurt, Break). Mixed (hybrid) uses qualitative contribution types with quantitative importance and satisfaction. Relative uses any number as the contribution with satisfaction in [0, 100].
 
 !!! exam "On the exam"
-    "What are the key concepts of URN goal models?" (Review p.18). Name the intentional elements (softgoal, goal, task, resource, belief), actors, the links (decomposition, contribution and correlation, dependency), contribution values and strategies with their evaluation (08 URN pp.35, 58).
+    **Likely question:** What are the key concepts of URN goal models? **Answer:** The intentional elements (softgoal, goal, task, resource, belief), actors, the links (decomposition, contribution and correlation, dependency), contribution values and strategies with their evaluation (08 URN pp.35, 58).
 
 ### Worked models: drawing a goal model
 
-Two exercises ask you to draw a GRL model from a short story. In the diagrams below a subgraph is an actor, a rounded box is a softgoal, a hexagon is a task, a circle is a belief, and an edge label gives the contribution (+ or -).
+Each model below is drawn from a short story. In the diagrams a subgraph is an actor, a rounded box is a softgoal, a hexagon is a task, a circle is a belief, and an edge label gives the contribution (+ or -).
 
-**Formula 1 bridge.** Should the railings of a bridge across the Montreal race track be boarded up with 2.5 m wooden panels for the race weekend (08 Lecture Exercises results p.6)?
+**Formula 1 bridge.** Should the railings of a bridge across the Montreal race track be boarded up with 2.5 m wooden panels for the race weekend (08 Lecture Exercises p.6)?
 
 ```mermaid
 flowchart BT
@@ -88,7 +88,7 @@ flowchart BT
 
 Each stakeholder is an actor holding one softgoal. The two options are tasks owned by the organizer, who makes the decision. Each task helps some softgoals and hurts others, which is the trade-off the model exists to show: boards favour the driver and the organizer, no boards favour the spectator. The belief records the rationale for why an open bridge hurts safety.
 
-**PFD with three stakeholders.** Model a personal flotation device for a traveler, an airline and a regulator, using PFD features as tasks (results p.7).
+**PFD with three stakeholders.** Model a personal flotation device for a traveler, an airline and a regulator, using PFD features as tasks (08 Lecture Exercises p.7).
 
 ```mermaid
 flowchart BT
@@ -128,8 +128,6 @@ flowchart BT
     IMP -->|"+"| EST
 ```
 
-*The slide draws the airline twice, once around each group of its softgoals; it is merged here.*
-
 Features can be used directly as tasks in a goal model (08 URN p.63). The shared softgoal Improve safety sits outside every actor and feeds the traveler and the airline, so one intermediate softgoal replaces many parallel links. The conflict is inside the airline: the cord, tube, light and whistle hurt Reduce weight to be carried, yet through Improve safety they help Ensure safety of travelers.
 
 ### Strategies and evaluation
@@ -155,23 +153,23 @@ flowchart TD
 The other analysis direction is top-down: search for the best result given the structure, which resembles planning or constraint solving. GRL variables can also feed back from the model into UCM conditions (p.57).
 
 !!! exam "On the exam"
-    "How are URN goal models analyzed?" (Review p.18). Define strategies (initial values on tasks), execute them with the evaluation mechanism, propagating satisfaction bottom-up to stakeholder goals by the rules above, then compare strategies (08 URN pp.51-52, 56-57). Top-down analysis is the alternative direction (p.57).
+    **Likely question:** How are URN goal models analyzed? **Answer:** Define strategies (initial values on tasks), execute them with the evaluation mechanism, propagating satisfaction bottom-up to stakeholder goals by the rules above, then compare strategies (08 URN pp.51-52, 56-57). Top-down analysis is the alternative direction (p.57).
 
 ### Importance and ranking
 
-The commuting example evaluates four strategies: Regular Bus, Express Bus, Take own car and Hitch a ride. Each gives the Commuter two values, time lost and cost. Regular Bus gives 20 and 80, Express Bus 7 and 72, own car 35 and -62, hitch a ride 35 and -4 (pp.43-46). Importance values then weight the two softgoals. With importance 100 for time and 50 for cost the scores are 40, 28, 2 and 22, so the ranking is Regular Bus, Express Bus, Hitch a ride, own car (p.47). Changing the importance to 100 and 20 changes the ranking, with Hitch a ride second (p.48). The slides stress that the ranking, not a number like 37 versus 39, is the useful output, and that contribution values are simplistic and hard to define (p.50).
+The commuting example evaluates four strategies: Regular Bus, Express Bus, Take own car and Hitch a ride. Each gives the Commuter two values, time lost and cost. Regular Bus gives 20 and 80, Express Bus 7 and 72, own car 35 and -62, hitch a ride 35 and -4 (pp.43-46). Importance values then weight the two softgoals. With importance 100 for time and 50 for cost the scores are 40, 28, 2 and 22, so the ranking is Regular Bus, Express Bus, Hitch a ride, own car (p.47). Changing the importance to 100 and 20 changes the ranking, with Hitch a ride second (p.48). The useful output is the ranking, not a number like 37 versus 39, and contribution values are simplistic and hard to define (p.50).
 
 ### Anomalies and aggregate contributions
 
-Contributions at several levels can double count. In the slide's example (p.54), Task A is the AND of Task A.1 and Task A.2 (both 100) and contributes 40 to a Goal, which evaluates to 40. Add contributions of 20 from A.1 and A.2 directly to the Goal and it becomes 80, although nothing real changed. Removing A's own 40 gives 40 again. So when you refine a model you may have to remove a higher-level contribution to keep the result, or the reverse. **Aggregate contributions** address this by separating contributions that come from an element's children from the element's own individual contribution (p.55).
+Contributions at several levels can double count. For example (p.54), Task A is the AND of Task A.1 and Task A.2 (both 100) and contributes 40 to a Goal, which evaluates to 40. Add contributions of 20 from A.1 and A.2 directly to the Goal and it becomes 80, although nothing real changed. Removing A's own 40 gives 40 again. So when you refine a model you may have to remove a higher-level contribution to keep the result, or the reverse. **Aggregate contributions** address this by separating contributions that come from an element's children from the element's own individual contribution (p.55).
 
 ### Worked example: which solution balances best?
 
-The exercise (Lecture Exercises results p.8) gives a goal model with a Main Goal. It is fed by Subgoal One (weight 40) and Subgoal Two (60). Subgoal Three contributes -40 to One and 40 to Two. Subgoal Four contributes -10 to One and 30 to Two. Subgoal Three is an OR of Solutions A and B, Subgoal Four an AND of Solutions C and D. Each solution sets one or two tasks and the question is which gives the best Main Goal value.
+Take a goal model with a Main Goal (08 Lecture Exercises p.8). It is fed by Subgoal One (weight 40) and Subgoal Two (60). Subgoal Three contributes -40 to One and 40 to Two. Subgoal Four contributes -10 to One and 30 to Two. Subgoal Three is an OR of Solutions A and B, Subgoal Four an AND of Solutions C and D. Each solution sets one or two tasks and the question is which gives the best Main Goal value.
 
-![Exercise goal model evaluated for Solution A](img/grl-example.svg)
+![Goal model evaluated for Solution A](img/grl-example.svg)
 
-*The p.8 model evaluated for the first solution (A = 100); Main Goal comes out at 8.*
+*The model evaluated for Solution A = 100; Main Goal comes out at 8.*
 
 For Solution A = 100: Subgoal Three is max(100, 0) = 100, and Subgoal Four is min(0, 0) = 0. Subgoal One is (-40 x 100) / 100 = -40 and Subgoal Two is (40 x 100) / 100 = 40. Main Goal is (40 x -40 + 60 x 40) / 100 = -16 + 24 = 8.
 
@@ -182,9 +180,9 @@ For Solution A = 100: Subgoal Three is max(100, 0) = 100, and Subgoal Four is mi
 | C = 100 | 0 | min(100, 0) = 0 | 0 |
 | D = 50 | 0 | min(0, 50) = 0 | 0 |
 
-Solution A balances best, with 8. C and D score 0 because the AND needs both children, and an unset child counts as 0 (results p.8).
+Solution A balances best, with 8. C and D score 0 because the AND needs both children, and an unset child counts as 0 (p.8).
 
-The second exercise (results p.9) has the same shape but the Main Goal is an XOR of Subgoals One and Two, so it takes the maximum. The links are -80 (Three to One), 10 (Three to Two), -20 (Four to One) and 50 (Four to Two). Solutions A and B contribute 10 and 60 to Three, and C and D contribute 20 and 5 to Four.
+**Second model: XOR at the top (p.9).** Same shape, but the Main Goal is an XOR of Subgoals One and Two, so it takes the maximum. The links are -80 (Three to One), 10 (Three to Two), -20 (Four to One) and 50 (Four to Two). Solutions A and B contribute 10 and 60 to Three, and C and D contribute 20 and 5 to Four.
 
 | Strategy | Subgoal One | Subgoal Two | Main Goal (max) |
 |---|---|---|---|
@@ -196,13 +194,13 @@ The second exercise (results p.9) has the same shape but the Main Goal is an XOR
 Here the second strategy wins, with 13.
 
 !!! exam "On the exam"
-    The Review lists "GRL (Goal model)" and "Strategy execution" as key topics (Review p.4). Expect to be given a small goal model and asked to evaluate a strategy. Always evaluate bottom-up, apply min for AND and max for OR/XOR, then do the weighted sums, and finally compare strategies.
+    **Likely question:** Given a small goal model, evaluate a strategy (or compare several). **Answer:** Evaluate bottom-up, apply min for AND and max for OR/XOR, then do the weighted sums, and finally compare strategies.
 
-Features and indicators are the later parts of the URN deck (pp.60-97). Features in URN are covered in [Section 8](s08-urn-feature-models.md#feature-models-in-urn); indicators follow below. Neither changes the GRL core above.
+URN goal models can also carry features and indicators (pp.60-97). Features in URN are covered in [Section 8](s08-urn-feature-models.md#feature-models-in-urn); indicators follow below. Neither changes the GRL core above.
 
 ### Indicators (KPIs)
 
-**Scope note:** indicators were a lecture exercise (08 Lecture Exercises results pp.21-22), but they are not on the Review's key-topic list (Review p.4). Learn the idea and the interpolation below; do not expect them to carry much weight.
+**Scope note:** indicators are not among the key exam topics (Review p.4). Learn the idea and the interpolation below; do not expect them to carry much weight.
 
 Goals alone cannot be measured. An **indicator**, or key performance indicator (KPI), measures a functional or non-functional property in domain units, such as minutes or dollars (08 URN p.87). It is a GRL element, drawn as a stretched hexagon (p.109), that contributes to goals like any other element. A real-world value is fed in, by hand or by a business intelligence tool, and a **conversion function** turns it into a satisfaction value (p.88). There are two kinds:
 
@@ -211,13 +209,13 @@ Goals alone cannot be measured. An **indicator**, or key performance indicator (
 
 **Worked number (p.90).** Average Travel Time has target 20 min, threshold 40 min and worst 80 min. The Regular Bus takes 56 min, which lies between the threshold and the worst value. Its satisfaction is -100 x (56 - 40) / (80 - 40) = -100 x 16 / 40 = **-40**. That -40 then feeds Minimize travel time through its contribution of 100, and the strategy is evaluated as usual (p.92).
 
-The two exercise answers name indicators for models drawn earlier on this page:
+Indicators for the two goal models drawn earlier on this page (08 Lecture Exercises pp.21-22):
 
 | Goal model | Indicators | Conversion |
 |---|---|---|
-| Formula 1 bridge (results p.21) | Throughput (traffic flow), AvgMinutesOnBridge, ItemsThrownOnRaceTrack | Interpolation from worst, threshold and target values |
+| Formula 1 bridge (p.21) | Throughput (traffic flow), AvgMinutesOnBridge, ItemsThrownOnRaceTrack | Interpolation from worst, threshold and target values |
 | | SpectatorSatisfaction | Mapping |
-| PFD (results p.22) | #MinutesToPutOn, Buoyancy, Strength (how much weight the PFD can hold) | Interpolation for all three |
+| PFD (p.22) | #MinutesToPutOn, Buoyancy, Strength (how much weight the PFD can hold) | Interpolation for all three |
 
 The pattern: a quantity with a natural number line uses interpolation, while a judgement such as satisfaction uses a mapping.
 
@@ -258,7 +256,7 @@ A stub is a placeholder for a **plug-in map**. A static stub has a single plug-i
 
 ### Worked model: PFD scenarios
 
-Exercise #1 asks for a scenario model of the uses of a personal flotation device on a journey: setup and demonstration by the crew, an emergency, and the rescue (08 Lecture Exercises results pp.2-5). The answer uses a root map with one stub per phase. In the diagrams below a circle is a start point, a diamond a stub, a box marked X a responsibility, a stadium an end point, and a blank circle a fork or join. Bracketed labels are conditions.
+**Task:** model the uses of a personal flotation device on a journey: setup and demonstration by the crew, an emergency, and the rescue (08 Lecture Exercises pp.2-5). A root map holds one stub per phase. In the diagrams below a circle is a start point, a diamond a stub, a box marked X a responsibility, a stadium an end point, and a blank circle a fork or join. Bracketed labels are conditions.
 
 ```mermaid
 flowchart LR
@@ -270,7 +268,7 @@ flowchart LR
     F -->|"[else]"| E2(["reached destination"])
 ```
 
-*Root map (results p.5): an OR-fork after setup decides whether the journey ends normally or goes through the Emergency and Rescue plug-ins.*
+*Root map (p.5): an OR-fork after setup decides whether the journey ends normally or goes through the Emergency and Rescue plug-ins.*
 
 ```mermaid
 flowchart LR
@@ -294,7 +292,7 @@ flowchart LR
     end
 ```
 
-*Setup and Demonstration plug-in (results p.2): a loop over the PFDs, then one of three ways to demonstrate.*
+*Setup and Demonstration plug-in (p.2): a loop over the PFDs, then one of three ways to demonstrate.*
 
 The other two plug-ins, in words:
 
@@ -303,7 +301,7 @@ The other two plug-ins, in words:
 | Emergency (p.3) | Passenger, Crew, PFD | emergency; passenger takes the PFD from under the seat (only if the PFD is foldable) or the crew hands it out; put PFD on; tighten strap; if others need help, passenger and crew both help others; board life raft or exit the means of transport; pull inflation cord; the PFD inflates automatically; [not fully inflated] inflate with tube; exited | OR-forks, an AND-fork and AND-join across two components, responsibilities in three components |
 | Rescue (p.4) | Passenger, PFD, Rescuer | outside; in parallel the passenger blows the whistle and the PFD flashes its light on contact with water (skipped if [battery dead]); [no help in sight] loop back and repeat; [else] the rescuer pulls the person out of the water and deflates the PFD; rescued | AND-fork and AND-join, an OR-fork inside a parallel branch, a loop |
 
-The slides mark whistle, flash light, pull inflation cord, inflate automatically and inflate with tube as **variable features**, and "take PFD from under seat" as present only if the device is Foldable. That is the link back to the feature model in [Section 8](s08-urn-feature-models.md): optional features show up as responsibilities that some products do not have.
+Whistle, flash light, pull inflation cord, inflate automatically and inflate with tube are **variable features**, and "take PFD from under seat" is present only if the device is Foldable. That is the link back to the feature model in [Section 8](s08-urn-feature-models.md): optional features show up as responsibilities that some products do not have.
 
 ### Scenario definitions and traversal
 
@@ -320,15 +318,15 @@ The traversal mechanism starts at the chosen start points and follows paths, app
 - At a static stub, go into its plug-in map and come out through the bound out-path. At a dynamic stub, go into the plug-in whose selection condition holds.
 - At a waiting place, continue only after the trigger, for example the start point "elevator arrived" feeding the timer.
 
-The scenario **passes** if traversal reaches all expected end points and fails otherwise. In the exercises a scenario fails in two ways: the traversal reaches a different end point than the one expected (results p.10), or it gets **stuck**, as at the OR-fork in Regular Bus where no branch condition holds (results p.12).
+The scenario **passes** if traversal reaches all expected end points and fails otherwise. A scenario fails in two ways: the traversal reaches a different end point than the one expected (08 Lecture Exercises p.10), or it gets **stuck**, as at the OR-fork in Regular Bus where no branch condition holds (p.12).
 
 ### Worked traversal
 
-The model is the commuting map with its plug-ins (Lecture Exercises results p.10). The scenario definition is: start points "ready to leave home" and "elevator arrived"; initializations matched, not quit, Express Bus; end points "not armed" and "in cubicle". Does it pass?
+The model is the commuting map with its plug-ins (08 Lecture Exercises p.10). The scenario definition is: start points "ready to leave home" and "elevator arrived"; initializations matched, not quit, Express Bus; end points "not armed" and "in cubicle". Does it pass?
 
 ![Commuting scenario model](img/ucm-example.svg)
 
-*The commuting root map with the Secure Home, Arm System, Take Elevator and Express Bus plug-ins (Lecture Exercises results p.10; Car, Hitch a Ride and Regular Bus omitted).*
+*The commuting root map with the Secure Home, Arm System, Take Elevator and Express Bus plug-ins (p.10; Car, Hitch a Ride and Regular Bus omitted).*
 
 1. Start at "ready to leave home". The static stub "secure home" opens its plug-in; the in-path leads to the "arm system" stub, which opens the Arm System map.
 2. At the first OR-fork in Arm System the branch to "not armed" has condition [quit]. quit is false, so it is not taken.
@@ -338,9 +336,9 @@ The model is the commuting map with its plug-ins (Lecture Exercises results p.10
 
 **Answer: No.** Traversal reached "armed" but never "not armed" (p.10). The Arm System fork sent it to "armed" because the initial values were not quit and matched; to end at "not armed" the scenario needs quit set. Reaching "in cubicle" is not enough, because every listed end point must be reached.
 
-The two neighbouring exercises use the same model and the same expected end points, "not armed" and "in cubicle". Only the start points and initializations change.
+Two more scenarios use the same model and the same expected end points, "not armed" and "in cubicle". Only the start points and initializations change.
 
-**Second scenario (results p.11).** Start point "ready to leave home" only; initializations not matched, quit, alternative alarm, Car.
+**Second scenario (p.11).** Start point "ready to leave home" only; initializations not matched, quit, alternative alarm, Car.
 
 1. Start at "ready to leave home" and enter Secure Home, then the Arm System plug-in.
 2. At the first OR-fork, [quit] holds, so the path goes straight to the end point **not armed**.
@@ -350,7 +348,7 @@ The two neighbouring exercises use the same model and the same expected end poin
 
 **Answer: Yes.** Both expected end points are reached (p.11).
 
-**Third scenario (results p.12).** Start point "ready to leave home" only; initializations not matched, quit, leave anyway, Regular Bus.
+**Third scenario (p.12).** Start point "ready to leave home" only; initializations not matched, quit, leave anyway, Regular Bus.
 
 1. As before, [quit] sends Arm System to **not armed**, bound to out2.
 2. At the out2 OR-fork, leave anyway holds, so the path goes straight to "lock door" without the alternative alarm.
@@ -358,15 +356,15 @@ The two neighbouring exercises use the same model and the same expected end poin
 4. No initialization selects either bus, so no branch condition holds and traversal is **stuck** at that OR-fork.
 5. The AND-join waits for both branches, so it never fires. "take #96", the Take Elevator plug-in and "in cubicle" are never reached.
 
-**Answer: No.** Traversal is stuck at the OR-fork in Regular Bus and never reaches "in cubicle" (p.12). The lecture's own Regular Bus scenario also initializes #97, which picks a branch, and its highlighted path reaches "in cubicle" (08 URN p.40).
+**Answer: No.** Traversal is stuck at the OR-fork in Regular Bus and never reaches "in cubicle" (p.12). If the scenario also initializes #97, that branch is picked and the path reaches "in cubicle" (08 URN p.40).
 
 The three answers show the three outcomes: reach a different end point (p.10), pass (p.11), get stuck (p.12).
 
 !!! exam "On the exam"
-    "What are the key concepts of Use Case Maps?" (Review p.18). Paths with start and end points; responsibilities; OR-fork/join and AND-fork/join; waiting places and timers; static and dynamic stubs with plug-in maps and bindings; components; conditions and failure handling (08 URN pp.5-24, 110-111). The Review also lists UCM notation and scenario execution as key topics (Review p.4).
+    **Likely question:** What are the key concepts of Use Case Maps? **Answer:** Paths with start and end points; responsibilities; OR-fork/join and AND-fork/join; waiting places and timers; static and dynamic stubs with plug-in maps and bindings; components; conditions and failure handling (08 URN pp.5-24, 110-111). UCM notation and scenario execution are key exam topics.
 
 !!! exam "On the exam"
-    "How are Use Case Maps analyzed?" (Review p.18). By scenario execution: write a scenario definition (start points, initial variable values, expected end points), traverse the map, applying OR-fork conditions, AND-fork/join semantics and stub plug-in selection, then check whether the expected end points are reached or the traversal is stuck or ends elsewhere (08 URN pp.39-41; Lecture Exercises results pp.10-12).
+    **Likely question:** How are Use Case Maps analyzed? **Answer:** By scenario execution: write a scenario definition (start points, initial variable values, expected end points), traverse the map, applying OR-fork conditions, AND-fork/join semantics and stub plug-in selection, then check whether the expected end points are reached or the traversal is stuck or ends elsewhere (08 URN pp.39-41; 08 Lecture Exercises pp.10-12).
 
 ### Links between GRL and UCM
 
@@ -378,13 +376,13 @@ URN links connect the two languages for traceability, completeness, alignment, c
 [
   {"type": "mcq", "q": "In a GRL strategy evaluation, how is the value of an AND decomposition computed?", "options": ["The maximum of the children's satisfaction values", "The average of the children's satisfaction values", "The minimum of the children's satisfaction values", "The sum of the children's values divided by 100"], "answer": 2, "why": "AND takes the minimum; OR and XOR take the maximum (08 URN p.51)."},
   {"type": "mcq", "q": "Which set lists the four options for contribution values in URN goal models?", "options": ["Make, Help, Hurt and Break", "Quantitative, qualitative, mixed and relative", "Satisfied, denied, conflict and unknown", "Positive, negative, neutral and unknown"], "answer": 1, "why": "The four evaluation approaches are quantitative [-100, 100], qualitative (Make to Break), mixed and relative (any number) (08 URN p.58)."},
-  {"type": "tf", "q": "In GRL, a softgoal's achievement is qualifiable but not measurable, while a goal's is quantifiable.", "answer": true, "why": "The notation slide states exactly this distinction (08 URN p.35)."},
+  {"type": "tf", "q": "In GRL, a softgoal's achievement is qualifiable but not measurable, while a goal's is quantifiable.", "answer": true, "why": "Softgoals are satisficed and qualifiable but not measurable; goals are quantifiable (08 URN p.35)."},
   {"type": "mcq", "q": "A goal receives contributions of 50 from a task at 80 and -20 from a task at 100. What is its satisfaction value?", "options": ["40", "60", "30", "20"], "answer": 3, "why": "Weighted sum: (50 x 80 + -20 x 100) / 100 = 20 (08 URN p.52)."},
-  {"type": "open", "q": "A Main Goal receives 50 from Subgoal X and 50 from Subgoal Y. Subgoal X is an OR of Task P and Task Q, each contributing 100 to X. Subgoal Y is an AND of Task R and Task S, each contributing 100 to Y. Evaluate the strategy P = 100, Q = 0, R = 100, S = 50.", "model": "X = max(100, 0) = 100 and Y = min(100, 50) = 50. Contributions give Main Goal = (50 x 100 + 50 x 50) / 100 = 75 (08 Lecture Exercises results p.8 method; 08 URN pp.51-52)."},
+  {"type": "open", "q": "A Main Goal receives 50 from Subgoal X and 50 from Subgoal Y. Subgoal X is an OR of Task P and Task Q, each contributing 100 to X. Subgoal Y is an AND of Task R and Task S, each contributing 100 to Y. Evaluate the strategy P = 100, Q = 0, R = 100, S = 50.", "model": "X = max(100, 0) = 100 and Y = min(100, 50) = 50. Contributions give Main Goal = (50 x 100 + 50 x 50) / 100 = 75 (08 URN pp.51-52)."},
   {"type": "mcq", "q": "Which UCM element lets a path select one of several plug-in maps according to conditions?", "options": ["A dynamic stub", "A static stub", "An AND-fork", "A waiting place"], "answer": 0, "why": "A dynamic stub holds several plug-in maps with selection conditions; a static stub has a single plug-in (08 URN pp.6, 19)."},
   {"type": "mcq", "q": "What does a UCM AND-join do when only one of its incoming paths has arrived?", "options": ["It continues along the outgoing path at once", "It aborts every other path in its scope", "It waits until all incoming paths have arrived", "It picks one incoming path by its condition"], "answer": 2, "why": "An AND-join is a synchronization point that waits for all incoming paths, unlike an OR-join, which continues immediately (08 URN p.18)."},
   {"type": "tf", "q": "If no condition at an OR-fork holds under the scenario's initial values, the traversal falls through to the first branch.", "answer": false, "why": "The traversal gets stuck at the OR-fork and does not reach the expected end points, as in the Regular Bus case (08 Lecture Exercises results p.12)."},
   {"type": "mcq", "q": "Which three parts make up a UCM scenario definition?", "options": ["Actors, goals and contribution values", "Components, stubs and plug-in bindings", "Preconditions, responsibilities and failure points", "Start points, initial variable values and end points"], "answer": 3, "why": "Each scenario definition lists start points, initializations and expected end points (08 URN pp.39-41)."},
-  {"type": "open", "q": "A UCM has one start point S, then an OR-fork with branch [urgent] leading to end point E1 and branch [normal] leading to end point E2. The scenario definition starts at S with initializations urgent = false and normal = true and expects the end point E1. Does the traversal reach E1? Explain.", "model": "No. At the OR-fork only the branch whose condition is true is followed. urgent is false, so the branch to E1 is not taken; normal is true, so traversal follows it to E2. The scenario fails because the expected end point E1 is never reached (08 URN pp.18, 39-41; 08 Lecture Exercises results p.10 reached 'armed' but not 'not armed' the same way)."}
+  {"type": "open", "q": "A UCM has one start point S, then an OR-fork with branch [urgent] leading to end point E1 and branch [normal] leading to end point E2. The scenario definition starts at S with initializations urgent = false and normal = true and expects the end point E1. Does the traversal reach E1? Explain.", "model": "No. At the OR-fork only the branch whose condition is true is followed. urgent is false, so the branch to E1 is not taken; normal is true, so traversal follows it to E2. The scenario fails because the expected end point E1 is never reached (08 URN pp.18, 39-41)."}
 ]
 </script>

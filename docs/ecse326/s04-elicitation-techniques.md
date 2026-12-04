@@ -10,7 +10,7 @@ How this section's ideas connect, with an example for each. Click a concept, the
 
 ## The five groups of techniques
 
-The lecture lists many techniques: brainstorming and design thinking, workshops, interviewing, questionnaires, use cases/scenarios/user stories, analysis of existing systems (documentation, task observation, ethnography), prototyping (including a pilot system) and usage data analysis (04 Elicitation Techniques Part 1 p.4). It then sorts one master list into five groups, each with its own central idea (pp.5-9).
+Elicitation techniques include brainstorming and design thinking, workshops, interviewing, questionnaires, use cases/scenarios/user stories, analysis of existing systems (documentation, task observation, ethnography), prototyping (including a pilot system) and usage data analysis (04 Elicitation Techniques Part 1 p.4). They fall into five groups, each with its own central idea (pp.5-9).
 
 ```mermaid
 flowchart TD
@@ -31,7 +31,7 @@ flowchart TD
 | Data-based | Let data drive which requirements or features matter to stakeholders | Usage data analysis |
 
 !!! exam "On the exam"
-    "What are the five major groups of elicitation techniques?" is a Review study question (Review p.14). Answer: artifact-based, stakeholder-based, model-based, creativity-based and data-based, each with its idea and an example from the table (04 Elicitation Techniques Part 1 pp.5-9).
+    **Likely question:** What are the five major groups of elicitation techniques? **Answer:** Artifact-based (learn from documents and existing systems before using stakeholders' time, e.g. document studies), stakeholder-based (get problem- or stakeholder-specific detail, e.g. interviews and questionnaires), model-based (restate requirements in another language to raise new questions, e.g. scenarios and prototypes), creativity-based (invent new requirements, e.g. brainstorming) and data-based (let usage data decide what matters) (04 Elicitation Techniques Part 1 pp.5-9; Review p.14).
 
 ## Brainstorming
 
@@ -61,7 +61,7 @@ The goal is quantity, not quality. Participants look to combine or vary ideas al
 The group walks through the list, clarifying each idea, then labels ideas "maybe" or "no" with a consensus method fixed beforehand (informal consensus, 50% plus one versus a clear majority, a possible veto holder, or a Dutch auction). Watch the clock and the people: creative or technical meetings tend to lose focus after 90 to 120 minutes, so break or reconvene later, and avoid offending participants. The surviving ideas are consolidated, combined, clarified and improved, ranked by priority, and the winner or winners chosen (p.16).
 
 !!! exam "On the exam"
-    "What are the characteristics of the two main parts of a brainstorming session?" is a Review study question (Review p.14). The storm is the divergent phase: maximize the number of ideas, wild is good, no criticism or debate, everything written down visibly. The calm is the convergent phase: explain, filter, combine, clarify, prioritize and vote to keep the best idea or ideas, mindful of time and of offending people (04 Elicitation Techniques Part 1 pp.11, 15-16).
+    **Likely question:** What are the characteristics of the two main parts of a brainstorming session? **Answer:** The storm is the divergent phase: maximize the number of ideas, wild is good, no criticism or debate, everything written down visibly. The calm is the convergent phase: explain, filter, combine, clarify, prioritize and vote to keep the best idea or ideas, mindful of time and of offending people (04 Elicitation Techniques Part 1 pp.11, 15-16).
 
 ### Eliminating and voting
 
@@ -112,7 +112,7 @@ The interview has three objectives: record input for analysis and modeling, disc
 | Indirect only | Sensitive motives, such as whether the person feels threatened by the system or wants to obstruct it (p.37) |
 | Specific | By topic: functional behaviour, design constraints (environment, interfaces, standards, laws), performance, usability, security, reliability and availability, maintainability, precision and accuracy (pp.38-46) |
 
-Unanswerable questions, such as how you tie your shoelaces, should be watched for (p.47). The slides also warn about trusting participant answers: a quote attributed to Henry Ford about a faster horse is flagged as never actually said, and a Steve Jobs quote says customers will want something new by the time you build what they asked for (pp.49-50).
+Unanswerable questions, such as how you tie your shoelaces, should be watched for (p.47). Beware of taking participant answers at face value. "If I'd asked my customers what they wanted, they'd have said a faster horse" is attributed to Henry Ford, though there is no evidence he said it (p.49). Steve Jobs: "You can't just ask customers what they want and then try to give that to them. By the time you get it built, they'll want something new" (p.50).
 
 ## Questionnaires
 
@@ -138,14 +138,14 @@ Question types to consider (p.53): demography questions, which classify responde
 | Observation | Reveals work people cannot articulate; details in [Section 6](s06-existing-systems-prototyping.md) | People may act differently when watched; see [Section 6](s06-existing-systems-prototyping.md) |
 | Studying documentation | Artifact-based: learn before using stakeholders' time (p.5); a good starting point; details in [Section 6](s06-existing-systems-prototyping.md) | Often outdated, poorly written or wrong; see [Section 6](s06-existing-systems-prototyping.md) |
 
-Observation and ethnography, and analysis of existing documentation, are taught in Part 3 and treated in [Section 6](s06-existing-systems-prototyping.md).
+Observation and ethnography, and analysis of existing documentation, are covered in [Section 6](s06-existing-systems-prototyping.md).
 
 !!! exam "On the exam"
-    The Review asks for an advantage and a disadvantage of questionnaires and of interviews (Review p.14). Questionnaires: cheap and scalable, but only suited to concrete questions and prone to bias. Interviews: deep and adaptable, but hard to analyze and dependent on the interviewer's skill (04 Elicitation Techniques Part 1 pp.48, 52, 55). The same Review asks this for observation and for studying documentation; those answers are in [Section 6](s06-existing-systems-prototyping.md).
+    **Likely question:** What is an advantage and a disadvantage of questionnaires, interviews, observation and studying documentation? **Answer:** Questionnaires: cheap and scalable, but only suited to concrete questions and prone to bias. Interviews: deep and adaptable, but hard to analyze and dependent on the interviewer's skill (04 Elicitation Techniques Part 1 pp.48, 52, 55). Observation: reveals complex, tacit work users cannot describe, but people behave differently when watched. Documentation: a good starting point, but often outdated, poorly written or wrong (04 Elicitation Techniques Part 3 pp.11-12; Review p.14).
 
 ## Typical errors in survey questions
 
-Exercise #2 gave bad questions and asked which mistake each makes (04 Lecture Exercises Part 1 pp.2-8).
+**Worked example: seven flawed survey questions and their fixes** (04 Lecture Exercises Part 1 pp.2-8).
 
 | Error | Bad question | Why it fails and the fix |
 |---|---|---|
@@ -158,7 +158,7 @@ Exercise #2 gave bad questions and asked which mistake each makes (04 Lecture Ex
 | Incomplete scale | Van, Sedan or SUV | Omits other options and non-owners. Add "Other" and a screening question (p.8) |
 
 !!! exam "On the exam"
-    "What are typical problems with questions in a survey/questionnaire?" is a Review study question (Review p.14). Name leading, loaded, double-barreled and absolute questions, overlapping answers, and unbalanced or incomplete scales, each with its fix (04 Lecture Exercises Part 1 pp.2-8).
+    **Likely question:** What are typical problems with questions in a survey or questionnaire? **Answer:** Leading questions (sway the answer), loaded questions (assume something about the respondent; add a screening question), double-barreled questions (two things at once; split them), absolute questions (always/never; ask for a frequency), overlapping answer ranges (make choices mutually exclusive), unbalanced scales (no negative option; balance it) and incomplete scales (missing options; add "Other" and a screening question) (04 Lecture Exercises Part 1 pp.2-8; Review p.14).
 
 ## Quiz
 

@@ -1,6 +1,6 @@
 # 10. UML for requirements
 
-*Lecture 09 — Requirements Modeling with UML (09 UML pp.3-34; Lecture Exercises handout PDF pp.2-6; Practice Polling handout PDF p.5 and results PDF p.6)*
+*Lecture 09 — Requirements Modeling with UML*
 
 ## Concept map
 
@@ -8,7 +8,7 @@ How this section's ideas connect, with an example for each. Click a concept, the
 
 <iframe class="concept-map" src="../maps/s10-concepts.html" title="Section 10 concept map" loading="lazy"></iframe>
 
-[Section 9](s09-grl-ucm.md) covered URN, which is built for requirements. UML was not, so this lecture is about using a restricted, simplified subset of it to model requirements: a domain model, message exchanges, lifecycles and workflows. The last third compares UML activity diagrams with Use Case Maps.
+[Section 9](s09-grl-ucm.md) covered URN, which is built for requirements. UML was not, so this section is about using a restricted, simplified subset of it to model requirements: a domain model, message exchanges, lifecycles and workflows. The last third compares UML activity diagrams with Use Case Maps.
 
 ## Models and effective models
 
@@ -31,7 +31,7 @@ UML 2.x has thirteen diagram types (p.8): structural (class, object, composite s
 | State machine | Detailed behavior (objects, protocols, ports), black-box system behavior, object and document lifecycles |
 
 !!! exam "On the exam"
-    "Which UML models are useful for requirements engineering and how do various models work with each other?" (Review p.19). Useful: use case, activity, class, sequence and state machine diagrams (09 UML p.9). They cooperate by answering different questions about the same system. The class diagram fixes the vocabulary (who and what). Use cases structure the functionality. Activity and sequence diagrams describe the flow of work and messages between the actors and components named in the class diagram. State machines describe the lifecycle of the objects and documents in it. Goal and feature models (GRL, feature models) add why and variability (p.6), and UCMs are the URN counterpart of activity diagrams. The Review also asks for the differences and relationships between the models (Review p.4).
+    **Likely question:** Which UML models are useful for requirements engineering and how do the various models work with each other? **Answer:** Useful: use case, activity, class, sequence and state machine diagrams (09 UML p.9). They cooperate by answering different questions about the same system. The class diagram fixes the vocabulary (who and what). Use cases structure the functionality. Activity and sequence diagrams describe the flow of work and messages between the actors and components named in the class diagram. State machines describe the lifecycle of the objects and documents in it. Goal and feature models (GRL, feature models) add why and variability (p.6), and UCMs are the URN counterpart of activity diagrams.
 
 ## Class diagrams for domain models
 
@@ -57,19 +57,19 @@ classDiagram
     Offering "0..*" -- "0..*" Student : assistants
 ```
 
-*Domain model from the slides' example: courses, their offerings and the students who assist them (p.11).*
+*Example domain model: courses, their offerings and the students who assist them (p.11).*
 
 ### Example: the Book and Author model
 
-The practice polling exercise (deck 00) gives this diagram and asks which elements are problematic, assuming a Book is always written by one Author (Practice Polling handout PDF p.5). Book has attributes author, name, numberOfPages and libraryBarcodeNumber. A Book (*) to Author (1) association links them. Author is abstract, with attribute name, and has two subclasses, FreelanceAuthor and FullTimeAuthor.
+**Problem (Practice Polling p.5).** Assume a Book is always written by one Author. Which elements of this model are problematic? Book has attributes author, name, numberOfPages and libraryBarcodeNumber. A Book (*) to Author (1) association links them. Author is abstract, with attribute name, and has two subclasses, FreelanceAuthor and FullTimeAuthor.
 
-The official answer flags three elements (Practice Polling results PDF p.6):
+**Answer:** three elements are wrong (p.6):
 
 - **author** should not be an attribute of Book, because the association already covers it. This is the p.11 rule: when a property's type is another class, use an association.
 - **libraryBarcodeNumber** belongs to a BookCopy, not to the Book (abstraction-occurrence pattern).
 - **The generalization** is wrong. An author may be freelance at one point and full-time at another, so do not use inheritance (player-role pattern).
 
-The slides only name the two patterns. What they mean is general OO modeling knowledge, not course content. Abstraction-occurrence splits the abstract thing (Book: name, pages) from its many concrete occurrences (BookCopy: barcode), linked one to many. Player-role keeps the player (Author) as one class and moves the kinds that can change into a separate role hierarchy. An author then changes kind by getting a new role object, not by changing class, which an object cannot do. One corrected model:
+The two patterns: abstraction-occurrence splits the abstract thing (Book: name, pages) from its many concrete occurrences (BookCopy: barcode), linked one to many. Player-role keeps the player (Author) as one class and moves the kinds that can change into a separate role hierarchy. An author then changes kind by getting a new role object, not by changing class, which an object cannot do. One corrected model:
 
 ```mermaid
 classDiagram
@@ -95,13 +95,13 @@ classDiagram
     AuthorRole <|-- FullTimeRole
 ```
 
-*Book, Author and roles after the three fixes (results PDF p.6; the role and copy classes are one standard way to apply the named patterns, not the slides' drawing).*
+*Book, Author and roles after the three fixes; the role and copy classes are one standard way to apply the two patterns.*
 
 ### Modularity and crosscutting concerns
 
 Requirements units, such as a requirement or use case, cannot readily be encapsulated in object-oriented software units. Two symptoms (p.12): scattering, where one requirement's elements are spread over many classes, and tangling, where one class holds elements for many requirements.
 
-The same problem shows in requirements text (pp.13-15). In the slides' banking example, two requirements (charge interest, allow withdrawals) both demand that the transaction is fully completed and an audit history is kept. To find crosscutting concerns, look for behavioral terms mentioned in more than one place. Then separate each concern into its own statement (complete the transaction; maintain an audit history) and add a composition rule saying that when charging interest or withdrawing, the cross-cutting statements apply. This is separation of concerns (p.16). Typical concerns, mostly crosscutting, include security, performance, concurrency, logging, auditing, testing and transaction management, and also use cases, non-functional requirements, product-line variability and alternative architectures (p.17).
+The same problem shows in requirements text (pp.13-15). In a banking example, two requirements (charge interest, allow withdrawals) both demand that the transaction is fully completed and an audit history is kept. To find crosscutting concerns, look for behavioral terms mentioned in more than one place. Then separate each concern into its own statement (complete the transaction; maintain an audit history) and add a composition rule saying that when charging interest or withdrawing, the cross-cutting statements apply. This is separation of concerns (p.16). Typical concerns, mostly crosscutting, include security, performance, concurrency, logging, auditing, testing and transaction management, and also use cases, non-functional requirements, product-line variability and alternative architectures (p.17).
 
 ## Sequence diagrams at the requirements level
 
@@ -124,13 +124,13 @@ sequenceDiagram
     end
 ```
 
-*The slides' example of a requirements-level sequence diagram, with an alt fragment for the two outcomes (p.18).*
+*A requirements-level sequence diagram, with an alt fragment for the two outcomes (p.18).*
 
-No answers were posted for the lecture 09 exercises. The answers below are built from the deck and are not official.
+The worked answers in the rest of this section are suggested, not official.
 
 ### Example: hurricane tracking
 
-The handout's exercise applies this to a Hurricane Tracking System (HTS) (Handout PDF p.3). A user selects a hurricane from a presented list. The HTS database stores each active hurricane's unique name, current wind speed, location and trajectory. For each request, given the hurricane's name, a simulation module computes the latest wind speed probabilities and arrival times along the most likely trajectory. A visualization module turns that output into an image for the user.
+**Problem: a Hurricane Tracking System (HTS) (09 Lecture Exercises p.3).** A user selects a hurricane from a presented list. The HTS database stores each active hurricane's unique name, current wind speed, location and trajectory. For each request, given the hurricane's name, a simulation module computes the latest wind speed probabilities and arrival times along the most likely trajectory. A visualization module turns that output into an image for the user.
 
 ```mermaid
 sequenceDiagram
@@ -152,13 +152,11 @@ sequenceDiagram
     H-->>U: image
 ```
 
-*Suggested answer, not official (Handout PDF p.3; rules from 09 UML p.18).*
-
 The lesson is the p.18 rule. The lifelines are the actor and the components the text names; HTS stands for the system's user-facing side. There are no internal objects such as controllers or a Hurricane data class. The simulation is triggered by each selection, because the text says it runs per request.
 
 ### Modularity problems in sequence diagrams
 
-Handout PDF p.2 asks whether the class-diagram modularity problems (p.12) also exist for sequence diagrams. Suggested answer, not official: yes. Requirements units still cannot be encapsulated in design units, and crosscutting concerns such as security, logging or transactions show up everywhere (pp.12, 17).
+**Do the class-diagram modularity problems (p.12) also exist for sequence diagrams?** Yes. Requirements units still cannot be encapsulated in design units, and crosscutting concerns such as security, logging or transactions show up everywhere (pp.12, 17).
 
 - **Scattering.** The authorize/authorization exchange with the Authorization component in the p.18 example must be repeated in the sequence diagram of every use case that needs access control.
 - **Tangling.** The ViewInfo diagram on p.18 mixes its main concern (getting patient info) with authorization and error handling (the alt fragment). Add audit logging and it tangles further.
@@ -169,7 +167,7 @@ The fix is the same separation of concerns as for text (pp.14-16): model the cro
 
 In RE, state machines are popular for the lifecycle of documents and other artefacts, using a simpler subset (p.20): states and transitions with events and optional conditions, few actions (like having no operations in class diagrams), and hierarchical states or orthogonal regions only if they simplify the model.
 
-The handout asks for the lifecycle of a software bug in a tracker such as Bugzilla or Jira, and of a personal flotation device (PFD) used for aircraft and watercraft (Handout PDF p.4). Both answers below are suggested, not official. An example bug lifecycle:
+**Examples: the lifecycle of a software bug and of a PFD (09 Lecture Exercises p.4).** A bug in a tracker such as Bugzilla or Jira:
 
 ```mermaid
 stateDiagram-v2
@@ -184,7 +182,7 @@ stateDiagram-v2
     Closed --> [*]
 ```
 
-A PFD lifecycle. The states and events come from the PFD scenarios in the URN exercises: crew inspection (keep, replace or add), take from under the seat and put on, pull the inflation cord or inflate automatically, top up with the tube, and the rescuer deflating it (08 Lecture Exercises results PDF pp.2-4):
+A personal flotation device (PFD) used for aircraft and watercraft. The states and events come from the PFD scenarios in [Section 9](s09-grl-ucm.md#worked-model-pfd-scenarios): crew inspection (keep, replace or add), take from under the seat and put on, pull the inflation cord or inflate automatically, top up with the tube, and the rescuer deflating it:
 
 ```mermaid
 stateDiagram-v2
@@ -214,7 +212,7 @@ Activity diagrams model both control flow and data flow. An action starts becaus
 - **Fork and join** (p.25). A join starts its outgoing action only after all incoming actions have completed (synchronization). A fork starts all outgoing actions concurrently, optionally with guards such as [cond1].
 - **Decision and merge** (p.26). A decision picks exactly one outgoing branch by its guard. If several guards are true the choice is nondeterministic. A merge continues after any one incoming flow, with no synchronization. A decision may carry a decision input note.
 - **Implicit join and fork** (p.27). An action with several incoming edges waits for all of them (implicit join), and several outgoing edges start in parallel (implicit fork). Local preconditions and postconditions can be attached to an action.
-- **Two terminal nodes** (p.28). An activity final node terminates the entire activity, returning to the parent activity if any. A flow final node terminates only its own flow, and the activity continues if parallel flows are unfinished. The slides' example uses it to drop the "no more components to be built" loop branch without ending the activity.
+- **Two terminal nodes** (p.28). An activity final node terminates the entire activity, returning to the parent activity if any. A flow final node terminates only its own flow, and the activity continues if parallel flows are unfinished. Example: Build Component repeats on [more components to be built], and on [no more components to be built] a flow final ends only that branch. Install Component keeps repeating on [more components to be installed] until [no more components to be installed] leads to Deliver Application.
 
 ### Object flow, partitions and exceptions
 
@@ -224,15 +222,15 @@ Activity diagrams model both control flow and data flow. An action starts becaus
 
 ### Worked example: the Amazon order
 
-Handout Exercise 6 describes an order received at an Amazon warehouse (Handout PDF p.5). It is accepted or rejected; a rejected order is closed at once. An accepted order is filled, then shipped, and an invoice is sent. The customer pays the invoice, Amazon accepts the payment, and once the payment is accepted and the order shipped, the order is closed. The task: find which actions run in parallel and show the object flow of the order and the invoice.
+**Problem (09 Lecture Exercises p.5).** An order is received at an Amazon warehouse. It is accepted or rejected; a rejected order is closed at once. An accepted order is filled, then shipped, and an invoice is sent. The customer pays the invoice, Amazon accepts the payment, and once the payment is accepted and the order shipped, the order is closed. The task: find which actions run in parallel and show the object flow of the order and the invoice.
 
 ![Activity diagram of the Amazon order](img/activity-example.svg)
 
-*Example solution for Exercise 6 using the lecture's notation; partitions are added for clarity (Handout PDF p.5; notation 09 UML pp.24-33).*
+*The Amazon order as an activity diagram; partitions are added for clarity (notation 09 UML pp.24-33).*
 
 Reading it: the decision after Receive Order splits rejected from accepted. A fork after Fill Order starts shipping and invoicing in parallel. The order's object flow runs through Order [Requested] after Receive Order, Order [Filled] after Fill Order, Order [Shipped] after Ship Order and Order [Closed] after Close Order. Send Invoice produces an Invoice object, which Make Payment (customer lane) consumes, and Accept Payment follows. A join waits for both shipping and payment. A merge then lets the rejected branch and the join output share one Close Order and one activity final.
 
-Handout Exercise 8 adds a region interruption (Handout PDF p.6): on a cancel request, an order may be cancelled until its shipment has been received, and a cancelled order need not be closed. Suggested answer, not official:
+**Extension: cancelling an order (p.6).** On a cancel request, an order may be cancelled until its shipment has been received, and a cancelled order need not be closed.
 
 ```mermaid
 flowchart TD
@@ -257,21 +255,19 @@ flowchart TD
     X --> F2((("activity final")))
 ```
 
-*Exercise 6 with a cancel region; object nodes left out to keep it readable (Handout PDF p.6; notation 09 UML pp.28, 33).*
+*The Amazon order with a cancel region; object nodes left out to keep it readable (notation 09 UML pp.28, 33).*
 
 - **Zone bounds.** The region holds Receive Order through Ship Order, the actions during which a cancel is allowed. Ship Order counts as done once the shipment is received. After that no token is left in the region, so a cancel request is ignored.
 - **Invoicing stays outside.** Send Invoice, Make Payment and Accept Payment are not in the region. Otherwise a pending payment would keep the region open, and a cancel would still be accepted after the shipment arrived.
 - **Event node.** The cancel request is an external event (p.22), drawn as an event node inside the region. Its interrupting edge, the zigzag of p.33, leaves the region to a handler action, Cancel Order.
 - **No Close Order.** Cancel Order goes straight to an activity final. That ends the whole activity (p.28), so any unfinished invoice or payment flow stops too.
 
-The slides show only the zone and zigzag exception notation (p.33). The names "interruptible region" and the flag-shaped event node are general UML knowledge, not on the slides.
-
 ## Activity diagrams versus UCMs
 
-The slides present activity diagrams as closely related to UCMs (pp.9, 23). Shared concepts map as follows: responsibility corresponds to action; start and end points, alternatives and concurrency exist in both; a stub with a plug-in corresponds to an action with a sub-activity diagram; and components correspond to partitions. See [Section 9](s09-grl-ucm.md) for UCM notation.
+Activity diagrams are closely related to UCMs (pp.9, 23). Shared concepts map as follows: responsibility corresponds to action; start and end points, alternatives and concurrency exist in both; a stub with a plug-in corresponds to an action with a sub-activity diagram; and components correspond to partitions. See [Section 9](s09-grl-ucm.md) for UCM notation.
 
 !!! exam "On the exam"
-    "What are the advantages and disadvantages of UML Activity Diagrams compared to URN Use Case Maps?" (Review p.19). The slides list what is unique to each (09 UML p.23).
+    **Likely question:** What are the advantages and disadvantages of UML activity diagrams compared to URN Use Case Maps? **Answer:** Each has features the other lacks (09 UML p.23).
 
     | | Activity diagrams | Use Case Maps |
     |---|---|---|
@@ -281,7 +277,7 @@ The slides present activity diagrams as closely related to UCMs (pp.9, 23). Shar
     Both share action/responsibility, start and end points, alternatives and concurrency.
 
 !!! exam "On the exam"
-    "Activity diagram" is a key topic, and so are the differences and relationships between the models (Review p.4). Know the notation on pp.24-33 and be able to draw a process with decisions, forks, joins, finals, object flow and partitions (09 UML pp.24-33; Handout PDF pp.5-6).
+    **Likely question:** Draw an activity diagram for a described process. **Answer:** Use the notation above: initial node, actions, decisions and merges with guards, forks and joins for parallel work, activity and flow finals, object flow with states, and partitions for responsibility, as in the Amazon order (09 UML pp.24-33). Expect questions on how the models differ and relate, too.
 
 ## Quiz
 

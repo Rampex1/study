@@ -29,7 +29,9 @@ Change is inevitable because of six pressures (p.5): technical (new technologies
 | Volatile | The instantiation for one customer, environment and moment | A nurse wants to enter specific patient information |
 
 !!! exam "On the exam"
-    "Why is requirements management challenging?" (Review p.21). Scalability, volatility, implicit and fragile traceability links, and the lack of a one-size-fits-all tool (11 Management and Traceability p.4). "Why is requirements change inevitable?" (Review p.21). Technical, business, regulatory, stakeholder, dependency and error-driven causes (p.5), and volatile requirements change faster than stable ones (p.6).
+    **Likely question:** Why is requirements management challenging? **Answer:** Scalability, volatility, implicit and fragile traceability links, and the lack of a one-size-fits-all tool (11 Management and Traceability p.4).
+
+    **Likely question:** Why is requirements change inevitable? **Answer:** Technical, business, regulatory, stakeholder, dependency and error-driven causes (p.5), and volatile requirements change faster than stable ones (p.6).
 
 ## Management activities and requirement attributes
 
@@ -46,7 +48,7 @@ Management covers all activities that keep requirements accurate and intact (p.8
 
 **Confidence.** A confidence attribute (full, high, average, low, very low) separates fully certain requirements from the rest (p.12). Without it a project either has too many constraints or loses trust in all requirements. Low-confidence requirements may be delayed until more certain and give designers more creative freedom.
 
-**Status.** Statuses track the lifecycle of each requirement (p.13). The lecture's example set:
+**Status.** Statuses track the lifecycle of each requirement (p.13). An example set:
 
 | Order | Status |
 |---|---|
@@ -64,7 +66,7 @@ Requirements traceability is the ability to describe and follow the life of a re
 
 ### Traceability information model
 
-Because different artifacts need different links, the team defines which artifact types and link types to use before tracing. The lecture models this as a UML class diagram, the **TIM** (traceability information model): artifacts are classes with typed attributes, link types are associations with multiplicities, and link attributes are association classes. Typical link types are satisfies, tests, refines, contains, contributes to, threatens and justifies (p.19). The slide's example TIM (p.20):
+Because different artifacts need different links, the team defines which artifact types and link types to use before tracing. It is modelled as a UML class diagram, the **TIM** (traceability information model): artifacts are classes with typed attributes, link types are associations with multiplicities, and link attributes are association classes. Typical link types are satisfies, tests, refines, contains, contributes to, threatens and justifies (p.19). An example TIM (p.20):
 
 ```mermaid
 flowchart BT
@@ -79,7 +81,7 @@ flowchart BT
 ```
 
 !!! exam "On the exam"
-    "What is traceability of requirements?" (Review p.21). The ability to follow a requirement's life forwards and backwards, from origin through specification and deployment to later refinement, across requirements, design, code, tests and other project data (11 Management and Traceability pp.16-17).
+    **Likely question:** What is traceability of requirements? **Answer:** The ability to follow a requirement's life forwards and backwards, from origin through specification and deployment to later refinement, across requirements, design, code, tests and other project data (11 Management and Traceability pp.16-17).
 
 ## Why traceability matters
 
@@ -88,18 +90,29 @@ Traceability is important for mission-critical systems and is mandated by standa
 - **Impact analysis:** see which artifacts a change affects before making it.
 - **Verification support:** confirm that every requirement is implemented and tested.
 
-The slides quote two regulators (p.22). The US FDA requires traceability analysis to verify that the design implements all specified requirements, that all design aspects trace to requirements, and that all code links to specifications and test procedures. The FAA's DO-178C requires developers to demonstrate traceability of designs against requirements at every stage.
+Regulators require it (p.22). The US FDA requires traceability analysis to verify that the design implements all specified requirements, that all design aspects trace to requirements, and that all code links to specifications and test procedures. The FAA's DO-178C requires developers to demonstrate traceability of designs against requirements at every stage.
 
 The cost is scale. Requirements and trace counts grow quickly as a project progresses, and an excessive number of links turns into an inaccurate tangle that is very hard to maintain in an evolving system (p.23).
 
 !!! exam "On the exam"
-    "Why is requirements traceability important?" (Review p.21). It supports impact analysis and verification, is essential in mission-critical systems and is required by standards such as FDA guidance and DO-178C (11 Management and Traceability pp.21-22).
+    **Likely question:** Why is requirements traceability important? **Answer:** It supports impact analysis and verification, is essential in mission-critical systems and is required by standards such as FDA guidance and DO-178C (11 Management and Traceability pp.21-22).
 
 ## Traceability matrix and list
 
-A traceability matrix visualizes the links between pairs of elements, such as requirement to requirement, use case to requirement or requirement to test case. There is one matrix per relationship, such as depends on, refines, prevents, implements or tests (p.24). The lecture's small example is a requirement-by-requirement "depends on" grid of R1 to R6 with a mark in each linked cell, and its larger sample (p.25) is a very big grid of services with a mark at each link, mostly empty. The matrix below applies the same idea to requirements against design, code and tests.
+A traceability matrix visualizes the links between pairs of elements, such as requirement to requirement, use case to requirement or requirement to test case. There is one matrix per relationship, such as depends on, refines, prevents, implements or tests (p.24). A "depends on" matrix for six requirements (p.24), where a mark in row Ri, column Rj means Ri depends on Rj:
 
-In the example below, an × marks a link, as on the slides (p.24); a blank cell means no link.
+| Depends on | R1 | R2 | R3 | R4 | R5 | R6 |
+|---|---|---|---|---|---|---|
+| **R1** |   |   | × | × |   |   |
+| **R2** |   |   |   |   | × | × |
+| **R3** |   |   |   | × | × |   |
+| **R4** | × |   |   |   |   |   |
+| **R5** |   |   |   |   |   | × |
+| **R6** |   |   |   |   |   |   |
+
+Real matrices are far larger: a sample for a set of services is a big grid that is mostly empty (p.25).
+
+The same idea applies to requirements against design, code and tests. An × marks a link; a blank cell means no link.
 
 | | D1 | D2 | C1 | C2 | C3 | T1 | T2 | T3 |
 |---|---|---|---|---|---|---|---|---|
@@ -117,11 +130,11 @@ How to read it:
 Matrices become a problem with hundreds or thousands of requirements, because they grow large and sparse. A **traceability list** is the simplified form: each requirement carries a list of the identifiers it relates to (p.26), for example R1 depends on R3 and R4.
 
 !!! exam "On the exam"
-    Key topic "Traceability matrix" (Review p.7). Give the definition (rows and columns are artifacts, a mark means a link, one matrix per link type) and show a forward and backward read (11 Management and Traceability pp.24-26).
+    **Likely question:** What is a traceability matrix? **Answer:** Give the definition (rows and columns are artifacts, a mark means a link, one matrix per link type) and show a forward and backward read (11 Management and Traceability pp.24-26).
 
 ## Creating links and avoiding mistakes
 
-The lecture lists seven mistakes teams make when tracing (p.27):
+Seven common mistakes when tracing (p.27):
 
 1. Failure to plan: most projects have no TIM.
 2. Ill-defined trace granularity, giving too many, too few or mismatched links.
@@ -149,7 +162,7 @@ A **baseline** is a non-modifiable version of a document that captures one momen
 A **requirements baseline** holds the functional and non-functional requirements the development team has committed to implement in a specific release (p.36). Stakeholders review and approve requirements before they go in, and afterwards all changes should go through the defined change control process. Baselines can be created, deleted, compared (to see changes since a given time), copied and signed for authorization or contract purposes (p.37).
 
 !!! exam "On the exam"
-    "What is a baseline?" (Review p.21; key topic Review p.7). A non-modifiable snapshot of requirements at a point in time, committed for a release, changed only through change control (11 Management and Traceability pp.35-37).
+    **Likely question:** What is a baseline? **Answer:** A non-modifiable snapshot of requirements at a point in time, committed for a release, changed only through change control (11 Management and Traceability pp.35-37).
 
 ## Change management
 
@@ -157,7 +170,7 @@ Change management policies cover (p.39): the change request process and the info
 
 Proposed changes are recorded on a change request form passed to everyone who analyses the change. It holds the date, customer, requester, product and version, a description with rationale, fields for the change analysis, signature fields, status and comments (p.40). Requirements or configuration management tools can supply electronic forms, a request database, notifications and signatures (p.41).
 
-The flow below combines these slides: requirements enter a baseline after approval, and later changes pass through a request, analysis (using traces) and decision.
+The overall flow: requirements enter a baseline after approval, and later changes pass through a request, analysis (using traces) and decision.
 
 ```mermaid
 flowchart TD
@@ -172,7 +185,7 @@ flowchart TD
 ```
 
 !!! exam "On the exam"
-    "How to conduct change management?" (Review p.21). Record the change on a request form, analyse its impact and cost through trace links, have the formal change body decide, then update the affected artifacts under version control and re-baseline (11 Management and Traceability pp.36, 39-41).
+    **Likely question:** How do you conduct change management? **Answer:** Record the change on a request form, analyse its impact and cost through trace links, have the formal change body decide, then update the affected artifacts under version control and re-baseline (11 Management and Traceability pp.36, 39-41).
 
 ## Quiz
 

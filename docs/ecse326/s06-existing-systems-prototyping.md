@@ -20,7 +20,7 @@ Reasons to do this:
 
 ### Reviewing documentation
 
-Start by reading what already exists. The slide's sources fall into technical documents (user manuals, development documents, bug reports, change histories, requirements documents), organizational and business material (memos, organization charts, business plans, financial reports, usage and marketing data) and external references (textbooks, surveys, standards, regulations). Such documents are often out of date, poorly written or wrong, yet they are a good starting point. Complement them with observation, apprenticeship, questionnaires and interviews (p.11).
+Start by reading what already exists. Sources fall into technical documents (user manuals, development documents, bug reports, change histories, requirements documents), organizational and business material (memos, organization charts, business plans, financial reports, usage and marketing data) and external references (textbooks, surveys, standards, regulations). Such documents are often out of date, poorly written or wrong, yet they are a good starting point. Complement them with observation, apprenticeship, questionnaires and interviews (p.11).
 
 ### Observation, apprenticeship and ethnography
 
@@ -36,11 +36,11 @@ Ethnography comes from anthropology (literally "writing the culture"). It explor
 | Observation | Captures complex tasks with subtle facets and skilled work that users perform without thinking about each step and so cannot articulate: watch and learn (p.12) | Observed people notice the observer and change their behaviour (Hawthorne effect) (p.12); ethnography in particular can take months (p.13) |
 
 !!! exam "On the exam"
-    "What are an advantage and a disadvantage of observations, and of studying documentation?" is a Review study question (Review p.14). Observation: it reveals complex, tacit work that users cannot describe, but people behave differently when watched (the Hawthorne effect). Documentation: it is a good starting point, but it is frequently outdated, poorly written or incorrect (04 Elicitation Techniques Part 3 pp.11-12).
+    **Likely question:** What are an advantage and a disadvantage of observations, and of studying documentation? **Answer:** Observation: it reveals complex, tacit work that users cannot describe, but people behave differently when watched (the Hawthorne effect). Documentation: it is a good starting point, but it is frequently outdated, poorly written or incorrect (04 Elicitation Techniques Part 3 pp.11-12).
 
 ## Prototyping
 
-A prototype sketches the essence of a solution and uses it to draw out new requirement details from stakeholders. The slides quote Marty Cagan: customers do not know what they want, and it is very hard to envision a solution without seeing it. A requirements prototype is a mock-up or partial implementation. It helps stakeholders understand requirements, answers the "I'll know it when I see it" attitude early, and helps find new functionality, discuss usability and set priorities. It is most effective for resolving uncertainty early, so development effort should go into the uncertain parts, which also encourages user participation and mutual understanding (p.16).
+A prototype sketches the essence of a solution and uses it to draw out new requirement details from stakeholders. As Marty Cagan puts it, customers do not know what they want, and it is very hard to envision a solution without seeing it. A requirements prototype is a mock-up or partial implementation. It helps stakeholders understand requirements, answers the "I'll know it when I see it" attitude early, and helps find new functionality, discuss usability and set priorities. It is most effective for resolving uncertainty early, so development effort should go into the uncertain parts, which also encourages user participation and mutual understanding (p.16).
 
 ### Evolutive versus throw-away
 
@@ -50,7 +50,7 @@ A prototype sketches the essence of a solution and uses it to draw out new requi
 | Focus | Requirements that are already better understood | Less well-understood aspects of the system |
 | Benefit | Gives users a working system more quickly | Designed to elicit or validate requirements; less precise |
 
-Source: 04 Elicitation Techniques Part 3 p.17.
+(04 Elicitation Techniques Part 3 p.17)
 
 ```mermaid
 flowchart TD
@@ -75,23 +75,29 @@ Fidelity is how real, and especially how reactive, the prototype is. It can vary
 | Advantages | Conveys how the functionality works, lowers design risk, and allows more precise judgments about requirements | Easy, quick and cheaper to build; excellent for interfaces; lets users get involved before coding; encourages creativity |
 | Disadvantages | Takes time and money to build, can be hard to change, gives a false sense of security, and often draws focus to details over goals and important issues | Can leave some interface aspects uncovered, is not interactive, and may look unprofessional to some stakeholders |
 
-Table content is from pp.19-20.
+(pp.19-20)
 
-The slides add a further argument for modest polish: some specialists say users should feel sorry for the prototype so they are more willing to help, whereas a polished prototype can stop users from telling the truth for fear of hurting the author's feelings (p.20).
-
-!!! exam "On the exam"
-    "What is the difference between an evolutive and a throw-away prototype?" is a Review study question (Review p.16). An evolutive prototype is grown incrementally into the real product and starts from better-understood requirements; a throw-away prototype is less precise, aimed at poorly understood aspects, built to elicit or validate requirements and then discarded (04 Elicitation Techniques Part 3 p.17).
+A further argument favours modest polish: some specialists say users should feel sorry for the prototype so they are more willing to help, whereas a polished prototype can stop users from telling the truth for fear of hurting the author's feelings (p.20).
 
 !!! exam "On the exam"
-    "Is a very realistic (high-fidelity) prototype a good idea?" is a Review study question (Review p.16). Not always. It shows functionality and reduces design risk, but costs time and money, is harder to change, can give a false sense of security and pulls attention toward details. Users may also be reluctant to criticize something that looks finished, so a rougher prototype often yields more honest feedback (04 Elicitation Techniques Part 3 pp.19-20).
+    **Likely question:** What is the difference between an evolutive and a throw-away prototype? **Answer:** An evolutive prototype is grown incrementally into the real product and starts from better-understood requirements; a throw-away prototype is less precise, aimed at poorly understood aspects, built to elicit or validate requirements and then discarded (04 Elicitation Techniques Part 3 p.17).
+
+!!! exam "On the exam"
+    **Likely question:** Is a very realistic (high-fidelity) prototype a good idea? **Answer:** Not always. It shows functionality and reduces design risk, but costs time and money, is harder to change, can give a false sense of security and pulls attention toward details. Users may also be reluctant to criticize something that looks finished, so a rougher prototype often yields more honest feedback (04 Elicitation Techniques Part 3 pp.19-20).
 
 ## Usage data analysis
 
-The lecture's theme is data and continuous delivery instead of opinions. It frames R&D as an experiment system: the company that runs the most experiments with customers at the lowest cost per experiment wins, and the goal is to raise the number of experiments by an order of magnitude. Short R&D iterations (2 to 4 weeks) deliver three kinds of functionality (customer-requested, strategy-driven and experiments) to the installed base, and usage and other data flow back to decide the next hypotheses. Decisions should rest on data, not opinions (p.22).
+The theme is data and continuous delivery instead of opinions. R&D is framed as an experiment system: the company that runs the most experiments with customers at the lowest cost per experiment wins, and the goal is to raise the number of experiments by an order of magnitude. Short R&D iterations (2 to 4 weeks) deliver three kinds of functionality (customer-requested, strategy-driven and experiments) to the installed base, and usage and other data flow back to decide the next hypotheses. Decisions should rest on data, not opinions (p.22).
 
 ### Kinds of data
 
-A figure from Bosch-Sijtsema and Bosch places data-gathering methods along three axes: innovation phase (pre-development, during development, post-deployment), type of data (qualitative to quantitative) and amount of data (small and rich to large). Early on there is rich qualitative data from dialogues, ethnographic study and user stories; later, quantitative and large-scale sources such as surveys, logs, A/B tests and crowdsourcing, ending with A/B tests and ads in existing products online. The customer moves from conscious to uninformed along the same diagonal (p.23).
+Bosch-Sijtsema and Bosch (2015) place data-gathering methods along three axes: innovation phase, type of data (qualitative to quantitative) and amount of data (small and rich to large). The methods run along a diagonal: early methods give small amounts of rich qualitative data, late ones large amounts of quantitative data. Along the same diagonal the customer goes from conscious (aware of being studied) to uninformed (p.23).
+
+| Phase | Methods | Data | Customer |
+|---|---|---|---|
+| Pre-development | Dialogues, ethnographic study, user stories, simulation | Small, rich, qualitative | Conscious |
+| During development | Lead user dialogue, lab website crowdsourcing, surveys, logs, A/B tests | Mixed, growing in size | In between |
+| Post-deployment | A/B tests, ads in existing products online | Large, quantitative | Uninformed |
 
 ### The HYPEX model
 
@@ -118,10 +124,10 @@ A feature selected from the backlog has an expected behavior. A minimum viable f
 3. Express the expected value in a model rather than writing the requirement directly.
 4. Keep R&D spending small between data-driven proofpoints.
 
-The slide asks where this is not easily applicable: when there are few customers, when the system involves much more than software, or when control over deployment is limited (p.25).
+This is not easily applicable when there are few customers, when the system involves much more than software, or when control over deployment is limited (p.25).
 
 !!! exam "On the exam"
-    "What is the key idea of data-based requirements elicitation?" is a Review study question (Review p.16). Let measured data from the running product, gathered through frequent experiments and short iterations, decide which requirements and features matter, instead of relying on opinions. Build a minimal product, instrument it, compare actual with expected behavior and iterate (04 Elicitation Techniques Part 3 pp.22, 24-25).
+    **Likely question:** What is the key idea of data-based requirements elicitation? **Answer:** Let measured data from the running product, gathered through frequent experiments and short iterations, decide which requirements and features matter, instead of relying on opinions. Build a minimal product, instrument it, compare actual with expected behavior and iterate (04 Elicitation Techniques Part 3 pp.22, 24-25).
 
 ## Quiz
 

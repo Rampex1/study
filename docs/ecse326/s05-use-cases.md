@@ -30,7 +30,7 @@ Essential use cases are abstract and technology-free ("customer identifies herse
 Scenarios can be text (informal or formal), diagrams (workflow, state, interaction), or video, animation, comics and storyboards, and they can be acted out in collaborative workshops. Specialized notations include UML use case diagrams, UML sequence, activity, interaction and collaboration diagrams, the ITU notations Use Case Maps and Message Sequence Charts, and Live Sequence Charts. Different representations suit different situations. Storyboards, borrowed from film, show situations, roles and task sequences in a compact way (pp.4-5).
 
 !!! exam "On the exam"
-    "What are different ways of representing a scenario?" is a Review study question (Review p.15). Name text, diagrams, video/animation/comics/storyboards and workshops, plus specialized notations (UML use case diagrams, UML behavioural diagrams, ITU Use Case Maps and Message Sequence Charts, Live Sequence Charts) (04 Elicitation Techniques Part 2 pp.4-5).
+    **Likely question:** What are different ways of representing a scenario? **Answer:** Text, diagrams, video/animation/comics/storyboards and workshops, plus specialized notations (UML use case diagrams, UML behavioural diagrams, ITU Use Case Maps and Message Sequence Charts, Live Sequence Charts) (04 Elicitation Techniques Part 2 pp.4-5).
 
 ## How the artifacts relate
 
@@ -48,7 +48,7 @@ flowchart TD
 ```
 
 !!! exam "On the exam"
-    "Describe the relationships between user stories, use case diagrams, use case specifications, and scenarios" is a Review study question (Review p.15). The diagram lists use cases and who takes part. Each use case is detailed in a specification. A specification covers many scenarios, each a single path through it. User stories are short statements refined by conversations and acceptance tests into specifications, and specifications are analyzed into requirements and tests (04 Elicitation Techniques Part 2 pp.7, 19, 24, 68).
+    **Likely question:** Describe the relationships between user stories, use case diagrams, use case specifications, and scenarios. **Answer:** The use case diagram lists use cases and who takes part. Each use case is detailed in a specification. A specification covers many scenarios, each a single path through it. User stories are short statements refined by conversations and acceptance tests into specifications, and specifications are analyzed into requirements and tests (04 Elicitation Techniques Part 2 pp.7, 19, 24, 68).
 
 ## Use cases
 
@@ -56,7 +56,21 @@ A use case describes a sequence of interactions between the system and external 
 
 ### System interactions and the use case
 
-The description is textual and structured, in the vocabulary of the application domain. It covers how the case starts and ends, its context, the actors, every circumstance in which the primary actor's goal is or is not reached, and what information is exchanged (p.16). It is a black-box view, though the slides note that not everyone agrees: it records the actor's interaction with the system, not the computations inside. The typical pattern is an actor sending a request and data, the system validating them, possibly changing internal state, and replying with a result (p.17). So a use case is the story of the system interactions that give an actor an observable result of value; the interactions are its content, and the use case is their goal-oriented package. In the Deposit Money example, the interactions answer who takes part and why they happen, and the steps of the success scenario answer when something happens (p.14).
+The description is textual and structured, in the vocabulary of the application domain. It covers how the case starts and ends, its context, the actors, every circumstance in which the primary actor's goal is or is not reached, and what information is exchanged (p.16). It is a black-box view, though not everyone agrees: it records the actor's interaction with the system, not the computations inside. The typical pattern is an actor sending a request and data, the system validating them, possibly changing internal state, and replying with a result (p.17). So a use case is the story of the system interactions that give an actor an observable result of value; the interactions are its content, and the use case is their goal-oriented package. In the Deposit Money example, the interactions answer who takes part and why they happen, and the steps of the success scenario answer when something happens (p.14).
+
+**Example: Deposit Money** (p.14). The actors and intention answer who takes part and why; the main scenario's steps answer when each thing happens.
+
+- **Actors:** Client, Teller.
+- **Intention:** the Client wants to deposit money into an account. Clients do not interact with the System directly; here a Client works through a Teller.
+- **Precondition:** the Client has an account and the Teller is logged in.
+- **Main scenario:** the Client asks the Teller to deposit an amount into an account.
+    1. Teller requests System to perform a deposit, providing the deposit transaction details.
+    2. System validates the deposit, credits the account with the amount and records the transaction details.
+    3. System informs Teller that the deposit was successful.
+
+    The Teller then tells the Client the deposit succeeded.
+- **Alternative 2a:** System determines that it was given incorrect information. **2a.1:** System informs Teller about the error; use case continues at step 1.
+- **Postcondition:** the Client's account balance has increased by the deposited amount.
 
 Each step is one of three things (p.21):
 
@@ -67,14 +81,14 @@ Each step is one of three things (p.21):
 A step must mention System and/or an actor. Numbers give the order; "3.1" is a sequential substep and "3a" an alternative to step 3. Alternatives sit apart from the main scenario, are numbered after the step where the condition is checked, and say where the case continues or whether it ends in failure (pp.15, 22).
 
 !!! exam "On the exam"
-    "Describe the relationship of system interactions and a use case" is a Review study question (Review p.15). A use case is made of the system interactions between actors and the system: inputs from actors, outputs from the system, and references to other use cases, ordered in a main scenario with alternatives. It is a black-box sequence that ends in a result of value for an actor (04 Elicitation Techniques Part 2 pp.13, 17, 21).
+    **Likely question:** Describe the relationship of system interactions and a use case. **Answer:** A use case is made of the system interactions between actors and the system: inputs from actors, outputs from the system, and references to other use cases, ordered in a main scenario with alternatives. It is a black-box sequence that ends in a result of value for an actor (04 Elicitation Techniques Part 2 pp.13, 17, 21).
 
 ### Actors
 
 An actor is any agent that interacts with the system to achieve a useful goal. It can be a person, another software system, a timer or hardware. It is a role that an external entity plays, and it is a subset of the stakeholders (p.18). Names should describe roles, not people: "Pension Clerk" rather than "Clerk", or "Product accountant" rather than "Data Entry Clerk #165" (p.46). An actor may interact indirectly with the system through another actor, as the Client does through the Teller in Deposit Money (pp.14, 40).
 
 !!! exam "On the exam"
-    "What can be an actor in a use case?" is a Review study question (Review p.15). A person, another software system, a timer or a hardware device, in each case playing a role external to the system (04 Elicitation Techniques Part 2 p.18).
+    **Likely question:** What can be an actor in a use case? **Answer:** A person, another software system, a timer or a hardware device, in each case playing a role external to the system (04 Elicitation Techniques Part 2 p.18).
 
 ### Key parts and the three templates
 
@@ -93,7 +107,7 @@ Templates differ but draw on a common set of items (pp.32-33):
 | Related requirements and use cases | Links, with the relationship stated, for example "supposes UC2 completed" |
 | Description of events | The main scenario and its alternatives |
 
-The last item can take three formats, shown with an ATM card-entry example (pp.34-36):
+The last item can take three formats (pp.34-36):
 
 | Template | Form |
 |---|---|
@@ -102,11 +116,11 @@ The last item can take three formats, shown with an ATM card-entry example (pp.3
 | Multiple column | One column per actor, for instance user actions beside system responses; allows a more detailed view |
 
 !!! exam "On the exam"
-    "What are the key parts of a use case description?" and "Briefly describe three different use case templates" are Review study questions (Review p.15). Key parts: identifier, name, authors, intention, preconditions, postconditions, primary actor, participants (secondary actors), related requirements, related use cases and description of events (pp.32-33). Templates: narrative (a paragraph), simple column (numbered steps with alternatives) and multiple column (one column per actor) (04 Elicitation Techniques Part 2 pp.33-36).
+    **Likely questions:** What are the key parts of a use case description? Briefly describe three different use case templates. **Answer:** Key parts: identifier, name, authors, intention, preconditions, postconditions, primary actor, participants (secondary actors), related requirements, related use cases and description of events (pp.32-33). Templates: narrative (a paragraph), simple column (numbered steps with alternatives) and multiple column (one column per actor) (04 Elicitation Techniques Part 2 pp.33-36).
 
 ### Worked example: elevator
 
-The exercise set specifies an elevator control system by splitting it into Call Elevator and Ride Elevator. The Call Elevator version below is reworded from the exercise results (04 Lecture Exercises Part 2 pp.2-3).
+An elevator control system splits into two use cases, Call Elevator and Ride Elevator (04 Lecture Exercises Part 2 pp.2-3).
 
 **Call Elevator.** Actors: User, Exterior Floor Button, Motor, Floor Sensor, Door. Intention: the User wants the elevator to come to her floor. Precondition: the User is outside the cabin and the cabin is not at her floor.
 
@@ -132,13 +146,13 @@ Postcondition: the cabin is at the User's floor.
 | 5a | Floor Sensor fails | System keeps moving to the last floor, stops with the emergency brakes, keeps the door closed; ends in failure |
 | 7a | Door fails to open | System marks the elevator out of service; ends in failure |
 
-Only the 2a row is given on the exercise slide; the others are the answer (04 Lecture Exercises Part 2 pp.2-3). A range such as 2-7 means the condition can arise at any of those steps.
+A range such as 2-7 means the condition can arise at any of those steps.
 
-The lecture's Take Elevator case sits one level up: 1. User calls elevator (a reference to Call Elevator), 2. upon arrival, User walks into the cabin, 3. User rides elevator (a reference to Ride Elevator). It already has 1a (cabin at the floor, continue at step 2), 1b (User already inside, continue at step 3) and 2a (no elevator within 5 minutes, User gives up, failure) (04 Elicitation Techniques Part 2 p.23). The exercise adds one more (04 Lecture Exercises Part 2 p.3):
+Take Elevator sits one level up: 1. User calls elevator (a reference to Call Elevator), 2. upon arrival, User walks into the cabin, 3. User rides elevator (a reference to Ride Elevator). It already has 1a (cabin at the floor, continue at step 2), 1b (User already inside, continue at step 3) and 2a (no elevator within 5 minutes, User gives up, failure) (04 Elicitation Techniques Part 2 p.23). One more alternative covers a full cabin (04 Lecture Exercises Part 2 p.3):
 
 - **2b:** The elevator arrives but is full. **2b.1:** Use case continues at step 1.
 
-The slide labels the substep "2a.1", a typo: a substep takes its parent's label, so it is 2b.1. The lesson is that an alternative can loop back to an earlier step, here calling the elevator again.
+A substep takes its parent's label, so 2b's substep is 2b.1. An alternative can loop back to an earlier step, here calling the elevator again.
 
 **Ride Elevator.** Actors: User, Interior Floor Button, Motor, Floor Sensor, Door. Intention: the User wants to ride to the destination floor. Precondition: the User is in the cabin and the cabin is not at the destination floor (04 Lecture Exercises Part 2 p.4).
 
@@ -157,7 +171,7 @@ Alternative: **2a:** the same request already exists. **2a.1:** System ignores t
 
 So steps 1 and 6 are inputs, steps 2, 3, 5, 7 and 8 are outputs, and step 4 is system processing (p.4). The test is the subject of the sentence: an actor acting on the System is input, the System acting on an actor is output. Hardware counts as an actor here, so "System tells the Motor" is output. Compare Call Elevator's 2a, which ends in success: the caller can simply wait. In Ride Elevator the User still has to get to her floor, so 2a rejoins the main scenario at step 6 instead of ending.
 
-Steps 4-8 match Call Elevator's steps 3-7. The results suggest refactoring that sequence into a separate Elevator Arrival use case that both include (p.4).
+Steps 4-8 match Call Elevator's steps 3-7, so that sequence can be refactored into a separate Elevator Arrival use case that both include (p.4).
 
 ### Use case diagrams
 
@@ -178,7 +192,7 @@ A UML use case diagram defines the system boundary (the subject, which may be a 
 | Base runs without it? | No | Yes |
 | Typical use | Shared lower-level goal | Optional or exceptional addition |
 
-The extension is often guarded by a condition and a named extension point (p.31). The course's registration example shows every relationship at once.
+The extension is often guarded by a condition and a named extension point (p.31). A university registration example shows every relationship at once.
 
 ![University registration use case diagram](img/uc-example.svg)
 
@@ -186,7 +200,7 @@ The extension is often guarded by a condition and a named extension point (p.31)
 
 Enroll in University always includes Enroll in Course. Perform Security Check extends it at the extension point XPCheck, after the Registrar enters the applicant's details, and involves the RCMP Security System. Enroll Family Member of Staff specializes it, adding preconditions and overriding steps such as the form and billing rate (pp.40-42).
 
-The include shows up in the text too. Step 10 of Enroll in University (UC19) reads "Registrar enrolls the Applicant in courses (UC25)" (04 Lecture Exercises Part 2 p.13). The exercise asks for UC25 itself (p.14):
+The include shows up in the text too. Step 10 of Enroll in University (UC19) reads "Registrar enrolls the Applicant in courses (UC25)" (04 Lecture Exercises Part 2 p.13). UC25 itself reads (p.14):
 
 **Enroll in Course (UC25).** Actors: Registrar, Applicant. Intention: the Registrar wants to enroll the Applicant in the courses on her application form. Precondition: the Registrar is logged in and the Applicant has been added to the System as a student.
 
@@ -202,7 +216,7 @@ Alternative: **4a:** the course is already full. **4a.1:** System informs the Re
 
 Two lessons. A loop is written once, as a "for each" line above the steps. A failure inside the loop skips one course, not the whole use case, so 4a continues with the next course rather than ending.
 
-**Moving the elevator boundary.** The exercise diagram names its subject Elevator Control System. User is outside, and so is the hardware, as actors: Exterior Floor Button, Interior Floor Button, Motor, Floor Sensor and Door. Inside, Take Elevator includes Call Elevator and Ride Elevator, and both include Elevator Arrival (04 Lecture Exercises Part 2 p.5). Rename the subject Elevator System, keeping the same content, and the hardware is now part of the system. The hardware actors disappear and the diagram shrinks to one actor, User, associated with one use case, Take Elevator (p.6). Same behaviour, different boundary, different diagram.
+**Moving the elevator boundary.** With the subject named Elevator Control System, User is outside, and so is the hardware, as actors: Exterior Floor Button, Interior Floor Button, Motor, Floor Sensor and Door. Inside, Take Elevator includes Call Elevator and Ride Elevator, and both include Elevator Arrival (04 Lecture Exercises Part 2 p.5). Rename the subject Elevator System, keeping the same content, and the hardware is now part of the system. The hardware actors disappear and the diagram shrinks to one actor, User, associated with one use case, Take Elevator (p.6). Same behaviour, different boundary, different diagram.
 
 The wider boundary also brings in new actors with their own goals (p.6):
 
@@ -227,7 +241,7 @@ flowchart LR
 
 Handle Emergency extends Take Elevator: an emergency interrupts a normal ride only when it happens, and Take Elevator runs fine without it.
 
-**Restructuring a bad diagram: the coffee maker.** The lecture shows a coffee maker diagram with about thirty use cases. Nearly every small step is its own ellipse joined by include or extend: insert card, insert coins, return change, choose water temperature, have extra sugar, water supply off, power on, warm up. The slide's note is to use include and extend sparingly (04 Lecture Exercises Part 2 p.7). The restructured answer keeps only real goals (p.8):
+**Restructuring a bad diagram: the coffee maker.** A badly drawn coffee maker diagram has about thirty use cases. Nearly every small step is its own ellipse joined by include or extend: insert card, insert coins, return change, choose water temperature, have extra sugar, water supply off, power on, warm up. The fix is to use include and extend sparingly (04 Lecture Exercises Part 2 p.7). The restructured diagram keeps only real goals (p.8):
 
 ```mermaid
 flowchart LR
@@ -255,18 +269,18 @@ flowchart LR
 The "is-a" arrow stands for UML generalization, a solid line with a hollow triangle at Employee. Maintainer is an Employee, so it inherits Prepare Coffee. Prepare Coffee always includes Pay, and the Bank is a secondary actor on Pay. Clean extends Refill as an optional add-on. Choices such as sugar, milk, cup type and payment method become steps and alternatives inside the specifications, not ellipses. A diagram is a table of contents for user goals, not a functional decomposition.
 
 !!! exam "On the exam"
-    "Which relationships exist in a UML Use Case Diagram?" and "Being able to draw use case diagrams" are Review study questions (Review p.15). Relationships: association (actor to use case), include, extend, actor generalization and use case generalization. To draw one: set the boundary and name the system, put actors outside it, put one ellipse per use case inside, join actors with plain lines, point include arrows from base to included, extend arrows from extension to base, and generalization triangles at the general element (04 Elicitation Techniques Part 2 pp.24, 27-31, 39).
+    **Likely questions:** Which relationships exist in a UML use case diagram? Draw a use case diagram. **Answer:** Relationships: association (actor to use case), include, extend, actor generalization and use case generalization. To draw one: set the boundary and name the system, put actors outside it, put one ellipse per use case inside, join actors with plain lines, point include arrows from base to included, extend arrows from extension to base, and generalization triangles at the general element (04 Elicitation Techniques Part 2 pp.24, 27-31, 39).
 
 ### Writing good use cases
 
-Findings and rules from the slides:
+Findings and rules:
 
 - Find use cases with a narrow vertical slice (one scenario, high value or high risk first) and a horizontal slice (many scenarios) to set scope, using mock-ups and task observation, which beats the questionnaires of [Section 4](s04-elicitation-techniques.md) (p.37). Skip full templates for trivial cases such as login (p.38).
 - Keep the main flow within one page, focus on what and not how, and avoid concrete data such as "product X" (p.44).
 - Cover variations, exceptions and invalid input, do main scenarios first and avoid deep include hierarchies (p.45).
 - Write use cases before the diagram, do not describe the user interface, and when in doubt leave it out (p.47).
 
-A review exercise applies these rules to a faulty price-alert use case, UC14. Its main scenario reads: 1. Customer indicates she wants to sign up for price updates; 2. Customer inputs her name; 3. Customer inputs her email address; 5. Customer inputs "Samsung QN55Q8F Flat 55" QLED 4K Ultra HD Smart TV" as the product; 6. System confirms the sign-up. Its only alternative is "2.1: Customer does not enter her name / 2.1a: System informs Customer about the error" (04 Lecture Exercises Part 2 p.9). The results find nine mistakes (pp.9-11):
+**Worked example: a faulty use case (UC14, sign up for price alerts).** The main scenario reads: 1. Customer indicates she wants to sign up for price updates; 2. Customer inputs her name; 3. Customer inputs her email address; 5. Customer inputs "Samsung QN55Q8F Flat 55" QLED 4K Ultra HD Smart TV" as the product; 6. System confirms the sign-up. Its only alternative is "2.1: Customer does not enter her name / 2.1a: System informs Customer about the error" (04 Lecture Exercises Part 2 p.9). It has nine mistakes (pp.9-11):
 
 | Mistake | Fix |
 |---|---|
@@ -280,7 +294,7 @@ A review exercise applies these rules to a faulty price-alert use case, UC14. It
 | Alternative never says where it goes | Add "use case continues at step 2" |
 | Missing exceptions and alternatives | Invalid email address or product; Customer already signed up for this product |
 
-The numbering fix follows the lecture's convention: a letter marks an alternative, a dot number marks a step inside it (04 Elicitation Techniques Part 2 p.22). The missing target price is a completeness error: an alert cannot fire without a price to compare against.
+The numbering fix follows the standard convention: a letter marks an alternative, a dot number marks a step inside it (04 Elicitation Techniques Part 2 p.22). The missing target price is a completeness error: an alert cannot fire without a price to compare against.
 
 ## User stories
 
@@ -306,7 +320,7 @@ All use the same backup-folder example (p.54).
 (p.53)
 
 !!! exam "On the exam"
-    "What is the key idea behind user stories?" and "Describe two different templates for user stories" are Review study questions (Review p.16). Key idea: short stories in business language (who, what, why) that trigger conversation rather than replace it. Templates: "As a role, I want goal so that benefit" and "In order to benefit as a role, I want goal", or the "I can" form (04 Elicitation Techniques Part 2 pp.51-54, 70).
+    **Likely questions:** What is the key idea behind user stories? Describe two different templates for user stories. **Answer:** Key idea: short stories in business language (who, what, why) that trigger conversation rather than replace it. Templates: "As a role, I want goal so that benefit" and "In order to benefit as a role, I want goal", or the "I can" form (04 Elicitation Techniques Part 2 pp.51-54, 70).
 
 ### Good stories: INVEST
 
@@ -323,7 +337,7 @@ The INVEST mnemonic, from Bill Wake, lists six characteristics (p.56):
 
 Level of detail matters. "As a team member, I can view iteration status" is too broad, while a story that names a table with ranks, sizes and a red expand button is too detailed. A well-sized story is "view the iteration's stories and their status with main fields" (p.57). Effort is estimated in story points (04 Elicitation Techniques Part 2 p.71).
 
-The exercise asks for user stories about personal flotation devices (life vests on a plane). The answer takes one viewpoint per stakeholder (04 Lecture Exercises Part 2 p.16):
+**Worked example: user stories for personal flotation devices (life vests on a plane).** Take one viewpoint per stakeholder (04 Lecture Exercises Part 2 p.16):
 
 1. As a flight attendant, I want the personal flotation device to be easily storable so that the demonstration of the device is more streamlined.
 2. As a flight attendant, I want it to be fast and simple to put on the personal flotation device so that an emergency situation can be handled more smoothly.
@@ -333,7 +347,7 @@ The exercise asks for user stories about personal flotation devices (life vests 
 
 The domain is a physical product, not software, and the template still works. Story 5 has no "so that" clause, which the template allows because the benefit is optional. Words such as "easily", "fast" and "strong enough" are not testable yet; the acceptance criteria below fix that.
 
-**INVEST against good requirements.** Another exercise asks how INVEST lines up with the characteristics of a good requirement (p.18):
+**INVEST against good requirements.** INVEST lines up with the characteristics of a good requirement as follows (p.18):
 
 | INVEST | Good requirement |
 |---|---|
@@ -346,10 +360,10 @@ The domain is a physical product, not software, and the template still works. St
 | Specific template | Specific sentence structure |
 | No match | Feasible |
 
-Four of the six letters map onto a requirement quality, and Testable maps onto itself. The slide leaves Independent and Feasible unmatched. Both sides also prescribe a fixed form: a story template for stories, a sentence structure for requirements.
+Four of the six letters map onto a requirement quality, and Testable maps onto itself. Independent and Feasible have no counterpart. Both sides also prescribe a fixed form: a story template for stories, a sentence structure for requirements.
 
 !!! exam "On the exam"
-    "Being able to write good user stories" and "What are important characteristics of user stories?" are Review study questions (Review p.16). Write each story with role, goal and benefit, at a testable and moderate size. Characteristics: independent, negotiable, valuable, estimable, small, testable (INVEST) (04 Elicitation Techniques Part 2 pp.51, 56-57).
+    **Likely questions:** Write good user stories. What are important characteristics of user stories? **Answer:** Write each story with role, goal and benefit, at a testable and moderate size. Characteristics: independent, negotiable, valuable, estimable, small, testable (INVEST) (04 Elicitation Techniques Part 2 pp.51, 56-57).
 
 ### Acceptance criteria
 
@@ -367,7 +381,7 @@ The flotation stories above get these criteria, each starting "Verify that" (04 
 
 Each vague word becomes a number with a unit and a condition: "fast" becomes one minute for an able-bodied passenger. A single story can need several criteria, and most of these are non-functional (time, force, size).
 
-The same exercise set gives a second train story, a route search: "As a passenger, I want to find arrivals and departure information by departure station and arrival station for a specific date so that I can find all trains for a specific route." Its criteria (04 Lecture Exercises Part 2 pp.24-25):
+A second train story is a route search: "As a passenger, I want to find arrivals and departure information by departure station and arrival station for a specific date so that I can find all trains for a specific route." Its criteria (04 Lecture Exercises Part 2 pp.24-25):
 
 - *Inputs:* departure and arrival stations can only be entered from a predefined list. A past date cannot be entered, and a date is accepted only if a train schedule exists for it. An error message appears if either station is not picked from the list or no date is entered.
 - *Outputs:* the result lists trains leaving the departure station after the current time; trains that have already left are excluded. For each train in the list it shows the train number, status (scheduled, approaching, en route), departure station name and code, departure time with time zone, trip duration, arrival station name and code, and arrival time with time zone. An option gives a more detailed view of each train.
@@ -377,11 +391,11 @@ Reuse the train-number criteria as a pattern: one group for input handling, one 
 Stories can be too vague or incomplete and miss system-wide non-functional requirements (p.71). More detail is warranted when development is outsourced or the team distributed, less when customers are closely involved (pp.66-67).
 
 !!! exam "On the exam"
-    "Why are acceptance criteria often added to a user story?" is a Review study question (Review p.16). A story alone is too vague to test. Criteria spell out the details, input handling, outputs and non-functional limits, so everyone knows when the story is done and effort can be estimated (04 Elicitation Techniques Part 2 pp.52, 61, 64-65, 71).
+    **Likely question:** Why are acceptance criteria often added to a user story? **Answer:** A story alone is too vague to test. Criteria spell out the details, input handling, outputs and non-functional limits, so everyone knows when the story is done and effort can be estimated (04 Elicitation Techniques Part 2 pp.52, 61, 64-65, 71).
 
 ## Misuse cases
 
-A negative scenario has a goal that is undesirable for the organization but desirable to a hostile agent, and should be considered early (pp.73-74). Proposed by Sindre and Opdahl, a misuse case (or abuse case) captures what the system must be protected against. It is drawn as an inverted-colour ellipse performed by a misactor, a hostile agent (such as a car thief stealing a car), linked by "threatens" to a use case. The extra relations are threatens (misuse case to use case) and mitigates (use case to misuse case) (pp.75-76). Later slides add aggravates and conflicts for trade-offs, for example strict controls frustrating legitimate users (p.81).
+A negative scenario has a goal that is undesirable for the organization but desirable to a hostile agent, and should be considered early (pp.73-74). Proposed by Sindre and Opdahl, a misuse case (or abuse case) captures what the system must be protected against. It is drawn as an inverted-colour ellipse performed by a misactor, a hostile agent (such as a car thief stealing a car), linked by "threatens" to a use case. The extra relations are threatens (misuse case to use case) and mitigates (use case to misuse case) (pp.75-76). Aggravates and conflicts are added for trade-offs, for example strict controls frustrating legitimate users (p.81).
 
 Three steps find them (pp.77-79):
 
@@ -395,7 +409,7 @@ flowchart TD
 Benefits are eliciting security and safety requirements, finding threats, mitigations and failure-causing exceptions early, and documenting rationale. Risks are slipping into premature design during mitigation, when the goal is requirements, and missing misactors or threats (p.80).
 
 !!! exam "On the exam"
-    "Which kinds of requirements can be analyzed with misuse cases?" is a Review study question (Review p.16). Security and safety requirements, as part of security and risk analysis (04 Elicitation Techniques Part 2 pp.75, 80).
+    **Likely question:** Which kinds of requirements can be analyzed with misuse cases? **Answer:** Security and safety requirements, as part of security and risk analysis (04 Elicitation Techniques Part 2 pp.75, 80).
 
 ## Quiz
 
