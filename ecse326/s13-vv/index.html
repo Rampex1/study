@@ -2165,7 +2165,7 @@
 <iframe class="concept-map" src="../maps/s13-concepts.html" title="Section 13 concept map" loading="lazy"></iframe>
 
 <h2 id="verification-versus-validation">Verification versus validation</h2>
-<p>Once requirements are written down, they must be checked before design builds on them. The lecture splits that checking into two questions (12 V and V pp.3-4).</p>
+<p>Once requirements are written down, they must be checked before design builds on them. The checking splits into two questions (12 V and V pp.3-4).</p>
 <table>
 <thead>
 <tr>
@@ -2200,13 +2200,13 @@
 <p>A requirement can pass verification (consistent, well written) and still fail validation (the customer never needed it).</p>
 <div class="admonition exam">
 <p class="admonition-title">On the exam</p>
-<p>"What is the difference between verification and validation?" (Review p.22). Verification asks whether the product is built right: the specification is consistent, complete, unambiguous and correctly documented, which is about document and process quality. Validation asks whether the right product is being built: the requirements match what stakeholders really need (12 V and V pp.3-4).</p>
+<p><strong>Likely question:</strong> What is the difference between verification and validation? <strong>Answer:</strong> Verification asks whether the product is built right: the specification is consistent, complete, unambiguous and correctly documented, which is about document and process quality. Validation asks whether the right product is being built: the requirements match what stakeholders really need (12 V and V pp.3-4).</p>
 </div>
 <h2 id="the-four-techniques">The four techniques</h2>
-<p>The lecture lists four general V&amp;V techniques (p.5): simple checks, prototyping, functional test design, and reviews and inspections.</p>
+<p>There are four general V&amp;V techniques (p.5): simple checks, prototyping, functional test design, and reviews and inspections.</p>
 <div class="admonition exam">
 <p class="admonition-title">On the exam</p>
-<p>"List different requirements V&amp;V techniques" (Review p.22) and the handout question "Name four general requirements V&amp;V techniques" (handout p.2). Simple checks, prototyping, functional test design, and reviews and inspections (12 V and V p.5).</p>
+<p><strong>Likely question:</strong> Name four general requirements V&amp;V techniques. <strong>Answer:</strong> Simple checks, prototyping, functional test design, and reviews and inspections (12 V and V p.5).</p>
 </div>
 <h3 id="simple-checks">Simple checks</h3>
 <p>These use traceability techniques (p.6). Typical checks: confirm that all elicitation notes are covered by the requirements document, trace between levels (goals against tasks, features and requirements), check completeness and consistency, and build a traceability matrix. The requirements are also checked against the writing-quality criteria seen earlier. The links and matrices are the ones described in <a href="../s12-traceability/">Section 12</a>.</p>
@@ -2249,10 +2249,10 @@
     W --&gt;|"less than 5% reworked"| M["Moderator reviews rework"]
     M --&gt;|not correct| W
     M --&gt;|OK| D(["Done"])</code></pre>
-<p>The slide's diagram says about 70% of errors are found during the inspection itself, and the moderator's error report goes to rework within 24 hours. The error report is also analyzed. If more than 5% of the material was reworked, the document goes back to the reviewers for a new inspection; if less, the moderator decides whether to re-inspect or just reviews the rework himself or herself (the slide labels this "moderator's discretion").</p>
+<p>About 70% of errors are found during the inspection itself, and the moderator's error report goes to rework within 24 hours. The error report is also analyzed. If more than 5% of the material was reworked, the document goes back to the reviewers for a new inspection; if less, it is at the moderator's discretion whether to re-inspect or just review the rework personally.</p>
 <div class="admonition exam">
 <p class="admonition-title">On the exam</p>
-<p>Handout: "When do we redo an inspection according to Fagan, and why?" (handout p.2). When more than 5% of the document has changed, because correcting earlier errors easily introduces new ones. Some variants tolerate even less change (12 V and V p.13).</p>
+<p><strong>Likely question:</strong> When do we redo an inspection according to Fagan, and why? <strong>Answer:</strong> When more than 5% of the document has changed, because correcting earlier errors easily introduces new ones. Some variants tolerate even less change (12 V and V p.13).</p>
 </div>
 <h3 id="problem-categories">Problem categories</h3>
 <p>Typical problems found in a review fall into four groups (p.14):</p>
@@ -2291,10 +2291,10 @@
 <p>A checklist is an essential tool for an effective review: it lists common problem areas and guides reviewers (p.15). Questions cover comprehensibility, redundancy, completeness, ambiguity, consistency, organization, standards compliance and traceability. There are general checklists and ones for specific modeling and specification languages. Checklists have to be developed and maintained, so they evolve as a team learns which problems actually occur and as languages, domains and standards change.</p>
 <div class="admonition exam">
 <p class="admonition-title">On the exam</p>
-<p>Handout: "Why are checklists evolving?" (handout p.2). They are meant to be developed and maintained (12 V and V p.15), so the problem areas they list are updated for the document type, language and experience of the organization.</p>
+<p><strong>Likely question:</strong> Why are checklists evolving? <strong>Answer:</strong> They are meant to be developed and maintained (12 V and V p.15), so the problem areas they list are updated for the document type, language and experience of the organization.</p>
 </div>
 <p>NASA requires peer reviews and inspections on requirements, designs, code and test plans for several classes of software, from human-rated space systems to safety-critical research software (p.16). Formal inspections are recommended for the most critical products and should happen early, on models, requirements and preliminary design, to give the greatest return (p.19, see below). NASA's own checklists are much longer (pp.17-18): they cover allocation of functions, interfaces, quantifiable attributes, verifiability, traceability from mission needs and safety analyses, complete specification of functions, inputs and outputs, states and modes, timing, error handling, and safety requirements.</p>
-<p>Example checklist questions (categories drawn from the Wiegers checklist and NASA examples, pp.16-18):</p>
+<p>Example checklist questions (categories from the Wiegers checklist and NASA, pp.16-18):</p>
 <ul>
 <li>Can each requirement be read in only one way, and is it stated briefly?</li>
 <li>Could a tester write a pass or fail test for each requirement?</li>

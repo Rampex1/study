@@ -802,10 +802,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#the-course-example" class="md-nav__link">
+  <a href="#running-example-order-processing" class="md-nav__link">
     <span class="md-ellipsis">
       
-        The course example
+        Running example: order processing
       
     </span>
   </a>
@@ -2093,10 +2093,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#the-course-example" class="md-nav__link">
+  <a href="#running-example-order-processing" class="md-nav__link">
     <span class="md-ellipsis">
       
-        The course example
+        Running example: order processing
       
     </span>
   </a>
@@ -2246,7 +2246,7 @@
 <p>The User Requirements Notation (URN) is a graphical, semi-formal and lightweight language for modeling and analyzing requirements. It can be used during elicitation, analysis, specification and validation (06 URN Overview p.4). A URN model is meant to show business objectives and constraints, plus high-level functional requirements, to every stakeholder in one picture (p.5). URN is an ITU standard (the Z.15x series) with Canadian roots, and its place in model-driven engineering is the early phases: requirements elicitation, specification and analysis, and architecture design (pp.7-8).</p>
 <p>URN has two sub-languages. The Goal-oriented Requirement Language (GRL) covers goals, stakeholders and alternatives. Use Case Maps (UCM) cover scenarios and causal workflows. <a href="../s09-grl-ucm/">Section 9</a> covers GRL and UCM in detail. Feature models are the third kind of URN model and the subject of the second half of this page.</p>
 <h2 id="model-types-and-how-they-relate">Model types and how they relate</h2>
-<p>The overview deck groups URN models into three kinds on its "Types of Models in URN" slide: structural and behavioral models (illustrated with a Use Case Map), intentional models (a goal model) and configuration models (a feature model) (06 URN Overview p.6). The commuting example then walks through goal models (stakeholder dependencies on p.10, impacts and indicators on p.11), a feature model (p.12), a workflow model (p.13) and an overview of how they link (p.14).</p>
+<p>URN models come in three kinds: structural and behavioral models (Use Case Maps), intentional models (goal models) and configuration models (feature models) (06 URN Overview p.6). A commuting example uses all of them: goal models for stakeholder dependencies (p.10) and for impacts and indicators (p.11), a feature model (p.12), a workflow model (p.13) and an overview of how they link (p.14).</p>
 <table>
 <thead>
 <tr>
@@ -2261,7 +2261,7 @@
 <td>Context diagram</td>
 <td>Who and what is outside, and what flows across the boundary?</td>
 <td>The work, its external entities and information flows</td>
-<td>Inception (<a href="../s02-inception/">Section 2</a>); listed in Review p.18</td>
+<td>Inception (<a href="../s02-inception/">Section 2</a>)</td>
 </tr>
 <tr>
 <td>Feature model</td>
@@ -2283,12 +2283,12 @@
 </tr>
 </tbody>
 </table>
-<p>The slides frame the models with the "W5H" questions: where, what, who, when, why and how much. GRL answers why (goals), what (tasks), who (stakeholders) and how much (indicators). UCM answers what (responsibilities), who and where (components) and when (causal scenarios). The feature model answers what configuration (p.23).</p>
+<p>The models answer the "W5H" questions: where, what, who, when, why and how much. GRL answers why (goals), what (tasks), who (stakeholders) and how much (indicators). UCM answers what (responsibilities), who and where (components) and when (causal scenarios). The feature model answers what configuration (p.23).</p>
 <div class="admonition exam">
 <p class="admonition-title">On the exam</p>
-<p>The deck's typology (p.6): structural and behavioral models (UCM), intentional models (goal models) and configuration models (feature models).</p>
+<p><strong>Likely question:</strong> What types of models does URN offer? <strong>Answer:</strong> Structural and behavioral models (Use Case Maps), intentional models (goal models) and configuration models (feature models) (p.6).</p>
 </div>
-<p>The deck states these relationships. A feature model is described as a special case of a goal model (p.12). Feature model analysis selects a configuration such as "Regular Bus" and an evaluation mechanism propagates it up the feature tree (p.16). The integrated view links the feature model, the goal model and the workflow model of the commuting example through URN links, with GRL variables connecting to the workflow (pp.14, 20).</p>
+<p>The models relate as follows. A feature model is described as a special case of a goal model (p.12). Feature model analysis selects a configuration such as "Regular Bus" and an evaluation mechanism propagates it up the feature tree (p.16). The integrated view links the feature model, the goal model and the workflow model of the commuting example through URN links, with GRL variables connecting to the workflow (pp.14, 20).</p>
 <pre class="mermaid"><code>flowchart TD
     FM["Feature model&lt;br/&gt;(configuration)"] --&gt;|"special case of"| GM["Goal model (GRL)"]
     FM --&gt;|"URN links (integrated view)"| WM["Workflow model (UCM)"]
@@ -2296,21 +2296,22 @@
     FM --&gt;|"configuration evaluated by"| EV["Feature model analysis"]</code></pre>
 <div class="admonition exam">
 <p class="admonition-title">On the exam</p>
-<p>"How do context diagrams, feature models, goal models, and workflow/scenario models relate to each other?" is a Review study question (Review p.18). The context diagram sets the system boundary (<a href="../s02-inception/">Section 2</a>). A feature model is a special case of a goal model (06 URN Overview p.12), and the integrated view links feature, goal and workflow models (pp.14, 20). The Review also lists "differences between these models" and "their relationships" as key topics (Review p.4); the table above is the difference, the diagram the relationship.</p>
+<p><strong>Likely question:</strong> How do context diagrams, feature models, goal models, and workflow/scenario models differ, and how do they relate? <strong>Answer:</strong> They answer different questions. A context diagram shows who and what is outside the system and what flows across the boundary. A feature model shows which variants a product line offers. A goal model (GRL) shows why stakeholders want the system and which alternative serves them best. A workflow model (UCM) shows when and in what order things happen. They relate as follows: the context diagram sets the system boundary (<a href="../s02-inception/">Section 2</a>), a feature model is a special case of a goal model (06 URN Overview p.12), and URN links tie the feature, goal and workflow models into one integrated view (pp.14, 20).</p>
 </div>
 <h2 id="software-product-lines">Software product lines</h2>
 <p>Parnas argued that a set of programs forms a family when it pays to study the common properties first and then the special properties of each member (07 Feature Modeling p.4). Many software-intensive systems come in variants, which is the problem of variability. Software product line engineering factors out the commonalities for reuse and manages the variabilities so products can be mass-customized (p.8). Variability is the ability of a system to be efficiently extended, changed, customized or configured for a particular context.</p>
-<p>Benefits listed in the lecture are better product reliability, usability and consistency across products, lower production and certification costs, and shorter time to market (p.9). The printer firmware example reports 75% lower production cost, 33% shorter development time and 96% fewer reported defects.</p>
+<p>Benefits are better product reliability, usability and consistency across products, lower production and certification costs, and shorter time to market (p.9). A printer firmware product line reported 75% lower production cost, 33% shorter development time and 96% fewer reported defects.</p>
 <p>The main challenge is that variability is complexity: developing a family is much harder than developing one system (p.11). Scale explodes quickly. With enough optional, independent features, there can be a distinct variant for every person on Earth, and then more variants than atoms in the universe (pp.12-13). A product line also needs up-front investment. In the cost curve, the family approach is more expensive at first and breaks even at roughly three systems, after which each extra system is cheaper (p.15). Time to market behaves the same way: time is spent building common artefacts first, and later products ship faster because of reuse (p.16). Reuse in the large works best in families of related systems, so it is domain dependent (p.18).</p>
 <div class="admonition exam">
 <p class="admonition-title">On the exam</p>
-<p>"Explain what a software product line is" (Review p.17): a family of related software products that share common features and differ in managed variations, built by reusing common artefacts (07 Feature Modeling pp.4, 8). "When does it make sense to build a software product line?" (Review p.17): when you expect several related systems, since the up-front investment breaks even at about three systems, after which cost per system and time to market both drop (pp.15-16). It is a poor fit for a one-off system, because the benefits come only from reuse across variants.</p>
+<p><strong>Likely question:</strong> Explain what a software product line is. <strong>Answer:</strong> A family of related software products that share common features and differ in managed variations, built by reusing common artefacts (07 Feature Modeling pp.4, 8).</p>
+<p><strong>Likely question:</strong> When does it make sense to build a software product line? <strong>Answer:</strong> When you expect several related systems, since the up-front investment breaks even at about three systems, after which cost per system and time to market both drop (pp.15-16). It is a poor fit for a one-off system, because the benefits come only from reuse across variants.</p>
 </div>
 <h2 id="feature-models">Feature models</h2>
 <p>A feature model records the problem-space view of a product line. During domain requirements engineering you elicit requirements, scope the product line and decide the commonalities and variabilities, usually as features. Feature models are the de facto standard for this kind of variability modeling (07 p.18). The root is the product line, the tree below it breaks the product into features, and extra constraints cut across the tree.</p>
-<p>Feature models are <strong>created in domain engineering and used in application engineering</strong> (08 Lecture Exercises results p.14). Domain engineering builds the infrastructure for the whole product family. Application engineering builds one particular product (08 URN p.61), and it uses the feature model to pick that product's configuration. The URN/SPL framework on p.79 shows the split: domain engineering creates the feature model, a stakeholder goal model, a feature impact model and a feature scenario model; application engineering creates a product configuration from strategies and identifies whether it is valid.</p>
+<p>Feature models are <strong>created in domain engineering and used in application engineering</strong> (08 Lecture Exercises results p.14). Domain engineering builds the infrastructure for the whole product family. Application engineering builds one particular product (08 URN p.61), and it uses the feature model to pick that product's configuration. In the URN/SPL framework (p.79), domain engineering creates the feature model, a stakeholder goal model, a feature impact model and a feature scenario model; application engineering creates a product configuration from strategies and identifies whether it is valid.</p>
 <p><img alt="Feature model notation" src="../img/feature-legend.svg" /></p>
-<p><em>The course's feature model notation: mandatory and optional children, XOR and OR groups, and the two cross-tree constraints (Feature Modeling pp.19-20).</em></p>
+<p><em>Feature model notation: mandatory and optional children, XOR and OR groups, and the two cross-tree constraints (Feature Modeling pp.19-20).</em></p>
 <p>The key elements (07 pp.19-20):</p>
 <ul>
 <li><strong>Feature:</strong> a named rectangle; the tree is rooted at the product line.</li>
@@ -2320,13 +2321,21 @@
 <li><strong>OR group (inclusive-or, IOR):</strong> a filled arc across the child edges. At least one child is chosen, and several are allowed.</li>
 <li><strong>Cross-tree constraints:</strong> dashed arrows between features that are far apart in the tree. "Implies" (also written requires) means selecting one forces the other. "Excludes" means they can never be selected together.</li>
 </ul>
-<p>Two extensions exist beyond the basic notation. Cardinality-based models attach a multiplicity [n,m] to a parent, limiting how many sub-features a product may include (lower bound n, upper bound m). Feature attributes attach extra information such as cost or memory use, usually tied to non-functional requirements (p.27). The slides give no drawing notation for either.</p>
+<p>Two extensions exist beyond the basic notation. Cardinality-based models attach a multiplicity [n,m] to a parent, limiting how many sub-features a product may include (lower bound n, upper bound m). Feature attributes attach extra information such as cost or memory use, usually tied to non-functional requirements (p.27).</p>
 <div class="admonition exam">
 <p class="admonition-title">On the exam</p>
-<p>"What are the key concepts of feature models?" and "What are the key elements in feature models?" are Review study questions (Review p.17). Name features arranged in a tree under a root, mandatory and optional relationships, XOR and OR groups, and cross-tree constraints (requires/implies and excludes). Cardinalities and attributes are extensions (07 Feature Modeling pp.19-20, 27).</p>
+<p><strong>Likely question:</strong> What are the key concepts and elements of feature models? <strong>Answer:</strong> Features arranged in a tree under a root, mandatory and optional relationships, XOR and OR groups, and cross-tree constraints (requires/implies and excludes). Cardinalities and attributes are extensions (07 Feature Modeling pp.19-20, 27).</p>
 </div>
 <h3 id="relationships-describe-products-not-run-time-behaviour">Relationships describe products, not run-time behaviour</h3>
-<p>The first feature modeling exercise gives four tiny models. Each has root System with children Action A and Action B, and only the relationship changes. Which of six situations does each model specify (07 Lecture Exercises results p.2)?</p>
+<p><strong>Worked example: which situation does each model specify?</strong> Take four tiny models. Each has root System with children Action A and Action B, and only the relationship changes. Match them against six situations (07 Lecture Exercises results p.2):</p>
+<ol>
+<li>System performs action A on Tuesdays and action B on Wednesdays.</li>
+<li>System where the user selects either action A or action B.</li>
+<li>One group of systems performs action A and another group performs action B.</li>
+<li>One group performs A, another performs B, and a third group performs A and B.</li>
+<li>One group performs A, another performs B, and a third group performs neither.</li>
+<li>System that adapts itself automatically to perform either A or B, but never both at the same time.</li>
+</ol>
 <table>
 <thead>
 <tr>
@@ -2358,14 +2367,14 @@
 </tr>
 </tbody>
 </table>
-<p>The lesson: XOR, OR, mandatory and optional say which products exist in the family. They say nothing about when a product uses a feature. A system that runs A on Tuesdays and B on Wednesdays, or lets the user choose, must ship with both, so both are mandatory. Situation 6, a system that switches between A and B by itself, gets two answers on the slide: mandatory if you ask what is shipped, XOR if A and B are modes. The slide also shows 1 and 2 in grey beside the OR and optional models, presumably because only the products that contain both actions could behave that way.</p>
-<h3 id="the-course-example">The course example</h3>
-<p>The lecture's running example is an order processing product line (p.20).</p>
+<p>The lesson: XOR, OR, mandatory and optional say which products exist in the family. They say nothing about when a product uses a feature. A system that runs A on Tuesdays and B on Wednesdays, or lets the user choose, must ship with both, so both are mandatory. Situation 6, a system that switches between A and B by itself, has two answers: mandatory if you ask what is shipped, XOR if A and B are modes. Situations 1 and 2 also fit the OR and optional models in part, because those families include the product {A, B}, and only that product could behave that way.</p>
+<h3 id="running-example-order-processing">Running example: order processing</h3>
+<p>The running example is an order processing product line (p.20).</p>
 <p><img alt="Order processing feature model" src="../img/feature-example.svg" /></p>
-<p><em>The OrderProcessing feature model with its two cross-tree constraints, redrawn from Feature Modeling p.20.</em></p>
+<p><em>The OrderProcessing feature model with its two cross-tree constraints (Feature Modeling p.20).</em></p>
 <p>OrderProcessing has two mandatory children, Transaction and Fulfillment, and two optional ones, Approval and Basket. Transaction has mandatory Payment, Tax and Invoice, and optional ShipmentCost. Payment is an OR group of PayByBill, PayOnDelivery, CreditCard and FrequentFlyer. Invoice is an XOR group of Online and Printed. Fulfillment is an XOR group of Shipping and ElectronicDelivery. Shipping has optional PackageTrackingNo and mandatory PackageSlip. Two constraints apply: ElectronicDelivery excludes ShipmentCost, and ElectronicDelivery implies Online.</p>
 <h3 id="worked-model-personal-flotation-devices">Worked model: personal flotation devices</h3>
-<p>Exercise 07 asks for a feature model of personal flotation devices (PFDs), from inflatable airline life vests to foam pool noodles. The instructor's answer describes hardware (07 Lecture Exercises results p.3). In the diagram below an edge label says whether the child is mandatory or optional, "(XOR group)" or "(OR group)" on a parent marks its unlabelled children as a group, and dashed arrows are cross-tree constraints.</p>
+<p>Personal flotation devices (PFDs) range from inflatable airline life vests to foam pool noodles. A first feature model describes their hardware (07 Lecture Exercises results p.3). In the diagram below an edge label says whether the child is mandatory or optional, "(XOR group)" or "(OR group)" on a parent marks its unlabelled children as a group, and dashed arrows are cross-tree constraints.</p>
 <pre class="mermaid"><code>flowchart TD
     PFD["PFD"] --&gt;|optional| FO["Foldable"]
     PFD --&gt;|mandatory| BD["Buoyancy Device"]
@@ -2388,9 +2397,9 @@
     FM -.-&gt;|excludes| IS
     WE -.-&gt;|requires| ST</code></pre>
 <p>Every PFD has a buoyancy device with a material and a capacity, and comes with instructions; everything else varies. The constraints do the real modeling work: an air-filled device needs an inflation system and a foam one cannot have one, so the one model admits both a pool noodle (Foam, no inflation system) and an airline vest (Air Filled with an inflator cord).</p>
-<p>A second version describes functionality instead of hardware (p.4). Float with PFD is the only mandatory child. Demo PFD, Deflate PFD, Tighten Strap, Inflation System, Alert Mechanism and Lift with PFD are optional. Inflation System is an OR group of Inflate with Tube and Pull Inflator Cord, and Alert Mechanism an OR group of Flash Light and Blow Whistle. It adds one constraint: Deflate PFD requires Inflation System. A combined version (p.5) puts three mandatory groupings under the root: Setup &amp; Demonstration (optional Demo PFD, mandatory Instructions), Emergency (mandatory Float with PFD, which has the mandatory Buoyancy Device subtree; optional Tighten Strap and Inflation System) and Rescue (optional Deflate PFD, Alert Mechanism and Lift with PFD). Foldable becomes a mandatory child of Air Filled, and all four constraints are kept. The slide greys out the hardware leaves under the functions (Strap, Inflator Tube, Inflator Cord, Light, Whistle) as possibly not needed.</p>
+<p>A second version describes functionality instead of hardware (p.4). Float with PFD is the only mandatory child. Demo PFD, Deflate PFD, Tighten Strap, Inflation System, Alert Mechanism and Lift with PFD are optional. Inflation System is an OR group of Inflate with Tube and Pull Inflator Cord, and Alert Mechanism an OR group of Flash Light and Blow Whistle. It adds one constraint: Deflate PFD requires Inflation System. A combined version (p.5) puts three mandatory groupings under the root: Setup &amp; Demonstration (optional Demo PFD, mandatory Instructions), Emergency (mandatory Float with PFD, which has the mandatory Buoyancy Device subtree; optional Tighten Strap and Inflation System) and Rescue (optional Deflate PFD, Alert Mechanism and Lift with PFD). Foldable becomes a mandatory child of Air Filled, and all four constraints are kept. The hardware leaves under the functions (Strap, Inflator Tube, Inflator Cord, Light, Whistle) are possibly not needed in this version.</p>
 <h3 id="features-use-case-maps-and-use-cases">Features, Use Case Maps and use cases</h3>
-<p>A feature is refined into scenarios at two levels of formality (07 Lecture Exercises results p.6). A Use Case Map is a semi-formal notation, the more formal option. A use case is structured text, the less formal option. In the PFD example, the Setup &amp; Demonstration feature is refined into the crew's setup UCM (inspect PFD, keep, replace or add it, then demo with a PFD or play the safety video) and into a textual use case for the same behaviour. <a href="../s09-grl-ucm/">Section 9</a> draws that UCM. The slide's warning: <strong>not all features are functional</strong>. Hardware features such as Material or Buoyancy Device have no scenario to refine, so only part of a feature model maps to UCMs and use cases.</p>
+<p>A feature is refined into scenarios at two levels of formality (07 Lecture Exercises results p.6). A Use Case Map is a semi-formal notation, the more formal option. A use case is structured text, the less formal option. In the PFD example, the Setup &amp; Demonstration feature is refined into the crew's setup UCM (inspect PFD, keep, replace or add it, then demo with a PFD or play the safety video) and into a textual use case for the same behaviour. <a href="../s09-grl-ucm/">Section 9</a> draws that UCM. Note that <strong>not all features are functional</strong>. Hardware features such as Material or Buoyancy Device have no scenario to refine, so only part of a feature model maps to UCMs and use cases.</p>
 <h2 id="configurations">Configurations</h2>
 <p>A configuration is a feature selection. It specifies one member of the product line by selecting or deselecting features, usually top down, while obeying the model's constraints (07 p.21). Two separate properties are checked:</p>
 <table>
@@ -2411,7 +2420,7 @@
 </tr>
 </tbody>
 </table>
-<p>The two are independent, and all four combinations occur (pp.21-24). Selection does not have to start at the root. If you pick a child first, its parent must also be selected, which in turn forces the parent's mandatory children and so on (p.25). The lecture also notes that a feature model can be translated into a propositional formula and checked with a SAT solver. Examples are "Fulfillment implies Shipping or ElectronicDelivery", "ShipmentCost implies not ElectronicDelivery" and "ElectronicDelivery implies not ShipmentCost" (p.26).</p>
+<p>The two are independent, and all four combinations occur (pp.21-24). Selection does not have to start at the root. If you pick a child first, its parent must also be selected, which in turn forces the parent's mandatory children and so on (p.25). A feature model can also be translated into a propositional formula and checked with a SAT solver. Examples are "Fulfillment implies Shipping or ElectronicDelivery", "ShipmentCost implies not ElectronicDelivery" and "ElectronicDelivery implies not ShipmentCost" (p.26).</p>
 <h3 id="worked-checks-against-the-order-processing-model">Worked checks against the order processing model</h3>
 <ol>
 <li><strong>Valid and complete (p.22).</strong> OrderProcessing, Transaction, Payment, PayByBill, PayOnDelivery, Tax, Invoice, Online, Fulfillment and ElectronicDelivery. Mandatory features are present, the OR group Payment has two members, the Invoice XOR has exactly one (Online), the Fulfillment XOR has exactly one (ElectronicDelivery), ShipmentCost is not selected so the excludes holds, and Online is selected so the implies holds. Optional features not chosen are decided as absent.</li>
@@ -2422,7 +2431,7 @@
 <p>A quick method for any exam question: list each mandatory child, then each group (XOR needs exactly one, OR needs at least one), then each cross-tree constraint, and finally check that no feature is unresolved.</p>
 <div class="admonition exam">
 <p class="admonition-title">On the exam</p>
-<p>"What is a configuration?", "What is a valid configuration?" and "What is a complete configuration?" are Review study questions (Review p.17). A configuration is a selection of features for one product. It is valid if it respects every constraint of the feature model, and complete if every feature has been decided (07 Feature Modeling pp.21-24). A configuration can be valid but incomplete, valid and complete, invalid and incomplete, or invalid but complete.</p>
+<p><strong>Likely questions:</strong> What is a configuration? What is a valid configuration? What is a complete configuration? <strong>Answer:</strong> A configuration is a selection of features for one product. It is valid if it respects every constraint of the feature model, and complete if every feature has been decided (07 Feature Modeling pp.21-24). A configuration can be valid but incomplete, valid and complete, invalid and incomplete, or invalid but complete.</p>
 </div>
 <h2 id="feature-models-in-urn">Feature models in URN</h2>
 <h3 id="representation-as-a-goal-model">Representation as a goal model</h3>
